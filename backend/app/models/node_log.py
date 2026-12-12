@@ -2,7 +2,7 @@
 （gateway 内部的网络重试不在此列，避免双层计数）。"""
 from datetime import datetime
 
-from sqlalchemy import DATETIME, Enum, ForeignKey, Integer, JSON, String, func
+from sqlalchemy import DATETIME, ForeignKey, Integer, JSON, String, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base
@@ -18,10 +18,8 @@ class NodeLog(Base):
     seq: Mapped[int] = mapped_column(Integer, nullable=False)
     node_name: Mapped[str] = mapped_column(String(50), nullable=False)
     status: Mapped[str] = mapped_column(
-        Enum("pending", "running", "success", "failed", "skipped", name="node_status"),
-        nullable=False,
-        default="pending",
-    )
+        String(20), nullable=False, default="pending"
+    )  # pending/running/success/failed/blocked/skipped（含 blocked 橙盾，P13 图标语义）
     retry_count: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
     error: Mapped[str | None] = mapped_column(String(300), nullable=True)
     input_ref: Mapped[dict | None] = mapped_column(JSON, nullable=True)

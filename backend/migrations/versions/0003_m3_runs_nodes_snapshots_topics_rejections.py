@@ -30,12 +30,8 @@ def upgrade() -> None:
         ),
         sa.Column("kind", sa.Enum("topic", "script", name="run_kind"), nullable=False, server_default="topic"),
         sa.Column("input_snapshot", sa.JSON(), nullable=False),
-        sa.Column(
-            "status",
-            sa.Enum("queued", "running", "success", "partial", "failed", name="run_status"),
-            nullable=False,
-            server_default="queued",
-        ),
+        # 状态一律 VARCHAR(20)（M2 先例：防后续加值强制迁移；取值域见规格 §3.1）
+        sa.Column("status", sa.String(20), nullable=False, server_default="queued"),
         sa.Column("cancel_requested", sa.SmallInteger(), nullable=False, server_default="0"),
         sa.Column("result", sa.JSON(), nullable=False),
         sa.Column("token_usage", sa.Integer(), nullable=False, server_default="0"),
@@ -57,12 +53,7 @@ def upgrade() -> None:
         ),
         sa.Column("seq", sa.Integer(), nullable=False),
         sa.Column("node_name", sa.String(50), nullable=False),
-        sa.Column(
-            "status",
-            sa.Enum("pending", "running", "success", "failed", "skipped", name="node_status"),
-            nullable=False,
-            server_default="pending",
-        ),
+        sa.Column("status", sa.String(20), nullable=False, server_default="pending"),
         sa.Column("retry_count", sa.Integer(), nullable=False, server_default="0"),
         sa.Column("error", sa.String(300), nullable=True),
         sa.Column("input_ref", sa.JSON(), nullable=True),
@@ -89,6 +80,9 @@ def upgrade() -> None:
         sa.Column("version_id", sa.Integer(), nullable=True),
         sa.Column("content_copy", sa.Text(), nullable=False),
         sa.Column("article_url", sa.String(500), nullable=False, server_default=""),
+        sa.Column("word_count", sa.Integer(), nullable=False, server_default="0"),
+        sa.Column("metrics", sa.JSON(), nullable=False),
+        sa.Column("type_name", sa.String(60), nullable=False, server_default=""),
         sa.Column("captured_at", sa.DateTime(), nullable=False, server_default=sa.func.now()),
     )
 
@@ -121,12 +115,7 @@ def upgrade() -> None:
         sa.Column("ref_snapshots", sa.JSON(), nullable=False),
         sa.Column("scores", sa.JSON(), nullable=False),
         sa.Column("risks", sa.JSON(), nullable=False),
-        sa.Column(
-            "status",
-            sa.Enum("candidate", "blocked", "adopted", name="topic_status"),
-            nullable=False,
-            server_default="candidate",
-        ),
+        sa.Column("status", sa.String(20), nullable=False, server_default="candidate"),
         sa.Column("blocked_reason", sa.String(300), nullable=True),
         sa.Column("generated_count", sa.Integer(), nullable=False, server_default="0"),
         sa.Column("last_generated_at", sa.DateTime(), nullable=True),

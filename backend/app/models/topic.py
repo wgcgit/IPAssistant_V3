@@ -3,7 +3,7 @@ status: candidate=待裁决；blocked=被合规拦截（落库展示、不可裁
 驳回 = 物理删行 + rejection 归档（用户侧不可见，验收 §7-13）。"""
 from datetime import datetime
 
-from sqlalchemy import DATETIME, Enum, ForeignKey, Integer, JSON, String, func
+from sqlalchemy import DATETIME, ForeignKey, Integer, JSON, String, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base
@@ -30,9 +30,9 @@ class Topic(Base):
     ref_snapshots: Mapped[list] = mapped_column(JSON, nullable=False, default=list)
     scores: Mapped[dict] = mapped_column(JSON, nullable=False)  # {pain,diff,talk,hook,reasons,total}
     risks: Mapped[list] = mapped_column(JSON, nullable=False, default=list)  # [{source, text}]
-    status: Mapped[str] = mapped_column(
-        Enum("candidate", "blocked", "adopted", name="topic_status"), nullable=False, default="candidate"
-    )
+    status: Mapped[str] = mapped_column(String(20), nullable=False, default="candidate")
+    # 取值域：candidate/blocked/adopted/generating/generated
+    # （adopted=页面「未生成」；generating/generated M4 写稿联动用；VARCHAR 防 M4 迁移，M2 先例）
     blocked_reason: Mapped[str | None] = mapped_column(String(300), nullable=True)
     generated_count: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
     last_generated_at: Mapped[datetime | None] = mapped_column(DATETIME, nullable=True)

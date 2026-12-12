@@ -20,10 +20,8 @@ class Run(Base):
     )
     input_snapshot: Mapped[dict] = mapped_column(JSON, nullable=False)
     status: Mapped[str] = mapped_column(
-        Enum("queued", "running", "success", "partial", "failed", name="run_status"),
-        nullable=False,
-        default="queued",
-    )
+        String(20), nullable=False, default="queued"
+    )  # 取值域见规格：queued/running/success/partial/blocked/failed（VARCHAR 防 M4 加值迁移，M2 先例）
     cancel_requested: Mapped[int] = mapped_column(SmallInteger, nullable=False, default=0)
     result: Mapped[dict] = mapped_column(JSON, nullable=False, default=dict)
     token_usage: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
