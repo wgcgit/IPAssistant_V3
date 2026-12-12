@@ -47,9 +47,11 @@
 |---|---|---|
 | id / user_id | PK / FK | |
 | token_hash | VARCHAR(64) UNIQUE | SHA-256(token) 十六进制；**明文 token 不落库、不落日志** |
-| created_at / expires_at / revoked_at / last_seen_at | DATETIME | 24h 过期（config） |
+| created_at / expires_at / revoked_at / last_seen_at | DATETIME | 24h 过期（config）；`last_seen_at` 每次鉴权刷新，用途=后续 P21「登录设备与最近登录」展示的数据源（M6 前保留不展示） |
 
 会话形态拍板理由：不透明 token 落库，换登出/封号/改密即时失效；JWT 需黑名单表才能满足「首登改密后旧会话作废」，复杂度反超。
+
+**账号显示名口径**（评审补充）：约定文档 §6 的侧栏文案「AI 工具观察 + admin」中账号名在 PRD 无对应字段（修订 2 删除档案名），**M1 实现用 username 兜底账号名位**，规格 §7 开口问题 1 在 M6 前拍板是否加 `profile.display_name`。
 
 登录锁直接用 users.failed_login_count + locked_until（per-username；PRD 口径「连错 5 次锁 10 分钟」）。
 
@@ -57,20 +59,28 @@
 
 | 方法 路径 | 鉴权 | 说明 |
 |---|---|---|
-| POST /api/auth/register | 无 | {username, password}；用户名 3–50 字符唯一；成功即登录（返回 token + must_change_pwd=false）；用户名重复 409 |
+| POST /api/auth/register | 无 | {username, password}；用户名 3–50 字符唯一；密码强度同改密口径（**≥10 位且含字母与数字**，规格评审后统一写入此处）；成功即登录（返回 token + must_change_pwd=false）；用户名重复 409 |
 | POST /api/auth/login | 无 | {username, password}；统一错误文案「用户名或密码错误」不泄露存在性；锁定中返回 423 + 剩余分钟；成功清零计数、写 last_login_at |
 | POST /api/auth/logout | 会话 | 撤销当前 token |
-| GET /api/auth/me | 会话 | 当前用户（username/role/must_change_pwd）+ 档案完善度 |
-| POST /api/auth/change-password | 会话 | {old_password?, new_password, confirm?}；must_change_pwd 时 old 可省，否则必填并校验；强度：≥10 位且含字母与数字（P01 弹层文案口径）；成功后 must_change_pwd=False + **撤销除当前外全部会话** |
+| GET /api/auth/me | 会话 | 当前用户（username/role/must_change_pwd）+ `profile_completion`（完善度，见下方公式） |
+| POST /api/auth/change-password | 会话 | {old_password?, new_password}；must_change_pwd 时 old 可省，否则必填并校验；强度：≥10 位且含字母与数字；成功后 must_change_pwd=False + **撤销除当前外全部会话** |
 | GET /api/profile | 会话+已改密 | 当前用户档案全量 |
-| PUT /api/profile | 会话+已改密 | 部分更新；必填三项非空、数值范围校验（422 带字段级错误）；内容有变 profile_version 内部 +1 |
-| GET /api/admin/users | admin | 用户列表（含档案完成度、状态、最近登录） |
-| POST /api/admin/users | admin | 建号 {username, password, role}；建号即带空档案 |
-| PATCH /api/admin/users/{id} | admin | {status}；停用 → 撤销该用户全部会话 |
+| PUT /api/profile | 会话+已改密 | **全量语义**（前端整表单提交，与 P02「必填未填时保存被阻止并定位到第一处缺失」一致）；校验见下方「必填口径」；内容有变 profile_version 内部 +1 |
+| GET /api/admin/users | admin | 用户列表（含各自 `profile_completion`、状态、最近登录） |
+| POST /api/admin/users | admin | 建号 {username, password, role}；密码强度同 register 口径；建号即带空档案 |
+| PATCH /api/admin/users/{id} | admin | {status}；停用 → 撤销该用户全部会话；**admin 不能停用自己**（400），不能停用最后一个 active admin（400） |
+
+**档案完善度公式**（`profile_completion`，0.00–1.00 两位小数）：PRD §4.2 区块 A 的 7 项必填中「已填」项数 ÷ 7。已填判定——`track`/`audience`/`positioning`：strip() 后非空；`boundary`/`language_habits`：`text.strip()` 非空 **或** `tags` 非空；`speed_wpm`/`max_sentence_len`：有值即算（默认值 260/30 天然算已填）。
+
+**必填口径（PUT /api/profile，评审修正：对齐 PRD §4.2 区块 A 的 7 项）**：
+- 文本三项：`track`（strip 非空，≤200 字）、`audience`、`positioning`（strip 非空）；
+- 混合两项：`boundary`、`language_habits` 按「已填」判定必须通过（公式同上），否则 422；
+- 数值两项：`speed_wpm` ∈ [50,500]、`max_sentence_len` ∈ [10,100]（有默认值，必填天然满足）；
+- 选填：`banned_words`/`values_bottomline`/`sensitive_topics`/`series_hooks` 不设非空约束，仅形状校验。
 
 **守卫依赖**（app/core/deps.py）：
 - `get_current_user`：token → session（未过期/未撤销）→ user（active），失败 401。
-- `require_password_changed`：must_change_pwd=True 时返回 403 `{code: "MUST_CHANGE_PWD"}`；挂所有业务路由（auth 四个路径豁免）。
+- `require_password_changed`：must_change_pwd=True 时返回 403 `{code: "MUST_CHANGE_PWD"}`；挂所有业务路由；**豁免路径共 5 个**（评审修正：原写「四个」系笔误）：`register` / `login` / `logout` / `me` / `change-password`，即全部 /api/auth/*。
 - `require_admin`：role 校验。
 
 **Bootstrap**：应用启动幂等初始化——无 admin 时创建 `admin`，初始密码 `admin123456789`，must_change_pwd=True；初始密码只出现在引导日志一次性的 INFO 级提示「已创建初始 admin，请首登改密」，**密码本身不出现在任何日志**（验收 §7-14）。
@@ -113,6 +123,8 @@
 1. 未登录访问 /profile → 跳 /login。
 2. 登录成功带 must_change_pwd=true → 只渲染改密层、无关闭入口。
 3. P02 必填空提交被拦截并定位；保存成功 toast。
+4. 元素断言（评审补充，对应验收 §7-15/§7-19）：AppShell 侧栏**无档案切换入口、无新建档案按钮**；P02 **无「档案名」输入框、无版本历史列表**。
+5. PUT 全量语义：只填部分必填项时前端同样拦截（保存按钮触发完整校验），不会发出必然 422 的请求。
 
 ## 6. 本机库
 
@@ -120,5 +132,9 @@
 
 ## 7. 开口问题（不阻塞 M1，后续模块拍板）
 
-1. **账号显示名**：侧栏/工作台要展示「AI 工具观察」类昵称，但 PRD 无此字段（profile 无 name，修订 2 删档案名）。当前用 username 兜底。候选：profile 加 display_name（可空）——M6 收尾前拍板，若加则是一列一接口的小改。
+1. **账号显示名**：侧栏/工作台要展示「AI 工具观察」类昵称，但 PRD 无此字段（profile 无 name，修订 2 删档案名）。当前用 username 兜底（偏离约定文档 §6 文案的说明见 §1 会话形态之后的拍板段）。候选：profile 加 display_name（可空）——M6 收尾前拍板，若加则是一列一接口的小改。
 2. admin 建号时的初始密码传递方式（界面展示一次 vs 站内信）——P21 出图是「新建用户」按钮，M6 时按出图补弹层。
+
+## 8. 评审记录
+
+- 2026-12-12 第一轮（子代理评审）：3 个问题已修——①PUT 必填口径对齐 PRD §4.2 区块 A 全部 7 项并改全量语义；②`profile_completion` 公式落死（7 项必填已填数 ÷7）；③豁免路径更正为 5 个（全部 /api/auth/*）。5 条建议全部采纳——register/admin 建号密码强度口径写明、显示名口径偏离说明、last_seen_at 用途注明、admin 自停用边界（不能停自己/最后一个 admin）、前端补元素断言用例（§5-4/5）。
