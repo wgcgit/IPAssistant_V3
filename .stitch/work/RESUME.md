@@ -1,5 +1,7 @@
 # 断点存档 · IPAssistant_V3 Stitch 出图任务（2026-12-12 18:20 左右暂停）
 
+> ✅ **本任务已完结**（2026-12-12）：23 屏全部生成并通过语义验收，产物在 .stitch/designs/。本文保留作管线记录。当前开发断点见 RESUME-dev.md。
+
 用户断网暂停，回来后按「恢复步骤」一节继续。所有路径相对 `d:/Software/ClaudeCodeProject/IPAssistant_V3/.stitch/work/`。
 
 ## 目标与已拍板的决定

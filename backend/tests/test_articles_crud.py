@@ -1,0 +1,148 @@
+"""§7-3/4/5 文章 CRUD：字数口径、无版本表（metadata）、竞品必填、归档、隔离 404。"""
+from sqlalchemy.orm import Session as OrmSession
+
+from app.db.base import Base
+from app.models import Article
+from tests.conftest import auth_headers, register_user
+
+SAMPLE = ("你好，世界！ hello world。这是测试正文，含标点与空格。") * 3  # 有效字数 26×3=78（≥50 触发拆解）
+
+
+def test_history_crud_and_word_count(client, fake_gateway):
+    tok = register_user(client, "alice")["token"]
+    headers = auth_headers(tok)
+
+    resp = client.post(
+        "/api/articles", headers=headers, json={"origin": "history", "title": "第一篇", "content": SAMPLE}
+    )
+    assert resp.status_code == 201, resp.text
+    art = resp.json()
+    # 口径：剔除标点与空格。样例=原句×3：你好世界(4)+helloworld(10)+这是测试正文含标点与空格(12)=26/句
+    assert art["word_count"] == 78
+    assert art["est_duration_sec"] == round(78 / 260 * 60)  # 默认语速 260
+    assert art["status"] == "published"  # 历史文章恒 published
+    assert art["deconstruct_status"] == "done"  # 同步调度：创建即拆解完成
+    assert art["deconstruct"]["mode"] == "history"
+    assert art["usage"] == {"items": []}
+    assert "profile_version" not in art and "version" not in str(art.keys())
+
+    # 就地编辑：正文变 → 字数/时长重算；无版本表（metadata 断言，表推迟到 M4）
+    resp = client.put(
+        f"/api/articles/{art['id']}",
+        headers=headers,
+        json={"title": "第一篇（改）", "content": "这是修改后的正文内容，足够长，可以触发重新拆解。" * 3, "published_date": "2026-01-05"},
+    )
+    assert resp.status_code == 200
+    updated = resp.json()
+    assert updated["title"] == "第一篇（改）"
+    assert updated["word_count"] == 63  # 每句 21 个有效字（10+3+8）×3
+    assert updated["published_date"] == "2026-01-05"
+    assert "article_version" not in Base.metadata.tables
+
+    # 详情一致；删除 200；再取 404
+    got = client.get(f"/api/articles/{art['id']}", headers=headers).json()
+    assert got["word_count"] == 63
+    assert client.delete(f"/api/articles/{art['id']}", headers=headers).status_code == 200
+    assert client.get(f"/api/articles/{art['id']}", headers=headers).status_code == 404
+
+
+def test_competitor_required_fields_and_archive(client, fake_gateway):
+    tok = register_user(client, "alice")["token"]
+    headers = auth_headers(tok)
+    t = client.post("/api/types", headers=headers, json={"name": "竞品对标"}).json()
+
+    base = {"origin": "competitor", "title": "C1", "content": "字" * 60}
+    # 缺 source_url / account_name / type → 422
+    assert client.post("/api/articles", headers=headers, json=base).status_code == 422
+    assert (
+        client.post("/api/articles", headers=headers, json={**base, "account_name": "对手号"}).status_code
+        == 422
+    )
+    resp = client.post(
+        "/api/articles",
+        headers=headers,
+        json={**base, "account_name": "对手号", "source_url": "https://xhslink.com/a", "type_id": t["id"]},
+    )
+    assert resp.status_code == 201, resp.text
+    art = resp.json()
+    assert art["status"] == "active"
+    assert art["metrics"] == {}
+    assert art["deconstruct"]["mode"] == "competitor"
+
+    # 互动数据形状校验
+    bad = client.put(
+        f"/api/articles/{art['id']}",
+        headers=headers,
+        json={"title": "C1", "content": "字" * 60, "source_url": "u", "account_name": "a",
+              "metrics": {"likes": -5}},
+    )
+    assert bad.status_code == 422
+
+    # origin=generated 拒收
+    assert (
+        client.post(
+            "/api/articles", headers=headers, json={"origin": "generated", "title": "x", "content": "y" * 60}
+        ).status_code
+        == 422
+    )
+
+    # 归档：默认列表不出现；include_archived 可见；恢复
+    assert client.get("/api/articles?origin=competitor", headers=headers).json()["total"] == 1
+    assert client.patch(f"/api/articles/{art['id']}", headers=headers, json={"status": "archived"}).status_code == 200
+    assert client.get("/api/articles?origin=competitor", headers=headers).json()["total"] == 0
+    assert (
+        client.get("/api/articles?origin=competitor&include_archived=1", headers=headers).json()["total"]
+        == 1
+    )
+    client.patch(f"/api/articles/{art['id']}", headers=headers, json={"status": "active"})
+    assert client.get("/api/articles?origin=competitor", headers=headers).json()["total"] == 1
+
+    # history 用归档 → 422
+    h = client.post(
+        "/api/articles", headers=headers, json={"origin": "history", "title": "H", "content": "字" * 60}
+    ).json()
+    assert (
+        client.patch(f"/api/articles/{h['id']}", headers=headers, json={"status": "archived"}).status_code
+        == 422
+    )
+
+
+def test_origin_immutable_on_put(client, fake_gateway):
+    tok = register_user(client, "alice")["token"]
+    headers = auth_headers(tok)
+    art = client.post(
+        "/api/articles", headers=headers, json={"origin": "history", "title": "H", "content": "字" * 60}
+    ).json()
+    resp = client.put(
+        f"/api/articles/{art['id']}",
+        headers=headers,
+        json={"origin": "competitor", "title": "H", "content": "字" * 60},
+    )
+    assert resp.status_code == 422
+    assert "来源不可修改" in resp.json()["detail"]
+
+
+def test_cross_profile_404(client, db_session: OrmSession):
+    tok_a = register_user(client, "alice")["token"]
+    tok_b = register_user(client, "bob")["token"]
+    art = client.post(
+        "/api/articles", headers=auth_headers(tok_a), json={"origin": "history", "title": "A稿", "content": "字" * 60}
+    ).json()
+    assert db_session.query(Article).count() == 1
+
+    for method, path in [
+        ("get", f"/api/articles/{art['id']}"),
+        ("delete", f"/api/articles/{art['id']}"),
+    ]:
+        resp = getattr(client, method)(path, headers=auth_headers(tok_b))
+        assert resp.status_code == 404, f"{method} {path}"
+    for method, path in [
+        ("put", f"/api/articles/{art['id']}"),
+        ("patch", f"/api/articles/{art['id']}"),
+    ]:
+        resp = getattr(client, method)(
+            path, headers=auth_headers(tok_b), json={"title": "x", "content": "y" * 60}
+        )
+        assert resp.status_code == 404, f"{method} {path}"
+    # B 的列表也看不到 A 的
+    assert client.get("/api/articles?origin=history", headers=auth_headers(tok_b)).json()["total"] == 0

@@ -1,0 +1,166 @@
+"""文章请求/响应模型（P04–P07）。
+
+- PUT 不接收 origin（收到且与现值不同 → 422，由路由判断）；deconstruct* 字段
+  一律 extra=ignore（拆解只读红线，验收 §7-18）。
+- 必填口径：history = title/content；competitor = title/content/source_url/account_name/type。
+"""
+from datetime import date
+
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+
+
+class ArticleCreateIn(BaseModel):
+    origin: str
+    type_id: int | None = None
+    title: str = Field(max_length=200)
+    content: str
+    source_url: str = Field(default="", max_length=500)
+    account_name: str = Field(default="", max_length=100)
+    metrics: dict = Field(default_factory=dict)
+    published_date: date | None = None
+
+    @field_validator("origin")
+    @classmethod
+    def _origin(cls, v: str) -> str:
+        if v not in ("history", "competitor"):
+            raise ValueError("录入仅支持 history 或 competitor（generated 由写稿流程产生）")
+        return v
+
+    @field_validator("title")
+    @classmethod
+    def _title_required(cls, v: str) -> str:
+        v = v.strip()
+        if not v:
+            raise ValueError("标题不能为空")
+        return v
+
+    @field_validator("content")
+    @classmethod
+    def _content_required(cls, v: str) -> str:
+        if not (v or "").strip():
+            raise ValueError("正文不能为空")
+        return v
+
+    @field_validator("metrics")
+    @classmethod
+    def _metrics_shape(cls, v: dict) -> dict:
+        """竞品互动数据 {likes, collects, comments}；仅接受非负整数。"""
+        out: dict = {}
+        for key in ("likes", "collects", "comments"):
+            val = v.get(key)
+            if val in (None, ""):
+                continue
+            if not isinstance(val, int) or isinstance(val, bool) or val < 0:
+                raise ValueError(f"互动数据 {key} 必须是非负整数")
+            out[key] = val
+        return out
+
+    @model_validator(mode="after")
+    def _per_origin_required(self) -> "ArticleCreateIn":
+        if self.origin == "competitor":
+            if not self.source_url.strip():
+                raise ValueError("竞品文章必须提供原文链接")
+            if not self.account_name.strip():
+                raise ValueError("竞品文章必须提供对标账号")
+            if self.type_id is None:
+                raise ValueError("竞品文章必须选择类型标签")
+        return self
+
+
+class ArticleUpdateIn(BaseModel):
+    """全量语义；origin 不在字段内——客户端多传了会被 extra=ignore 吃掉，
+    所以路由用「同一模型+显式 origin 校验」实现「来源不可改」：见路由层说明。"""
+
+    model_config = ConfigDict(extra="ignore")
+
+    type_id: int | None = None
+    title: str = Field(max_length=200)
+    content: str
+    source_url: str = Field(default="", max_length=500)
+    account_name: str = Field(default="", max_length=100)
+    metrics: dict = Field(default_factory=dict)
+    published_date: date | None = None
+
+    @field_validator("title")
+    @classmethod
+    def _title_required(cls, v: str) -> str:
+        v = v.strip()
+        if not v:
+            raise ValueError("标题不能为空")
+        return v
+
+    @field_validator("content")
+    @classmethod
+    def _content_required(cls, v: str) -> str:
+        if not (v or "").strip():
+            raise ValueError("正文不能为空")
+        return v
+
+    @field_validator("metrics")
+    @classmethod
+    def _metrics_shape(cls, v: dict) -> dict:
+        out: dict = {}
+        for key in ("likes", "collects", "comments"):
+            val = v.get(key)
+            if val in (None, ""):
+                continue
+            if not isinstance(val, int) or isinstance(val, bool) or val < 0:
+                raise ValueError(f"互动数据 {key} 必须是非负整数")
+            out[key] = val
+        return out
+
+
+class ArticleOut(BaseModel):
+    """详情响应。无任何版本字段（验收 §7-17）；deconstruct 原样透出。"""
+
+    id: int
+    origin: str
+    type_id: int | None
+    type_name: str | None
+    title: str
+    content: str
+    source_url: str
+    account_name: str
+    metrics: dict
+    published_date: date | None
+    word_count: int
+    est_duration_sec: int
+    deconstruct: dict | None
+    deconstruct_status: str
+    deconstruct_queued: bool
+    deconstruct_error: str | None
+    status: str
+    usage: dict  # M2 恒 {"items": []}；M3 起填快照引用
+    created_at: str
+    updated_at: str
+
+
+class ArticleListItem(BaseModel):
+    """列表行（history/competitor 共用；竞品行填 deconstruct_missing/low_confidence）。"""
+
+    id: int
+    origin: str
+    type_id: int | None
+    type_name: str | None
+    title: str
+    published_date: date | None
+    word_count: int
+    est_duration_sec: int
+    usage_count: int  # M2 恒 0（无快照），列保留
+    status: str
+    account_name: str = ""
+    metrics: dict = Field(default_factory=dict)
+    deconstruct_missing: list[str] = Field(default_factory=list)
+    low_confidence: bool = False
+
+
+class ArticleListOut(BaseModel):
+    items: list[ArticleListItem]
+    total: int
+    page: int
+    page_size: int
+
+
+class DeconstructPostOut(BaseModel):
+    status: str
+    queued: bool

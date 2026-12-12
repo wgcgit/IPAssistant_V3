@@ -39,3 +39,9 @@ class Profile(Base):
     )
 
     user: Mapped["User"] = relationship(back_populates="profile")  # noqa: F821
+    article_types: Mapped[list["ArticleType"]] = relationship(  # noqa: F821
+        back_populates="profile", cascade="all, delete-orphan"
+    )
+    articles: Mapped[list["Article"]] = relationship(  # noqa: F821
+        back_populates="profile", cascade="all, delete-orphan"
+    )

@@ -29,10 +29,60 @@ def db_session():
     engine.dispose()
 
 
+class FakeGateway:
+    """脚本化 gateway：pop 响应队列；空了用默认文本。记录调用次数与消息。"""
+
+    model = "fake-model"
+
+    def __init__(self, responses: list[str] | None = None, default: str | None = None):
+        self.responses = list(responses or [])
+        self.default = default or '{"layers": {"hook": "测试钩子"}, "missing": []}'
+        self.calls: list[list[dict]] = []
+
+    def chat(self, messages, *, temperature: float = 0.3) -> str:
+        self.calls.append(messages)
+        if self.responses:
+            return self.responses.pop(0)
+        return self.default
+
+
+@pytest.fixture()
+def fake_gateway(monkeypatch, db_session):
+    """注入：拆解服务的会话工厂=测试会话工厂、gateway=FakeGateway、提交=同步直调。
+
+    依赖了 deconstruct_service 的模块级可注入点（规格 §4.2 测试确定性约定）。
+    """
+    from app.services import deconstruct_service
+
+    gw = FakeGateway()
+    factory = sessionmaker(bind=db_session.get_bind(), autoflush=False, expire_on_commit=False)
+    monkeypatch.setattr(deconstruct_service, "_session_factory", factory)
+    monkeypatch.setattr(deconstruct_service, "_gateway_factory", lambda: gw)
+    monkeypatch.setattr(deconstruct_service, "_submit", lambda fn: fn())
+    return gw
+
+
+@pytest.fixture()
+def deconstruct_sync(monkeypatch, db_session):
+    """同 fake_gateway，但返回 (FakeGateway, 会话工厂)，供状态机用例手工驱动。"""
+    from app.services import deconstruct_service
+
+    gw = FakeGateway()
+    factory = sessionmaker(bind=db_session.get_bind(), autoflush=False, expire_on_commit=False)
+    monkeypatch.setattr(deconstruct_service, "_session_factory", factory)
+    monkeypatch.setattr(deconstruct_service, "_gateway_factory", lambda: gw)
+    monkeypatch.setattr(deconstruct_service, "_submit", lambda fn: fn())
+    return gw, factory
+
+
 @pytest.fixture()
 def client(db_session):
     def override_get_db():
         yield db_session
+        # 请求收尾：提交并清空身份映射——worker 在独立会话写入后，
+        # 同一会话的下一次查询必须回库重读（expire_on_commit=False 会缓存旧值）
+        db_session.commit()
+        db_session.expire_all()
 
     app.dependency_overrides[get_db] = override_get_db
     test_client = TestClient(app)
