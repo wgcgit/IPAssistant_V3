@@ -76,7 +76,16 @@ id、profile_id FK CASCADE、target_kind ENUM(topic,script)、target_id、target
 
 ## 4. 节点契约（8 节点）
 
-**决策 D1（评审收口：产出权与清单归属）**：generate 一次产出**完整草稿**（claim/titles/angle/pain_refs/ref_snapshots + 四维自评分与依据 + 模型风险说明）——模型自评分是 score 的**输入**而非被覆盖项；score 节点**只校验与落库，不重新产出分数**。结构完整性清单由 generate 与 score **共用同一个函数** `validate_card_structure(card, pains)`（app/services/topic_scoring.py）：generate 收到草稿批后立即跑（不过 → 整遍作废重试环，≤3 遍真实调用，耗尽 → run failed structure_3rounds 一张不落）；score 第 1 层对最终批再跑一次（防御性，应恒过）。第 2/3 层只在 score。
+**决策 D1（评审收口：产出权与清单归属）**：generate 一次产出**完整草稿**（claim/titles/angle/pain_refs/ref_snapshots + 四维自评分与依据 + 模型风险说明）——模型自评分是 score 的**输入**而非被覆盖项；score 节点**只校验与落库，不重新产出分数**。结构完整性清单由 generate 与 score **共用同一个函数** `validate_card_structure(card, pains)`（app/services/topic_scoring.py）：generate 收到草稿批后立即跑（不过 → 整遍作废重试环，≤ config `generate_max_rounds`(3) 遍真实调用，耗尽 → run failed structure_3rounds 一张不落）；score 第 1 层对最终批再跑一次（防御性，应恒过）。第 2/3 层只在 score。
+
+**结构完整性清单（validate_card_structure 判项，逐条可执行）**：
+1. `claim` 非空、≤200 字，且**不是话题名**——以「聊聊/谈谈/介绍一下/说说」开头或不含谓语陈述的名词短语（无「为什么/怎么/该不该/会不会/是/能/会」类谓语标记）判为话题名，拒收（PRD §4.4.3「必须是一句可被反驳的话」）；
+2. `titles` 恰 3 条，type 集合恰为 {冲突, 利益, 好奇} 互异，每条非空且 ≤ config `title_max_len`(30) 字；
+3. `angle.others` 与 `angle.mine` 均非空（各 ≤500 字）；
+4. `pain_refs` 至少 1 条，且每条 no 在痛点清单编号范围内、text 非空；
+5. 四维分均为 1–5 **整数**，且每维有非空依据文本（reasons 四键齐）；
+6. `risks` 每条以「模型说的：」开头（generate 只产模型风险；「系统判的」由 score 合规闸门产生）；
+7. 批量级：合格卡数 ≥ config `topic_cards_fail_below`(6)，且 ≤ config `topic_cards_max`(12)（超上限截断到前 N 张并计 warning，不整遍作废）。
 
 | # | 节点 | LLM? | 输入 → 输出（output_ref 摘要） | 失败分支 |
 |---|---|---|---|---|
@@ -86,14 +95,14 @@ id、profile_id FK CASCADE、target_kind ENUM(topic,script)、target_id、target
 | 4 | deconstruct_viral | 是（每篇 1 次） | 每篇竞品**快照正文** → 四层骨架 | 单篇缺层 → missing 照用；全部篇失败 → failed |
 | 5 | cluster_demand | 是 | 痛点+骨架 → 2–4 簇 [{name, rationale, pain_nos}] | 0 簇（重试后仍空）→ failed `cluster_empty` |
 | 6 | generate | 是（1–3 遍） | 簇 + 档案摘要 + **历史上下文（评审收口）：history_items=[{snapshot_id, title, prior_claim(该历史 M2 六格拆解的 claim，无拆解则 null)}] 供差异度避让** + 负样本（§3.5 形状）+ 可引用竞品骨架 → `{"cards": [...]}`（**JSON 信封对象评审定死**，extract_json_object 只取首个 `{...}`，裸数组会失败） | 结构清单不过 → 整遍作废重试；3 遍耗尽 → run failed `structure_3rounds` |
-| 7 | score | 是（批量 1 次） | 合格卡批 → 校验模型自评分格式 + **系统重算总分** + 合规闸门 + 落库（单事务：全落或全不落；响应须覆盖全部合格卡，缺卡按节点失败处理） | LLM 失败可重试；规则异常不可重试 |
+| 7 | score | **否（纯规则节点，评审二轮定死——D1 之下 score 不调模型）** | 合格卡批 → 校验模型自评分格式 + **系统重算总分** + 合规闸门 + 落库（单事务：全落或全不落；处理覆盖必须等于全部合格卡，缺卡按节点失败处理） | 规则异常不可重试，直接 failed |
 | 8 | gate1 | 否 | 已落库卡 → 记 success（停在关卡等裁决） | 无失败分支 |
 
 **决策 D3（评审收口：终态计数基准，唯一口径）**：定义**合格卡 = 通过第 1 层结构清单的卡**（含后续被判 blocked 的卡）。generate 最终批合格卡数 N：
 - **N < config `topic_cards_fail_below`(6) → run failed（`too_few_cards`），第 2/3 层不执行，一张不落（含 blocked）**；
 - **6 ≤ N < config `topic_cards_min`(8) → partial**；
 - **N ≥ 8 → success**；
-- 计数**含 blocked 卡**（全 blocked 批 = success，P14 全遮罩）。candidate+blocked 落库数 = N 减去第 3 层低分丢弃数；`result.total_cards = N`（P14「已裁决 n/N」分母，刷新不丢）。
+- 计数**含 blocked 卡**（全 blocked 批 = success，P14 全遮罩）。**两个数各归各（评审二轮定死）**：终态判定用内部合格卡数 N（落 `result.qualified_cards`）；**`result.total_cards` = 实际落库数（candidate+blocked，= N − 低分丢弃）**，作为 P14「已裁决 n/N」分母——低分弃卡永不渲染，若分母用 N 则进度条永远封不了顶。**`result.admitted` 只由 adopt/adopt-all 端点维护（= 已采纳数），score 不写**；P14 完成判定 = 剩余 candidate 数为 0。
 - run.result 终态键：`{total_cards, admitted(=candidate 数), blocked_ids, discarded_low_score, retry_rounds, clusters, collected, skeletons, drafts_progress}`。
 
 **score 三层（同 PRD §4.4.2 口径）**：
@@ -107,7 +116,7 @@ id、profile_id FK CASCADE、target_kind ENUM(topic,script)、target_id、target
 
 | 方法 路径 | 语义 | 状态码与备注 |
 |---|---|---|
-| POST /api/runs | 启动选题 Run | 202 {id, status:'queued'}；body：competitor_ids 必填（自动去重）、history_ids 可空、type_id 必填且须本档案 **active** 类型（停用/非本档案 → 422）、account/direction 可选、card_count 默认 10 越界 422；素材 id 非本档案 → 422 |
+| POST /api/runs | 启动选题 Run | 202 {id, status:'queued'}；body：competitor_ids 必填字段（**空数组在 API 层放行**，由 collect 节点失败承接 §7-1 语义；P12 前端先行拦截）、自动去重；history_ids 可空；type_id 必填且须本档案 **active** 类型（停用/非本档案 → 422）；account/direction 可选；card_count 默认 10，越界（< config topic_cards_min 或 > config topic_cards_max）→ 422；素材 id 非本档案 → 422 |
 | GET /api/runs | Run 列表（P20 同源） | 200 分页 {items:[{id, kind, status, low_confidence, error_code, started_at, finished_at, token_usage, progress(节点完成数/8)}], total, page, page_size}；按 id desc |
 | GET /api/runs/{id} | Run 详情（P13 轮询） | 200 {id, kind, status, low_confidence, error_code, result, token_usage, started_at, finished_at, nodes:[{seq,node_name,status,retry_count,error,started_at,finished_at,duration_ms}]} |
 | POST /api/runs/{id}/cancel | 取消 | 202；已终态 → 409 |
@@ -123,7 +132,7 @@ id、profile_id FK CASCADE、target_kind ENUM(topic,script)、target_id、target
 ## 6. 前端（5 页 + 壳）
 
 - **壳**：侧栏「选题工作台」启用 → /workbench/topic。
-- **P12 /workbench/topic**：4 步步骤条 + 竞品多选（≥3 绿标 / <3 琥珀「建议至少 3 篇，不足会降低置信度」）+ 历史多选（选填）+ 类型下拉（active 类型；必填）+ 对标账号联想 + 方向 textarea ≤200 计数 + 卡数步进器 8–12 默认 10 + 吸底「本次将消耗约 N 次模型调用」（N = 5 + 竞品数估算）+ `开始生成选题`。
+- **P12 /workbench/topic**：4 步步骤条 + 竞品多选（≥3 绿标 / <3 琥珀「建议至少 3 篇，不足会降低置信度」）+ 历史多选（选填）+ 类型下拉（active 类型；必填）+ 对标账号联想 + 方向 textarea ≤200 计数 + 卡数步进器 8–12 默认 10 + 吸底「本次将消耗约 N 次模型调用」（N = 4 + 竞品数，估算口径：固定 LLM 节点 3 次（audience/cluster/generate）+ 每竞品 viral 1 次 + 1 次余量；score 为纯规则不占调用）+ `开始生成选题`。
 - **P13 /workbench/topic/run/:id**：左 320px 八节点竖列（图标：待运行灰圈/运行中旋环/成功绿勾/失败红叉/blocked 橙盾；失败缩进错误+`重试 2/3`）+ 右横幅（运行中靛蓝/失败红/低置信灰）+ 输出块（result 增量键渲染：素材清单/簇摘要/骨架/第 N 张进度）+ 取消运行；success/partial → 自动跳 P14；failed 按 error_code 映射 CTA（评审收口）：collect_empty/too_few_cards/structure_3rounds → 补素材入口（待采集清单）；profile_incomplete → 去补档案；其余 → 「重试本轮」提示（M5 复用重跑前的替代文案）。
 - **P14 /workbench/topic/review/:id**：`已裁决 n/N` 进度条（分母=GET runs topics 的 total_cards）+ 批量采纳 + 三列卡网格（卡头/主张/三标题带钩子小标+复制/差异化对照/痛点引文/对标 Chip 置灰「快照页 M5 开放」/四维条+总分达标绿未达标红/风险徽标双色：模型说的灰蓝·系统判的橙/采纳+驳回）；blocked 卡橙灰遮罩只剩「查看拦截原因」；驳回弹层 ≥10 字实时计数；导出=前端 JSON 下载。
 - **P08 /topics**：工具栏（类型下拉/状态分段 全部·未生成·已生成/搜索）+ 表格（T 编号/主张/类型/四维分微条+总分/已生成 N 篇/最近生成时间/状态徽标/操作 查看·用它写稿置灰 M4）。
@@ -169,3 +178,4 @@ id、profile_id FK CASCADE、target_kind ENUM(topic,script)、target_id、target
 ## 9. 评审记录
 
 - **2026-12-13 第一轮（子代理评审）：❌ 已修**——①D1 落死 generate/score 产出权（generate 一次产出完整草稿含自评分；score 只校验+重算总分；结构清单共用 validate_card_structure，重试环在 generate）；②D3 终态计数唯一口径（合格卡=过第 1 层，含 blocked；<6 failed 一张不落、6–7 partial、≥8 success；删除正文自我盘问句）；③负样本形状定死 `已驳回主张：<summary>｜理由：<reason>` DESC 20 条；④快照红线取「展示性元数据 JOIN 豁免 + 正文只读快照」并扩 word_count/metrics/type_name 三列（PRD §3.2 规则 2）；⑤topic.status 改 VARCHAR(20) 全域定死（+generating/generated）；⑥run/node_log.status 补 blocked 同改 VARCHAR；⑦补 GET /api/runs 列表行与详情缺字段；⑧全局规则库改判推迟 M6 并记拍板；⑨RESTRICT 偏离 PRD §4.7 记拍板 + articles DELETE 改造进 §1；⑩history_ids 消费落死（history_items 含 prior_claim 进 generate，diff 维不再盲评）；⑪取消一律 skipped；⑫reject 非 candidate 一律 409；⑬阈值全部 config 化清单（3.6/3/权重/8–12/6/20/30 字）；⑭result 增量提交时机逐节点定死 + P14 分母 total_cards + adopt 回写 admitted。**建议全收**：总分 round-half-up、generate JSON 信封 {"cards":[...]}、§7-2 PRD 笔误留痕（§8-4）、测试补 4 组、score 原子性、P13 CTA 映射、casefold、去重、停用类型 422、非库内 404、P08 last_generated_at、采集清单拼装规则、P05/P07 usage 接线。
+- **2026-12-13 第二轮（同一子代理复审）：❌ 4 项已处理**——①「ORM 与迁移漂移」系时序错位：模型修订在工作树完成并验证后、复审派发在提交 e1513a0 之前，评审按 HEAD=6d365ec 读取（当时修订未入库）；现 HEAD 42908ca 已含全部修订（run/node_log/topic status=String(20)+取值域注释、snapshot 三列含 metrics default=dict、topic_cards_max 已进 config），已核对无误；②node 7 改「纯规则节点」（D1 之下 score 不调模型），失败分支同步改规则异常不可重试；③结构完整性清单 1–7 逐条恢复正文（含 PRD §4.4.3「可反驳、非话题名」的可执行判定：谓语标记缺失或「聊聊/谈谈/介绍一下/说说」开头即拒收）；④result 键语义定死：total_cards=实际落库数（P14 分母）、qualified_cards=内部合格卡数（终态判定）、admitted 只由 adopt 端点维护、P14 完成判定=剩余 candidate 为 0。建议全收：成本估算改 N=4+竞品数（score 纯规则后）、competitor_ids=[] API 放行由 collect 承接成文、card_count 越界注明依据 topic_cards_min/max（已在 config）。
