@@ -12,8 +12,8 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_prefix="APP_", extra="ignore")
 
     app_name: str = "IPAssistant V3.0"
-    # MySQL 9；本机开发库由 scripts/setup-local-db.ps1 拉起（沿用 V2 的本机库方式）
-    database_url: str = "mysql+pymysql://root:root@127.0.0.1:3306/ipassistant_v3?charset=utf8mb4"
+    # MySQL 9；本机开发库由 scripts/setup-local-db.ps1 拉起（V3 专用账号 ipa_v3，与 V2 的 ipa 库并存）
+    database_url: str = "mysql+pymysql://ipa_v3:ipa_v3_dev_pw@127.0.0.1:3306/ipassistant_v3?charset=utf8mb4"
     # 会话 token 有效期（PRD §4.1：24h）
     session_token_ttl_hours: int = 24
     # 登录锁（PRD §3.5：连错 5 次锁 10 分钟）

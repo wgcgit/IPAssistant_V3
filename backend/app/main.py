@@ -3,19 +3,38 @@
 模块按 PRD 分层（L0 账号 / L1 口径 / L2 输入 / L3 产出 / L4 过程）逐步补齐，
 路由统一挂在 `app/api` 下；本文件只负责组装，不写业务。
 """
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 
+from app.bootstrap import ensure_initial_admin
 from app.core.config import settings
+from app.db.session import SessionLocal
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    db = SessionLocal()
+    try:
+        ensure_initial_admin(db)  # 幂等：已存在则跳过
+    finally:
+        db.close()
+    yield
 
 
 def create_app() -> FastAPI:
-    app = FastAPI(title="IPAssistant V3.0", version="3.0.0")
+    app = FastAPI(title="IPAssistant V3.0", version="3.0.0", lifespan=lifespan)
 
     @app.get("/healthz")
     def healthz() -> dict:
         return {"status": "ok", "app": settings.app_name}
 
-    # 路由注册位：账号 / 档案 / 语料库 / 选题 / 写稿 / 运行记录 ……
+    # 路由注册：L0 账号与档案
+    from app.api import admin_users, auth, profile
+
+    app.include_router(auth.router)
+    app.include_router(profile.router)
+    app.include_router(admin_users.router)
     return app
 
 
