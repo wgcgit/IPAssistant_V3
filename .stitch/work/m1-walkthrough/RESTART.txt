@@ -1,0 +1,3 @@
+PASS  重启后 track=AI 工具实测
+PASS  重启后 speed_wpm=280
+INFO  header: 档案完善度 100%

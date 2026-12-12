@@ -1,0 +1,13 @@
+PASS  未登录访问 /profile 跳 /login
+PASS  注册后直接进入档案页
+PASS  退出登录回 /login
+PASS  admin 首登出现改密层  | 修改后继续
+PASS  改密层之下业务页不可见
+PASS  弱口令被拦截仍在改密层
+PASS  改密成功进入档案页
+PASS  必填空保存被拦截定位
+PASS  档案保存出现成功 toast
+PASS  刷新后档案仍在  | track=AI 工具实测 wpm=280
+PASS  标签芯片渲染
+PASS  页面不含初始密码文案
+PASS  完善度公式=1.0  | completion=1

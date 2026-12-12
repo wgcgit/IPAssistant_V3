@@ -1,16 +1,34 @@
-function App() {
-  // 占位首页：真实页面按 docs/superpowers/plans/ 的模块计划逐个落位
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+
+import { AuthProvider } from './auth/AuthContext'
+import { RequireAuth } from './auth/RequireAuth'
+import Login from './pages/Login'
+import ProfilePage from './pages/Profile'
+
+export function AppRoutes() {
   return (
-    <div className="min-h-screen bg-bg p-6">
-      <div className="mx-auto max-w-[720px] rounded border border-line bg-surface p-5 shadow-card">
-        <h1 className="text-xl font-bold">IPAssistant V3.0</h1>
-        <p className="mt-2 text-sub">
-          前端脚手架占位页。UI 基线见 <code>.stitch/designs/</code>（ScriptDesk Admin 设计系统），
-          页面规格见 <code>IPAssistant_V3.0_页面详细描述_Stitch.md</code>。
-        </p>
-      </div>
-    </div>
+    <Routes>
+      <Route path="/login" element={<Login />} />
+      <Route
+        path="/profile"
+        element={
+          <RequireAuth>
+            <ProfilePage />
+          </RequireAuth>
+        }
+      />
+      {/* M1 只有账号档案可用；其余路径回到档案页 */}
+      <Route path="*" element={<Navigate to="/profile" replace />} />
+    </Routes>
   )
 }
 
-export default App
+export default function App() {
+  return (
+    <AuthProvider>
+      <BrowserRouter>
+        <AppRoutes />
+      </BrowserRouter>
+    </AuthProvider>
+  )
+}
