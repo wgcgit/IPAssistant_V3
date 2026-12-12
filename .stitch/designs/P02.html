@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>账号档案 - ScriptDesk Admin</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary-fixed-dim": "#c3c0ff",
+            "background": "#f8f9fb",
+            "on-primary": "#ffffff",
+            "on-primary-fixed-variant": "#3323cc",
+            "surface-container-highest": "#e1e2e4",
+            "on-primary-fixed": "#0f0069",
+            "primary-container": "#4f46e5",
+            "on-secondary": "#ffffff",
+            "surface": "#f8f9fb",
+            "primary-fixed": "#e2dfff",
+            "on-tertiary-fixed-variant": "#7b2f00",
+            "tertiary-fixed": "#ffdbcc",
+            "secondary-fixed-dim": "#c3c0ff",
+            "tertiary-fixed-dim": "#ffb695",
+            "surface-bright": "#f8f9fb",
+            "tertiary": "#7e3000",
+            "error-container": "#ffdad6",
+            "secondary-container": "#b6b4ff",
+            "secondary-fixed": "#e2dfff",
+            "surface-container-high": "#e7e8ea",
+            "inverse-surface": "#2e3132",
+            "on-surface-variant": "#464555",
+            "on-tertiary": "#ffffff",
+            "outline-variant": "#c7c4d8",
+            "surface-tint": "#4d44e3",
+            "tertiary-container": "#a44100",
+            "inverse-primary": "#c3c0ff",
+            "secondary": "#58579b",
+            "on-primary-container": "#dad7ff",
+            "on-surface": "#191c1e",
+            "on-error-container": "#93000a",
+            "surface-container-low": "#f2f4f6",
+            "on-secondary-fixed": "#140f54",
+            "on-background": "#191c1e",
+            "error": "#ba1a1a",
+            "on-secondary-container": "#454386",
+            "outline": "#777587",
+            "surface-container-lowest": "#ffffff",
+            "inverse-on-surface": "#f0f1f3",
+            "on-tertiary-container": "#ffd2be",
+            "on-secondary-fixed-variant": "#413f82",
+            "surface-variant": "#e1e2e4",
+            "surface-container": "#edeef0",
+            "primary": "#3525cd",
+            "on-tertiary-fixed": "#351000",
+            "on-error": "#ffffff",
+            "surface-dim": "#d9dadc"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "margin": "1.5rem",
+            "space-xl": "2rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "gutter": "1rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "body-default": ["Inter"],
+            "badge-label": ["Inter"],
+            "metric-value": ["Inter"],
+            "section-title": ["Inter"],
+            "caption": ["Inter"],
+            "table-header": ["Inter"],
+            "page-title": ["Inter"],
+            "body-medium": ["Inter"],
+            "card-title": ["Inter"]
+          },
+          "fontSize": {
+            "body-default": ["13px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "badge-label": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "metric-value": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "section-title": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "caption": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "table-header": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "page-title": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-medium": ["13px", { "lineHeight": "1.5", "fontWeight": "500" }],
+            "card-title": ["14px", { "lineHeight": "20px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    .material-symbols-outlined {
+      font-size: 18px;
+      line-height: 1;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface antialiased min-h-screen flex">
+<!-- SideNavBar -->
+<aside class="bg-surface-container-lowest dark:bg-inverse-surface border-r border-outline-variant dark:border-outline fixed left-0 top-0 h-screen w-60 flex flex-col justify-between z-40 px-3 py-4">
+<div>
+<!-- Static Account Identity Block -->
+<div class="flex items-center gap-3 px-2 py-2.5 mb-4 rounded-lg bg-surface-container-low/70 border border-outline-variant/60">
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center text-primary-container shrink-0">
+<span class="material-symbols-outlined">person</span>
+</div>
+<div class="min-w-0">
+<div class="font-card-title text-card-title text-on-surface dark:text-inverse-on-surface truncate">主账号</div>
+<div class="font-caption text-caption text-on-surface-variant truncate">@creator_admin</div>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="主导航" class="space-y-1">
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded transition-colors duration-150 hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>工作台</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded transition-colors duration-150 hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface" href="#">
+<span class="material-symbols-outlined">lightbulb</span>
+<span>选题工作台</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded transition-colors duration-150 hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface" href="#">
+<span class="material-symbols-outlined">edit_note</span>
+<span>写稿工作台</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded transition-colors duration-150 hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface" href="#">
+<span class="material-symbols-outlined">folder</span>
+<span>资产</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded transition-colors duration-150 hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface" href="#">
+<span class="material-symbols-outlined">library_books</span>
+<span>语料库</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded bg-primary-fixed/40 text-primary-container dark:text-inverse-primary font-body-medium text-body-medium transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">person</span>
+<span>账号档案</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded transition-colors duration-150 hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>设置</span>
+</a>
+</nav>
+</div>
+<div class="px-3 py-2 border-t border-outline-variant/60">
+<div class="font-caption text-caption text-outline">ScriptDesk Admin v2.4</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<div class="ml-60 flex-1 flex flex-col min-h-screen">
+<!-- Page Header -->
+<header class="px-6 pt-6 pb-4">
+<h1 class="font-page-title text-page-title text-on-surface">账号档案</h1>
+</header>
+<!-- Two-Column Workspace -->
+<main class="px-6 pb-10 flex-1">
+<form class="flex flex-col lg:flex-row items-start gap-6" id="profile-form">
+<!-- Left Column: 720px Form Cards -->
+<div class="w-full lg:w-[720px] shrink-0 space-y-6">
+<!-- Card A: 账号基本口径 -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6 shadow-sm">
+<h2 class="font-section-title text-section-title text-on-surface pb-4 mb-5 border-b border-outline-variant/60">账号基本口径</h2>
+<div class="space-y-4">
+<!-- 赛道/领域 * -->
+<div>
+<label class="block font-body-medium text-body-medium text-on-surface mb-1.5" for="niche">
+                  赛道/领域 <span class="text-error">*</span>
+</label>
+<input class="w-full h-9 px-3 rounded border border-outline-variant bg-surface-container-lowest font-body-default text-body-default text-on-surface placeholder:text-outline focus:border-primary-container focus:ring-1 focus:ring-primary-container outline-none" id="niche" placeholder="例如：商业财经、AI效率工具、消费电子评测" required="" type="text" value="商业科技与效率工具深度拆解"/>
+</div>
+<!-- 目标人群 * -->
+<div>
+<label class="block font-body-medium text-body-medium text-on-surface mb-1.5" for="audience">
+                  目标人群 <span class="text-error">*</span>
+</label>
+<textarea class="w-full px-3 py-2 rounded border border-outline-variant bg-surface-container-lowest font-body-default text-body-default text-on-surface placeholder:text-outline focus:border-primary-container focus:ring-1 focus:ring-primary-container outline-none resize-y" id="audience" placeholder="描述核心受众的年龄、职业特征、痛点与信息消费习惯" required="" rows="2">25-38岁一线及新一线城市职场人、独立开发者与中层管理者，关注效率提升、商业逻辑与可落地的技术趋势。</textarea>
+</div>
+<!-- 账号定位与差异化 * -->
+<div>
+<label class="block font-body-medium text-body-medium text-on-surface mb-1.5" for="positioning">
+                  账号定位与差异化 <span class="text-error">*</span>
+</label>
+<textarea class="w-full px-3 py-2 rounded border border-outline-variant bg-surface-container-lowest font-body-default text-body-default text-on-surface placeholder:text-outline focus:border-primary-container focus:ring-1 focus:ring-primary-container outline-none resize-y" id="positioning" placeholder="说明账号的独特视角、内容价值主张以及与同类创作者的差异" required="" rows="3">不做泛泛而谈的资讯搬运，专注用一线实测数据与真实工作流案例拆解复杂商业与技术现象，提供「看完就能用」的决策参考。</textarea>
+</div>
+<!-- 内容边界 -->
+<div>
+<label class="block font-body-medium text-body-medium text-on-surface mb-1.5" for="boundary-input">
+                  内容边界
+                </label>
+<div class="tag-field border border-outline-variant rounded p-2 bg-surface-container-lowest focus-within:border-primary-container focus-within:ring-1 focus-within:ring-primary-container">
+<div class="flex flex-wrap gap-1.5 mb-2" data-tag-list="boundary">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-surface-container-low border border-outline-variant font-badge-label text-badge-label text-on-surface">
+                      不接医疗广告
+                      <button aria-label="移除 不接医疗广告" class="remove-tag text-on-surface-variant hover:text-on-surface leading-none" type="button">×</button>
+</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-surface-container-low border border-outline-variant font-badge-label text-badge-label text-on-surface">
+                      不谈未证实传闻
+                      <button aria-label="移除 不谈未证实传闻" class="remove-tag text-on-surface-variant hover:text-on-surface leading-none" type="button">×</button>
+</span>
+</div>
+<input class="tag-input w-full border-0 p-0 focus:ring-0 font-body-default text-body-default text-on-surface placeholder:text-outline bg-transparent" id="boundary-input" placeholder="输入内容边界后按回车添加" type="text"/>
+</div>
+</div>
+<!-- 语言习惯与口头禅 -->
+<div>
+<label class="block font-body-medium text-body-medium text-on-surface mb-1.5" for="tone-textarea">
+                  语言习惯与口头禅
+                </label>
+<textarea class="w-full px-3 py-2 rounded border border-outline-variant bg-surface-container-lowest font-body-default text-body-default text-on-surface placeholder:text-outline focus:border-primary-container focus:ring-1 focus:ring-primary-container outline-none resize-y mb-2" id="tone-textarea" placeholder="描述叙事语气、句式偏好及常用转折风格" rows="2">克制、客观、少用感叹号，偏好短句递进与因果拆解。</textarea>
+<div class="tag-field border border-outline-variant rounded p-2 bg-surface-container-lowest focus-within:border-primary-container focus-within:ring-1 focus-within:ring-primary-container">
+<div class="flex flex-wrap gap-1.5 mb-2" data-tag-list="tone">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-surface-container-low border border-outline-variant font-badge-label text-badge-label text-on-surface">
+                      说人话
+                      <button aria-label="移除 说人话" class="remove-tag text-on-surface-variant hover:text-on-surface leading-none" type="button">×</button>
+</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-surface-container-low border border-outline-variant font-badge-label text-badge-label text-on-surface">
+                      先说结论
+                      <button aria-label="移除 先说结论" class="remove-tag text-on-surface-variant hover:text-on-surface leading-none" type="button">×</button>
+</span>
+</div>
+<input class="tag-input w-full border-0 p-0 focus:ring-0 font-body-default text-body-default text-on-surface placeholder:text-outline bg-transparent" placeholder="输入高频口头禅或句式标签后按回车添加" type="text"/>
+</div>
+</div>
+<!-- 实测语速 & 单句上限 -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<div class="flex items-center justify-between mb-1.5">
+<label class="font-body-medium text-body-medium text-on-surface" for="speech-rate">实测语速</label>
+<button class="font-caption text-caption text-primary-container hover:text-primary font-medium" id="calc-speech-rate" type="button">
+                      用历史文章反算
+                    </button>
+</div>
+<div class="flex items-center h-9 rounded border border-outline-variant bg-surface-container-lowest focus-within:border-primary-container focus-within:ring-1 focus-within:ring-primary-container overflow-hidden">
+<input class="w-full h-full px-3 border-0 focus:ring-0 font-body-default text-body-default text-on-surface tabular-nums bg-transparent" id="speech-rate" max="400" min="100" type="number" value="245"/>
+<span class="px-3 h-full flex items-center bg-surface-container-low border-l border-outline-variant font-caption text-caption text-on-surface-variant shrink-0">
+                      字每分
+                    </span>
+</div>
+</div>
+<div>
+<label class="block font-body-medium text-body-medium text-on-surface mb-1.5" for="max-sentence">
+                    单句上限
+                  </label>
+<div class="flex items-center h-9 rounded border border-outline-variant bg-surface-container-lowest focus-within:border-primary-container focus-within:ring-1 focus-within:ring-primary-container overflow-hidden">
+<input class="w-full h-full px-3 border-0 focus:ring-0 font-body-default text-body-default text-on-surface tabular-nums bg-transparent" id="max-sentence" max="100" min="10" type="number" value="28"/>
+<span class="px-3 h-full flex items-center bg-surface-container-low border-l border-outline-variant font-caption text-caption text-on-surface-variant shrink-0">
+                      字
+                    </span>
+</div>
+</div>
+</div>
+<!-- 系列钩子/固定栏目 -->
+<div>
+<label class="block font-body-medium text-body-medium text-on-surface mb-1.5" for="series-hooks">
+                  系列钩子/固定栏目
+                </label>
+<textarea class="w-full px-3 py-2 rounded border border-outline-variant bg-surface-container-lowest font-body-default text-body-default text-on-surface placeholder:text-outline focus:border-primary-container focus:ring-1 focus:ring-primary-container outline-none resize-y" id="series-hooks" placeholder="列出常规更新的系列栏目名称及固定开场/收尾钩子" rows="2">《十分钟看懂一个行业》《工具实测室》—— 固定收尾：「完整测试数据与模板已放在评论区，按需自取。」</textarea>
+</div>
+</div>
+</section>
+<!-- Card B: 个人合规规则 -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6 shadow-sm">
+<h2 class="font-section-title text-section-title text-on-surface pb-4 mb-5 border-b border-outline-variant/60">个人合规规则</h2>
+<div class="space-y-4">
+<!-- 禁用词 -->
+<div>
+<label class="block font-body-medium text-body-medium text-on-surface mb-1.5" for="banned-words-input">
+                  禁用词
+                </label>
+<div class="tag-field border border-outline-variant rounded p-2 bg-surface-container-lowest focus-within:border-primary-container focus-within:ring-1 focus-within:ring-primary-container">
+<div class="flex flex-wrap gap-1.5 mb-2" data-tag-list="banned">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-error-container/50 border border-outline-variant font-badge-label text-badge-label text-on-error-container">
+                      绝对
+                      <button aria-label="移除 绝对" class="remove-tag text-on-error-container/80 hover:text-on-error-container leading-none" type="button">×</button>
+</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-error-container/50 border border-outline-variant font-badge-label text-badge-label text-on-error-container">
+                      第一
+                      <button aria-label="移除 第一" class="remove-tag text-on-error-container/80 hover:text-on-error-container leading-none" type="button">×</button>
+</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-error-container/50 border border-outline-variant font-badge-label text-badge-label text-on-error-container">
+                      稳赚
+                      <button aria-label="移除 稳赚" class="remove-tag text-on-error-container/80 hover:text-on-error-container leading-none" type="button">×</button>
+</span>
+</div>
+<input class="tag-input w-full border-0 p-0 focus:ring-0 font-body-default text-body-default text-on-surface placeholder:text-outline bg-transparent" id="banned-words-input" placeholder="输入禁用词后按回车添加" type="text"/>
+</div>
+</div>
+<!-- 价值观底线 -->
+<div>
+<label class="block font-body-medium text-body-medium text-on-surface mb-1.5" for="values-baseline">
+                  价值观底线
+                </label>
+<textarea class="w-full px-3 py-2 rounded border border-outline-variant bg-surface-container-lowest font-body-default text-body-default text-on-surface placeholder:text-outline focus:border-primary-container focus:ring-1 focus:ring-primary-container outline-none resize-y" id="values-baseline" placeholder="明确不可触碰的价值立场与内容红线" rows="2">不制造焦虑贩卖课程，不贬低特定职业群体，所有案例结论必须基于可公开查证的信息源。</textarea>
+</div>
+<!-- 敏感话题清单 -->
+<div>
+<label class="block font-body-medium text-body-medium text-on-surface mb-1.5" for="sensitive-topics-input">
+                  敏感话题清单
+                </label>
+<div class="tag-field border border-outline-variant rounded p-2 bg-surface-container-lowest focus-within:border-primary-container focus-within:ring-1 focus-within:ring-primary-container">
+<div class="flex flex-wrap gap-1.5 mb-2" data-tag-list="sensitive">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-surface-container-low border border-outline-variant font-badge-label text-badge-label text-on-surface">
+                      政治敏感
+                      <button aria-label="移除 政治敏感" class="remove-tag text-on-surface-variant hover:text-on-surface leading-none" type="button">×</button>
+</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-surface-container-low border border-outline-variant font-badge-label text-badge-label text-on-surface">
+                      金融荐股
+                      <button aria-label="移除 金融荐股" class="remove-tag text-on-surface-variant hover:text-on-surface leading-none" type="button">×</button>
+</span>
+</div>
+<input class="tag-input w-full border-0 p-0 focus:ring-0 font-body-default text-body-default text-on-surface placeholder:text-outline bg-transparent" id="sensitive-topics-input" placeholder="输入敏感话题后按回车添加" type="text"/>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: 300px Sticky Info Panel -->
+<aside class="w-full lg:w-[300px] shrink-0 lg:sticky lg:top-6">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-5 shadow-sm space-y-4">
+<p class="font-body-default text-body-default text-on-surface-variant leading-relaxed">
+              账号档案作为全局生成上下文，将自动注入选题评估、口播稿撰写与合规终审全流程，确保多篇内容保持一致的表达口径与安全边界。
+            </p>
+<div class="border-t border-outline-variant/60 pt-3.5 space-y-2.5">
+<div class="font-caption text-caption text-on-surface flex items-start gap-2">
+<span class="text-primary-container font-medium shrink-0">•</span>
+<span>赛道与定位 → 影响选题过滤与切入角度</span>
+</div>
+<div class="font-caption text-caption text-on-surface flex items-start gap-2">
+<span class="text-primary-container font-medium shrink-0">•</span>
+<span>语速与单句上限 → 影响口播稿节奏与分段</span>
+</div>
+<div class="font-caption text-caption text-on-surface flex items-start gap-2">
+<span class="text-primary-container font-medium shrink-0">•</span>
+<span>禁用词与合规规则 → 影响初稿生成与终审校验</span>
+</div>
+</div>
+</div>
+</aside>
+</form>
+</main>
+<!-- Sticky Bottom Action Bar -->
+<div class="sticky bottom-0 z-30 bg-surface-container-lowest/95 backdrop-blur border-t border-outline-variant px-6 py-3 flex items-center justify-between">
+<div class="font-caption text-caption text-on-surface-variant opacity-0 transition-opacity duration-200" id="save-status">
+        已保存账号档案配置
+      </div>
+<button class="bg-primary-container hover:bg-primary text-on-primary font-body-medium text-body-medium px-5 py-2 rounded-md transition-colors duration-150" form="profile-form" type="submit">
+        保存
+      </button>
+</div>
+</div>
+<script>
+    (function () {
+      // Tag removal
+      document.addEventListener('click', function (e) {
+        if (e.target.classList.contains('remove-tag')) {
+          const chip = e.target.closest('span');
+          if (chip) chip.remove();
+        }
+      });
+
+      // Tag addition on Enter
+      document.querySelectorAll('.tag-input').forEach(function (input) {
+        input.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            const val = input.value.trim();
+            if (!val) return;
+            const list = input.closest('.tag-field').querySelector('[data-tag-list]');
+            const isBanned = list.getAttribute('data-tag-list') === 'banned';
+            const chip = document.createElement('span');
+            chip.className = isBanned
+              ? 'inline-flex items-center gap-1 px-2 py-0.5 rounded bg-error-container/50 border border-outline-variant font-badge-label text-badge-label text-on-error-container'
+              : 'inline-flex items-center gap-1 px-2 py-0.5 rounded bg-surface-container-low border border-outline-variant font-badge-label text-badge-label text-on-surface';
+            chip.innerHTML = `${val} <button type="button" class="remove-tag ${isBanned ? 'text-on-error-container/80 hover:text-on-error-container' : 'text-on-surface-variant hover:text-on-surface'} leading-none" aria-label="移除 ${val}">×</button>`;
+            list.appendChild(chip);
+            input.value = '';
+          }
+        });
+      });
+
+      // Inline speech rate calculation micro-interaction
+      const calcBtn = document.getElementById('calc-speech-rate');
+      const speechInput = document.getElementById('speech-rate');
+      calcBtn.addEventListener('click', function () {
+        calcBtn.textContent = '计算中...';
+        setTimeout(function () {
+          speechInput.value = '252';
+          calcBtn.textContent = '用历史文章反算';
+        }, 300);
+      });
+
+      // Form save feedback
+      const form = document.getElementById('profile-form');
+      const status = document.getElementById('save-status');
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        status.classList.remove('opacity-0');
+        setTimeout(function () {
+          status.classList.add('opacity-0');
+        }, 2500);
+      });
+    })();
+  </script>
+</body></html>

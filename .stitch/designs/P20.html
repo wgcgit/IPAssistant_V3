@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>运行历史 - ScriptDesk Admin</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary-fixed-variant": "#3323cc",
+            "secondary-fixed-dim": "#c3c0ff",
+            "surface-bright": "#f8f9fb",
+            "outline-variant": "#c7c4d8",
+            "inverse-primary": "#c3c0ff",
+            "surface-container-high": "#e7e8ea",
+            "primary-fixed-dim": "#c3c0ff",
+            "error": "#ba1a1a",
+            "on-primary-container": "#dad7ff",
+            "on-secondary-fixed": "#140f54",
+            "background": "#f8f9fb",
+            "primary-fixed": "#e2dfff",
+            "surface-container": "#edeef0",
+            "surface-variant": "#e1e2e4",
+            "on-surface-variant": "#464555",
+            "surface-container-low": "#f2f4f6",
+            "secondary": "#58579b",
+            "primary-container": "#4f46e5",
+            "outline": "#777587",
+            "tertiary": "#7e3000",
+            "surface": "#f8f9fb",
+            "on-surface": "#191c1e",
+            "inverse-on-surface": "#f0f1f3",
+            "surface-dim": "#d9dadc",
+            "on-background": "#191c1e",
+            "on-tertiary": "#ffffff",
+            "surface-container-lowest": "#ffffff",
+            "primary": "#3525cd",
+            "on-secondary-fixed-variant": "#413f82",
+            "on-error": "#ffffff",
+            "on-tertiary-container": "#ffd2be",
+            "on-primary-fixed": "#0f0069",
+            "on-tertiary-fixed-variant": "#7b2f00",
+            "tertiary-container": "#a44100",
+            "on-error-container": "#93000a",
+            "tertiary-fixed": "#ffdbcc",
+            "surface-container-highest": "#e1e2e4",
+            "secondary-fixed": "#e2dfff",
+            "on-tertiary-fixed": "#351000",
+            "inverse-surface": "#2e3132",
+            "secondary-container": "#b6b4ff",
+            "surface-tint": "#4d44e3",
+            "tertiary-fixed-dim": "#ffb695",
+            "on-primary": "#ffffff",
+            "on-secondary-container": "#454386",
+            "error-container": "#ffdad6",
+            "on-secondary": "#ffffff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "margin": "1.5rem",
+            "space-xl": "2rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "table-header": ["Inter"],
+            "body-medium": ["Inter"],
+            "badge-label": ["Inter"],
+            "section-title": ["Inter"],
+            "metric-value": ["Inter"],
+            "page-title": ["Inter"],
+            "caption": ["Inter"],
+            "body-default": ["Inter"],
+            "card-title": ["Inter"]
+          },
+          "fontSize": {
+            "table-header": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "body-medium": ["13px", { "lineHeight": "1.5", "fontWeight": "500" }],
+            "badge-label": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "section-title": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "metric-value": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "page-title": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "caption": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "body-default": ["13px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "card-title": ["14px", { "lineHeight": "20px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 18px;
+      line-height: 1;
+      vertical-align: middle;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .drawer-panel {
+      width: 480px;
+      box-shadow: -4px 0 16px rgba(17, 24, 39, 0.06);
+    }
+    .table-card-shadow {
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+    /* Status Badges */
+    .badge-success {
+      background-color: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+    }
+    .badge-partial {
+      background-color: #fffbeb;
+      color: #b45309;
+      border: 1px solid #fde68a;
+    }
+    .badge-blocked {
+      background-color: #fff7ed;
+      color: #c2410c;
+      border: 1px solid #fed7aa;
+    }
+    .badge-failed {
+      background-color: #fef2f2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+    }
+    /* Node Progress 6px Squares */
+    .node-sq {
+      width: 6px;
+      height: 6px;
+      border-radius: 1px;
+      display: inline-block;
+    }
+    .node-sq-success { background-color: #10b981; }
+    .node-sq-warning { background-color: #f59e0b; }
+    .node-sq-failed  { background-color: #ef4444; }
+    .node-sq-skipped { background-color: #d1d5db; }
+    /* Node Status Dots in Drawer */
+    .node-dot-success { background-color: #10b981; }
+    .node-dot-warning { background-color: #f59e0b; }
+    .node-dot-failed  { background-color: #ef4444; }
+    .node-dot-skipped { background-color: #9ca3af; }
+  </style>
+</head>
+<body class="bg-background text-on-surface antialiased">
+<!-- Fixed Left Sidebar (240px) -->
+<aside class="fixed left-0 top-0 h-screen w-60 flex flex-col justify-between z-40 px-3 py-4 bg-surface-container-lowest dark:bg-inverse-surface border-r border-outline-variant dark:border-outline">
+<div class="flex flex-col gap-6">
+<!-- Brand / Account Header -->
+<div class="flex items-center gap-3 px-2 py-1">
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center text-primary font-card-title text-card-title shrink-0">
+          主
+        </div>
+<div class="flex flex-col min-w-0">
+<span class="font-card-title text-card-title text-on-surface dark:text-inverse-on-surface truncate">主账号</span>
+<span class="font-caption text-caption text-on-surface-variant truncate">@creator_admin</span>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="主导航" class="flex flex-col gap-1">
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded-lg hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>工作台</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded-lg hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="lightbulb">lightbulb</span>
+<span>选题工作台</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded-lg hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="edit_note">edit_note</span>
+<span>写稿工作台</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded-lg hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="folder">folder</span>
+<span>资产</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded-lg hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="library_books">library_books</span>
+<span>语料库</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded-lg hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span>账号档案</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded-lg hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>设置</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Sidebar Meta -->
+<div class="px-3 py-2 border-t border-outline-variant">
+<div class="flex items-center justify-between font-caption text-caption text-on-surface-variant">
+<span>ScriptDesk Admin</span>
+<span>v2.4</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-60 min-h-screen p-6">
+<!-- Page Header & Filter Controls -->
+<header class="flex flex-wrap items-center justify-between gap-4 mb-5">
+<div>
+<h1 class="font-page-title text-page-title text-on-surface">运行历史</h1>
+</div>
+<!-- Subtle Filter / Search Controls -->
+<div class="flex flex-wrap items-center gap-2.5">
+<!-- 类型筛选 -->
+<div class="relative">
+<select class="h-8 pl-3 pr-8 rounded-lg bg-surface-container-lowest border border-outline-variant font-body-default text-body-default text-on-surface focus:outline-none focus:border-primary-container transition-colors" id="filter-type">
+<option value="all">全部类型</option>
+<option value="选题生成">选题生成</option>
+<option value="写稿流水线">写稿流水线</option>
+</select>
+</div>
+<!-- 状态筛选 -->
+<div class="relative">
+<select class="h-8 pl-3 pr-8 rounded-lg bg-surface-container-lowest border border-outline-variant font-body-default text-body-default text-on-surface focus:outline-none focus:border-primary-container transition-colors" id="filter-status">
+<option value="all">全部状态</option>
+<option value="success">成功</option>
+<option value="partial">部分完成</option>
+<option value="blocked">已阻塞</option>
+<option value="failed">失败</option>
+</select>
+</div>
+<!-- 搜索 Run ID -->
+<div class="relative">
+<span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none" data-icon="search">search</span>
+<input class="h-8 w-48 pl-8 pr-3 rounded-lg bg-surface-container-lowest border border-outline-variant font-body-default text-body-default text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container transition-colors" id="search-run-id" placeholder="搜索 Run ID" type="text"/>
+</div>
+</div>
+</header>
+<!-- Data Table Container -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-lg table-card-shadow overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant bg-surface-container-low">
+<th class="py-2.5 px-4 font-table-header text-table-header text-on-surface-variant whitespace-nowrap">Run ID</th>
+<th class="py-2.5 px-4 font-table-header text-table-header text-on-surface-variant whitespace-nowrap">类型</th>
+<th class="py-2.5 px-4 font-table-header text-table-header text-on-surface-variant whitespace-nowrap">状态</th>
+<th class="py-2.5 px-4 font-table-header text-table-header text-on-surface-variant whitespace-nowrap">发起时间</th>
+<th class="py-2.5 px-4 font-table-header text-table-header text-on-surface-variant whitespace-nowrap">耗时</th>
+<th class="py-2.5 px-4 font-table-header text-table-header text-on-surface-variant whitespace-nowrap">节点进度</th>
+<th class="py-2.5 px-4 font-table-header text-table-header text-on-surface-variant whitespace-nowrap text-right">token</th>
+<th class="py-2.5 px-4 font-table-header text-table-header text-on-surface-variant whitespace-nowrap text-right">操作</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant font-body-default text-body-default" id="runs-table-body">
+<!-- Rows populated by JS -->
+</tbody>
+</table>
+</div>
+</section>
+</main>
+<!-- Right Drawer (480px wide) -->
+<aside class="drawer-panel fixed top-0 right-0 h-screen bg-surface-container-lowest border-l border-outline-variant z-50 flex flex-col" id="run-drawer">
+<!-- Drawer Header Summary -->
+<div class="px-5 py-4 border-b border-outline-variant flex items-start justify-between gap-4">
+<div class="flex flex-col gap-2 min-w-0">
+<div class="flex items-center gap-2.5">
+<span class="font-section-title text-section-title text-on-surface tabular-nums" id="drawer-run-id">#RUN-8491</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded font-badge-label text-badge-label badge-blocked" id="drawer-status-badge">已阻塞</span>
+</div>
+<div class="flex flex-wrap items-center gap-x-4 gap-y-1 font-caption text-caption text-on-surface-variant">
+<span>类型：<strong class="font-body-medium text-on-surface" id="drawer-type">写稿流水线</strong></span>
+<span>发起：<span class="tabular-nums" id="drawer-time">2025-05-12 13:45</span></span>
+<span>耗时：<span class="tabular-nums" id="drawer-duration">1m 14s</span></span>
+</div>
+</div>
+<button aria-label="关闭抽屉" class="p-1 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" id="close-drawer-btn" type="button">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+<!-- Drawer Body: Node List -->
+<div class="flex-1 overflow-y-auto px-5 py-4">
+<div class="flex items-center justify-between mb-3">
+<h2 class="font-card-title text-card-title text-on-surface">流水线节点</h2>
+<span class="font-caption text-caption text-on-surface-variant">按执行顺序</span>
+</div>
+<div class="divide-y divide-outline-variant border border-outline-variant rounded-lg overflow-hidden" id="drawer-node-list">
+<!-- Nodes populated by JS -->
+</div>
+<!-- Muted Helper Line -->
+<p class="mt-3 font-caption text-caption text-outline">
+        注：未采纳的中间产物不在此展示
+      </p>
+</div>
+<!-- Drawer Footer -->
+<div class="px-5 py-3.5 border-t border-outline-variant bg-surface-container-low flex items-center justify-end">
+<button class="h-9 px-4 rounded-lg bg-primary-container text-on-primary font-body-medium text-body-medium hover:bg-primary transition-colors" id="drawer-rerun-btn" type="button">
+        复用输入快照重跑
+      </button>
+</div>
+</aside>
+<script>
+    const runsData = [
+      {
+        id: '#RUN-8493',
+        type: '选题生成',
+        status: 'success',
+        statusLabel: '成功',
+        time: '2025-05-12 14:32',
+        duration: '42s',
+        tokens: '3,420',
+        squares: ['success', 'success', 'success', 'success', 'success', 'success', 'success', 'success'],
+        nodes: [
+          { name: 'read_profile', status: 'success', duration: '0.6s', retries: 0, error: null },
+          { name: 'deconstruct_audience', status: 'success', duration: '3.2s', retries: 0, error: null },
+          { name: 'collect', status: 'success', duration: '8.4s', retries: 0, error: null },
+          { name: 'deconstruct_viral', status: 'success', duration: '6.1s', retries: 0, error: null },
+          { name: 'cluster_demand', status: 'success', duration: '5.5s', retries: 0, error: null },
+          { name: 'generate', status: 'success', duration: '11.8s', retries: 0, error: null },
+          { name: 'score', status: 'success', duration: '4.1s', retries: 0, error: null },
+          { name: 'gate1', status: 'success', duration: '2.3s', retries: 0, error: null }
+        ]
+      },
+      {
+        id: '#RUN-8492',
+        type: '写稿流水线',
+        status: 'partial',
+        statusLabel: '部分完成',
+        time: '2025-05-12 14:10',
+        duration: '1m 08s',
+        tokens: '6,850',
+        squares: ['success', 'success', 'warning', 'success', 'success', 'warning', 'success', 'skipped'],
+        nodes: [
+          { name: 'read_profile', status: 'success', duration: '0.7s', retries: 0, error: null },
+          { name: 'deconstruct_audience', status: 'success', duration: '3.8s', retries: 0, error: null },
+          { name: 'collect', status: 'warning', duration: '14.2s', retries: 1, error: null },
+          { name: 'deconstruct_viral', status: 'success', duration: '7.4s', retries: 0, error: null },
+          { name: 'cluster_demand', status: 'success', duration: '6.0s', retries: 0, error: null },
+          { name: 'generate', status: 'warning', duration: '22.5s', retries: 2, error: null },
+          { name: 'score', status: 'success', duration: '5.1s', retries: 0, error: null },
+          { name: 'gate1', status: 'skipped', duration: '-', retries: 0, error: null }
+        ]
+      },
+      {
+        id: '#RUN-8491',
+        type: '写稿流水线',
+        status: 'blocked',
+        statusLabel: '已阻塞',
+        time: '2025-05-12 13:45',
+        duration: '1m 14s',
+        tokens: '5,190',
+        squares: ['success', 'success', 'success', 'warning', 'success', 'failed', 'skipped', 'skipped'],
+        nodes: [
+          { name: 'read_profile', status: 'success', duration: '0.8s', retries: 0, error: null },
+          { name: 'deconstruct_audience', status: 'success', duration: '4.1s', retries: 0, error: null },
+          { name: 'collect', status: 'success', duration: '9.6s', retries: 0, error: null },
+          { name: 'deconstruct_viral', status: 'warning', duration: '12.4s', retries: 2, error: null },
+          { name: 'cluster_demand', status: 'success', duration: '5.1s', retries: 0, error: null },
+          { name: 'generate', status: 'failed', duration: '30.0s', retries: 2, error: 'ERR_TIMEOUT_504' },
+          { name: 'score', status: 'skipped', duration: '-', retries: 0, error: null },
+          { name: 'gate1', status: 'skipped', duration: '-', retries: 0, error: null }
+        ]
+      },
+      {
+        id: '#RUN-8489',
+        type: '选题生成',
+        status: 'failed',
+        statusLabel: '失败',
+        time: '2025-05-12 11:20',
+        duration: '18s',
+        tokens: '1,140',
+        squares: ['success', 'success', 'failed', 'skipped', 'skipped', 'skipped', 'skipped', 'skipped'],
+        nodes: [
+          { name: 'read_profile', status: 'success', duration: '0.7s', retries: 0, error: null },
+          { name: 'deconstruct_audience', status: 'success', duration: '3.5s', retries: 0, error: null },
+          { name: 'collect', status: 'failed', duration: '13.8s', retries: 3, error: 'ERR_SOURCE_UNAVAILABLE' },
+          { name: 'deconstruct_viral', status: 'skipped', duration: '-', retries: 0, error: null },
+          { name: 'cluster_demand', status: 'skipped', duration: '-', retries: 0, error: null },
+          { name: 'generate', status: 'skipped', duration: '-', retries: 0, error: null },
+          { name: 'score', status: 'skipped', duration: '-', retries: 0, error: null },
+          { name: 'gate1', status: 'skipped', duration: '-', retries: 0, error: null }
+        ]
+      },
+      {
+        id: '#RUN-8485',
+        type: '写稿流水线',
+        status: 'success',
+        statusLabel: '成功',
+        time: '2025-05-12 09:58',
+        duration: '56s',
+        tokens: '7,920',
+        squares: ['success', 'success', 'success', 'success', 'success', 'success', 'success', 'success'],
+        nodes: [
+          { name: 'read_profile', status: 'success', duration: '0.6s', retries: 0, error: null },
+          { name: 'deconstruct_audience', status: 'success', duration: '3.4s', retries: 0, error: null },
+          { name: 'collect', status: 'success', duration: '8.9s', retries: 0, error: null },
+          { name: 'deconstruct_viral', status: 'success', duration: '6.8s', retries: 0, error: null },
+          { name: 'cluster_demand', status: 'success', duration: '5.2s', retries: 0, error: null },
+          { name: 'generate', status: 'success', duration: '21.4s', retries: 0, error: null },
+          { name: 'score', status: 'success', duration: '6.2s', retries: 0, error: null },
+          { name: 'gate1', status: 'success', duration: '3.5s', retries: 0, error: null }
+        ]
+      }
+    ];
+
+    const badgeClassMap = {
+      success: 'badge-success',
+      partial: 'badge-partial',
+      blocked: 'badge-blocked',
+      failed: 'badge-failed'
+    };
+
+    const nodeDotClassMap = {
+      success: 'node-dot-success',
+      warning: 'node-dot-warning',
+      failed: 'node-dot-failed',
+      skipped: 'node-dot-skipped'
+    };
+
+    const tableBody = document.getElementById('runs-table-body');
+    const drawer = document.getElementById('run-drawer');
+    const filterType = document.getElementById('filter-type');
+    const filterStatus = document.getElementById('filter-status');
+    const searchInput = document.getElementById('search-run-id');
+
+    let selectedRunId = '#RUN-8491';
+
+    function renderTable() {
+      const typeVal = filterType.value;
+      const statusVal = filterStatus.value;
+      const query = searchInput.value.trim().toLowerCase();
+
+      const filtered = runsData.filter(run => {
+        const matchType = typeVal === 'all' || run.type === typeVal;
+        const matchStatus = statusVal === 'all' || run.status === statusVal;
+        const matchQuery = !query || run.id.toLowerCase().includes(query);
+        return matchType && matchStatus && matchQuery;
+      });
+
+      if (filtered.length === 0) {
+        tableBody.innerHTML = `
+          <tr>
+            <td colspan="8" class="py-10 text-center font-body-default text-body-default text-on-surface-variant">
+              暂无匹配的运行记录
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tableBody.innerHTML = filtered.map(run => {
+        const isSelected = run.id === selectedRunId && !drawer.classList.contains('hidden');
+        const rowBg = isSelected ? 'bg-surface-container-low' : 'hover:bg-surface-container-low';
+        const squaresHtml = run.squares.map(sq => `<span class="node-sq node-sq-${sq}"></span>`).join('');
+
+        return `
+          <tr class="${rowBg} transition-colors">
+            <td class="py-3 px-4 font-body-medium text-body-medium text-on-surface tabular-nums whitespace-nowrap">${run.id}</td>
+            <td class="py-3 px-4 text-on-surface whitespace-nowrap">${run.type}</td>
+            <td class="py-3 px-4 whitespace-nowrap">
+              <span class="inline-flex items-center px-2 py-0.5 rounded font-badge-label text-badge-label ${badgeClassMap[run.status]}">${run.statusLabel}</span>
+            </td>
+            <td class="py-3 px-4 text-on-surface-variant tabular-nums whitespace-nowrap">${run.time}</td>
+            <td class="py-3 px-4 text-on-surface tabular-nums whitespace-nowrap">${run.duration}</td>
+            <td class="py-3 px-4 whitespace-nowrap">
+              <div class="flex items-center gap-1" title="节点执行进度">${squaresHtml}</div>
+            </td>
+            <td class="py-3 px-4 text-on-surface tabular-nums text-right whitespace-nowrap">${run.tokens}</td>
+            <td class="py-3 px-4 text-right whitespace-nowrap">
+              <div class="inline-flex items-center gap-3">
+                <button type="button" onclick="openDrawer('${run.id}')" class="font-body-medium text-body-medium text-primary-container hover:text-primary transition-colors">查看节点</button>
+                <button type="button" class="font-body-default text-body-default text-on-surface-variant hover:text-on-surface transition-colors">复用快照重跑</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function openDrawer(runId) {
+      const run = runsData.find(r => r.id === runId);
+      if (!run) return;
+
+      selectedRunId = runId;
+      document.getElementById('drawer-run-id').textContent = run.id;
+      const badgeEl = document.getElementById('drawer-status-badge');
+      badgeEl.textContent = run.statusLabel;
+      badgeEl.className = `inline-flex items-center px-2 py-0.5 rounded font-badge-label text-badge-label ${badgeClassMap[run.status]}`;
+
+      document.getElementById('drawer-type').textContent = run.type;
+      document.getElementById('drawer-time').textContent = run.time;
+      document.getElementById('drawer-duration').textContent = run.duration;
+
+      const nodeListEl = document.getElementById('drawer-node-list');
+      nodeListEl.innerHTML = run.nodes.map(node => {
+        const retryHtml = node.retries > 0
+          ? `<span class="px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant font-caption text-caption tabular-nums">重试 ${node.retries} 次</span>`
+          : '';
+        const errorHtml = node.error
+          ? `<span class="px-1.5 py-0.5 rounded bg-error-container text-on-error-container font-caption text-caption tabular-nums">${node.error}</span>`
+          : '';
+
+        return `
+          <div class="px-3.5 py-2.5 bg-surface-container-lowest flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-2 h-2 rounded-full shrink-0 ${nodeDotClassMap[node.status]}"></span>
+              <span class="font-body-medium text-body-medium text-on-surface truncate">${node.name}</span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              ${errorHtml}
+              ${retryHtml}
+              <span class="font-caption text-caption text-on-surface-variant tabular-nums w-12 text-right">${node.duration}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      drawer.classList.remove('hidden');
+      renderTable();
+    }
+
+    document.getElementById('close-drawer-btn').addEventListener('click', () => {
+      drawer.classList.add('hidden');
+      renderTable();
+    });
+
+    filterType.addEventListener('change', renderTable);
+    filterStatus.addEventListener('change', renderTable);
+    searchInput.addEventListener('input', renderTable);
+
+    // Initialize with #RUN-8491 open in the right drawer
+    openDrawer('#RUN-8491');
+  </script>
+</body></html>

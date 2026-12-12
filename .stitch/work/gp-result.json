@@ -1,0 +1,42 @@
+{
+ "id": 7,
+ "jsonrpc": "2.0",
+ "result": {
+  "_meta": {
+   "ui": {
+    "resourceUri": "ui://stitch.googleapis.com/project-viewer",
+    "visibility": [
+     "model",
+     "app"
+    ]
+   }
+  },
+  "content": [
+   {
+    "text": "{\"name\":\"projects/8405559204180499899\",\"title\":\"IPAssistant_V3\",\"visibility\":\"PRIVATE\",\"createTime\":\"2026-12-12T09:28:43.537909Z\",\"updateTime\":\"2026-12-12T09:29:17.143284Z\",\"projectType\":\"DESIGN_V2\",\"thumbnailScreenshot\":{\"name\":\"projects/8405559204180499899/files/5444571471725054698\",\"downloadUrl\":\"https://lh3.googleusercontent.com/aida/ALJJyrB1MiRrzhsy0eRT2g3ofsFKGEdoW0_RLvVJzzym6bseQpCFgHzYtRsr2H3ne7D7IhxkeVGVzNx5QG8LbFrCzGLDnguV1CeeNvB2iHgJqHKdmuxr2G92oxI_HQj6K7PvPEDrdjn6rjqhkzSBRa9GONjidd17lFLXtUkFFdG7_DM68PgPe9_Ew702HZw1uz1gIJB88a-0UjKLCHRHnKVn981HzhGN5uympe9lsrfilA\"},\"origin\":\"WEB\",\"designTheme\":{},\"metadata\":{\"userRole\":\"OWNER\"},\"sharingSettings\":{\"accessType\":\"RESTRICTED\"},\"dataBoundary\":\"CONSUMER_3P\"}",
+    "type": "text"
+   }
+  ],
+  "structuredContent": {
+   "createTime": "2026-12-12T09:28:43.537909Z",
+   "dataBoundary": "CONSUMER_3P",
+   "designTheme": {},
+   "metadata": {
+    "userRole": "OWNER"
+   },
+   "name": "projects/8405559204180499899",
+   "origin": "WEB",
+   "projectType": "DESIGN_V2",
+   "sharingSettings": {
+    "accessType": "RESTRICTED"
+   },
+   "thumbnailScreenshot": {
+    "downloadUrl": "https://lh3.googleusercontent.com/aida/ALJJyrB1MiRrzhsy0eRT2g3ofsFKGEdoW0_RLvVJzzym6bseQpCFgHzYtRsr2H3ne7D7IhxkeVGVzNx5QG8LbFrCzGLDnguV1CeeNvB2iHgJqHKdmuxr2G92oxI_HQj6K7PvPEDrdjn6rjqhkzSBRa9GONjidd17lFLXtUkFFdG7_DM68PgPe9_Ew702HZw1uz1gIJB88a-0UjKLCHRHnKVn981HzhGN5uympe9lsrfilA",
+    "name": "projects/8405559204180499899/files/5444571471725054698"
+   },
+   "title": "IPAssistant_V3",
+   "updateTime": "2026-12-12T09:29:17.143284Z",
+   "visibility": "PRIVATE"
+  }
+ }
+}

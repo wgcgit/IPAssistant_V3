@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>双稿裁决 - ScriptDesk Admin</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary-fixed-dim": "#c3c0ff",
+            "on-secondary-container": "#454386",
+            "on-tertiary-fixed": "#351000",
+            "secondary-container": "#b6b4ff",
+            "secondary-fixed": "#e2dfff",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary": "#ffffff",
+            "surface": "#f8f9fb",
+            "on-error-container": "#93000a",
+            "on-secondary-fixed": "#140f54",
+            "on-background": "#191c1e",
+            "surface-container-highest": "#e1e2e4",
+            "on-tertiary": "#ffffff",
+            "on-secondary-fixed-variant": "#413f82",
+            "on-error": "#ffffff",
+            "surface-dim": "#d9dadc",
+            "inverse-primary": "#c3c0ff",
+            "inverse-surface": "#2e3132",
+            "outline": "#777587",
+            "primary-container": "#4f46e5",
+            "tertiary-fixed": "#ffdbcc",
+            "error-container": "#ffdad6",
+            "primary-fixed-dim": "#c3c0ff",
+            "inverse-on-surface": "#f0f1f3",
+            "primary-fixed": "#e2dfff",
+            "on-surface-variant": "#464555",
+            "on-primary-container": "#dad7ff",
+            "tertiary": "#7e3000",
+            "on-tertiary-container": "#ffd2be",
+            "surface-tint": "#4d44e3",
+            "on-primary-fixed": "#0f0069",
+            "on-primary": "#ffffff",
+            "surface-variant": "#e1e2e4",
+            "outline-variant": "#c7c4d8",
+            "surface-container-low": "#f2f4f6",
+            "tertiary-container": "#a44100",
+            "tertiary-fixed-dim": "#ffb695",
+            "surface-container-high": "#e7e8ea",
+            "surface-container": "#edeef0",
+            "surface-bright": "#f8f9fb",
+            "on-surface": "#191c1e",
+            "error": "#ba1a1a",
+            "primary": "#3525cd",
+            "on-primary-fixed-variant": "#3323cc",
+            "secondary": "#58579b",
+            "on-tertiary-fixed-variant": "#7b2f00",
+            "background": "#f8f9fb"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "margin": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2rem",
+            "gutter": "1rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "card-title": ["Inter"],
+            "body-default": ["Inter"],
+            "badge-label": ["Inter"],
+            "caption": ["Inter"],
+            "page-title": ["Inter"],
+            "table-header": ["Inter"],
+            "section-title": ["Inter"],
+            "metric-value": ["Inter"],
+            "body-medium": ["Inter"]
+          },
+          "fontSize": {
+            "card-title": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "body-default": ["13px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "badge-label": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "caption": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "page-title": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "table-header": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "section-title": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "metric-value": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "body-medium": ["13px", { "lineHeight": "1.5", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 18px;
+      line-height: 1;
+      user-select: none;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-default text-body-default antialiased">
+<!-- Fixed Left Sidebar (SideNavBar) -->
+<aside class="bg-surface-container-lowest dark:bg-inverse-surface border-r border-outline-variant dark:border-outline fixed left-0 top-0 h-screen w-60 flex flex-col justify-between z-40 px-3 py-4">
+<div>
+<!-- Brand / Account Header -->
+<div class="flex items-center gap-3 px-2 pb-4 mb-3 border-b border-outline-variant/60">
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center text-primary font-card-title text-card-title shrink-0">
+          主
+        </div>
+<div class="min-w-0">
+<div class="font-card-title text-card-title text-on-surface dark:text-inverse-on-surface truncate">主账号</div>
+<div class="font-caption text-caption text-on-surface-variant truncate">@creator_admin</div>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="主导航" class="space-y-1">
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>工作台</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="lightbulb">lightbulb</span>
+<span>选题工作台</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded bg-surface-container-low text-primary-container dark:text-inverse-primary font-body-medium text-body-medium transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="edit_note" data-weight="fill" style="font-variation-settings: 'FILL' 1;">edit_note</span>
+<span>写稿工作台</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="folder">folder</span>
+<span>资产</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="library_books">library_books</span>
+<span>语料库</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span>账号档案</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>设置</span>
+</a>
+</nav>
+</div>
+<div class="px-3 py-2 border-t border-outline-variant/60">
+<div class="font-caption text-caption text-on-surface-variant">ScriptDesk Admin · v2.4</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<div class="pl-60 min-h-screen flex flex-col">
+<main class="flex-1 px-6 pt-5 pb-24 max-w-[1440px] w-full mx-auto">
+<!-- Top Area: Breadcrumb, Title & Stepper -->
+<header class="mb-4">
+<div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+<div>
+<nav aria-label="面包屑" class="font-caption text-caption text-on-surface-variant mb-1 flex items-center gap-1.5">
+<span>写稿工作台</span>
+<span>/</span>
+<span>新建写稿</span>
+<span>/</span>
+<span class="text-on-surface font-body-medium">双稿裁决</span>
+</nav>
+<h1 class="font-page-title text-page-title text-on-surface">双稿裁决</h1>
+</div>
+<!-- Top Stepper -->
+<ol aria-label="写稿步骤" class="flex flex-wrap items-center gap-2 sm:gap-3 bg-surface-container-lowest border border-outline-variant rounded-lg px-3.5 py-2">
+<li class="flex items-center gap-1.5 text-on-surface-variant font-caption text-caption">
+<span class="w-5 h-5 rounded-full bg-surface-container-high text-on-surface flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="check" style="font-size: 14px;">check</span>
+</span>
+<span>1 选择选题</span>
+</li>
+<span class="text-outline-variant">/</span>
+<li class="flex items-center gap-1.5 text-on-surface-variant font-caption text-caption">
+<span class="w-5 h-5 rounded-full bg-surface-container-high text-on-surface flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="check" style="font-size: 14px;">check</span>
+</span>
+<span>2 配置</span>
+</li>
+<span class="text-outline-variant">/</span>
+<li class="flex items-center gap-1.5 text-on-surface-variant font-caption text-caption">
+<span class="w-5 h-5 rounded-full bg-surface-container-high text-on-surface flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="check" style="font-size: 14px;">check</span>
+</span>
+<span>3 运行中</span>
+</li>
+<span class="text-outline-variant">/</span>
+<li aria-current="step" class="flex items-center gap-1.5 text-primary-container font-body-medium text-body-medium">
+<span class="w-5 h-5 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-badge-label text-badge-label tabular-nums">4</span>
+<span>4 双稿裁决</span>
+</li>
+</ol>
+</div>
+<!-- Pinned Top Strip: 本轮共用主张 -->
+<div class="mt-4 bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-2.5 flex items-baseline gap-3 shadow-sm">
+<span class="shrink-0 font-badge-label text-badge-label px-2 py-0.5 rounded bg-primary-fixed text-on-primary-fixed">本轮共用主张</span>
+<p class="font-card-title text-card-title text-on-surface">
+            为什么今年所有 SaaS 都在重做 AI Agent 工作流，却很少有人算过真实 ROI？
+          </p>
+</div>
+</header>
+<!-- Main Content: Two Equal-Width Side-by-Side Columns -->
+<section aria-label="双稿对比" class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch">
+<!-- Column A: 稿 A -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-lg flex flex-col transition-colors duration-150" id="card-a">
+<!-- Column Header (Label + Structure-Type Chip ONLY, NO action buttons) -->
+<div class="px-4 py-3 border-b border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<h2 class="font-section-title text-section-title text-on-surface">稿 A</h2>
+<span class="font-badge-label text-badge-label px-2 py-0.5 rounded border border-outline-variant bg-surface-container-low text-on-surface-variant">痛点-方案-证明</span>
+</div>
+</div>
+<!-- 6 Labeled Paragraph Blocks -->
+<div class="p-4 space-y-3.5 flex-1">
+<div class="pb-3 border-b border-outline-variant/50">
+<div class="flex items-center justify-between mb-1">
+<span class="font-body-medium text-body-medium text-on-surface">01 黄金前3秒</span>
+<span class="font-caption text-caption text-on-surface-variant tabular-nums">~12s</span>
+</div>
+<p class="text-body-default text-on-surface leading-relaxed">
+                今年几乎每家 SaaS 都在把“AI Agent 工作流”挂在首页最显眼的位置，但你有没有发现，客户演示完一轮，真正续费的却没几个？
+              </p>
+</div>
+<div class="pb-3 border-b border-outline-variant/50">
+<div class="flex items-center justify-between mb-1">
+<span class="font-body-medium text-body-medium text-on-surface">02 痛点共鸣</span>
+<span class="font-caption text-caption text-on-surface-variant tabular-nums">~22s</span>
+</div>
+<p class="text-body-default text-on-surface leading-relaxed">
+                很多团队一上来就追求全自动闭环，结果上线两周，人工兜底的成本比原来手动操作还高。Token 账单涨了三倍，业务交付周期却一天没缩。
+              </p>
+</div>
+<div class="pb-3 border-b border-outline-variant/50">
+<div class="flex items-center justify-between mb-1">
+<span class="font-body-medium text-body-medium text-on-surface">03 核心论点</span>
+<span class="font-caption text-caption text-on-surface-variant tabular-nums">~26s</span>
+</div>
+<p class="text-body-default text-on-surface leading-relaxed">
+                判断一条 Agent 工作流值不值得做，不看它能串联多少个工具，而看“单次异常恢复成本”是不是低于人工处理成本。算不清这笔账，自动化越多，返工越多。
+              </p>
+</div>
+<div class="pb-3 border-b border-outline-variant/50">
+<div class="flex items-center justify-between mb-1">
+<span class="font-body-medium text-body-medium text-on-surface">04 案例拆解</span>
+<span class="font-caption text-caption text-on-surface-variant tabular-nums">~28s</span>
+</div>
+<p class="text-body-default text-on-surface leading-relaxed">
+                我们把客服工单流拆成两段：前段由 Agent 做意图归类与信息补全，后段保留人工一键确认。结果准确率稳定在 94%，单均处理时长从 6 分钟压到 45 秒。
+              </p>
+</div>
+<div class="pb-3 border-b border-outline-variant/50">
+<div class="flex items-center justify-between mb-1">
+<span class="font-body-medium text-body-medium text-on-surface">05 行动指令</span>
+<span class="font-caption text-caption text-on-surface-variant tabular-nums">~16s</span>
+</div>
+<p class="text-body-default text-on-surface leading-relaxed">
+                下周复盘时，先把你们最耗人力的三个节点列出来，只对“错误成本最低、重复度最高”的那一步上 Agent，跑通两周再扩。
+              </p>
+</div>
+<div>
+<div class="flex items-center justify-between mb-1">
+<span class="font-body-medium text-body-medium text-on-surface">06 结尾钩子</span>
+<span class="font-caption text-caption text-on-surface-variant tabular-nums">~10s</span>
+</div>
+<p class="text-body-default text-on-surface leading-relaxed">
+                评论区打“ROI”，我把这套 Agent 节点核算表发你，照着填一遍就知道该砍掉哪一半无效需求。
+              </p>
+</div>
+</div>
+<!-- Aligned Metrics Row (5 items) -->
+<div class="px-4 py-3 bg-surface-container-low/60 border-t border-outline-variant grid grid-cols-5 gap-2">
+<div>
+<div class="font-caption text-caption text-on-surface-variant">总字数</div>
+<div class="font-body-medium text-body-medium text-primary-container tabular-nums bg-primary-fixed/40 px-1.5 py-0.5 rounded inline-block mt-0.5">392 字</div>
+</div>
+<div>
+<div class="font-caption text-caption text-on-surface-variant">预计时长</div>
+<div class="font-body-medium text-body-medium text-primary-container tabular-nums bg-primary-fixed/40 px-1.5 py-0.5 rounded inline-block mt-0.5">114s</div>
+</div>
+<div>
+<div class="font-caption text-caption text-on-surface-variant">禁用词</div>
+<div class="font-body-medium text-body-medium text-primary tabular-nums mt-0.5">0 项</div>
+</div>
+<div>
+<div class="font-caption text-caption text-on-surface-variant">单句上限</div>
+<div class="font-body-medium text-body-medium text-primary tabular-nums bg-primary-fixed/40 px-1.5 py-0.5 rounded inline-block mt-0.5">28 字</div>
+</div>
+<div>
+<div class="font-caption text-caption text-on-surface-variant">语速匹配</div>
+<div class="font-body-medium text-body-medium text-primary tabular-nums mt-0.5">3.4 字/秒</div>
+</div>
+</div>
+<!-- Bottom Row: Muted Failure Summary + 驳回 / 采纳 -->
+<div class="px-4 py-3 border-t border-outline-variant flex items-center justify-between gap-3">
+<span class="font-caption text-caption text-on-surface-variant">无合规阻断 · 0 项风险</span>
+<div class="flex items-center gap-2 shrink-0">
+<button class="px-3 py-1.5 rounded border border-error text-error font-body-medium text-body-medium hover:bg-error-container/30 transition-colors duration-150" onclick="rejectDraft('a')" type="button">
+                驳回
+              </button>
+<button class="px-3 py-1.5 rounded bg-primary-container text-on-primary font-body-medium text-body-medium hover:bg-primary transition-colors duration-150" id="adopt-btn-a" onclick="adoptDraft('a')" type="button">
+                采纳
+              </button>
+</div>
+</div>
+</article>
+<!-- Column B: 稿 B -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-lg flex flex-col transition-colors duration-150" id="card-b">
+<!-- Column Header (Label + Structure-Type Chip ONLY, NO action buttons) -->
+<div class="px-4 py-3 border-b border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<h2 class="font-section-title text-section-title text-on-surface">稿 B</h2>
+<span class="font-badge-label text-badge-label px-2 py-0.5 rounded border border-outline-variant bg-surface-container-low text-on-surface-variant">反常识-拆解</span>
+</div>
+</div>
+<!-- 6 Labeled Paragraph Blocks -->
+<div class="p-4 space-y-3.5 flex-1">
+<div class="pb-3 border-b border-outline-variant/50">
+<div class="flex items-center justify-between mb-1">
+<span class="font-body-medium text-body-medium text-on-surface">01 黄金前3秒</span>
+<span class="font-caption text-caption text-on-surface-variant tabular-nums">~10s</span>
+</div>
+<p class="text-body-default text-on-surface leading-relaxed">
+                别被 Demo 骗了：今年 80% 的 SaaS AI Agent 工作流，上线三个月后都会被客户悄悄关掉。
+              </p>
+</div>
+<div class="pb-3 border-b border-outline-variant/50">
+<div class="flex items-center justify-between mb-1">
+<span class="font-body-medium text-body-medium text-on-surface">02 痛点共鸣</span>
+<span class="font-caption text-caption text-on-surface-variant tabular-nums">~24s</span>
+</div>
+<p class="text-body-default text-on-surface leading-relaxed">
+                为什么？因为大家都在卷“多智能体协同”，却没人算过一笔账：每次模型幻觉导致的业务回滚，需要多少高级工程师去擦屁股。
+              </p>
+</div>
+<div class="pb-3 border-b border-outline-variant/50">
+<div class="flex items-center justify-between mb-1">
+<span class="font-body-medium text-body-medium text-on-surface">03 核心论点</span>
+<span class="font-caption text-caption text-on-surface-variant tabular-nums">~25s</span>
+</div>
+<p class="text-body-default text-on-surface leading-relaxed">
+                真正能留存的 Agent，从来不是替代整条岗位，而是把“高确定性的数据搬运”和“低容错的决策审批”彻底切开。
+              </p>
+</div>
+<div class="pb-3 border-b border-outline-variant/50">
+<div class="flex items-center justify-between mb-1">
+<span class="font-body-medium text-body-medium text-on-surface">04 案例拆解</span>
+<span class="font-caption text-caption text-on-surface-variant tabular-nums">~30s</span>
+</div>
+<p class="text-body-default text-on-surface leading-relaxed">
+                举个真实数据：某 B2B 销售团队把线索清洗交给 Agent，但规定只要涉及报价和合同条款的字段必须强制弹窗由销售主管二次核验，结果当月有效商机转化率提升了 19% 且零客诉。
+              </p>
+</div>
+<div class="pb-3 border-b border-outline-variant/50">
+<div class="flex items-center justify-between mb-1">
+<span class="font-body-medium text-body-medium text-on-surface">05 行动指令</span>
+<span class="font-caption text-caption text-on-surface-variant tabular-nums">~18s</span>
+</div>
+<p class="text-body-default text-on-surface leading-relaxed">
+                记住一个公式：ROI = 省下的人力工时 × 准确率 − 异常处理成本。算出来是正数再上线，别为了赶热点硬凑工作流。
+              </p>
+</div>
+<div>
+<div class="flex items-center justify-between mb-1">
+<span class="font-body-medium text-body-medium text-on-surface">06 结尾钩子</span>
+<span class="font-caption text-caption text-on-surface-variant tabular-nums">~11s</span>
+</div>
+<p class="text-body-default text-on-surface leading-relaxed">
+                关注我，下一期我直接拆解三家头部 SaaS 砍掉全自动 Agent 后的真实复盘数据。
+              </p>
+</div>
+</div>
+<!-- Aligned Metrics Row (5 items) -->
+<div class="px-4 py-3 bg-surface-container-low/60 border-t border-outline-variant grid grid-cols-5 gap-2">
+<div>
+<div class="font-caption text-caption text-on-surface-variant">总字数</div>
+<div class="font-body-medium text-body-medium text-primary-container tabular-nums bg-primary-fixed/40 px-1.5 py-0.5 rounded inline-block mt-0.5">418 字</div>
+</div>
+<div>
+<div class="font-caption text-caption text-on-surface-variant">预计时长</div>
+<div class="font-body-medium text-body-medium text-primary-container tabular-nums bg-primary-fixed/40 px-1.5 py-0.5 rounded inline-block mt-0.5">118s</div>
+</div>
+<div>
+<div class="font-caption text-caption text-on-surface-variant">禁用词</div>
+<div class="font-body-medium text-body-medium text-primary tabular-nums mt-0.5">0 项</div>
+</div>
+<div>
+<div class="font-caption text-caption text-on-surface-variant">单句上限</div>
+<div class="font-body-medium text-body-medium text-error tabular-nums bg-error-container/50 px-1.5 py-0.5 rounded inline-block mt-0.5">46 字</div>
+</div>
+<div>
+<div class="font-caption text-caption text-on-surface-variant">语速匹配</div>
+<div class="font-body-medium text-body-medium text-primary tabular-nums mt-0.5">3.5 字/秒</div>
+</div>
+</div>
+<!-- Bottom Row: Muted Failure Summary + 驳回 / 采纳 -->
+<div class="px-4 py-3 border-t border-outline-variant flex items-center justify-between gap-3">
+<span class="font-caption text-caption text-error">1 项单句超长风险（第4段）</span>
+<div class="flex items-center gap-2 shrink-0">
+<button class="px-3 py-1.5 rounded border border-error text-error font-body-medium text-body-medium hover:bg-error-container/30 transition-colors duration-150" onclick="rejectDraft('b')" type="button">
+                驳回
+              </button>
+<button class="px-3 py-1.5 rounded bg-primary-container text-on-primary font-body-medium text-body-medium hover:bg-primary transition-colors duration-150" id="adopt-btn-b" onclick="adoptDraft('b')" type="button">
+                采纳
+              </button>
+</div>
+</div>
+</article>
+</section>
+</main>
+<!-- Sticky Bottom Action Bar -->
+<div class="sticky bottom-0 left-60 right-0 bg-surface-container-lowest border-t border-outline-variant px-6 py-3 z-30">
+<div class="max-w-[1440px] mx-auto flex items-center justify-between gap-4">
+<p class="font-body-default text-body-default text-on-surface-variant" id="bottom-hint">
+          请先在上方采纳其中一版文稿，即可导出提词卡
+        </p>
+<button class="px-4 py-2 rounded bg-primary-container text-on-primary font-body-medium text-body-medium disabled:opacity-40 disabled:cursor-not-allowed hover:bg-primary transition-colors duration-150" disabled="" id="export-btn" type="button">
+          导出提词卡
+        </button>
+</div>
+</div>
+</div>
+<script>
+    let adoptedDraft = null;
+
+    function adoptDraft(draft) {
+      adoptedDraft = draft;
+      const cardA = document.getElementById('card-a');
+      const cardB = document.getElementById('card-b');
+      const btnA = document.getElementById('adopt-btn-a');
+      const btnB = document.getElementById('adopt-btn-b');
+      const exportBtn = document.getElementById('export-btn');
+      const hint = document.getElementById('bottom-hint');
+
+      cardA.classList.remove('border-primary-container', 'ring-1', 'ring-primary-container', 'opacity-60');
+      cardB.classList.remove('border-primary-container', 'ring-1', 'ring-primary-container', 'opacity-60');
+      btnA.textContent = '采纳';
+      btnB.textContent = '采纳';
+
+      if (draft === 'a') {
+        cardA.classList.add('border-primary-container', 'ring-1', 'ring-primary-container');
+        btnA.textContent = '已采纳';
+        hint.textContent = '已采纳「稿 A」，可点击右侧按钮导出提词卡';
+      } else {
+        cardB.classList.add('border-primary-container', 'ring-1', 'ring-primary-container');
+        btnB.textContent = '已采纳';
+        hint.textContent = '已采纳「稿 B」，可点击右侧按钮导出提词卡';
+      }
+
+      exportBtn.disabled = false;
+    }
+
+    function rejectDraft(draft) {
+      const card = document.getElementById('card-' + draft);
+      card.classList.remove('border-primary-container', 'ring-1', 'ring-primary-container');
+      card.classList.add('opacity-60');
+      if (adoptedDraft === draft) {
+        adoptedDraft = null;
+        document.getElementById('adopt-btn-' + draft).textContent = '采纳';
+        document.getElementById('export-btn').disabled = true;
+        document.getElementById('bottom-hint').textContent = '请先在上方采纳其中一版文稿，即可导出提词卡';
+      }
+    }
+  </script>
+</body></html>

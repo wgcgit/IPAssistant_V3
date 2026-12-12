@@ -1,0 +1,339 @@
+{
+ "id": 7,
+ "jsonrpc": "2.0",
+ "result": {
+  "_meta": {
+   "ui": {
+    "resourceUri": "ui://stitch.googleapis.com/project-viewer",
+    "visibility": [
+     "model"
+    ]
+   }
+  },
+  "content": [
+   {
+    "text": "{\"projectId\":\"1829072604663856110\",\"sessionId\":\"18380637312485680128\",\"outputComponents\":[{\"design\":{\"screens\":[{\"screenshot\":{\"name\":\"projects/1829072604663856110/files/7eab16b00d984181bb79c90250fd385b\",\"downloadUrl\":\"https://stitch.googleapis.com/v1/projects/1829072604663856110/files/7eab16b00d984181bb79c90250fd385b:download\"},\"htmlCode\":{\"name\":\"projects/1829072604663856110/files/b7954750998245fbab504e864fad9230\",\"downloadUrl\":\"https://stitch.googleapis.com/v1/projects/1829072604663856110/files/b7954750998245fbab504e864fad9230:download\",\"mimeType\":\"text/html\"},\"id\":\"a6e050c0f9cc41f184a2f4c202b520ae\",\"generatedBy\":\"figaro_agent\",\"width\":\"2560\",\"height\":\"2048\",\"title\":\"ScriptDesk Admin — 备选文章库\",\"prompt\":\"Design a Chinese desktop admin tool page titled \\\"备选文章库\\\" for ScriptDesk Admin, with a 240px fixed left sidebar (SideNavBar, with \\\"资产\\\" active).\\n\\nHeader & Note:\\n- Page title: \\\"备选文章库\\\"\\n- Directly under the title, a pale gray one-line note explaining \\\"已采纳\\\" and \\\"已发布\\\": \\\"说明：「已采纳」表示已完成终审待发布的备选稿件，「已发布」表示已正式上线并同步至历史文章库。\\\"\\n\\nMain Content — Data Table Card:\\n- Clean white card with subtle border, containing a data table with columns:\\n  1. \\\"S 编号\\\" (e.g. S-1024, S-1023, S-1022, S-1021, S-1020)\\n  2. \\\"标题\\\" (realistic Chinese tech/creator article titles)\\n  3. \\\"类型\\\" (tag chips like 深度测评, 口播稿, 行业观察)\\n  4. \\\"来源选题\\\" (clickable indigo T-code links like T-0482, T-0479, T-0475)\\n  5. \\\"当前版本\\\" (e.g. v2.1, v1.4, v3.0)\\n  6. \\\"字数\\\" (e.g. 3,420, 1,850, 4,120)\\n  7. \\\"时长\\\" (e.g. 09:15, 05:20, 11:40)\\n  8. \\\"状态\\\" (status badges: \\\"已采纳\\\" in amber/warm yellow badge, \\\"已发布\\\" in green badge)\\n  9. \\\"操作\\\" (inline text buttons: \\\"查看\\\", \\\"修订\\\", \\\"标记已发布\\\", \\\"导出提词卡\\\")\\n\\nCentered Confirmation Dialog (Modal Overlay):\\n- Show a semi-transparent backdrop over the page with a small centered confirmation dialog card.\\n- Dialog title: \\\"将把这条稿件标记为已发布\\\"\\n- Two concise bullet lines inside the dialog:\\n  • 稿件状态将变更为「已发布」，并自动归档至历史文章库\\n  • 关联选题 T-0482 将同步更新为已完成状态\\n- Dialog footer with two buttons: \\\"取消\\\" (secondary outline button) and \\\"确认标记\\\" (primary indigo button).\",\"name\":\"projects/1829072604663856110/screens/a6e050c0f9cc41f184a2f4c202b520ae\",\"theme\":{\"colorMode\":\"LIGHT\",\"font\":\"INTER\",\"roundness\":\"ROUND_EIGHT\",\"customColor\":\"#4f46e5\",\"headlineFont\":\"INTER\",\"bodyFont\":\"INTER\",\"labelFont\":\"INTER\",\"namedColors\":{\"on_tertiary\":\"#ffffff\",\"secondary_fixed_dim\":\"#c3c0ff\",\"secondary_container\":\"#b6b4ff\",\"tertiary_fixed_dim\":\"#ffb695\",\"on_primary_fixed\":\"#0f0069\",\"outline_variant\":\"#c7c4d8\",\"on_tertiary_container\":\"#ffd2be\",\"surface_container\":\"#edeef0\",\"surface_container_highest\":\"#e1e2e4\",\"on_tertiary_fixed\":\"#351000\",\"on_error\":\"#ffffff\",\"on_background\":\"#191c1e\",\"tertiary_fixed\":\"#ffdbcc\",\"tertiary_container\":\"#a44100\",\"on_primary\":\"#ffffff\",\"outline\":\"#777587\",\"background\":\"#f8f9fb\",\"on_secondary_fixed\":\"#140f54\",\"primary_container\":\"#4f46e5\",\"inverse_on_surface\":\"#f0f1f3\",\"inverse_surface\":\"#2e3132\",\"primary_fixed\":\"#e2dfff\",\"surface_dim\":\"#d9dadc\",\"tertiary\":\"#7e3000\",\"on_error_container\":\"#93000a\",\"on_primary_container\":\"#dad7ff\",\"secondary_fixed\":\"#e2dfff\",\"surface_variant\":\"#e1e2e4\",\"on_tertiary_fixed_variant\":\"#7b2f00\",\"on_primary_fixed_variant\":\"#3323cc\",\"on_secondary\":\"#ffffff\",\"surface_container_lowest\":\"#ffffff\",\"on_secondary_container\":\"#454386\",\"surface_bright\":\"#f8f9fb\",\"inverse_primary\":\"#c3c0ff\",\"on_secondary_fixed_variant\":\"#413f82\",\"surface_container_high\":\"#e7e8ea\",\"error_container\":\"#ffdad6\",\"surface\":\"#f8f9fb\",\"primary\":\"#3525cd\",\"on_surface\":\"#191c1e\",\"surface_tint\":\"#4d44e3\",\"surface_container_low\":\"#f2f4f6\",\"on_surface_variant\":\"#464555\",\"primary_fixed_dim\":\"#c3c0ff\",\"error\":\"#ba1a1a\",\"secondary\":\"#58579b\"},\"colorVariant\":\"FIDELITY\",\"overridePrimaryColor\":\"#4f46e5\",\"overrideNeutralColor\":\"#f7f8fa\",\"spacingScale\":2,\"typography\":{\"table-header\":{\"fontFamily\":\"Inter\",\"fontSize\":\"12px\",\"fontWeight\":\"500\",\"lineHeight\":\"16px\"},\"metric-value\":{\"fontFamily\":\"Inter\",\"fontSize\":\"20px\",\"fontWeight\":\"600\",\"lineHeight\":\"28px\"},\"card-title\":{\"fontFamily\":\"Inter\",\"fontSize\":\"14px\",\"fontWeight\":\"600\",\"lineHeight\":\"20px\"},\"section-title\":{\"fontFamily\":\"Inter\",\"fontSize\":\"16px\",\"fontWeight\":\"600\",\"lineHeight\":\"24px\"},\"body-default\":{\"fontFamily\":\"Inter\",\"fontSize\":\"13px\",\"fontWeight\":\"400\",\"lineHeight\":\"1.5\"},\"caption\":{\"fontFamily\":\"Inter\",\"fontSize\":\"12px\",\"fontWeight\":\"400\",\"lineHeight\":\"16px\"},\"body-medium\":{\"fontFamily\":\"Inter\",\"fontSize\":\"13px\",\"fontWeight\":\"500\",\"lineHeight\":\"1.5\"},\"page-title\":{\"fontFamily\":\"Inter\",\"fontSize\":\"20px\",\"fontWeight\":\"600\",\"lineHeight\":\"28px\",\"letterSpacing\":\"-0.01em\"},\"badge-label\":{\"fontFamily\":\"Inter\",\"fontSize\":\"12px\",\"fontWeight\":\"500\",\"lineHeight\":\"16px\"}},\"spacing\":{\"space-lg\":\"1.5rem\",\"space-md\":\"1rem\",\"space-xs\":\"0.25rem\",\"margin\":\"1.5rem\",\"gutter\":\"1rem\",\"space-sm\":\"0.5rem\",\"space-xl\":\"2rem\"},\"headlineFontFamily\":\"Inter\",\"bodyFontFamily\":\"Inter\",\"labelFontFamily\":\"Inter\"},\"deviceType\":\"DESKTOP\",\"screenType\":\"DESIGN\",\"screenMetadata\":{\"agentType\":\"PRO_AGENT\",\"status\":\"COMPLETE\"},\"designSystem\":{\"name\":\"assets/5daadafe63a44e57862591b05bea93bd\",\"designSystem\":{\"displayName\":\"ScriptDesk Admin\",\"styleGuidelines\":\"## Brand & Style\\n\\nThis design system is built for a desktop web administration tool serving a Chinese video-script creator. The target audience works in high-frequency content operations—managing script libraries, categorizing tags, tracking production statuses, and filtering large datasets.\\n\\nThe emotional response is calm, focused, and utilitarian. The interface eliminates visual noise: no decorative illustrations, no gradients, and no marketing banners. Information density is prioritized so creators and editors can scan metrics, tables, and tag hierarchies without fatigue.\\n\\nThe visual style is **Corporate / Modern** blended with **Minimalism**—relying on crisp 1px structural borders, high-legibility typography, and a restrained neutral canvas punctuated by a single purposeful indigo action color.\\n\\n## Layout & Spacing\\n\\nThis design system uses a **Fixed-Sidebar Fluid Workspace** tailored for desktop viewports:\\n\\n- **Sidebar**: A fixed `240px` left navigation rail on `#FFFFFF`, separated from the main content area by a `1px solid #E5E7EB` vertical divider.\\n- **Main Content Area**: Fluid width filling the remaining viewport on `#F7F8FA`, with `24px` (`1.5rem`) outer margins and `16px` (`1rem`) gutters between cards or grid columns.\\n- **Density**: Component internal padding stays compact (`8px` to `16px`) to maximize visible rows and controls above the fold.\\n\\n## Elevation & Depth\\n\\nDepth is communicated primarily through **Low-Contrast Outlines** rather than heavy drop shadows:\\n\\n- **Structural Borders**: Cards, tables, sidebar, and inputs use `1px solid #E5E7EB` to define boundaries cleanly against `#F7F8FA`.\\n- **Subtle Card Shadow**: Elevated surfaces such as cards and data containers pair their `1px` border with a minimal ambient shadow (`0 1px 2px rgba(0, 0, 0, 0.04)`).\\n- **Modals**: Centered modal dialogs sit above a subtle dark backdrop (`rgba(17, 24, 39, 0.4)`) with a crisp `1px solid #E5E7EB` border.\\n\\n## Components\\n\\n- **Left Sidebar (`240px` fixed)**: White (`#FFFFFF`) background with a `1px solid #E5E7EB` right border. Navigation items use `13px` text; active items feature a subtle `#F7F8FA` or `#EEF2FF` fill with `#4F46E5` text/icon.\\n- **Buttons**:\\n  - *Primary*: `#4F46E5` background, `#FFFFFF` text, `13px` medium weight, `6px` radius. Hover state `#4338CA`.\\n  - *Secondary*: `#FFFFFF` background, `1px solid #E5E7EB` border, `#111827` text. Hover state `#F9FAFB`.\\n- **Tag Chip & Status Badge**: `12px` font size, compact horizontal padding (`8px`), `1px` border or soft tinted background. Status badges clearly differentiate script states (e.g., Draft, In Review, Published).\\n- **Filter Chip**: Interactive `12px`–`13px` chip with `#FFFFFF` background and `1px solid #E5E7EB` border; active state highlights with `#4F46E5` border/text.\\n- **Single Dropdown Select**: Compact `32px`–`36px` height control for type filters, `#FFFFFF` background, `1px solid #E5E7EB` border, `13px` text, and a subtle chevron indicator.\\n- **Data Table Row**: `13px` text, `1px solid #E5E7EB` bottom divider, generous horizontal cell padding, and `tabular-nums` for all count/metric columns. Hovering a row applies a subtle `#F9FAFB` background.\\n- **Centered Modal Dialog (Create-Tag)**: `8px` radius, `#FFFFFF` surface, `1px solid #E5E7EB` border, `20px` header title, compact form inputs, and right-aligned Secondary (Cancel) + Primary (Create) buttons.\\n- **Empty Page State**: Centered, text-only layout with no illustrations—featuring a `14px` `#111827` heading, `13px` `#9CA3AF` helper text, and a single Primary CTA button.\",\"theme\":{\"colorMode\":\"LIGHT\",\"font\":\"INTER\",\"roundness\":\"ROUND_EIGHT\",\"customColor\":\"#4f46e5\",\"headlineFont\":\"INTER\",\"bodyFont\":\"INTER\",\"labelFont\":\"INTER\",\"namedColors\":{\"primary_container\":\"#4f46e5\",\"inverse_on_surface\":\"#f0f1f3\",\"on_secondary_fixed\":\"#140f54\",\"outline\":\"#777587\",\"on_secondary\":\"#ffffff\",\"surface_dim\":\"#d9dadc\",\"on_background\":\"#191c1e\",\"on_primary_container\":\"#dad7ff\",\"tertiary_container\":\"#a44100\",\"error_container\":\"#ffdad6\",\"on_primary_fixed\":\"#0f0069\",\"on_tertiary_fixed\":\"#351000\",\"inverse_primary\":\"#c3c0ff\",\"on_tertiary_fixed_variant\":\"#7b2f00\",\"surface_variant\":\"#e1e2e4\",\"surface_container\":\"#edeef0\",\"on_tertiary_container\":\"#ffd2be\",\"secondary_fixed\":\"#e2dfff\",\"tertiary_fixed\":\"#ffdbcc\",\"tertiary_fixed_dim\":\"#ffb695\",\"surface_tint\":\"#4d44e3\",\"on_surface\":\"#191c1e\",\"on_error\":\"#ffffff\",\"inverse_surface\":\"#2e3132\",\"primary_fixed_dim\":\"#c3c0ff\",\"surface_bright\":\"#f8f9fb\",\"primary\":\"#3525cd\",\"surface\":\"#f8f9fb\",\"on_secondary_container\":\"#454386\",\"on_surface_variant\":\"#464555\",\"surface_container_low\":\"#f2f4f6\",\"on_secondary_fixed_variant\":\"#413f82\",\"on_tertiary\":\"#ffffff\",\"surface_container_lowest\":\"#ffffff\",\"error\":\"#ba1a1a\",\"on_primary_fixed_variant\":\"#3323cc\",\"secondary\":\"#58579b\",\"on_primary\":\"#ffffff\",\"surface_container_highest\":\"#e1e2e4\",\"background\":\"#f8f9fb\",\"tertiary\":\"#7e3000\",\"secondary_fixed_dim\":\"#c3c0ff\",\"surface_container_high\":\"#e7e8ea\",\"primary_fixed\":\"#e2dfff\",\"secondary_container\":\"#b6b4ff\",\"outline_variant\":\"#c7c4d8\",\"on_error_container\":\"#93000a\"},\"colorVariant\":\"FIDELITY\",\"overridePrimaryColor\":\"#4f46e5\",\"overrideNeutralColor\":\"#f7f8fa\",\"spacingScale\":2,\"typography\":{\"badge-label\":{\"fontFamily\":\"Inter\",\"fontSize\":\"12px\",\"fontWeight\":\"500\",\"lineHeight\":\"16px\"},\"metric-value\":{\"fontFamily\":\"Inter\",\"fontSize\":\"20px\",\"fontWeight\":\"600\",\"lineHeight\":\"28px\"},\"card-title\":{\"fontFamily\":\"Inter\",\"fontSize\":\"14px\",\"fontWeight\":\"600\",\"lineHeight\":\"20px\"},\"table-header\":{\"fontFamily\":\"Inter\",\"fontSize\":\"12px\",\"fontWeight\":\"500\",\"lineHeight\":\"16px\"},\"body-medium\":{\"fontFamily\":\"Inter\",\"fontSize\":\"13px\",\"fontWeight\":\"500\",\"lineHeight\":\"1.5\"},\"section-title\":{\"fontFamily\":\"Inter\",\"fontSize\":\"16px\",\"fontWeight\":\"600\",\"lineHeight\":\"24px\"},\"page-title\":{\"fontFamily\":\"Inter\",\"fontSize\":\"20px\",\"fontWeight\":\"600\",\"lineHeight\":\"28px\",\"letterSpacing\":\"-0.01em\"},\"body-default\":{\"fontFamily\":\"Inter\",\"fontSize\":\"13px\",\"fontWeight\":\"400\",\"lineHeight\":\"1.5\"},\"caption\":{\"fontFamily\":\"Inter\",\"fontSize\":\"12px\",\"fontWeight\":\"400\",\"lineHeight\":\"16px\"}},\"spacing\":{\"space-xl\":\"2rem\",\"gutter\":\"1rem\",\"space-sm\":\"0.5rem\",\"space-xs\":\"0.25rem\",\"margin\":\"1.5rem\",\"space-md\":\"1rem\",\"space-lg\":\"1.5rem\"},\"headlineFontFamily\":\"Inter\",\"bodyFontFamily\":\"Inter\",\"labelFontFamily\":\"Inter\"}},\"version\":\"1\"}}],\"theme\":{}}},{\"text\":\"已为您生成 **ScriptDesk Admin — 备选文章库** 桌面端页面：\\n\\n- **页面结构与导航**：沿用 240px 左侧固定导航栏（选中「资产」），顶部展示「备选文章库」标题及浅灰色单行说明文案，明确区分「已采纳」与「已发布」的业务含义。\\n- **数据表格**：包含 `S 编号`、`标题`、`类型`、`来源选题`（T 编号蓝色链接）、`当前版本`、`字数`、`时长`、`状态`（`已采纳` 琥珀色徽标 / `已发布` 绿色徽标）以及 `操作` 列（`查看`、`修订`、`标记已发布`、`导出提词卡` 文本按钮）。\\n- **确认弹窗**：在页面中央叠加「将把这条稿件标记为已发布」确认对话框，包含两条状态同步说明及「取消 / 确认标记」操作按钮。\"},{\"suggestion\":\"查看无弹窗的纯表格状态\"},{\"suggestion\":\"调整表格列的间距或操作按钮样式\"},{\"suggestion\":\"为「导出提词卡」设计预览弹窗\"}]}",
+    "type": "text"
+   }
+  ],
+  "structuredContent": {
+   "outputComponents": [
+    {
+     "design": {
+      "screens": [
+       {
+        "designSystem": {
+         "designSystem": {
+          "displayName": "ScriptDesk Admin",
+          "styleGuidelines": "## Brand & Style\n\nThis design system is built for a desktop web administration tool serving a Chinese video-script creator. The target audience works in high-frequency content operations—managing script libraries, categorizing tags, tracking production statuses, and filtering large datasets.\n\nThe emotional response is calm, focused, and utilitarian. The interface eliminates visual noise: no decorative illustrations, no gradients, and no marketing banners. Information density is prioritized so creators and editors can scan metrics, tables, and tag hierarchies without fatigue.\n\nThe visual style is **Corporate / Modern** blended with **Minimalism**—relying on crisp 1px structural borders, high-legibility typography, and a restrained neutral canvas punctuated by a single purposeful indigo action color.\n\n## Layout & Spacing\n\nThis design system uses a **Fixed-Sidebar Fluid Workspace** tailored for desktop viewports:\n\n- **Sidebar**: A fixed `240px` left navigation rail on `#FFFFFF`, separated from the main content area by a `1px solid #E5E7EB` vertical divider.\n- **Main Content Area**: Fluid width filling the remaining viewport on `#F7F8FA`, with `24px` (`1.5rem`) outer margins and `16px` (`1rem`) gutters between cards or grid columns.\n- **Density**: Component internal padding stays compact (`8px` to `16px`) to maximize visible rows and controls above the fold.\n\n## Elevation & Depth\n\nDepth is communicated primarily through **Low-Contrast Outlines** rather than heavy drop shadows:\n\n- **Structural Borders**: Cards, tables, sidebar, and inputs use `1px solid #E5E7EB` to define boundaries cleanly against `#F7F8FA`.\n- **Subtle Card Shadow**: Elevated surfaces such as cards and data containers pair their `1px` border with a minimal ambient shadow (`0 1px 2px rgba(0, 0, 0, 0.04)`).\n- **Modals**: Centered modal dialogs sit above a subtle dark backdrop (`rgba(17, 24, 39, 0.4)`) with a crisp `1px solid #E5E7EB` border.\n\n## Components\n\n- **Left Sidebar (`240px` fixed)**: White (`#FFFFFF`) background with a `1px solid #E5E7EB` right border. Navigation items use `13px` text; active items feature a subtle `#F7F8FA` or `#EEF2FF` fill with `#4F46E5` text/icon.\n- **Buttons**:\n  - *Primary*: `#4F46E5` background, `#FFFFFF` text, `13px` medium weight, `6px` radius. Hover state `#4338CA`.\n  - *Secondary*: `#FFFFFF` background, `1px solid #E5E7EB` border, `#111827` text. Hover state `#F9FAFB`.\n- **Tag Chip & Status Badge**: `12px` font size, compact horizontal padding (`8px`), `1px` border or soft tinted background. Status badges clearly differentiate script states (e.g., Draft, In Review, Published).\n- **Filter Chip**: Interactive `12px`–`13px` chip with `#FFFFFF` background and `1px solid #E5E7EB` border; active state highlights with `#4F46E5` border/text.\n- **Single Dropdown Select**: Compact `32px`–`36px` height control for type filters, `#FFFFFF` background, `1px solid #E5E7EB` border, `13px` text, and a subtle chevron indicator.\n- **Data Table Row**: `13px` text, `1px solid #E5E7EB` bottom divider, generous horizontal cell padding, and `tabular-nums` for all count/metric columns. Hovering a row applies a subtle `#F9FAFB` background.\n- **Centered Modal Dialog (Create-Tag)**: `8px` radius, `#FFFFFF` surface, `1px solid #E5E7EB` border, `20px` header title, compact form inputs, and right-aligned Secondary (Cancel) + Primary (Create) buttons.\n- **Empty Page State**: Centered, text-only layout with no illustrations—featuring a `14px` `#111827` heading, `13px` `#9CA3AF` helper text, and a single Primary CTA button.",
+          "theme": {
+           "bodyFont": "INTER",
+           "bodyFontFamily": "Inter",
+           "colorMode": "LIGHT",
+           "colorVariant": "FIDELITY",
+           "customColor": "#4f46e5",
+           "font": "INTER",
+           "headlineFont": "INTER",
+           "headlineFontFamily": "Inter",
+           "labelFont": "INTER",
+           "labelFontFamily": "Inter",
+           "namedColors": {
+            "background": "#f8f9fb",
+            "error": "#ba1a1a",
+            "error_container": "#ffdad6",
+            "inverse_on_surface": "#f0f1f3",
+            "inverse_primary": "#c3c0ff",
+            "inverse_surface": "#2e3132",
+            "on_background": "#191c1e",
+            "on_error": "#ffffff",
+            "on_error_container": "#93000a",
+            "on_primary": "#ffffff",
+            "on_primary_container": "#dad7ff",
+            "on_primary_fixed": "#0f0069",
+            "on_primary_fixed_variant": "#3323cc",
+            "on_secondary": "#ffffff",
+            "on_secondary_container": "#454386",
+            "on_secondary_fixed": "#140f54",
+            "on_secondary_fixed_variant": "#413f82",
+            "on_surface": "#191c1e",
+            "on_surface_variant": "#464555",
+            "on_tertiary": "#ffffff",
+            "on_tertiary_container": "#ffd2be",
+            "on_tertiary_fixed": "#351000",
+            "on_tertiary_fixed_variant": "#7b2f00",
+            "outline": "#777587",
+            "outline_variant": "#c7c4d8",
+            "primary": "#3525cd",
+            "primary_container": "#4f46e5",
+            "primary_fixed": "#e2dfff",
+            "primary_fixed_dim": "#c3c0ff",
+            "secondary": "#58579b",
+            "secondary_container": "#b6b4ff",
+            "secondary_fixed": "#e2dfff",
+            "secondary_fixed_dim": "#c3c0ff",
+            "surface": "#f8f9fb",
+            "surface_bright": "#f8f9fb",
+            "surface_container": "#edeef0",
+            "surface_container_high": "#e7e8ea",
+            "surface_container_highest": "#e1e2e4",
+            "surface_container_low": "#f2f4f6",
+            "surface_container_lowest": "#ffffff",
+            "surface_dim": "#d9dadc",
+            "surface_tint": "#4d44e3",
+            "surface_variant": "#e1e2e4",
+            "tertiary": "#7e3000",
+            "tertiary_container": "#a44100",
+            "tertiary_fixed": "#ffdbcc",
+            "tertiary_fixed_dim": "#ffb695"
+           },
+           "overrideNeutralColor": "#f7f8fa",
+           "overridePrimaryColor": "#4f46e5",
+           "roundness": "ROUND_EIGHT",
+           "spacing": {
+            "gutter": "1rem",
+            "margin": "1.5rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2rem",
+            "space-xs": "0.25rem"
+           },
+           "spacingScale": 2,
+           "typography": {
+            "badge-label": {
+             "fontFamily": "Inter",
+             "fontSize": "12px",
+             "fontWeight": "500",
+             "lineHeight": "16px"
+            },
+            "body-default": {
+             "fontFamily": "Inter",
+             "fontSize": "13px",
+             "fontWeight": "400",
+             "lineHeight": "1.5"
+            },
+            "body-medium": {
+             "fontFamily": "Inter",
+             "fontSize": "13px",
+             "fontWeight": "500",
+             "lineHeight": "1.5"
+            },
+            "caption": {
+             "fontFamily": "Inter",
+             "fontSize": "12px",
+             "fontWeight": "400",
+             "lineHeight": "16px"
+            },
+            "card-title": {
+             "fontFamily": "Inter",
+             "fontSize": "14px",
+             "fontWeight": "600",
+             "lineHeight": "20px"
+            },
+            "metric-value": {
+             "fontFamily": "Inter",
+             "fontSize": "20px",
+             "fontWeight": "600",
+             "lineHeight": "28px"
+            },
+            "page-title": {
+             "fontFamily": "Inter",
+             "fontSize": "20px",
+             "fontWeight": "600",
+             "letterSpacing": "-0.01em",
+             "lineHeight": "28px"
+            },
+            "section-title": {
+             "fontFamily": "Inter",
+             "fontSize": "16px",
+             "fontWeight": "600",
+             "lineHeight": "24px"
+            },
+            "table-header": {
+             "fontFamily": "Inter",
+             "fontSize": "12px",
+             "fontWeight": "500",
+             "lineHeight": "16px"
+            }
+           }
+          }
+         },
+         "name": "assets/5daadafe63a44e57862591b05bea93bd",
+         "version": "1"
+        },
+        "deviceType": "DESKTOP",
+        "generatedBy": "figaro_agent",
+        "height": "2048",
+        "htmlCode": {
+         "downloadUrl": "https://stitch.googleapis.com/v1/projects/1829072604663856110/files/b7954750998245fbab504e864fad9230:download",
+         "mimeType": "text/html",
+         "name": "projects/1829072604663856110/files/b7954750998245fbab504e864fad9230"
+        },
+        "id": "a6e050c0f9cc41f184a2f4c202b520ae",
+        "name": "projects/1829072604663856110/screens/a6e050c0f9cc41f184a2f4c202b520ae",
+        "prompt": "Design a Chinese desktop admin tool page titled \"备选文章库\" for ScriptDesk Admin, with a 240px fixed left sidebar (SideNavBar, with \"资产\" active).\n\nHeader & Note:\n- Page title: \"备选文章库\"\n- Directly under the title, a pale gray one-line note explaining \"已采纳\" and \"已发布\": \"说明：「已采纳」表示已完成终审待发布的备选稿件，「已发布」表示已正式上线并同步至历史文章库。\"\n\nMain Content — Data Table Card:\n- Clean white card with subtle border, containing a data table with columns:\n  1. \"S 编号\" (e.g. S-1024, S-1023, S-1022, S-1021, S-1020)\n  2. \"标题\" (realistic Chinese tech/creator article titles)\n  3. \"类型\" (tag chips like 深度测评, 口播稿, 行业观察)\n  4. \"来源选题\" (clickable indigo T-code links like T-0482, T-0479, T-0475)\n  5. \"当前版本\" (e.g. v2.1, v1.4, v3.0)\n  6. \"字数\" (e.g. 3,420, 1,850, 4,120)\n  7. \"时长\" (e.g. 09:15, 05:20, 11:40)\n  8. \"状态\" (status badges: \"已采纳\" in amber/warm yellow badge, \"已发布\" in green badge)\n  9. \"操作\" (inline text buttons: \"查看\", \"修订\", \"标记已发布\", \"导出提词卡\")\n\nCentered Confirmation Dialog (Modal Overlay):\n- Show a semi-transparent backdrop over the page with a small centered confirmation dialog card.\n- Dialog title: \"将把这条稿件标记为已发布\"\n- Two concise bullet lines inside the dialog:\n  • 稿件状态将变更为「已发布」，并自动归档至历史文章库\n  • 关联选题 T-0482 将同步更新为已完成状态\n- Dialog footer with two buttons: \"取消\" (secondary outline button) and \"确认标记\" (primary indigo button).",
+        "screenMetadata": {
+         "agentType": "PRO_AGENT",
+         "status": "COMPLETE"
+        },
+        "screenType": "DESIGN",
+        "screenshot": {
+         "downloadUrl": "https://stitch.googleapis.com/v1/projects/1829072604663856110/files/7eab16b00d984181bb79c90250fd385b:download",
+         "name": "projects/1829072604663856110/files/7eab16b00d984181bb79c90250fd385b"
+        },
+        "theme": {
+         "bodyFont": "INTER",
+         "bodyFontFamily": "Inter",
+         "colorMode": "LIGHT",
+         "colorVariant": "FIDELITY",
+         "customColor": "#4f46e5",
+         "font": "INTER",
+         "headlineFont": "INTER",
+         "headlineFontFamily": "Inter",
+         "labelFont": "INTER",
+         "labelFontFamily": "Inter",
+         "namedColors": {
+          "background": "#f8f9fb",
+          "error": "#ba1a1a",
+          "error_container": "#ffdad6",
+          "inverse_on_surface": "#f0f1f3",
+          "inverse_primary": "#c3c0ff",
+          "inverse_surface": "#2e3132",
+          "on_background": "#191c1e",
+          "on_error": "#ffffff",
+          "on_error_container": "#93000a",
+          "on_primary": "#ffffff",
+          "on_primary_container": "#dad7ff",
+          "on_primary_fixed": "#0f0069",
+          "on_primary_fixed_variant": "#3323cc",
+          "on_secondary": "#ffffff",
+          "on_secondary_container": "#454386",
+          "on_secondary_fixed": "#140f54",
+          "on_secondary_fixed_variant": "#413f82",
+          "on_surface": "#191c1e",
+          "on_surface_variant": "#464555",
+          "on_tertiary": "#ffffff",
+          "on_tertiary_container": "#ffd2be",
+          "on_tertiary_fixed": "#351000",
+          "on_tertiary_fixed_variant": "#7b2f00",
+          "outline": "#777587",
+          "outline_variant": "#c7c4d8",
+          "primary": "#3525cd",
+          "primary_container": "#4f46e5",
+          "primary_fixed": "#e2dfff",
+          "primary_fixed_dim": "#c3c0ff",
+          "secondary": "#58579b",
+          "secondary_container": "#b6b4ff",
+          "secondary_fixed": "#e2dfff",
+          "secondary_fixed_dim": "#c3c0ff",
+          "surface": "#f8f9fb",
+          "surface_bright": "#f8f9fb",
+          "surface_container": "#edeef0",
+          "surface_container_high": "#e7e8ea",
+          "surface_container_highest": "#e1e2e4",
+          "surface_container_low": "#f2f4f6",
+          "surface_container_lowest": "#ffffff",
+          "surface_dim": "#d9dadc",
+          "surface_tint": "#4d44e3",
+          "surface_variant": "#e1e2e4",
+          "tertiary": "#7e3000",
+          "tertiary_container": "#a44100",
+          "tertiary_fixed": "#ffdbcc",
+          "tertiary_fixed_dim": "#ffb695"
+         },
+         "overrideNeutralColor": "#f7f8fa",
+         "overridePrimaryColor": "#4f46e5",
+         "roundness": "ROUND_EIGHT",
+         "spacing": {
+          "gutter": "1rem",
+          "margin": "1.5rem",
+          "space-lg": "1.5rem",
+          "space-md": "1rem",
+          "space-sm": "0.5rem",
+          "space-xl": "2rem",
+          "space-xs": "0.25rem"
+         },
+         "spacingScale": 2,
+         "typography": {
+          "badge-label": {
+           "fontFamily": "Inter",
+           "fontSize": "12px",
+           "fontWeight": "500",
+           "lineHeight": "16px"
+          },
+          "body-default": {
+           "fontFamily": "Inter",
+           "fontSize": "13px",
+           "fontWeight": "400",
+           "lineHeight": "1.5"
+          },
+          "body-medium": {
+           "fontFamily": "Inter",
+           "fontSize": "13px",
+           "fontWeight": "500",
+           "lineHeight": "1.5"
+          },
+          "caption": {
+           "fontFamily": "Inter",
+           "fontSize": "12px",
+           "fontWeight": "400",
+           "lineHeight": "16px"
+          },
+          "card-title": {
+           "fontFamily": "Inter",
+           "fontSize": "14px",
+           "fontWeight": "600",
+           "lineHeight": "20px"
+          },
+          "metric-value": {
+           "fontFamily": "Inter",
+           "fontSize": "20px",
+           "fontWeight": "600",
+           "lineHeight": "28px"
+          },
+          "page-title": {
+           "fontFamily": "Inter",
+           "fontSize": "20px",
+           "fontWeight": "600",
+           "letterSpacing": "-0.01em",
+           "lineHeight": "28px"
+          },
+          "section-title": {
+           "fontFamily": "Inter",
+           "fontSize": "16px",
+           "fontWeight": "600",
+           "lineHeight": "24px"
+          },
+          "table-header": {
+           "fontFamily": "Inter",
+           "fontSize": "12px",
+           "fontWeight": "500",
+           "lineHeight": "16px"
+          }
+         }
+        },
+        "title": "ScriptDesk Admin — 备选文章库",
+        "width": "2560"
+       }
+      ],
+      "theme": {}
+     }
+    },
+    {
+     "text": "已为您生成 **ScriptDesk Admin — 备选文章库** 桌面端页面：\n\n- **页面结构与导航**：沿用 240px 左侧固定导航栏（选中「资产」），顶部展示「备选文章库」标题及浅灰色单行说明文案，明确区分「已采纳」与「已发布」的业务含义。\n- **数据表格**：包含 `S 编号`、`标题`、`类型`、`来源选题`（T 编号蓝色链接）、`当前版本`、`字数`、`时长`、`状态`（`已采纳` 琥珀色徽标 / `已发布` 绿色徽标）以及 `操作` 列（`查看`、`修订`、`标记已发布`、`导出提词卡` 文本按钮）。\n- **确认弹窗**：在页面中央叠加「将把这条稿件标记为已发布」确认对话框，包含两条状态同步说明及「取消 / 确认标记」操作按钮。"
+    },
+    {
+     "suggestion": "查看无弹窗的纯表格状态"
+    },
+    {
+     "suggestion": "调整表格列的间距或操作按钮样式"
+    },
+    {
+     "suggestion": "为「导出提词卡」设计预览弹窗"
+    }
+   ],
+   "projectId": "1829072604663856110",
+   "sessionId": "18380637312485680128"
+  }
+ }
+}

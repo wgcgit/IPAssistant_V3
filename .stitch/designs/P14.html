@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>卡片裁决 - 选题工作台 | ScriptDesk Admin</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface": "#f8f9fb",
+            "inverse-on-surface": "#f0f1f3",
+            "on-secondary-fixed-variant": "#413f82",
+            "on-error": "#ffffff",
+            "secondary-fixed": "#e2dfff",
+            "outline-variant": "#c7c4d8",
+            "surface-tint": "#4d44e3",
+            "on-tertiary": "#ffffff",
+            "background": "#f8f9fb",
+            "on-secondary-container": "#454386",
+            "inverse-primary": "#c3c0ff",
+            "on-secondary": "#ffffff",
+            "on-primary-fixed": "#0f0069",
+            "on-tertiary-container": "#ffd2be",
+            "primary-fixed": "#e2dfff",
+            "primary-fixed-dim": "#c3c0ff",
+            "primary-container": "#4f46e5",
+            "surface-container-low": "#f2f4f6",
+            "outline": "#777587",
+            "inverse-surface": "#2e3132",
+            "primary": "#3525cd",
+            "on-surface-variant": "#464555",
+            "secondary-fixed-dim": "#c3c0ff",
+            "tertiary": "#7e3000",
+            "surface-variant": "#e1e2e4",
+            "tertiary-container": "#a44100",
+            "surface-container-highest": "#e1e2e4",
+            "error-container": "#ffdad6",
+            "on-secondary-fixed": "#140f54",
+            "surface-container-lowest": "#ffffff",
+            "surface-bright": "#f8f9fb",
+            "on-background": "#191c1e",
+            "secondary-container": "#b6b4ff",
+            "surface-container-high": "#e7e8ea",
+            "on-tertiary-fixed": "#351000",
+            "on-primary": "#ffffff",
+            "on-error-container": "#93000a",
+            "surface-dim": "#d9dadc",
+            "secondary": "#58579b",
+            "on-primary-fixed-variant": "#3323cc",
+            "surface-container": "#edeef0",
+            "error": "#ba1a1a",
+            "on-primary-container": "#dad7ff",
+            "tertiary-fixed-dim": "#ffb695",
+            "tertiary-fixed": "#ffdbcc",
+            "on-tertiary-fixed-variant": "#7b2f00",
+            "on-surface": "#191c1e"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "2rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "margin": "1.5rem",
+            "space-md": "1rem",
+            "gutter": "1rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "body-medium": ["Inter"],
+            "body-default": ["Inter"],
+            "badge-label": ["Inter"],
+            "section-title": ["Inter"],
+            "caption": ["Inter"],
+            "card-title": ["Inter"],
+            "page-title": ["Inter"],
+            "table-header": ["Inter"],
+            "metric-value": ["Inter"]
+          },
+          "fontSize": {
+            "body-medium": ["13px", { "lineHeight": "1.5", "fontWeight": "500" }],
+            "body-default": ["13px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "badge-label": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "section-title": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "caption": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "card-title": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "page-title": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "table-header": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "metric-value": ["20px", { "lineHeight": "28px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      vertical-align: middle;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased">
+<!-- Fixed Left Sidebar (240px) -->
+<aside class="bg-surface-container-lowest dark:bg-inverse-surface fixed left-0 top-0 h-screen w-60 flex flex-col justify-between z-40 px-3 py-4 border-r border-outline-variant dark:border-outline">
+<div>
+<!-- Brand / Account Header -->
+<div class="flex items-center gap-3 px-3 py-2 mb-4">
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center text-primary-container font-card-title text-card-title shrink-0">
+          主
+        </div>
+<div class="min-w-0">
+<div class="font-card-title text-card-title text-on-surface dark:text-inverse-on-surface truncate">主账号</div>
+<div class="font-caption text-caption text-on-surface-variant truncate">@creator_admin</div>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="space-y-1">
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[18px]">dashboard</span>
+<span>工作台</span>
+</a>
+<a class="flex items-center gap-3 bg-primary-fixed/40 text-primary-container dark:text-inverse-primary font-body-medium text-body-medium px-3 py-2 rounded transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">lightbulb</span>
+<span>选题工作台</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[18px]">edit_note</span>
+<span>写稿工作台</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[18px]">folder</span>
+<span>资产</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[18px]">library_books</span>
+<span>语料库</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[18px]">person</span>
+<span>账号档案</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[18px]">settings</span>
+<span>设置</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Status -->
+<div class="px-3 py-2 border-t border-outline-variant">
+<div class="flex items-center justify-between font-caption text-caption text-on-surface-variant">
+<span>ScriptDesk v2.4</span>
+<span class="inline-flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+          在线
+        </span>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-60 min-h-screen bg-surface p-6">
+<!-- Top Header & Wizard Step Indicator -->
+<header class="mb-5">
+<div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+<div class="flex items-center gap-3">
+<h1 class="font-page-title text-page-title text-on-surface">选题生成向导</h1>
+<span class="text-outline-variant">/</span>
+<!-- Wizard Stepper -->
+<nav aria-label="向导步骤" class="flex items-center gap-2 font-body-default text-body-default">
+<span class="inline-flex items-center gap-1.5 text-on-surface-variant">
+<span class="w-5 h-5 rounded-full bg-surface-container-high text-on-surface-variant font-badge-label text-badge-label flex items-center justify-center">1</span>
+<span>选题输入</span>
+</span>
+<span class="material-symbols-outlined text-[16px] text-outline">chevron_right</span>
+<span class="inline-flex items-center gap-1.5 text-on-surface-variant">
+<span class="w-5 h-5 rounded-full bg-surface-container-high text-on-surface-variant font-badge-label text-badge-label flex items-center justify-center">2</span>
+<span>AI 洞察生成</span>
+</span>
+<span class="material-symbols-outlined text-[16px] text-outline">chevron_right</span>
+<span class="inline-flex items-center gap-1.5 text-primary-container font-body-medium text-body-medium">
+<span class="w-5 h-5 rounded-full bg-primary-container text-on-primary font-badge-label text-badge-label flex items-center justify-center">3</span>
+<span>卡片裁决</span>
+</span>
+<span class="material-symbols-outlined text-[16px] text-outline">chevron_right</span>
+<span class="inline-flex items-center gap-1.5 text-outline">
+<span class="w-5 h-5 rounded-full border border-outline-variant text-outline font-badge-label text-badge-label flex items-center justify-center">4</span>
+<span>进入写稿</span>
+</span>
+</nav>
+</div>
+</div>
+<!-- Compact Top Toolbar -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-3 flex flex-wrap items-center justify-between gap-4">
+<div class="flex items-center gap-4 min-w-[260px]">
+<span class="font-body-medium text-body-medium text-on-surface tabular-nums" id="progress-text">已裁决 3 / 10</span>
+<div class="w-48 h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full transition-all duration-300" id="progress-bar" style="width: 30%;"></div>
+</div>
+</div>
+<div class="flex items-center gap-2.5">
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-body-medium text-body-medium hover:bg-surface-container-low transition-colors" id="batch-adopt-btn" type="button">
+<span class="material-symbols-outlined text-[16px]">done_all</span>
+<span>批量采纳全部未裁决</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-body-medium text-body-medium hover:bg-surface-container-low transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">download</span>
+<span>导出</span>
+</button>
+</div>
+</div>
+</header>
+<!-- 3-Column Grid of Topic Cards -->
+<section class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+<!-- Card #01 -->
+<article class="topic-card bg-surface-container-lowest border border-outline-variant rounded-lg p-4 flex flex-col justify-between gap-3.5" data-status="pending">
+<div class="space-y-3">
+<!-- 1. Header -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="font-badge-label text-badge-label text-on-surface-variant tabular-nums">#01</span>
+<span class="px-2 py-0.5 rounded bg-primary-fixed/50 text-primary-container font-badge-label text-badge-label">行业观察</span>
+</div>
+<span class="status-dot w-2 h-2 rounded-full bg-outline" title="待裁决"></span>
+</div>
+<!-- 2. Claim Line -->
+<h2 class="font-section-title text-section-title text-on-surface">
+            AI 编程工具正在消灭“初级前端”，但重构了全栈工程师的护城河
+          </h2>
+<!-- 3. Three Stacked Title-Direction Rows -->
+<div class="space-y-1.5">
+<div class="flex items-center justify-between gap-2 py-1 px-2 rounded bg-surface-container-low/60">
+<div class="flex items-center gap-2 min-w-0">
+<span class="shrink-0 px-1.5 py-0.5 rounded bg-error-container text-on-error-container font-badge-label text-badge-label">冲突</span>
+<span class="font-body-default text-body-default text-on-surface truncate">Cursor 越强，初级开发越快被淘汰？</span>
+</div>
+<button class="copy-btn shrink-0 text-on-surface-variant hover:text-primary-container transition-colors" title="复制标题" type="button">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+</button>
+</div>
+<div class="flex items-center justify-between gap-2 py-1 px-2 rounded bg-surface-container-low/60">
+<div class="flex items-center gap-2 min-w-0">
+<span class="shrink-0 px-1.5 py-0.5 rounded bg-primary-fixed text-on-primary-fixed-variant font-badge-label text-badge-label">利益</span>
+<span class="font-body-default text-body-default text-on-surface truncate">3 个实战工作流，让单人交付效率翻 4 倍</span>
+</div>
+<button class="copy-btn shrink-0 text-on-surface-variant hover:text-primary-container transition-colors" title="复制标题" type="button">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+</button>
+</div>
+<div class="flex items-center justify-between gap-2 py-1 px-2 rounded bg-surface-container-low/60">
+<div class="flex items-center gap-2 min-w-0">
+<span class="shrink-0 px-1.5 py-0.5 rounded bg-secondary-fixed text-on-secondary-fixed-variant font-badge-label text-badge-label">好奇</span>
+<span class="font-body-default text-body-default text-on-surface truncate">为什么顶尖团队反而禁止新人盲目用 Copilot？</span>
+</div>
+<button class="copy-btn shrink-0 text-on-surface-variant hover:text-primary-container transition-colors" title="复制标题" type="button">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+</button>
+</div>
+</div>
+<!-- 4. Pale Gray Block: 差异化角度 -->
+<div class="bg-surface-container-low rounded p-2.5 space-y-1.5">
+<div class="font-badge-label text-badge-label text-on-surface-variant">差异化角度</div>
+<div class="font-caption text-caption text-on-surface-variant">
+<span class="font-body-medium text-body-medium text-on-surface">别人怎么讲：</span>演示 AI 写代码多快，制造焦虑或吹捧神器。
+            </div>
+<div class="font-caption text-caption text-on-surface-variant">
+<span class="font-body-medium text-body-medium text-primary-container">我怎么讲：</span>拆解真实 SaaS 项目的代码审查与架构边界，讲清“人机协同”的不可替代性。
+            </div>
+</div>
+<!-- 5. Quoted Pain Line -->
+<div class="border-l-2 border-primary-container pl-2.5 py-0.5">
+<span class="font-badge-label text-badge-label text-primary-container tabular-nums mr-1.5">P-042</span>
+<span class="font-caption text-caption text-on-surface-variant">“用 AI 生成了 2000 行代码，结果改一个状态 Bug 改了两天。”</span>
+</div>
+<!-- 6. Reference Chip -->
+<div>
+<button class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded border border-outline-variant bg-surface-container-lowest font-badge-label text-badge-label text-on-surface-variant hover:bg-surface-container-low transition-colors" type="button">
+<span class="material-symbols-outlined text-[14px]">photo_camera</span>
+<span>对标文章快照</span>
+</button>
+</div>
+<!-- 7. Four-Row Score Strip + Total Score -->
+<div class="flex items-end justify-between gap-4 pt-1 border-t border-outline-variant/60">
+<div class="flex-1 space-y-1.5">
+<div class="flex items-center gap-2">
+<span class="w-10 font-caption text-caption text-on-surface-variant">痛点</span>
+<div class="flex-1 h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 90%;"></div>
+</div>
+<span class="w-5 text-right font-caption text-caption text-on-surface-variant tabular-nums">90</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-10 font-caption text-caption text-on-surface-variant">差异化</span>
+<div class="flex-1 h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 86%;"></div>
+</div>
+<span class="w-5 text-right font-caption text-caption text-on-surface-variant tabular-nums">86</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-10 font-caption text-caption text-on-surface-variant">证据</span>
+<div class="flex-1 h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 85%;"></div>
+</div>
+<span class="w-5 text-right font-caption text-caption text-on-surface-variant tabular-nums">85</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-10 font-caption text-caption text-on-surface-variant">转化</span>
+<div class="flex-1 h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 91%;"></div>
+</div>
+<span class="w-5 text-right font-caption text-caption text-on-surface-variant tabular-nums">91</span>
+</div>
+</div>
+<div class="text-right shrink-0">
+<div class="font-caption text-caption text-on-surface-variant">总分</div>
+<div class="font-metric-value text-metric-value text-[#15803d] tabular-nums">88</div>
+</div>
+</div>
+<!-- 8. Risk List -->
+<div class="space-y-1 pt-1">
+<div class="flex items-start gap-1.5 font-caption text-caption text-on-surface-variant">
+<span class="shrink-0 px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-badge-label text-[11px]">模型说的</span>
+<span>需补充具体代码片段对比，避免空泛议论。</span>
+</div>
+</div>
+</div>
+<!-- 9. Footer Buttons -->
+<div class="card-footer flex items-center justify-end gap-2 pt-3 border-t border-outline-variant/60">
+<button class="reject-btn px-3 py-1.5 rounded text-error font-body-medium text-body-medium hover:bg-error-container/40 transition-colors" type="button">
+            驳回
+          </button>
+<button class="adopt-btn px-3.5 py-1.5 rounded border border-[#15803d] text-[#15803d] bg-surface-container-lowest font-body-medium text-body-medium hover:bg-[#f0fdf4] transition-colors" type="button">
+            采纳
+          </button>
+</div>
+</article>
+<!-- Card #02 -->
+<article class="topic-card bg-surface-container-lowest border border-outline-variant rounded-lg p-4 flex flex-col justify-between gap-3.5" data-status="pending">
+<div class="space-y-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="font-badge-label text-badge-label text-on-surface-variant tabular-nums">#02</span>
+<span class="px-2 py-0.5 rounded bg-secondary-fixed text-on-secondary-fixed-variant font-badge-label text-badge-label">深度测评</span>
+</div>
+<span class="status-dot w-2 h-2 rounded-full bg-outline" title="待裁决"></span>
+</div>
+<h2 class="font-section-title text-section-title text-on-surface">
+            2025 国产企业级知识库横评：RAG 准确率背后的 4 个隐形坑
+          </h2>
+<div class="space-y-1.5">
+<div class="flex items-center justify-between gap-2 py-1 px-2 rounded bg-surface-container-low/60">
+<div class="flex items-center gap-2 min-w-0">
+<span class="shrink-0 px-1.5 py-0.5 rounded bg-error-container text-on-error-container font-badge-label text-badge-label">冲突</span>
+<span class="font-body-default text-body-default text-on-surface truncate">花了 10 万买的企业知识库，为什么还是答非所问？</span>
+</div>
+<button class="copy-btn shrink-0 text-on-surface-variant hover:text-primary-container transition-colors" title="复制标题" type="button">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+</button>
+</div>
+<div class="flex items-center justify-between gap-2 py-1 px-2 rounded bg-surface-container-low/60">
+<div class="flex items-center gap-2 min-w-0">
+<span class="shrink-0 px-1.5 py-0.5 rounded bg-primary-fixed text-on-primary-fixed-variant font-badge-label text-badge-label">利益</span>
+<span class="font-body-default text-body-default text-on-surface truncate">一份直接可用的 RAG 选型避坑清单与测试集</span>
+</div>
+<button class="copy-btn shrink-0 text-on-surface-variant hover:text-primary-container transition-colors" title="复制标题" type="button">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+</button>
+</div>
+<div class="flex items-center justify-between gap-2 py-1 px-2 rounded bg-surface-container-low/60">
+<div class="flex items-center gap-2 min-w-0">
+<span class="shrink-0 px-1.5 py-0.5 rounded bg-secondary-fixed text-on-secondary-fixed-variant font-badge-label text-badge-label">好奇</span>
+<span class="font-body-default text-body-default text-on-surface truncate">同样用向量检索，为什么这家产品的幻觉率低一半？</span>
+</div>
+<button class="copy-btn shrink-0 text-on-surface-variant hover:text-primary-container transition-colors" title="复制标题" type="button">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+</button>
+</div>
+</div>
+<div class="bg-surface-container-low rounded p-2.5 space-y-1.5">
+<div class="font-badge-label text-badge-label text-on-surface-variant">差异化角度</div>
+<div class="font-caption text-caption text-on-surface-variant">
+<span class="font-body-medium text-body-medium text-on-surface">别人怎么讲：</span>照搬官方宣传页参数，对比价格和界面截图。
+            </div>
+<div class="font-caption text-caption text-on-surface-variant">
+<span class="font-body-medium text-body-medium text-primary-container">我怎么讲：</span>用 50 份真实财报与技术文档做盲测，量化切片策略与重排效果。
+            </div>
+</div>
+<div class="border-l-2 border-primary-container pl-2.5 py-0.5">
+<span class="font-badge-label text-badge-label text-primary-container tabular-nums mr-1.5">P-118</span>
+<span class="font-caption text-caption text-on-surface-variant">“表格和跨页 PDF 一旦解析错位，大模型就会一本正经地胡说八道。”</span>
+</div>
+<div>
+<button class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded border border-outline-variant bg-surface-container-lowest font-badge-label text-badge-label text-on-surface-variant hover:bg-surface-container-low transition-colors" type="button">
+<span class="material-symbols-outlined text-[14px]">photo_camera</span>
+<span>对标文章快照</span>
+</button>
+</div>
+<div class="flex items-end justify-between gap-4 pt-1 border-t border-outline-variant/60">
+<div class="flex-1 space-y-1.5">
+<div class="flex items-center gap-2">
+<span class="w-10 font-caption text-caption text-on-surface-variant">痛点</span>
+<div class="flex-1 h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 94%;"></div>
+</div>
+<span class="w-5 text-right font-caption text-caption text-on-surface-variant tabular-nums">94</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-10 font-caption text-caption text-on-surface-variant">差异化</span>
+<div class="flex-1 h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 88%;"></div>
+</div>
+<span class="w-5 text-right font-caption text-caption text-on-surface-variant tabular-nums">88</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-10 font-caption text-caption text-on-surface-variant">证据</span>
+<div class="flex-1 h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 92%;"></div>
+</div>
+<span class="w-5 text-right font-caption text-caption text-on-surface-variant tabular-nums">92</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-10 font-caption text-caption text-on-surface-variant">转化</span>
+<div class="flex-1 h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 82%;"></div>
+</div>
+<span class="w-5 text-right font-caption text-caption text-on-surface-variant tabular-nums">82</span>
+</div>
+</div>
+<div class="text-right shrink-0">
+<div class="font-caption text-caption text-on-surface-variant">总分</div>
+<div class="font-metric-value text-metric-value text-[#15803d] tabular-nums">89</div>
+</div>
+</div>
+<div class="space-y-1 pt-1">
+<div class="flex items-start gap-1.5 font-caption text-caption text-on-surface-variant">
+<span class="shrink-0 px-1.5 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed-variant font-badge-label text-[11px]">系统判的</span>
+<span>涉及具体厂商对比，注意保持评测标准客观中立。</span>
+</div>
+</div>
+</div>
+<div class="card-footer flex items-center justify-end gap-2 pt-3 border-t border-outline-variant/60">
+<button class="reject-btn px-3 py-1.5 rounded text-error font-body-medium text-body-medium hover:bg-error-container/40 transition-colors" type="button">
+            驳回
+          </button>
+<button class="adopt-btn px-3.5 py-1.5 rounded border border-[#15803d] text-[#15803d] bg-surface-container-lowest font-body-medium text-body-medium hover:bg-[#f0fdf4] transition-colors" type="button">
+            采纳
+          </button>
+</div>
+</article>
+<!-- Card #03 -->
+<article class="topic-card bg-surface-container-lowest border border-outline-variant rounded-lg p-4 flex flex-col justify-between gap-3.5" data-status="pending">
+<div class="space-y-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="font-badge-label text-badge-label text-on-surface-variant tabular-nums">#03</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface font-badge-label text-badge-label">口播脚本</span>
+</div>
+<span class="status-dot w-2 h-2 rounded-full bg-outline" title="待裁决"></span>
+</div>
+<h2 class="font-section-title text-section-title text-on-surface">
+            独立开发者别再做“套壳聊天机器人”了，垂直工作流才是现金牛
+          </h2>
+<div class="space-y-1.5">
+<div class="flex items-center justify-between gap-2 py-1 px-2 rounded bg-surface-container-low/60">
+<div class="flex items-center gap-2 min-w-0">
+<span class="shrink-0 px-1.5 py-0.5 rounded bg-error-container text-on-error-container font-badge-label text-badge-label">冲突</span>
+<span class="font-body-default text-body-default text-on-surface truncate">为什么 90% 的 AI 套壳应用活不过 3 个月？</span>
+</div>
+<button class="copy-btn shrink-0 text-on-surface-variant hover:text-primary-container transition-colors" title="复制标题" type="button">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+</button>
+</div>
+<div class="flex items-center justify-between gap-2 py-1 px-2 rounded bg-surface-container-low/60">
+<div class="flex items-center gap-2 min-w-0">
+<span class="shrink-0 px-1.5 py-0.5 rounded bg-primary-fixed text-on-primary-fixed-variant font-badge-label text-badge-label">利益</span>
+<span class="font-body-default text-body-default text-on-surface truncate">月入 3 万美金的微 SaaS 都做对了哪 3 件事？</span>
+</div>
+<button class="copy-btn shrink-0 text-on-surface-variant hover:text-primary-container transition-colors" title="复制标题" type="button">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+</button>
+</div>
+<div class="flex items-center justify-between gap-2 py-1 px-2 rounded bg-surface-container-low/60">
+<div class="flex items-center gap-2 min-w-0">
+<span class="shrink-0 px-1.5 py-0.5 rounded bg-secondary-fixed text-on-secondary-fixed-variant font-badge-label text-badge-label">好奇</span>
+<span class="font-body-default text-body-default text-on-surface truncate">一个只服务牙科诊所的 AI 表单，凭什么卖这么贵？</span>
+</div>
+<button class="copy-btn shrink-0 text-on-surface-variant hover:text-primary-container transition-colors" title="复制标题" type="button">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+</button>
+</div>
+</div>
+<div class="bg-surface-container-low rounded p-2.5 space-y-1.5">
+<div class="font-badge-label text-badge-label text-on-surface-variant">差异化角度</div>
+<div class="font-caption text-caption text-on-surface-variant">
+<span class="font-body-medium text-body-medium text-on-surface">别人怎么讲：</span>泛泛而谈“找痛点、做 MVP”，缺乏可落地的定价与获客案例。
+            </div>
+<div class="font-caption text-caption text-on-surface-variant">
+<span class="font-body-medium text-body-medium text-primary-container">我怎么讲：</span>拆解 3 个海外真实垂直工作流产品，从冷启动渠道到订阅留存全盘复盘。
+            </div>
+</div>
+<div class="border-l-2 border-primary-container pl-2.5 py-0.5">
+<span class="font-badge-label text-badge-label text-primary-container tabular-nums mr-1.5">P-009</span>
+<span class="font-caption text-caption text-on-surface-variant">“产品上线了，但用户试用完一次就再也不回来了。”</span>
+</div>
+<div>
+<button class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded border border-outline-variant bg-surface-container-lowest font-badge-label text-badge-label text-on-surface-variant hover:bg-surface-container-low transition-colors" type="button">
+<span class="material-symbols-outlined text-[14px]">photo_camera</span>
+<span>对标文章快照</span>
+</button>
+</div>
+<div class="flex items-end justify-between gap-4 pt-1 border-t border-outline-variant/60">
+<div class="flex-1 space-y-1.5">
+<div class="flex items-center gap-2">
+<span class="w-10 font-caption text-caption text-on-surface-variant">痛点</span>
+<div class="flex-1 h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 84%;"></div>
+</div>
+<span class="w-5 text-right font-caption text-caption text-on-surface-variant tabular-nums">84</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-10 font-caption text-caption text-on-surface-variant">差异化</span>
+<div class="flex-1 h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 82%;"></div>
+</div>
+<span class="w-5 text-right font-caption text-caption text-on-surface-variant tabular-nums">82</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-10 font-caption text-caption text-on-surface-variant">证据</span>
+<div class="flex-1 h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 80%;"></div>
+</div>
+<span class="w-5 text-right font-caption text-caption text-on-surface-variant tabular-nums">80</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-10 font-caption text-caption text-on-surface-variant">转化</span>
+<div class="flex-1 h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 90%;"></div>
+</div>
+<span class="w-5 text-right font-caption text-caption text-on-surface-variant tabular-nums">90</span>
+</div>
+</div>
+<div class="text-right shrink-0">
+<div class="font-caption text-caption text-on-surface-variant">总分</div>
+<div class="font-metric-value text-metric-value text-[#15803d] tabular-nums">84</div>
+</div>
+</div>
+<div class="space-y-1 pt-1">
+<div class="flex items-start gap-1.5 font-caption text-caption text-on-surface-variant">
+<span class="shrink-0 px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-badge-label text-[11px]">模型说的</span>
+<span>建议在开头 15 秒直接给出具体营收数据锚点。</span>
+</div>
+</div>
+</div>
+<div class="card-footer flex items-center justify-end gap-2 pt-3 border-t border-outline-variant/60">
+<button class="reject-btn px-3 py-1.5 rounded text-error font-body-medium text-body-medium hover:bg-error-container/40 transition-colors" type="button">
+            驳回
+          </button>
+<button class="adopt-btn px-3.5 py-1.5 rounded border border-[#15803d] text-[#15803d] bg-surface-container-lowest font-body-medium text-body-medium hover:bg-[#f0fdf4] transition-colors" type="button">
+            采纳
+          </button>
+</div>
+</article>
+<!-- Card #04 (Intercepted / Dimmed with Orange Overlay) -->
+<article class="relative bg-surface-container-lowest border border-tertiary-fixed-dim rounded-lg p-4 flex flex-col justify-between gap-3.5 overflow-hidden" data-status="intercepted">
+<!-- Orange Tint Overlay -->
+<div class="absolute inset-0 bg-tertiary-fixed/35 pointer-events-none"></div>
+<div class="relative z-10 space-y-3 opacity-75">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="font-badge-label text-badge-label text-on-tertiary-fixed-variant tabular-nums">#04</span>
+<span class="px-2 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed-variant font-badge-label text-badge-label">行业观察</span>
+</div>
+<span class="w-2 h-2 rounded-full bg-tertiary-container" title="已拦截"></span>
+</div>
+<h2 class="font-section-title text-section-title text-on-surface">
+            某头部云厂商内部裁员与架构调整传闻深度解析
+          </h2>
+<div class="space-y-1.5">
+<div class="flex items-center justify-between gap-2 py-1 px-2 rounded bg-surface-container-low/80">
+<div class="flex items-center gap-2 min-w-0">
+<span class="shrink-0 px-1.5 py-0.5 rounded bg-error-container text-on-error-container font-badge-label text-badge-label">冲突</span>
+<span class="font-body-default text-body-default text-on-surface truncate">大厂云业务突然收缩，背后隐藏什么信号？</span>
+</div>
+<span class="material-symbols-outlined text-[16px] text-outline">content_copy</span>
+</div>
+<div class="flex items-center justify-between gap-2 py-1 px-2 rounded bg-surface-container-low/80">
+<div class="flex items-center gap-2 min-w-0">
+<span class="shrink-0 px-1.5 py-0.5 rounded bg-primary-fixed text-on-primary-fixed-variant font-badge-label text-badge-label">利益</span>
+<span class="font-body-default text-body-default text-on-surface truncate">中小企业选云服务如何避开“大厂缩编”风险？</span>
+</div>
+<span class="material-symbols-outlined text-[16px] text-outline">content_copy</span>
+</div>
+<div class="flex items-center justify-between gap-2 py-1 px-2 rounded bg-surface-container-low/80">
+<div class="flex items-center gap-2 min-w-0">
+<span class="shrink-0 px-1.5 py-0.5 rounded bg-secondary-fixed text-on-secondary-fixed-variant font-badge-label text-badge-label">好奇</span>
+<span class="font-body-default text-body-default text-on-surface truncate">内部流出的组织架构图说明了什么？</span>
+</div>
+<span class="material-symbols-outlined text-[16px] text-outline">content_copy</span>
+</div>
+</div>
+<div class="bg-surface-container-low/90 rounded p-2.5 space-y-1.5">
+<div class="font-badge-label text-badge-label text-on-surface-variant">差异化角度</div>
+<div class="font-caption text-caption text-on-surface-variant">
+<span class="font-body-medium text-body-medium text-on-surface">别人怎么讲：</span>转发匿名论坛截图，制造恐慌情绪。
+            </div>
+<div class="font-caption text-caption text-on-surface-variant">
+<span class="font-body-medium text-body-medium text-on-surface">我怎么讲：</span>从财报公开数据推演云计算市场重心转移。
+            </div>
+</div>
+<div class="border-l-2 border-tertiary-container pl-2.5 py-0.5">
+<span class="font-badge-label text-badge-label text-on-tertiary-fixed-variant tabular-nums mr-1.5">P-077</span>
+<span class="font-caption text-caption text-on-surface-variant">“担心供应商团队裁撤后，核心接口没人维护。”</span>
+</div>
+<div class="flex items-end justify-between gap-4 pt-1 border-t border-outline-variant/60">
+<div class="flex-1 space-y-1.5">
+<div class="flex items-center gap-2">
+<span class="w-10 font-caption text-caption text-on-surface-variant">痛点</span>
+<div class="flex-1 h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-tertiary-container rounded-full" style="width: 72%;"></div>
+</div>
+<span class="w-5 text-right font-caption text-caption text-on-surface-variant tabular-nums">72</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-10 font-caption text-caption text-on-surface-variant">差异化</span>
+<div class="flex-1 h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-tertiary-container rounded-full" style="width: 65%;"></div>
+</div>
+<span class="w-5 text-right font-caption text-caption text-on-surface-variant tabular-nums">65</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-10 font-caption text-caption text-on-surface-variant">证据</span>
+<div class="flex-1 h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-tertiary-container rounded-full" style="width: 35%;"></div>
+</div>
+<span class="w-5 text-right font-caption text-caption text-on-surface-variant tabular-nums">35</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-10 font-caption text-caption text-on-surface-variant">转化</span>
+<div class="flex-1 h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-tertiary-container rounded-full" style="width: 60%;"></div>
+</div>
+<span class="w-5 text-right font-caption text-caption text-on-surface-variant tabular-nums">60</span>
+</div>
+</div>
+<div class="text-right shrink-0">
+<div class="font-caption text-caption text-on-surface-variant">总分</div>
+<div class="font-metric-value text-metric-value text-tertiary-container tabular-nums">58</div>
+</div>
+</div>
+<div class="space-y-1 pt-1">
+<div class="flex items-start gap-1.5 font-caption text-caption text-on-tertiary-fixed-variant">
+<span class="shrink-0 px-1.5 py-0.5 rounded bg-tertiary-container text-on-tertiary font-badge-label text-[11px]">系统判的</span>
+<span>包含未证实商业传闻，触发合规风控拦截。</span>
+</div>
+</div>
+</div>
+<!-- Single Intercept Action Button -->
+<div class="relative z-10 pt-3 border-t border-tertiary-fixed-dim flex items-center justify-end">
+<button class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded bg-tertiary-container text-on-tertiary font-body-medium text-body-medium hover:bg-tertiary transition-colors" id="view-intercept-btn" type="button">
+<span class="material-symbols-outlined text-[16px]">gpp_maybe</span>
+<span>查看拦截原因</span>
+</button>
+</div>
+</article>
+<!-- Card #05 -->
+<article class="topic-card bg-surface-container-lowest border border-outline-variant rounded-lg p-4 flex flex-col justify-between gap-3.5" data-status="pending">
+<div class="space-y-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="font-badge-label text-badge-label text-on-surface-variant tabular-nums">#05</span>
+<span class="px-2 py-0.5 rounded bg-secondary-fixed text-on-secondary-fixed-variant font-badge-label text-badge-label">深度测评</span>
+</div>
+<span class="status-dot w-2 h-2 rounded-full bg-outline" title="待裁决"></span>
+</div>
+<h2 class="font-section-title text-section-title text-on-surface">
+            飞书多维表格 + Dify：零代码搭建企业级线索自动清洗管道
+          </h2>
+<div class="space-y-1.5">
+<div class="flex items-center justify-between gap-2 py-1 px-2 rounded bg-surface-container-low/60">
+<div class="flex items-center gap-2 min-w-0">
+<span class="shrink-0 px-1.5 py-0.5 rounded bg-error-container text-on-error-container font-badge-label text-badge-label">冲突</span>
+<span class="font-body-default text-body-default text-on-surface truncate">还在花钱外包写爬虫清洗数据？这套免费方案够用了</span>
+</div>
+<button class="copy-btn shrink-0 text-on-surface-variant hover:text-primary-container transition-colors" title="复制标题" type="button">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+</button>
+</div>
+<div class="flex items-center justify-between gap-2 py-1 px-2 rounded bg-surface-container-low/60">
+<div class="flex items-center gap-2 min-w-0">
+<span class="shrink-0 px-1.5 py-0.5 rounded bg-primary-fixed text-on-primary-fixed-variant font-badge-label text-badge-label">利益</span>
+<span class="font-body-default text-body-default text-on-surface truncate">10 分钟配置好，每天自动省下 2 小时人工核对</span>
+</div>
+<button class="copy-btn shrink-0 text-on-surface-variant hover:text-primary-container transition-colors" title="复制标题" type="button">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+</button>
+</div>
+<div class="flex items-center justify-between gap-2 py-1 px-2 rounded bg-surface-container-low/60">
+<div class="flex items-center gap-2 min-w-0">
+<span class="shrink-0 px-1.5 py-0.5 rounded bg-secondary-fixed text-on-secondary-fixed-variant font-badge-label text-badge-label">好奇</span>
+<span class="font-body-default text-body-default text-on-surface truncate">当多维表格接入大模型节点，销售线索转化率发生了什么？</span>
+</div>
+<button class="copy-btn shrink-0 text-on-surface-variant hover:text-primary-container transition-colors" title="复制标题" type="button">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+</button>
+</div>
+</div>
+<div class="bg-surface-container-low rounded p-2.5 space-y-1.5">
+<div class="font-badge-label text-badge-label text-on-surface-variant">差异化角度</div>
+<div class="font-caption text-caption text-on-surface-variant">
+<span class="font-body-medium text-body-medium text-on-surface">别人怎么讲：</span>只教基础的表格公式或单一工具使用。
+            </div>
+<div class="font-caption text-caption text-on-surface-variant">
+<span class="font-body-medium text-body-medium text-primary-container">我怎么讲：</span>手把手演示 Webhook 串联、Prompt 结构化输出与异常告警闭环。
+            </div>
+</div>
+<div class="border-l-2 border-primary-container pl-2.5 py-0.5">
+<span class="font-badge-label text-badge-label text-primary-container tabular-nums mr-1.5">P-204</span>
+<span class="font-caption text-caption text-on-surface-variant">“市场部导出的客户名单格式五花八门，导入 CRM 全报错。”</span>
+</div>
+<div>
+<button class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded border border-outline-variant bg-surface-container-lowest font-badge-label text-badge-label text-on-surface-variant hover:bg-surface-container-low transition-colors" type="button">
+<span class="material-symbols-outlined text-[14px]">photo_camera</span>
+<span>对标文章快照</span>
+</button>
+</div>
+<div class="flex items-end justify-between gap-4 pt-1 border-t border-outline-variant/60">
+<div class="flex-1 space-y-1.5">
+<div class="flex items-center gap-2">
+<span class="w-10 font-caption text-caption text-on-surface-variant">痛点</span>
+<div class="flex-1 h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 88%;"></div>
+</div>
+<span class="w-5 text-right font-caption text-caption text-on-surface-variant tabular-nums">88</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-10 font-caption text-caption text-on-surface-variant">差异化</span>
+<div class="flex-1 h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 85%;"></div>
+</div>
+<span class="w-5 text-right font-caption text-caption text-on-surface-variant tabular-nums">85</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-10 font-caption text-caption text-on-surface-variant">证据</span>
+<div class="flex-1 h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 90%;"></div>
+</div>
+<span class="w-5 text-right font-caption text-caption text-on-surface-variant tabular-nums">90</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-10 font-caption text-caption text-on-surface-variant">转化</span>
+<div class="flex-1 h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 87%;"></div>
+</div>
+<span class="w-5 text-right font-caption text-caption text-on-surface-variant tabular-nums">87</span>
+</div>
+</div>
+<div class="text-right shrink-0">
+<div class="font-caption text-caption text-on-surface-variant">总分</div>
+<div class="font-metric-value text-metric-value text-[#15803d] tabular-nums">87</div>
+</div>
+</div>
+<div class="space-y-1 pt-1">
+<div class="flex items-start gap-1.5 font-caption text-caption text-on-surface-variant">
+<span class="shrink-0 px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-badge-label text-[11px]">模型说的</span>
+<span>可在评论区附带 DSL 配置文件模板提升互动率。</span>
+</div>
+</div>
+</div>
+<div class="card-footer flex items-center justify-end gap-2 pt-3 border-t border-outline-variant/60">
+<button class="reject-btn px-3 py-1.5 rounded text-error font-body-medium text-body-medium hover:bg-error-container/40 transition-colors" type="button">
+            驳回
+          </button>
+<button class="adopt-btn px-3.5 py-1.5 rounded border border-[#15803d] text-[#15803d] bg-surface-container-lowest font-body-medium text-body-medium hover:bg-[#f0fdf4] transition-colors" type="button">
+            采纳
+          </button>
+</div>
+</article>
+<!-- Card #06 -->
+<article class="topic-card bg-surface-container-lowest border border-outline-variant rounded-lg p-4 flex flex-col justify-between gap-3.5" data-status="pending">
+<div class="space-y-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="font-badge-label text-badge-label text-on-surface-variant tabular-nums">#06</span>
+<span class="px-2 py-0.5 rounded bg-primary-fixed/50 text-primary-container font-badge-label text-badge-label">行业观察</span>
+</div>
+<span class="status-dot w-2 h-2 rounded-full bg-outline" title="待裁决"></span>
+</div>
+<h2 class="font-section-title text-section-title text-on-surface">
+            B 端 SaaS 为什么越来越难卖？决策链条变长背后的买方心理
+          </h2>
+<div class="space-y-1.5">
+<div class="flex items-center justify-between gap-2 py-1 px-2 rounded bg-surface-container-low/60">
+<div class="flex items-center gap-2 min-w-0">
+<span class="shrink-0 px-1.5 py-0.5 rounded bg-error-container text-on-error-container font-badge-label text-badge-label">冲突</span>
+<span class="font-body-default text-body-default text-on-surface truncate">不是产品不够好，是客户根本不敢签单了</span>
+</div>
+<button class="copy-btn shrink-0 text-on-surface-variant hover:text-primary-container transition-colors" title="复制标题" type="button">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+</button>
+</div>
+<div class="flex items-center justify-between gap-2 py-1 px-2 rounded bg-surface-container-low/60">
+<div class="flex items-center gap-2 min-w-0">
+<span class="shrink-0 px-1.5 py-0.5 rounded bg-primary-fixed text-on-primary-fixed-variant font-badge-label text-badge-label">利益</span>
+<span class="font-body-default text-body-default text-on-surface truncate">用“分阶段验证”话术，把 6 个月签单周期砍半</span>
+</div>
+<button class="copy-btn shrink-0 text-on-surface-variant hover:text-primary-container transition-colors" title="复制标题" type="button">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+</button>
+</div>
+<div class="flex items-center justify-between gap-2 py-1 px-2 rounded bg-surface-container-low/60">
+<div class="flex items-center gap-2 min-w-0">
+<span class="shrink-0 px-1.5 py-0.5 rounded bg-secondary-fixed text-on-secondary-fixed-variant font-badge-label text-badge-label">好奇</span>
+<span class="font-body-default text-body-default text-on-surface truncate">老板嘴上说降本增效，为什么却卡住了你的软件采购？</span>
+</div>
+<button class="copy-btn shrink-0 text-on-surface-variant hover:text-primary-container transition-colors" title="复制标题" type="button">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+</button>
+</div>
+</div>
+<div class="bg-surface-container-low rounded p-2.5 space-y-1.5">
+<div class="font-badge-label text-badge-label text-on-surface-variant">差异化角度</div>
+<div class="font-caption text-caption text-on-surface-variant">
+<span class="font-body-medium text-body-medium text-on-surface">别人怎么讲：</span>抱怨大环境差、预算缩水，缺乏销售动作拆解。
+            </div>
+<div class="font-caption text-caption text-on-surface-variant">
+<span class="font-body-medium text-body-medium text-primary-container">我怎么讲：</span>从采购委员会（财务、IT、业务）三方博弈视角，给出破局脚本。
+            </div>
+</div>
+<div class="border-l-2 border-primary-container pl-2.5 py-0.5">
+<span class="font-badge-label text-badge-label text-primary-container tabular-nums mr-1.5">P-085</span>
+<span class="font-caption text-caption text-on-surface-variant">“业务部门很满意，但到信息安全和财务审批环节就石沉大海。”</span>
+</div>
+<div>
+<button class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded border border-outline-variant bg-surface-container-lowest font-badge-label text-badge-label text-on-surface-variant hover:bg-surface-container-low transition-colors" type="button">
+<span class="material-symbols-outlined text-[14px]">photo_camera</span>
+<span>对标文章快照</span>
+</button>
+</div>
+<div class="flex items-end justify-between gap-4 pt-1 border-t border-outline-variant/60">
+<div class="flex-1 space-y-1.5">
+<div class="flex items-center gap-2">
+<span class="w-10 font-caption text-caption text-on-surface-variant">痛点</span>
+<div class="flex-1 h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 86%;"></div>
+</div>
+<span class="w-5 text-right font-caption text-caption text-on-surface-variant tabular-nums">86</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-10 font-caption text-caption text-on-surface-variant">差异化</span>
+<div class="flex-1 h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 84%;"></div>
+</div>
+<span class="w-5 text-right font-caption text-caption text-on-surface-variant tabular-nums">84</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-10 font-caption text-caption text-on-surface-variant">证据</span>
+<div class="flex-1 h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 78%;"></div>
+</div>
+<span class="w-5 text-right font-caption text-caption text-on-surface-variant tabular-nums">78</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-10 font-caption text-caption text-on-surface-variant">转化</span>
+<div class="flex-1 h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 88%;"></div>
+</div>
+<span class="w-5 text-right font-caption text-caption text-on-surface-variant tabular-nums">88</span>
+</div>
+</div>
+<div class="text-right shrink-0">
+<div class="font-caption text-caption text-on-surface-variant">总分</div>
+<div class="font-metric-value text-metric-value text-[#15803d] tabular-nums">84</div>
+</div>
+</div>
+<div class="space-y-1 pt-1">
+<div class="flex items-start gap-1.5 font-caption text-caption text-on-surface-variant">
+<span class="shrink-0 px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-badge-label text-[11px]">模型说的</span>
+<span>适合搭配具体签单复盘案例增强可信度。</span>
+</div>
+</div>
+</div>
+<div class="card-footer flex items-center justify-end gap-2 pt-3 border-t border-outline-variant/60">
+<button class="reject-btn px-3 py-1.5 rounded text-error font-body-medium text-body-medium hover:bg-error-container/40 transition-colors" type="button">
+            驳回
+          </button>
+<button class="adopt-btn px-3.5 py-1.5 rounded border border-[#15803d] text-[#15803d] bg-surface-container-lowest font-body-medium text-body-medium hover:bg-[#f0fdf4] transition-colors" type="button">
+            采纳
+          </button>
+</div>
+</article>
+</section>
+</main>
+<!-- Intercept Reason Modal -->
+<div class="fixed inset-0 z-50 hidden items-center justify-center bg-on-surface/40 p-4" id="intercept-modal">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg max-w-md w-full p-5 space-y-4">
+<div class="flex items-center justify-between">
+<h3 class="font-section-title text-section-title text-on-surface">拦截原因详情 (#04)</h3>
+<button class="text-on-surface-variant hover:text-on-surface" id="close-modal-btn" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<div class="bg-tertiary-fixed/40 border border-tertiary-fixed-dim rounded p-3 space-y-2">
+<div class="flex items-center gap-2 font-body-medium text-body-medium text-on-tertiary-fixed-variant">
+<span class="material-symbols-outlined text-[18px]">gpp_maybe</span>
+<span>触发规则：未证实商业传闻与合规风控</span>
+</div>
+<p class="font-body-default text-body-default text-on-surface-variant">
+          该选题包含未经官方披露的“内部裁员及组织架构调整”信息，证据分仅 35 分，存在较高的平台限流及法律合规风险，系统已自动拦截。
+        </p>
+</div>
+<div class="flex justify-end">
+<button class="px-4 py-1.5 rounded bg-primary-container text-on-primary font-body-medium text-body-medium hover:bg-primary transition-colors" id="confirm-modal-btn" type="button">
+          我知道了
+        </button>
+</div>
+</div>
+</div>
+<script>
+    (function () {
+      let decidedCount = 3;
+      const totalCount = 10;
+      const progressText = document.getElementById('progress-text');
+      const progressBar = document.getElementById('progress-bar');
+
+      function updateProgress() {
+        const clamped = Math.min(decidedCount, totalCount);
+        progressText.textContent = `已裁决 ${clamped} / ${totalCount}`;
+        progressBar.style.width = `${(clamped / totalCount) * 100}%`;
+      }
+
+      // Copy title buttons
+      document.querySelectorAll('.copy-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const text = btn.previousElementSibling.querySelector('span:last-child').textContent;
+          navigator.clipboard?.writeText(text);
+          const icon = btn.querySelector('.material-symbols-outlined');
+          icon.textContent = 'check';
+          setTimeout(() => { icon.textContent = 'content_copy'; }, 1200);
+        });
+      });
+
+      // Adopt / Reject card actions
+      function markCard(card, status) {
+        if (card.dataset.status !== 'pending') return;
+        card.dataset.status = status;
+        decidedCount++;
+        updateProgress();
+
+        const dot = card.querySelector('.status-dot');
+        const footer = card.querySelector('.card-footer');
+        if (status === 'adopted') {
+          dot.classList.remove('bg-outline');
+          dot.classList.add('bg-[#15803d]');
+          footer.innerHTML = '<span class="inline-flex items-center gap-1 font-body-medium text-body-medium text-[#15803d]"><span class="material-symbols-outlined text-[16px]">check_circle</span>已采纳</span>';
+        } else {
+          dot.classList.remove('bg-outline');
+          dot.classList.add('bg-error');
+          footer.innerHTML = '<span class="inline-flex items-center gap-1 font-body-medium text-body-medium text-error"><span class="material-symbols-outlined text-[16px]">cancel</span>已驳回</span>';
+        }
+      }
+
+      document.querySelectorAll('.adopt-btn').forEach(btn => {
+        btn.addEventListener('click', () => markCard(btn.closest('.topic-card'), 'adopted'));
+      });
+
+      document.querySelectorAll('.reject-btn').forEach(btn => {
+        btn.addEventListener('click', () => markCard(btn.closest('.topic-card'), 'rejected'));
+      });
+
+      // Batch adopt all pending
+      document.getElementById('batch-adopt-btn').addEventListener('click', () => {
+        document.querySelectorAll('.topic-card[data-status="pending"]').forEach(card => {
+          markCard(card, 'adopted');
+        });
+      });
+
+      // Intercept modal
+      const modal = document.getElementById('intercept-modal');
+      const openModalBtn = document.getElementById('view-intercept-btn');
+      const closeModalBtn = document.getElementById('close-modal-btn');
+      const confirmModalBtn = document.getElementById('confirm-modal-btn');
+
+      function toggleModal(show) {
+        modal.classList.toggle('hidden', !show);
+        modal.classList.toggle('flex', show);
+      }
+
+      openModalBtn?.addEventListener('click', () => toggleModal(true));
+      closeModalBtn?.addEventListener('click', () => toggleModal(false));
+      confirmModalBtn?.addEventListener('click', () => toggleModal(false));
+      modal?.addEventListener('click', (e) => {
+        if (e.target === modal) toggleModal(false);
+      });
+    })();
+  </script>
+</body></html>

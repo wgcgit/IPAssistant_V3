@@ -1,0 +1,20 @@
+{
+ "id": 7,
+ "jsonrpc": "2.0",
+ "result": {
+  "content": [
+   {
+    "text": "{\"name\":\"projects/682574750538115619\",\"title\":\"IPA-V3-scratch-probe\",\"visibility\":\"PRIVATE\",\"projectType\":\"PROJECT_DESIGN\",\"origin\":\"MCP\",\"dataBoundary\":\"CONSUMER_3P\"}",
+    "type": "text"
+   }
+  ],
+  "structuredContent": {
+   "dataBoundary": "CONSUMER_3P",
+   "name": "projects/682574750538115619",
+   "origin": "MCP",
+   "projectType": "PROJECT_DESIGN",
+   "title": "IPA-V3-scratch-probe",
+   "visibility": "PRIVATE"
+  }
+ }
+}

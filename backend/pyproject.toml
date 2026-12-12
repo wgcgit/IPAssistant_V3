@@ -1,0 +1,26 @@
+[project]
+name = "ipassistant-v3-backend"
+version = "3.0.0"
+description = "IPAssistant V3.0 backend — 口播播主助手（选题 → 写稿 → 发布回流）"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "sqlalchemy>=2.0.36",
+    "alembic>=1.14",
+    "pymysql>=1.1",
+    "cryptography>=44.0",
+    "pydantic>=2.10",
+    "pydantic-settings>=2.7",
+    "httpx>=0.28",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"

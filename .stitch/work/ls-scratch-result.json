@@ -1,0 +1,22 @@
+{
+ "id": 7,
+ "jsonrpc": "2.0",
+ "result": {
+  "_meta": {
+   "ui": {
+    "resourceUri": "ui://stitch.googleapis.com/project-viewer",
+    "visibility": [
+     "model",
+     "app"
+    ]
+   }
+  },
+  "content": [
+   {
+    "text": "{}",
+    "type": "text"
+   }
+  ],
+  "structuredContent": {}
+ }
+}

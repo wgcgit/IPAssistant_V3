@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>设置 - ScriptDesk Admin</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary": "#ffffff",
+            "secondary": "#58579b",
+            "error": "#ba1a1a",
+            "surface": "#f8f9fb",
+            "on-secondary-fixed": "#140f54",
+            "on-primary-container": "#dad7ff",
+            "primary-container": "#4f46e5",
+            "on-error": "#ffffff",
+            "tertiary-fixed-dim": "#ffb695",
+            "on-surface": "#191c1e",
+            "on-surface-variant": "#464555",
+            "tertiary": "#7e3000",
+            "tertiary-container": "#a44100",
+            "on-secondary-container": "#454386",
+            "secondary-fixed": "#e2dfff",
+            "on-primary-fixed-variant": "#3323cc",
+            "surface-variant": "#e1e2e4",
+            "on-tertiary-fixed-variant": "#7b2f00",
+            "surface-bright": "#f8f9fb",
+            "surface-container-low": "#f2f4f6",
+            "tertiary-fixed": "#ffdbcc",
+            "on-tertiary": "#ffffff",
+            "outline-variant": "#c7c4d8",
+            "secondary-fixed-dim": "#c3c0ff",
+            "surface-dim": "#d9dadc",
+            "on-primary-fixed": "#0f0069",
+            "on-tertiary-container": "#ffd2be",
+            "error-container": "#ffdad6",
+            "on-secondary-fixed-variant": "#413f82",
+            "primary": "#3525cd",
+            "inverse-on-surface": "#f0f1f3",
+            "on-error-container": "#93000a",
+            "primary-fixed": "#e2dfff",
+            "surface-container-highest": "#e1e2e4",
+            "surface-container": "#edeef0",
+            "primary-fixed-dim": "#c3c0ff",
+            "on-tertiary-fixed": "#351000",
+            "inverse-primary": "#c3c0ff",
+            "surface-tint": "#4d44e3",
+            "surface-container-high": "#e7e8ea",
+            "on-background": "#191c1e",
+            "secondary-container": "#b6b4ff",
+            "on-primary": "#ffffff",
+            "inverse-surface": "#2e3132",
+            "background": "#f8f9fb",
+            "outline": "#777587",
+            "surface-container-lowest": "#ffffff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "margin": "1.5rem",
+            "space-xl": "2rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "body-default": ["Inter"],
+            "body-medium": ["Inter"],
+            "section-title": ["Inter"],
+            "page-title": ["Inter"],
+            "card-title": ["Inter"],
+            "caption": ["Inter"],
+            "table-header": ["Inter"],
+            "metric-value": ["Inter"],
+            "badge-label": ["Inter"]
+          },
+          "fontSize": {
+            "body-default": ["13px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "body-medium": ["13px", { "lineHeight": "1.5", "fontWeight": "500" }],
+            "section-title": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "page-title": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "card-title": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "caption": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "table-header": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "metric-value": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "badge-label": ["12px", { "lineHeight": "16px", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 18px;
+      line-height: 1;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-default text-body-default antialiased">
+<!-- Fixed Left Sidebar -->
+<aside class="bg-surface-container-lowest dark:bg-inverse-surface border-r border-outline-variant dark:border-outline fixed left-0 top-0 h-screen w-60 flex flex-col justify-between z-40 px-3 py-4">
+<div>
+<!-- Brand / Account Header -->
+<div class="flex items-center gap-3 px-3 py-2 mb-4">
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center text-primary font-body-medium text-body-medium shrink-0">
+          主
+        </div>
+<div class="min-w-0">
+<div class="font-card-title text-card-title text-on-surface dark:text-inverse-on-surface truncate">主账号</div>
+<div class="font-caption text-caption text-on-surface-variant truncate">@creator_admin</div>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="space-y-1">
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded-lg hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>工作台</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded-lg hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">lightbulb</span>
+<span>选题工作台</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded-lg hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">edit_note</span>
+<span>写稿工作台</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded-lg hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">folder</span>
+<span>资产</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded-lg hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">library_books</span>
+<span>语料库</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded-lg hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">person</span>
+<span>账号档案</span>
+</a>
+<a class="flex items-center gap-3 bg-surface-container-low text-primary-container dark:text-inverse-primary font-body-medium text-body-medium px-3 py-2 rounded-lg transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>设置</span>
+</a>
+</nav>
+</div>
+<div class="px-3 py-2 border-t border-outline-variant">
+<div class="font-caption text-caption text-on-surface-variant">ScriptDesk Admin v2.4</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-60 min-h-screen p-6">
+<div class="max-w-5xl mx-auto space-y-6">
+<!-- Page Header -->
+<header>
+<h1 class="font-page-title text-page-title text-on-surface">设置</h1>
+</header>
+<!-- Secondary Horizontal Tab Bar -->
+<div>
+<div class="flex items-center gap-6 border-b border-outline-variant">
+<button class="pb-2.5 border-b-2 border-primary-container text-primary-container font-body-medium text-body-medium" type="button">
+            账号与安全
+          </button>
+<button class="pb-2.5 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-body-default text-body-default transition-colors duration-150" type="button">
+            运行记录
+          </button>
+<button class="pb-2.5 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-body-default text-body-default transition-colors duration-150" type="button">
+            用户管理
+          </button>
+</div>
+<!-- Pale gray note line -->
+<p class="mt-2.5 font-caption text-caption text-on-surface-variant">
+          注：禁用词、合规规则与表达口径等内容规则请在「账号档案」中统一配置。
+        </p>
+</div>
+<!-- First Tab Content: 账号与安全 -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-lg p-5 space-y-5">
+<!-- Current Account Info -->
+<div class="flex items-center justify-between pb-4 border-b border-outline-variant">
+<div class="flex items-center gap-3">
+<span class="font-card-title text-card-title text-on-surface">@creator_admin</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-primary-fixed text-primary font-badge-label text-badge-label">
+              管理员
+            </span>
+</div>
+<span class="font-caption text-caption text-on-surface-variant">
+            上次登录：2025-05-12 14:32:08 · IP 192.168.1.24
+          </span>
+</div>
+<!-- Three-field Password Change Row -->
+<form class="space-y-4" id="password-form">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
+<div>
+<label class="block font-body-medium text-body-medium text-on-surface mb-1.5" for="current-password">
+                当前密码
+              </label>
+<input class="w-full h-9 px-3 rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-body-default text-body-default focus:outline-none focus:border-primary-container" id="current-password" placeholder="输入当前密码" type="password"/>
+</div>
+<div>
+<label class="block font-body-medium text-body-medium text-on-surface mb-1.5" for="new-password">
+                新密码
+              </label>
+<input class="w-full h-9 px-3 rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-body-default text-body-default focus:outline-none focus:border-primary-container" id="new-password" placeholder="至少 8 位字符" type="password"/>
+</div>
+<div>
+<label class="block font-body-medium text-body-medium text-on-surface mb-1.5" for="confirm-password">
+                确认新密码
+              </label>
+<input class="w-full h-9 px-3 rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-body-default text-body-default focus:outline-none focus:border-primary-container" id="confirm-password" placeholder="再次输入新密码" type="password"/>
+</div>
+<div>
+<button class="w-full md:w-auto h-9 px-4 rounded bg-primary-container text-on-primary font-body-medium text-body-medium hover:bg-primary transition-colors duration-150" type="submit">
+                更新密码
+              </button>
+</div>
+</div>
+<p class="hidden font-caption text-caption text-primary-container" id="password-feedback">
+            密码已更新，请妥善保管新密码。
+          </p>
+</form>
+<!-- Muted Footnote -->
+<div class="pt-2 border-t border-outline-variant">
+<p class="font-caption text-caption text-on-surface-variant">
+            修改密码后需使用新密码重新登录。
+          </p>
+</div>
+</section>
+<!-- Compact 用户管理 Section Preview -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-lg p-5 space-y-4">
+<div class="flex items-center justify-between">
+<h2 class="font-section-title text-section-title text-on-surface">用户管理</h2>
+<button class="h-8 px-3 rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-body-medium text-body-medium hover:bg-surface-container-low transition-colors duration-150" type="button">
+            + 新建用户
+          </button>
+</div>
+<div class="overflow-x-auto border border-outline-variant rounded-lg">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="py-2.5 px-4 font-table-header text-table-header text-on-surface-variant">用户名</th>
+<th class="py-2.5 px-4 font-table-header text-table-header text-on-surface-variant">角色</th>
+<th class="py-2.5 px-4 font-table-header text-table-header text-on-surface-variant">最近登录</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-low transition-colors duration-150">
+<td class="py-2.5 px-4 font-body-medium text-body-medium text-on-surface">@creator_admin</td>
+<td class="py-2.5 px-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-primary-fixed text-primary font-badge-label text-badge-label">管理员</span>
+</td>
+<td class="py-2.5 px-4 font-body-default text-body-default text-on-surface-variant tabular-nums">2025-05-12 14:32</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors duration-150">
+<td class="py-2.5 px-4 font-body-medium text-body-medium text-on-surface">@editor_lin</td>
+<td class="py-2.5 px-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-badge-label text-badge-label">主笔编辑</span>
+</td>
+<td class="py-2.5 px-4 font-body-default text-body-default text-on-surface-variant tabular-nums">2025-05-12 11:08</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors duration-150">
+<td class="py-2.5 px-4 font-body-medium text-body-medium text-on-surface">@script_zhou</td>
+<td class="py-2.5 px-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-badge-label text-badge-label">编剧</span>
+</td>
+<td class="py-2.5 px-4 font-body-default text-body-default text-on-surface-variant tabular-nums">2025-05-11 19:45</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors duration-150">
+<td class="py-2.5 px-4 font-body-medium text-body-medium text-on-surface">@ops_chen</td>
+<td class="py-2.5 px-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-badge-label text-badge-label">运营审核</span>
+</td>
+<td class="py-2.5 px-4 font-body-default text-body-default text-on-surface-variant tabular-nums">2025-05-10 16:20</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="font-caption text-caption text-on-surface-variant">
+          仅管理员可新增或调整成员角色。
+        </p>
+</section>
+</div>
+</main>
+<script>
+    document.getElementById('password-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var feedback = document.getElementById('password-feedback');
+      feedback.classList.remove('hidden');
+    });
+  </script>
+</body></html>

@@ -1,0 +1,21 @@
+{
+ "id": 7,
+ "jsonrpc": "2.0",
+ "result": {
+  "_meta": {
+   "ui": {
+    "resourceUri": "ui://stitch.googleapis.com/project-viewer",
+    "visibility": [
+     "model"
+    ]
+   }
+  },
+  "content": [
+   {
+    "text": "Precondition check failed.",
+    "type": "text"
+   }
+  ],
+  "isError": true
+ }
+}

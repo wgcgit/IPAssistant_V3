@@ -1,0 +1,535 @@
+{
+ "id": 7,
+ "jsonrpc": "2.0",
+ "result": {
+  "_meta": {
+   "ui": {
+    "resourceUri": "ui://stitch.googleapis.com/project-viewer",
+    "visibility": [
+     "model"
+    ]
+   }
+  },
+  "content": [
+   {
+    "text": "{\"projectId\":\"682574750538115619\",\"sessionId\":\"14995283201090825390\",\"outputComponents\":[{\"designSystem\":{\"name\":\"assets/7a5332077b3e4404bfbc95b53d85eeea\",\"designSystem\":{\"displayName\":\"Clarity Admin\",\"styleGuidelines\":\"## Brand & Style\\n\\nThis design system embodies **Minimalism** paired with **Corporate / Modern** precision. Built for operations teams, data analysts, and SaaS administrators, it prioritizes cognitive ease and rapid information scanning over decorative flair.\\n\\nThe interface evokes a sense of calm authority and effortless clarity. By stripping away visual noise and relying on generous whitespace, crisp surface boundaries, and disciplined typographic hierarchy, the UI allows complex datasets, metrics, and workflows to take center stage without overwhelming the user.\\n\\n## Layout & Spacing\\n\\nThe design system uses a **fluid 12-column grid** on desktop (`\\u003e= 1024px`) with `1.5rem` (24px) gutters and `2rem` (32px) outer canvas margins, allowing dashboard widgets and tables to breathe while adapting smoothly to wide monitors.\\n\\n- **Desktop (`\\u003e= 1024px`):** Fixed-width collapsible sidebar (`240px`) paired with a fluid 12-column main content area. KPI cards typically span 3 or 4 columns; primary charts and tables span 8 or 12 columns.\\n- **Tablet (`640px – 1023px`):** Collapses to an 8-column grid with `1rem` (16px) gutters and `1.5rem` (24px) margins. The sidebar converts into a slide-over drawer.\\n- **Mobile (`\\u003c 640px`):** Stacks into a 4-column grid with `1rem` (16px) gutters and `1rem` (16px) margins. Multi-column cards stack vertically, and horizontal tables scroll within their container.\\n\\n## Elevation & Depth\\n\\nVisual hierarchy is achieved through **low-contrast outlines** and **tonal layering** rather than heavy drop shadows:\\n\\n- **Base & Surface Separation:** Crisp white (`#FFFFFF`) cards sit directly on the soft neutral (`#F9FAFB`) canvas, framed by a `1px solid #E5E7EB` border.\\n- **Floating Overlays:** Subtle ambient shadows (`0 4px 12px rgba(17, 24, 39, 0.06)`, `0 1px 3px rgba(17, 24, 39, 0.04)`) are reserved strictly for elevated transient elements such as dropdown menus, date pickers, popovers, and modal dialogs.\\n\\n## Components\\n\\n- **Buttons:**\\n  - *Primary:* Solid indigo (`#4F46E5`) background, crisp white text, `8px` radius, `label-lg` typography, and `0.5rem 1rem` padding.\\n  - *Secondary:* White (`#FFFFFF`) background, `1px solid #E5E7EB` border, deep slate (`#111827`) text, subtle `#F9FAFB` hover state.\\n  - *Ghost:* Transparent background, muted slate (`#6B7280`) text, `#F3F4F6` hover background.\\n- **Cards:** White (`#FFFFFF`) background, `1px solid #E5E7EB` border, `12px` border radius, and `1.5rem` (`space-lg`) internal padding.\\n- **Input Fields:** White (`#FFFFFF`) background, `1px solid #E5E7EB` border, `8px` radius, `body-md` text. Focus states apply a `1px solid #4F46E5` border with a soft `3px` indigo ring (`rgba(79, 70, 229, 0.15)`).\\n- **Checkboxes & Radio Buttons:** `16px` size, `1px solid #D1D5DB` border, `4px` radius for checkboxes. Checked states fill with `#4F46E5` and a crisp white indicator.\\n- **Chips & Status Badges:** Compact `label-md` text with `0.25rem 0.625rem` padding and `6px` or full pill radius. Use soft tinted backgrounds with matching dark text (e.g., `#EEF2FF` / `#4F46E5` for active states).\\n- **Lists & Data Tables:** Full-width white containers with `1px solid #E5E7EB` horizontal row dividers. Table headers use `#F9FAFB` background, `label-sm` uppercase muted slate (`#6B7280`) text, and generous cell padding (`0.75rem 1rem`).\\n- **Sidebar Navigation:** Fixed `240px` panel on `#FFFFFF` with a right-side `1px solid #E5E7EB` border. Active items feature a soft `#EEF2FF` background and `#4F46E5` text/icon.\",\"theme\":{\"colorMode\":\"LIGHT\",\"font\":\"INTER\",\"roundness\":\"ROUND_EIGHT\",\"customColor\":\"#4f46e5\",\"headlineFont\":\"INTER\",\"bodyFont\":\"INTER\",\"labelFont\":\"INTER\",\"namedColors\":{\"on_error\":\"#ffffff\",\"on_secondary\":\"#ffffff\",\"on_tertiary\":\"#ffffff\",\"surface_variant\":\"#e1e3e4\",\"secondary_container\":\"#b6b4ff\",\"error\":\"#ba1a1a\",\"primary_fixed_dim\":\"#c3c0ff\",\"on_primary_container\":\"#dad7ff\",\"surface_bright\":\"#f8f9fa\",\"on_tertiary_container\":\"#ffd2be\",\"tertiary_container\":\"#a44100\",\"background\":\"#f8f9fa\",\"tertiary_fixed\":\"#ffdbcc\",\"inverse_primary\":\"#c3c0ff\",\"outline\":\"#777587\",\"secondary_fixed\":\"#e2dfff\",\"error_container\":\"#ffdad6\",\"on_secondary_fixed_variant\":\"#413f82\",\"on_tertiary_fixed_variant\":\"#7b2f00\",\"on_secondary_fixed\":\"#140f54\",\"on_surface\":\"#191c1d\",\"tertiary\":\"#7e3000\",\"on_tertiary_fixed\":\"#351000\",\"surface_container_highest\":\"#e1e3e4\",\"surface_dim\":\"#d9dadb\",\"on_secondary_container\":\"#454386\",\"secondary\":\"#58579b\",\"on_error_container\":\"#93000a\",\"on_primary\":\"#ffffff\",\"surface_container\":\"#edeeef\",\"surface_container_lowest\":\"#ffffff\",\"inverse_surface\":\"#2e3132\",\"tertiary_fixed_dim\":\"#ffb695\",\"primary_container\":\"#4f46e5\",\"on_background\":\"#191c1d\",\"primary\":\"#3525cd\",\"surface_tint\":\"#4d44e3\",\"on_primary_fixed_variant\":\"#3323cc\",\"surface_container_low\":\"#f3f4f5\",\"primary_fixed\":\"#e2dfff\",\"secondary_fixed_dim\":\"#c3c0ff\",\"on_surface_variant\":\"#464555\",\"surface\":\"#f8f9fa\",\"inverse_on_surface\":\"#f0f1f2\",\"outline_variant\":\"#c7c4d8\",\"surface_container_high\":\"#e7e8e9\",\"on_primary_fixed\":\"#0f0069\"},\"designMd\":\"---\\nname: Clarity Admin\\ncolors:\\n  surface: '#f8f9fa'\\n  surface-dim: '#d9dadb'\\n  surface-bright: '#f8f9fa'\\n  surface-container-lowest: '#ffffff'\\n  surface-container-low: '#f3f4f5'\\n  surface-container: '#edeeef'\\n  surface-container-high: '#e7e8e9'\\n  surface-container-highest: '#e1e3e4'\\n  on-surface: '#191c1d'\\n  on-surface-variant: '#464555'\\n  inverse-surface: '#2e3132'\\n  inverse-on-surface: '#f0f1f2'\\n  outline: '#777587'\\n  outline-variant: '#c7c4d8'\\n  surface-tint: '#4d44e3'\\n  primary: '#3525cd'\\n  on-primary: '#ffffff'\\n  primary-container: '#4f46e5'\\n  on-primary-container: '#dad7ff'\\n  inverse-primary: '#c3c0ff'\\n  secondary: '#58579b'\\n  on-secondary: '#ffffff'\\n  secondary-container: '#b6b4ff'\\n  on-secondary-container: '#454386'\\n  tertiary: '#7e3000'\\n  on-tertiary: '#ffffff'\\n  tertiary-container: '#a44100'\\n  on-tertiary-container: '#ffd2be'\\n  error: '#ba1a1a'\\n  on-error: '#ffffff'\\n  error-container: '#ffdad6'\\n  on-error-container: '#93000a'\\n  primary-fixed: '#e2dfff'\\n  primary-fixed-dim: '#c3c0ff'\\n  on-primary-fixed: '#0f0069'\\n  on-primary-fixed-variant: '#3323cc'\\n  secondary-fixed: '#e2dfff'\\n  secondary-fixed-dim: '#c3c0ff'\\n  on-secondary-fixed: '#140f54'\\n  on-secondary-fixed-variant: '#413f82'\\n  tertiary-fixed: '#ffdbcc'\\n  tertiary-fixed-dim: '#ffb695'\\n  on-tertiary-fixed: '#351000'\\n  on-tertiary-fixed-variant: '#7b2f00'\\n  background: '#f8f9fa'\\n  on-background: '#191c1d'\\n  surface-variant: '#e1e3e4'\\ntypography:\\n  display-lg:\\n    fontFamily: Inter\\n    fontSize: 36px\\n    fontWeight: '600'\\n    lineHeight: 44px\\n    letterSpacing: -0.02em\\n  display-lg-mobile:\\n    fontFamily: Inter\\n    fontSize: 28px\\n    fontWeight: '600'\\n    lineHeight: 36px\\n    letterSpacing: -0.02em\\n  headline-lg:\\n    fontFamily: Inter\\n    fontSize: 24px\\n    fontWeight: '600'\\n    lineHeight: 32px\\n    letterSpacing: -0.015em\\n  headline-md:\\n    fontFamily: Inter\\n    fontSize: 20px\\n    fontWeight: '600'\\n    lineHeight: 28px\\n    letterSpacing: -0.01em\\n  headline-sm:\\n    fontFamily: Inter\\n    fontSize: 16px\\n    fontWeight: '600'\\n    lineHeight: 24px\\n    letterSpacing: -0.005em\\n  body-lg:\\n    fontFamily: Inter\\n    fontSize: 16px\\n    fontWeight: '400'\\n    lineHeight: 24px\\n  body-md:\\n    fontFamily: Inter\\n    fontSize: 14px\\n    fontWeight: '400'\\n    lineHeight: 20px\\n  body-sm:\\n    fontFamily: Inter\\n    fontSize: 13px\\n    fontWeight: '400'\\n    lineHeight: 18px\\n  label-lg:\\n    fontFamily: Inter\\n    fontSize: 14px\\n    fontWeight: '500'\\n    lineHeight: 20px\\n  label-md:\\n    fontFamily: Inter\\n    fontSize: 12px\\n    fontWeight: '500'\\n    lineHeight: 16px\\n    letterSpacing: 0.01em\\n  label-sm:\\n    fontFamily: Inter\\n    fontSize: 11px\\n    fontWeight: '600'\\n    lineHeight: 16px\\n    letterSpacing: 0.03em\\nrounded:\\n  sm: 0.25rem\\n  DEFAULT: 0.5rem\\n  md: 0.75rem\\n  lg: 1rem\\n  xl: 1.5rem\\n  full: 9999px\\nspacing:\\n  gutter: 1.5rem\\n  margin: 2rem\\n  space-xs: 0.25rem\\n  space-sm: 0.5rem\\n  space-md: 1rem\\n  space-lg: 1.5rem\\n  space-xl: 2rem\\n---\\n\\n## Brand & Style\\n\\nThis design system embodies **Minimalism** paired with **Corporate / Modern** precision. Built for operations teams, data analysts, and SaaS administrators, it prioritizes cognitive ease and rapid information scanning over decorative flair.\\n\\nThe interface evokes a sense of calm authority and effortless clarity. By stripping away visual noise and relying on generous whitespace, crisp surface boundaries, and disciplined typographic hierarchy, the UI allows complex datasets, metrics, and workflows to take center stage without overwhelming the user.\\n\\n## Colors\\n\\nThe palette is anchored in a clean light mode designed for extended daily use:\\n\\n- **Canvas & Surfaces:** A soft neutral background (`#F9FAFB`) establishes a calm foundation, while crisp white (`#FFFFFF`) elevates primary content cards, tables, and navigation panels.\\n- **Borders & Dividers:** Subtle cool-gray borders (`#E5E7EB`) define structure and separate content regions without creating heavy visual weight.\\n- **Typography:** Deep slate (`#111827`) provides high-contrast legibility for headings and primary data, supported by muted slate (`#6B7280`) for secondary labels, metadata, and table headers.\\n- **Primary Accent:** Restrained indigo (`#4F46E5`) is used sparingly for primary call-to-action buttons, active navigation states, focus rings, and key data highlights. Hover states deepen slightly (`#4338CA`), while active/selected backgrounds use a soft indigo tint (`#EEF2FF`).\\n\\n## Typography\\n\\n**Inter** is used exclusively across all typographic roles to maintain a unified, systematic, and utilitarian aesthetic. Its tall x-height and clean geometry ensure high legibility at small sizes, which is critical for dense data tables and form controls.\\n\\n- **Numeric Alignment:** Enable `tabular-nums` (`font-variant-numeric: tabular-nums`) on all KPI figures, table columns, timestamps, and financial data so numbers align vertically for effortless scanning.\\n- **Hierarchy:** Rely on weight (`400`, `500`, `600`) and subtle size steps rather than drastic color shifts to separate headings, body copy, and metadata.\\n\\n## Layout & Spacing\\n\\nThe design system uses a **fluid 12-column grid** on desktop (`\\u003e= 1024px`) with `1.5rem` (24px) gutters and `2rem` (32px) outer canvas margins, allowing dashboard widgets and tables to breathe while adapting smoothly to wide monitors.\\n\\n- **Desktop (`\\u003e= 1024px`):** Fixed-width collapsible sidebar (`240px`) paired with a fluid 12-column main content area. KPI cards typically span 3 or 4 columns; primary charts and tables span 8 or 12 columns.\\n- **Tablet (`640px – 1023px`):** Collapses to an 8-column grid with `1rem` (16px) gutters and `1.5rem` (24px) margins. The sidebar converts into a slide-over drawer.\\n- **Mobile (`\\u003c 640px`):** Stacks into a 4-column grid with `1rem` (16px) gutters and `1rem` (16px) margins. Multi-column cards stack vertically, and horizontal tables scroll within their container.\\n\\n## Elevation & Depth\\n\\nVisual hierarchy is achieved through **low-contrast outlines** and **tonal layering** rather than heavy drop shadows:\\n\\n- **Base & Surface Separation:** Crisp white (`#FFFFFF`) cards sit directly on the soft neutral (`#F9FAFB`) canvas, framed by a `1px solid #E5E7EB` border.\\n- **Floating Overlays:** Subtle ambient shadows (`0 4px 12px rgba(17, 24, 39, 0.06)`, `0 1px 3px rgba(17, 24, 39, 0.04)`) are reserved strictly for elevated transient elements such as dropdown menus, date pickers, popovers, and modal dialogs.\\n\\n## Shapes\\n\\nThe shape language balances crisp geometry with approachable softness, targeting an **8px–12px** border radius range:\\n\\n- **Controls & Inputs:** Buttons, text inputs, select menus, and small badges use `0.5rem` (8px) border radius.\\n- **Containers & Cards:** Dashboard cards, data table wrappers, and modals use `0.75rem` (12px) border radius to frame larger content blocks cleanly.\\n- **Pills & Avatars:** Status dots, user avatars, and filter pills use full rounding (`9999px`) when appropriate to distinguish them from rectangular interactive controls.\\n\\n## Components\\n\\n- **Buttons:**\\n  - *Primary:* Solid indigo (`#4F46E5`) background, crisp white text, `8px` radius, `label-lg` typography, and `0.5rem 1rem` padding.\\n  - *Secondary:* White (`#FFFFFF`) background, `1px solid #E5E7EB` border, deep slate (`#111827`) text, subtle `#F9FAFB` hover state.\\n  - *Ghost:* Transparent background, muted slate (`#6B7280`) text, `#F3F4F6` hover background.\\n- **Cards:** White (`#FFFFFF`) background, `1px solid #E5E7EB` border, `12px` border radius, and `1.5rem` (`space-lg`) internal padding.\\n- **Input Fields:** White (`#FFFFFF`) background, `1px solid #E5E7EB` border, `8px` radius, `body-md` text. Focus states apply a `1px solid #4F46E5` border with a soft `3px` indigo ring (`rgba(79, 70, 229, 0.15)`).\\n- **Checkboxes & Radio Buttons:** `16px` size, `1px solid #D1D5DB` border, `4px` radius for checkboxes. Checked states fill with `#4F46E5` and a crisp white indicator.\\n- **Chips & Status Badges:** Compact `label-md` text with `0.25rem 0.625rem` padding and `6px` or full pill radius. Use soft tinted backgrounds with matching dark text (e.g., `#EEF2FF` / `#4F46E5` for active states).\\n- **Lists & Data Tables:** Full-width white containers with `1px solid #E5E7EB` horizontal row dividers. Table headers use `#F9FAFB` background, `label-sm` uppercase muted slate (`#6B7280`) text, and generous cell padding (`0.75rem 1rem`).\\n- **Sidebar Navigation:** Fixed `240px` panel on `#FFFFFF` with a right-side `1px solid #E5E7EB` border. Active items feature a soft `#EEF2FF` background and `#4F46E5` text/icon.\",\"colorVariant\":\"FIDELITY\",\"overridePrimaryColor\":\"#4f46e5\",\"overrideNeutralColor\":\"#f9fafb\",\"spacingScale\":2,\"typography\":{\"label-sm\":{\"fontFamily\":\"Inter\",\"fontSize\":\"11px\",\"fontWeight\":\"600\",\"lineHeight\":\"16px\",\"letterSpacing\":\"0.03em\"},\"label-md\":{\"fontFamily\":\"Inter\",\"fontSize\":\"12px\",\"fontWeight\":\"500\",\"lineHeight\":\"16px\",\"letterSpacing\":\"0.01em\"},\"label-lg\":{\"fontFamily\":\"Inter\",\"fontSize\":\"14px\",\"fontWeight\":\"500\",\"lineHeight\":\"20px\"},\"headline-sm\":{\"fontFamily\":\"Inter\",\"fontSize\":\"16px\",\"fontWeight\":\"600\",\"lineHeight\":\"24px\",\"letterSpacing\":\"-0.005em\"},\"headline-lg\":{\"fontFamily\":\"Inter\",\"fontSize\":\"24px\",\"fontWeight\":\"600\",\"lineHeight\":\"32px\",\"letterSpacing\":\"-0.015em\"},\"body-sm\":{\"fontFamily\":\"Inter\",\"fontSize\":\"13px\",\"fontWeight\":\"400\",\"lineHeight\":\"18px\"},\"display-lg\":{\"fontFamily\":\"Inter\",\"fontSize\":\"36px\",\"fontWeight\":\"600\",\"lineHeight\":\"44px\",\"letterSpacing\":\"-0.02em\"},\"body-lg\":{\"fontFamily\":\"Inter\",\"fontSize\":\"16px\",\"fontWeight\":\"400\",\"lineHeight\":\"24px\"},\"display-lg-mobile\":{\"fontFamily\":\"Inter\",\"fontSize\":\"28px\",\"fontWeight\":\"600\",\"lineHeight\":\"36px\",\"letterSpacing\":\"-0.02em\"},\"headline-md\":{\"fontFamily\":\"Inter\",\"fontSize\":\"20px\",\"fontWeight\":\"600\",\"lineHeight\":\"28px\",\"letterSpacing\":\"-0.01em\"},\"body-md\":{\"fontFamily\":\"Inter\",\"fontSize\":\"14px\",\"fontWeight\":\"400\",\"lineHeight\":\"20px\"}},\"spacing\":{\"space-sm\":\"0.5rem\",\"space-md\":\"1rem\",\"gutter\":\"1.5rem\",\"space-lg\":\"1.5rem\",\"space-xl\":\"2rem\",\"space-xs\":\"0.25rem\",\"margin\":\"2rem\"},\"headlineFontFamily\":\"Inter\",\"bodyFontFamily\":\"Inter\",\"labelFontFamily\":\"Inter\"}},\"version\":\"1\"}},{\"design\":{\"screens\":[{\"screenshot\":{\"name\":\"projects/682574750538115619/files/55478753b67d4384957f4dd4e9701462\",\"downloadUrl\":\"https://stitch.googleapis.com/v1/projects/682574750538115619/files/55478753b67d4384957f4dd4e9701462:download\"},\"htmlCode\":{\"name\":\"projects/682574750538115619/files/ff3a75ab4cef4903a357b63905800b95\",\"downloadUrl\":\"https://stitch.googleapis.com/v1/projects/682574750538115619/files/ff3a75ab4cef4903a357b63905800b95:download\",\"mimeType\":\"text/html\"},\"id\":\"a3150d183ab24bd2b9aa60953d510492\",\"generatedBy\":\"figaro_agent\",\"width\":\"2560\",\"height\":\"2048\",\"title\":\"Minimal Admin Dashboard\",\"prompt\":\"A minimal desktop admin dashboard. On the left, a clean fixed sidebar navigation (240px wide) with a subtle right border, containing a simple brand mark at the top, 4 concise navigation links (Dashboard active, Analytics, Users, Settings), and a minimal user/help footer. On the right, a spacious main content area with generous padding, a clean page header titled 'Dashboard', and exactly one prominent, minimal stat card (e.g., 'Total Revenue' or 'Active Users' with a clear metric value, a subtle percentage change badge, and a brief comparison label like 'vs. last month'). Keep the rest of the canvas open and uncluttered—no extra charts, tables, or additional cards.\",\"name\":\"projects/682574750538115619/screens/a3150d183ab24bd2b9aa60953d510492\",\"theme\":{\"colorMode\":\"LIGHT\",\"font\":\"INTER\",\"roundness\":\"ROUND_EIGHT\",\"customColor\":\"#4f46e5\",\"headlineFont\":\"INTER\",\"bodyFont\":\"INTER\",\"labelFont\":\"INTER\",\"namedColors\":{\"secondary_fixed_dim\":\"#c3c0ff\",\"surface\":\"#f8f9fa\",\"on_secondary_container\":\"#454386\",\"surface_container\":\"#edeeef\",\"primary_container\":\"#4f46e5\",\"on_secondary_fixed\":\"#140f54\",\"outline_variant\":\"#c7c4d8\",\"on_primary\":\"#ffffff\",\"on_tertiary\":\"#ffffff\",\"on_tertiary_fixed_variant\":\"#7b2f00\",\"tertiary_container\":\"#a44100\",\"surface_dim\":\"#d9dadb\",\"surface_bright\":\"#f8f9fa\",\"surface_tint\":\"#4d44e3\",\"error\":\"#ba1a1a\",\"tertiary_fixed\":\"#ffdbcc\",\"on_tertiary_container\":\"#ffd2be\",\"surface_container_highest\":\"#e1e3e4\",\"inverse_surface\":\"#2e3132\",\"primary\":\"#3525cd\",\"surface_container_high\":\"#e7e8e9\",\"background\":\"#f8f9fa\",\"on_secondary_fixed_variant\":\"#413f82\",\"on_primary_fixed_variant\":\"#3323cc\",\"secondary_fixed\":\"#e2dfff\",\"outline\":\"#777587\",\"error_container\":\"#ffdad6\",\"primary_fixed_dim\":\"#c3c0ff\",\"on_surface_variant\":\"#464555\",\"inverse_on_surface\":\"#f0f1f2\",\"on_background\":\"#191c1d\",\"surface_container_low\":\"#f3f4f5\",\"tertiary\":\"#7e3000\",\"secondary\":\"#58579b\",\"surface_variant\":\"#e1e3e4\",\"on_primary_container\":\"#dad7ff\",\"secondary_container\":\"#b6b4ff\",\"surface_container_lowest\":\"#ffffff\",\"tertiary_fixed_dim\":\"#ffb695\",\"primary_fixed\":\"#e2dfff\",\"on_error\":\"#ffffff\",\"on_surface\":\"#191c1d\",\"inverse_primary\":\"#c3c0ff\",\"on_tertiary_fixed\":\"#351000\",\"on_primary_fixed\":\"#0f0069\",\"on_error_container\":\"#93000a\",\"on_secondary\":\"#ffffff\"},\"colorVariant\":\"FIDELITY\",\"overridePrimaryColor\":\"#4f46e5\",\"overrideNeutralColor\":\"#f9fafb\",\"spacingScale\":2,\"typography\":{\"body-sm\":{\"fontFamily\":\"Inter\",\"fontSize\":\"13px\",\"fontWeight\":\"400\",\"lineHeight\":\"18px\"},\"display-lg\":{\"fontFamily\":\"Inter\",\"fontSize\":\"36px\",\"fontWeight\":\"600\",\"lineHeight\":\"44px\",\"letterSpacing\":\"-0.02em\"},\"label-sm\":{\"fontFamily\":\"Inter\",\"fontSize\":\"11px\",\"fontWeight\":\"600\",\"lineHeight\":\"16px\",\"letterSpacing\":\"0.03em\"},\"body-lg\":{\"fontFamily\":\"Inter\",\"fontSize\":\"16px\",\"fontWeight\":\"400\",\"lineHeight\":\"24px\"},\"headline-md\":{\"fontFamily\":\"Inter\",\"fontSize\":\"20px\",\"fontWeight\":\"600\",\"lineHeight\":\"28px\",\"letterSpacing\":\"-0.01em\"},\"label-md\":{\"fontFamily\":\"Inter\",\"fontSize\":\"12px\",\"fontWeight\":\"500\",\"lineHeight\":\"16px\",\"letterSpacing\":\"0.01em\"},\"label-lg\":{\"fontFamily\":\"Inter\",\"fontSize\":\"14px\",\"fontWeight\":\"500\",\"lineHeight\":\"20px\"},\"display-lg-mobile\":{\"fontFamily\":\"Inter\",\"fontSize\":\"28px\",\"fontWeight\":\"600\",\"lineHeight\":\"36px\",\"letterSpacing\":\"-0.02em\"},\"body-md\":{\"fontFamily\":\"Inter\",\"fontSize\":\"14px\",\"fontWeight\":\"400\",\"lineHeight\":\"20px\"},\"headline-lg\":{\"fontFamily\":\"Inter\",\"fontSize\":\"24px\",\"fontWeight\":\"600\",\"lineHeight\":\"32px\",\"letterSpacing\":\"-0.015em\"},\"headline-sm\":{\"fontFamily\":\"Inter\",\"fontSize\":\"16px\",\"fontWeight\":\"600\",\"lineHeight\":\"24px\",\"letterSpacing\":\"-0.005em\"}},\"spacing\":{\"gutter\":\"1.5rem\",\"space-xl\":\"2rem\",\"space-lg\":\"1.5rem\",\"margin\":\"2rem\",\"space-md\":\"1rem\",\"space-sm\":\"0.5rem\",\"space-xs\":\"0.25rem\"},\"headlineFontFamily\":\"Inter\",\"bodyFontFamily\":\"Inter\",\"labelFontFamily\":\"Inter\"},\"deviceType\":\"DESKTOP\",\"screenType\":\"DESIGN\",\"screenMetadata\":{\"agentType\":\"PRO_AGENT\",\"status\":\"COMPLETE\"},\"designSystem\":{\"name\":\"assets/7a5332077b3e4404bfbc95b53d85eeea\",\"designSystem\":{\"displayName\":\"Clarity Admin\",\"styleGuidelines\":\"## Brand & Style\\n\\nThis design system embodies **Minimalism** paired with **Corporate / Modern** precision. Built for operations teams, data analysts, and SaaS administrators, it prioritizes cognitive ease and rapid information scanning over decorative flair.\\n\\nThe interface evokes a sense of calm authority and effortless clarity. By stripping away visual noise and relying on generous whitespace, crisp surface boundaries, and disciplined typographic hierarchy, the UI allows complex datasets, metrics, and workflows to take center stage without overwhelming the user.\\n\\n## Layout & Spacing\\n\\nThe design system uses a **fluid 12-column grid** on desktop (`\\u003e= 1024px`) with `1.5rem` (24px) gutters and `2rem` (32px) outer canvas margins, allowing dashboard widgets and tables to breathe while adapting smoothly to wide monitors.\\n\\n- **Desktop (`\\u003e= 1024px`):** Fixed-width collapsible sidebar (`240px`) paired with a fluid 12-column main content area. KPI cards typically span 3 or 4 columns; primary charts and tables span 8 or 12 columns.\\n- **Tablet (`640px – 1023px`):** Collapses to an 8-column grid with `1rem` (16px) gutters and `1.5rem` (24px) margins. The sidebar converts into a slide-over drawer.\\n- **Mobile (`\\u003c 640px`):** Stacks into a 4-column grid with `1rem` (16px) gutters and `1rem` (16px) margins. Multi-column cards stack vertically, and horizontal tables scroll within their container.\\n\\n## Elevation & Depth\\n\\nVisual hierarchy is achieved through **low-contrast outlines** and **tonal layering** rather than heavy drop shadows:\\n\\n- **Base & Surface Separation:** Crisp white (`#FFFFFF`) cards sit directly on the soft neutral (`#F9FAFB`) canvas, framed by a `1px solid #E5E7EB` border.\\n- **Floating Overlays:** Subtle ambient shadows (`0 4px 12px rgba(17, 24, 39, 0.06)`, `0 1px 3px rgba(17, 24, 39, 0.04)`) are reserved strictly for elevated transient elements such as dropdown menus, date pickers, popovers, and modal dialogs.\\n\\n## Components\\n\\n- **Buttons:**\\n  - *Primary:* Solid indigo (`#4F46E5`) background, crisp white text, `8px` radius, `label-lg` typography, and `0.5rem 1rem` padding.\\n  - *Secondary:* White (`#FFFFFF`) background, `1px solid #E5E7EB` border, deep slate (`#111827`) text, subtle `#F9FAFB` hover state.\\n  - *Ghost:* Transparent background, muted slate (`#6B7280`) text, `#F3F4F6` hover background.\\n- **Cards:** White (`#FFFFFF`) background, `1px solid #E5E7EB` border, `12px` border radius, and `1.5rem` (`space-lg`) internal padding.\\n- **Input Fields:** White (`#FFFFFF`) background, `1px solid #E5E7EB` border, `8px` radius, `body-md` text. Focus states apply a `1px solid #4F46E5` border with a soft `3px` indigo ring (`rgba(79, 70, 229, 0.15)`).\\n- **Checkboxes & Radio Buttons:** `16px` size, `1px solid #D1D5DB` border, `4px` radius for checkboxes. Checked states fill with `#4F46E5` and a crisp white indicator.\\n- **Chips & Status Badges:** Compact `label-md` text with `0.25rem 0.625rem` padding and `6px` or full pill radius. Use soft tinted backgrounds with matching dark text (e.g., `#EEF2FF` / `#4F46E5` for active states).\\n- **Lists & Data Tables:** Full-width white containers with `1px solid #E5E7EB` horizontal row dividers. Table headers use `#F9FAFB` background, `label-sm` uppercase muted slate (`#6B7280`) text, and generous cell padding (`0.75rem 1rem`).\\n- **Sidebar Navigation:** Fixed `240px` panel on `#FFFFFF` with a right-side `1px solid #E5E7EB` border. Active items feature a soft `#EEF2FF` background and `#4F46E5` text/icon.\",\"theme\":{\"colorMode\":\"LIGHT\",\"font\":\"INTER\",\"roundness\":\"ROUND_EIGHT\",\"customColor\":\"#4f46e5\",\"headlineFont\":\"INTER\",\"bodyFont\":\"INTER\",\"labelFont\":\"INTER\",\"namedColors\":{\"on_tertiary\":\"#ffffff\",\"surface\":\"#f8f9fa\",\"on_secondary_fixed\":\"#140f54\",\"error_container\":\"#ffdad6\",\"on_primary_fixed\":\"#0f0069\",\"on_tertiary_container\":\"#ffd2be\",\"secondary_fixed\":\"#e2dfff\",\"tertiary_fixed\":\"#ffdbcc\",\"surface_bright\":\"#f8f9fa\",\"primary_container\":\"#4f46e5\",\"inverse_primary\":\"#c3c0ff\",\"on_secondary\":\"#ffffff\",\"on_primary\":\"#ffffff\",\"surface_container_high\":\"#e7e8e9\",\"error\":\"#ba1a1a\",\"on_secondary_fixed_variant\":\"#413f82\",\"tertiary_container\":\"#a44100\",\"surface_dim\":\"#d9dadb\",\"secondary_fixed_dim\":\"#c3c0ff\",\"surface_container\":\"#edeeef\",\"surface_variant\":\"#e1e3e4\",\"primary\":\"#3525cd\",\"on_tertiary_fixed\":\"#351000\",\"on_surface\":\"#191c1d\",\"primary_fixed\":\"#e2dfff\",\"outline_variant\":\"#c7c4d8\",\"on_tertiary_fixed_variant\":\"#7b2f00\",\"outline\":\"#777587\",\"inverse_on_surface\":\"#f0f1f2\",\"on_surface_variant\":\"#464555\",\"surface_container_highest\":\"#e1e3e4\",\"secondary_container\":\"#b6b4ff\",\"surface_container_lowest\":\"#ffffff\",\"on_error\":\"#ffffff\",\"secondary\":\"#58579b\",\"surface_container_low\":\"#f3f4f5\",\"on_secondary_container\":\"#454386\",\"inverse_surface\":\"#2e3132\",\"on_error_container\":\"#93000a\",\"tertiary\":\"#7e3000\",\"surface_tint\":\"#4d44e3\",\"tertiary_fixed_dim\":\"#ffb695\",\"on_background\":\"#191c1d\",\"background\":\"#f8f9fa\",\"on_primary_fixed_variant\":\"#3323cc\",\"primary_fixed_dim\":\"#c3c0ff\",\"on_primary_container\":\"#dad7ff\"},\"colorVariant\":\"FIDELITY\",\"overridePrimaryColor\":\"#4f46e5\",\"overrideNeutralColor\":\"#f9fafb\",\"spacingScale\":2,\"typography\":{\"display-lg\":{\"fontFamily\":\"Inter\",\"fontSize\":\"36px\",\"fontWeight\":\"600\",\"lineHeight\":\"44px\",\"letterSpacing\":\"-0.02em\"},\"headline-lg\":{\"fontFamily\":\"Inter\",\"fontSize\":\"24px\",\"fontWeight\":\"600\",\"lineHeight\":\"32px\",\"letterSpacing\":\"-0.015em\"},\"headline-sm\":{\"fontFamily\":\"Inter\",\"fontSize\":\"16px\",\"fontWeight\":\"600\",\"lineHeight\":\"24px\",\"letterSpacing\":\"-0.005em\"},\"body-sm\":{\"fontFamily\":\"Inter\",\"fontSize\":\"13px\",\"fontWeight\":\"400\",\"lineHeight\":\"18px\"},\"label-sm\":{\"fontFamily\":\"Inter\",\"fontSize\":\"11px\",\"fontWeight\":\"600\",\"lineHeight\":\"16px\",\"letterSpacing\":\"0.03em\"},\"display-lg-mobile\":{\"fontFamily\":\"Inter\",\"fontSize\":\"28px\",\"fontWeight\":\"600\",\"lineHeight\":\"36px\",\"letterSpacing\":\"-0.02em\"},\"body-lg\":{\"fontFamily\":\"Inter\",\"fontSize\":\"16px\",\"fontWeight\":\"400\",\"lineHeight\":\"24px\"},\"label-md\":{\"fontFamily\":\"Inter\",\"fontSize\":\"12px\",\"fontWeight\":\"500\",\"lineHeight\":\"16px\",\"letterSpacing\":\"0.01em\"},\"headline-md\":{\"fontFamily\":\"Inter\",\"fontSize\":\"20px\",\"fontWeight\":\"600\",\"lineHeight\":\"28px\",\"letterSpacing\":\"-0.01em\"},\"label-lg\":{\"fontFamily\":\"Inter\",\"fontSize\":\"14px\",\"fontWeight\":\"500\",\"lineHeight\":\"20px\"},\"body-md\":{\"fontFamily\":\"Inter\",\"fontSize\":\"14px\",\"fontWeight\":\"400\",\"lineHeight\":\"20px\"}},\"spacing\":{\"margin\":\"2rem\",\"space-xs\":\"0.25rem\",\"gutter\":\"1.5rem\",\"space-lg\":\"1.5rem\",\"space-xl\":\"2rem\",\"space-sm\":\"0.5rem\",\"space-md\":\"1rem\"},\"headlineFontFamily\":\"Inter\",\"bodyFontFamily\":\"Inter\",\"labelFontFamily\":\"Inter\"}},\"version\":\"1\"}}],\"theme\":{}}},{\"text\":\"I've designed the minimal desktop admin dashboard with a clean sidebar navigation and a single stat card.\\n\\n### Design Highlights\\n- **Sidebar Navigation**: A fixed 240px left sidebar with a subtle right border, featuring the brand header, four navigation items (*Dashboard*, *Analytics*, *Users*, *Settings*) with an active indigo state, and a compact footer (*Help*, *Logout*).\\n- **Main Content & Stat Card**: A spacious, uncluttered canvas with a **Dashboard** header and a single **Total Revenue** stat card (`$48,290`, `+12.4%` vs. last month), using crisp white surfaces, subtle borders, and generous whitespace.\\n\\nWould you like to adjust the metric, add more cards, or customize the color palette?\"},{\"suggestion\":\"Change the stat card metric\"},{\"suggestion\":\"Add a second stat card\"},{\"suggestion\":\"Switch to dark mode\"}]}",
+    "type": "text"
+   }
+  ],
+  "structuredContent": {
+   "outputComponents": [
+    {
+     "designSystem": {
+      "designSystem": {
+       "displayName": "Clarity Admin",
+       "styleGuidelines": "## Brand & Style\n\nThis design system embodies **Minimalism** paired with **Corporate / Modern** precision. Built for operations teams, data analysts, and SaaS administrators, it prioritizes cognitive ease and rapid information scanning over decorative flair.\n\nThe interface evokes a sense of calm authority and effortless clarity. By stripping away visual noise and relying on generous whitespace, crisp surface boundaries, and disciplined typographic hierarchy, the UI allows complex datasets, metrics, and workflows to take center stage without overwhelming the user.\n\n## Layout & Spacing\n\nThe design system uses a **fluid 12-column grid** on desktop (`>= 1024px`) with `1.5rem` (24px) gutters and `2rem` (32px) outer canvas margins, allowing dashboard widgets and tables to breathe while adapting smoothly to wide monitors.\n\n- **Desktop (`>= 1024px`):** Fixed-width collapsible sidebar (`240px`) paired with a fluid 12-column main content area. KPI cards typically span 3 or 4 columns; primary charts and tables span 8 or 12 columns.\n- **Tablet (`640px – 1023px`):** Collapses to an 8-column grid with `1rem` (16px) gutters and `1.5rem` (24px) margins. The sidebar converts into a slide-over drawer.\n- **Mobile (`< 640px`):** Stacks into a 4-column grid with `1rem` (16px) gutters and `1rem` (16px) margins. Multi-column cards stack vertically, and horizontal tables scroll within their container.\n\n## Elevation & Depth\n\nVisual hierarchy is achieved through **low-contrast outlines** and **tonal layering** rather than heavy drop shadows:\n\n- **Base & Surface Separation:** Crisp white (`#FFFFFF`) cards sit directly on the soft neutral (`#F9FAFB`) canvas, framed by a `1px solid #E5E7EB` border.\n- **Floating Overlays:** Subtle ambient shadows (`0 4px 12px rgba(17, 24, 39, 0.06)`, `0 1px 3px rgba(17, 24, 39, 0.04)`) are reserved strictly for elevated transient elements such as dropdown menus, date pickers, popovers, and modal dialogs.\n\n## Components\n\n- **Buttons:**\n  - *Primary:* Solid indigo (`#4F46E5`) background, crisp white text, `8px` radius, `label-lg` typography, and `0.5rem 1rem` padding.\n  - *Secondary:* White (`#FFFFFF`) background, `1px solid #E5E7EB` border, deep slate (`#111827`) text, subtle `#F9FAFB` hover state.\n  - *Ghost:* Transparent background, muted slate (`#6B7280`) text, `#F3F4F6` hover background.\n- **Cards:** White (`#FFFFFF`) background, `1px solid #E5E7EB` border, `12px` border radius, and `1.5rem` (`space-lg`) internal padding.\n- **Input Fields:** White (`#FFFFFF`) background, `1px solid #E5E7EB` border, `8px` radius, `body-md` text. Focus states apply a `1px solid #4F46E5` border with a soft `3px` indigo ring (`rgba(79, 70, 229, 0.15)`).\n- **Checkboxes & Radio Buttons:** `16px` size, `1px solid #D1D5DB` border, `4px` radius for checkboxes. Checked states fill with `#4F46E5` and a crisp white indicator.\n- **Chips & Status Badges:** Compact `label-md` text with `0.25rem 0.625rem` padding and `6px` or full pill radius. Use soft tinted backgrounds with matching dark text (e.g., `#EEF2FF` / `#4F46E5` for active states).\n- **Lists & Data Tables:** Full-width white containers with `1px solid #E5E7EB` horizontal row dividers. Table headers use `#F9FAFB` background, `label-sm` uppercase muted slate (`#6B7280`) text, and generous cell padding (`0.75rem 1rem`).\n- **Sidebar Navigation:** Fixed `240px` panel on `#FFFFFF` with a right-side `1px solid #E5E7EB` border. Active items feature a soft `#EEF2FF` background and `#4F46E5` text/icon.",
+       "theme": {
+        "bodyFont": "INTER",
+        "bodyFontFamily": "Inter",
+        "colorMode": "LIGHT",
+        "colorVariant": "FIDELITY",
+        "customColor": "#4f46e5",
+        "designMd": "---\nname: Clarity Admin\ncolors:\n  surface: '#f8f9fa'\n  surface-dim: '#d9dadb'\n  surface-bright: '#f8f9fa'\n  surface-container-lowest: '#ffffff'\n  surface-container-low: '#f3f4f5'\n  surface-container: '#edeeef'\n  surface-container-high: '#e7e8e9'\n  surface-container-highest: '#e1e3e4'\n  on-surface: '#191c1d'\n  on-surface-variant: '#464555'\n  inverse-surface: '#2e3132'\n  inverse-on-surface: '#f0f1f2'\n  outline: '#777587'\n  outline-variant: '#c7c4d8'\n  surface-tint: '#4d44e3'\n  primary: '#3525cd'\n  on-primary: '#ffffff'\n  primary-container: '#4f46e5'\n  on-primary-container: '#dad7ff'\n  inverse-primary: '#c3c0ff'\n  secondary: '#58579b'\n  on-secondary: '#ffffff'\n  secondary-container: '#b6b4ff'\n  on-secondary-container: '#454386'\n  tertiary: '#7e3000'\n  on-tertiary: '#ffffff'\n  tertiary-container: '#a44100'\n  on-tertiary-container: '#ffd2be'\n  error: '#ba1a1a'\n  on-error: '#ffffff'\n  error-container: '#ffdad6'\n  on-error-container: '#93000a'\n  primary-fixed: '#e2dfff'\n  primary-fixed-dim: '#c3c0ff'\n  on-primary-fixed: '#0f0069'\n  on-primary-fixed-variant: '#3323cc'\n  secondary-fixed: '#e2dfff'\n  secondary-fixed-dim: '#c3c0ff'\n  on-secondary-fixed: '#140f54'\n  on-secondary-fixed-variant: '#413f82'\n  tertiary-fixed: '#ffdbcc'\n  tertiary-fixed-dim: '#ffb695'\n  on-tertiary-fixed: '#351000'\n  on-tertiary-fixed-variant: '#7b2f00'\n  background: '#f8f9fa'\n  on-background: '#191c1d'\n  surface-variant: '#e1e3e4'\ntypography:\n  display-lg:\n    fontFamily: Inter\n    fontSize: 36px\n    fontWeight: '600'\n    lineHeight: 44px\n    letterSpacing: -0.02em\n  display-lg-mobile:\n    fontFamily: Inter\n    fontSize: 28px\n    fontWeight: '600'\n    lineHeight: 36px\n    letterSpacing: -0.02em\n  headline-lg:\n    fontFamily: Inter\n    fontSize: 24px\n    fontWeight: '600'\n    lineHeight: 32px\n    letterSpacing: -0.015em\n  headline-md:\n    fontFamily: Inter\n    fontSize: 20px\n    fontWeight: '600'\n    lineHeight: 28px\n    letterSpacing: -0.01em\n  headline-sm:\n    fontFamily: Inter\n    fontSize: 16px\n    fontWeight: '600'\n    lineHeight: 24px\n    letterSpacing: -0.005em\n  body-lg:\n    fontFamily: Inter\n    fontSize: 16px\n    fontWeight: '400'\n    lineHeight: 24px\n  body-md:\n    fontFamily: Inter\n    fontSize: 14px\n    fontWeight: '400'\n    lineHeight: 20px\n  body-sm:\n    fontFamily: Inter\n    fontSize: 13px\n    fontWeight: '400'\n    lineHeight: 18px\n  label-lg:\n    fontFamily: Inter\n    fontSize: 14px\n    fontWeight: '500'\n    lineHeight: 20px\n  label-md:\n    fontFamily: Inter\n    fontSize: 12px\n    fontWeight: '500'\n    lineHeight: 16px\n    letterSpacing: 0.01em\n  label-sm:\n    fontFamily: Inter\n    fontSize: 11px\n    fontWeight: '600'\n    lineHeight: 16px\n    letterSpacing: 0.03em\nrounded:\n  sm: 0.25rem\n  DEFAULT: 0.5rem\n  md: 0.75rem\n  lg: 1rem\n  xl: 1.5rem\n  full: 9999px\nspacing:\n  gutter: 1.5rem\n  margin: 2rem\n  space-xs: 0.25rem\n  space-sm: 0.5rem\n  space-md: 1rem\n  space-lg: 1.5rem\n  space-xl: 2rem\n---\n\n## Brand & Style\n\nThis design system embodies **Minimalism** paired with **Corporate / Modern** precision. Built for operations teams, data analysts, and SaaS administrators, it prioritizes cognitive ease and rapid information scanning over decorative flair.\n\nThe interface evokes a sense of calm authority and effortless clarity. By stripping away visual noise and relying on generous whitespace, crisp surface boundaries, and disciplined typographic hierarchy, the UI allows complex datasets, metrics, and workflows to take center stage without overwhelming the user.\n\n## Colors\n\nThe palette is anchored in a clean light mode designed for extended daily use:\n\n- **Canvas & Surfaces:** A soft neutral background (`#F9FAFB`) establishes a calm foundation, while crisp white (`#FFFFFF`) elevates primary content cards, tables, and navigation panels.\n- **Borders & Dividers:** Subtle cool-gray borders (`#E5E7EB`) define structure and separate content regions without creating heavy visual weight.\n- **Typography:** Deep slate (`#111827`) provides high-contrast legibility for headings and primary data, supported by muted slate (`#6B7280`) for secondary labels, metadata, and table headers.\n- **Primary Accent:** Restrained indigo (`#4F46E5`) is used sparingly for primary call-to-action buttons, active navigation states, focus rings, and key data highlights. Hover states deepen slightly (`#4338CA`), while active/selected backgrounds use a soft indigo tint (`#EEF2FF`).\n\n## Typography\n\n**Inter** is used exclusively across all typographic roles to maintain a unified, systematic, and utilitarian aesthetic. Its tall x-height and clean geometry ensure high legibility at small sizes, which is critical for dense data tables and form controls.\n\n- **Numeric Alignment:** Enable `tabular-nums` (`font-variant-numeric: tabular-nums`) on all KPI figures, table columns, timestamps, and financial data so numbers align vertically for effortless scanning.\n- **Hierarchy:** Rely on weight (`400`, `500`, `600`) and subtle size steps rather than drastic color shifts to separate headings, body copy, and metadata.\n\n## Layout & Spacing\n\nThe design system uses a **fluid 12-column grid** on desktop (`>= 1024px`) with `1.5rem` (24px) gutters and `2rem` (32px) outer canvas margins, allowing dashboard widgets and tables to breathe while adapting smoothly to wide monitors.\n\n- **Desktop (`>= 1024px`):** Fixed-width collapsible sidebar (`240px`) paired with a fluid 12-column main content area. KPI cards typically span 3 or 4 columns; primary charts and tables span 8 or 12 columns.\n- **Tablet (`640px – 1023px`):** Collapses to an 8-column grid with `1rem` (16px) gutters and `1.5rem` (24px) margins. The sidebar converts into a slide-over drawer.\n- **Mobile (`< 640px`):** Stacks into a 4-column grid with `1rem` (16px) gutters and `1rem` (16px) margins. Multi-column cards stack vertically, and horizontal tables scroll within their container.\n\n## Elevation & Depth\n\nVisual hierarchy is achieved through **low-contrast outlines** and **tonal layering** rather than heavy drop shadows:\n\n- **Base & Surface Separation:** Crisp white (`#FFFFFF`) cards sit directly on the soft neutral (`#F9FAFB`) canvas, framed by a `1px solid #E5E7EB` border.\n- **Floating Overlays:** Subtle ambient shadows (`0 4px 12px rgba(17, 24, 39, 0.06)`, `0 1px 3px rgba(17, 24, 39, 0.04)`) are reserved strictly for elevated transient elements such as dropdown menus, date pickers, popovers, and modal dialogs.\n\n## Shapes\n\nThe shape language balances crisp geometry with approachable softness, targeting an **8px–12px** border radius range:\n\n- **Controls & Inputs:** Buttons, text inputs, select menus, and small badges use `0.5rem` (8px) border radius.\n- **Containers & Cards:** Dashboard cards, data table wrappers, and modals use `0.75rem` (12px) border radius to frame larger content blocks cleanly.\n- **Pills & Avatars:** Status dots, user avatars, and filter pills use full rounding (`9999px`) when appropriate to distinguish them from rectangular interactive controls.\n\n## Components\n\n- **Buttons:**\n  - *Primary:* Solid indigo (`#4F46E5`) background, crisp white text, `8px` radius, `label-lg` typography, and `0.5rem 1rem` padding.\n  - *Secondary:* White (`#FFFFFF`) background, `1px solid #E5E7EB` border, deep slate (`#111827`) text, subtle `#F9FAFB` hover state.\n  - *Ghost:* Transparent background, muted slate (`#6B7280`) text, `#F3F4F6` hover background.\n- **Cards:** White (`#FFFFFF`) background, `1px solid #E5E7EB` border, `12px` border radius, and `1.5rem` (`space-lg`) internal padding.\n- **Input Fields:** White (`#FFFFFF`) background, `1px solid #E5E7EB` border, `8px` radius, `body-md` text. Focus states apply a `1px solid #4F46E5` border with a soft `3px` indigo ring (`rgba(79, 70, 229, 0.15)`).\n- **Checkboxes & Radio Buttons:** `16px` size, `1px solid #D1D5DB` border, `4px` radius for checkboxes. Checked states fill with `#4F46E5` and a crisp white indicator.\n- **Chips & Status Badges:** Compact `label-md` text with `0.25rem 0.625rem` padding and `6px` or full pill radius. Use soft tinted backgrounds with matching dark text (e.g., `#EEF2FF` / `#4F46E5` for active states).\n- **Lists & Data Tables:** Full-width white containers with `1px solid #E5E7EB` horizontal row dividers. Table headers use `#F9FAFB` background, `label-sm` uppercase muted slate (`#6B7280`) text, and generous cell padding (`0.75rem 1rem`).\n- **Sidebar Navigation:** Fixed `240px` panel on `#FFFFFF` with a right-side `1px solid #E5E7EB` border. Active items feature a soft `#EEF2FF` background and `#4F46E5` text/icon.",
+        "font": "INTER",
+        "headlineFont": "INTER",
+        "headlineFontFamily": "Inter",
+        "labelFont": "INTER",
+        "labelFontFamily": "Inter",
+        "namedColors": {
+         "background": "#f8f9fa",
+         "error": "#ba1a1a",
+         "error_container": "#ffdad6",
+         "inverse_on_surface": "#f0f1f2",
+         "inverse_primary": "#c3c0ff",
+         "inverse_surface": "#2e3132",
+         "on_background": "#191c1d",
+         "on_error": "#ffffff",
+         "on_error_container": "#93000a",
+         "on_primary": "#ffffff",
+         "on_primary_container": "#dad7ff",
+         "on_primary_fixed": "#0f0069",
+         "on_primary_fixed_variant": "#3323cc",
+         "on_secondary": "#ffffff",
+         "on_secondary_container": "#454386",
+         "on_secondary_fixed": "#140f54",
+         "on_secondary_fixed_variant": "#413f82",
+         "on_surface": "#191c1d",
+         "on_surface_variant": "#464555",
+         "on_tertiary": "#ffffff",
+         "on_tertiary_container": "#ffd2be",
+         "on_tertiary_fixed": "#351000",
+         "on_tertiary_fixed_variant": "#7b2f00",
+         "outline": "#777587",
+         "outline_variant": "#c7c4d8",
+         "primary": "#3525cd",
+         "primary_container": "#4f46e5",
+         "primary_fixed": "#e2dfff",
+         "primary_fixed_dim": "#c3c0ff",
+         "secondary": "#58579b",
+         "secondary_container": "#b6b4ff",
+         "secondary_fixed": "#e2dfff",
+         "secondary_fixed_dim": "#c3c0ff",
+         "surface": "#f8f9fa",
+         "surface_bright": "#f8f9fa",
+         "surface_container": "#edeeef",
+         "surface_container_high": "#e7e8e9",
+         "surface_container_highest": "#e1e3e4",
+         "surface_container_low": "#f3f4f5",
+         "surface_container_lowest": "#ffffff",
+         "surface_dim": "#d9dadb",
+         "surface_tint": "#4d44e3",
+         "surface_variant": "#e1e3e4",
+         "tertiary": "#7e3000",
+         "tertiary_container": "#a44100",
+         "tertiary_fixed": "#ffdbcc",
+         "tertiary_fixed_dim": "#ffb695"
+        },
+        "overrideNeutralColor": "#f9fafb",
+        "overridePrimaryColor": "#4f46e5",
+        "roundness": "ROUND_EIGHT",
+        "spacing": {
+         "gutter": "1.5rem",
+         "margin": "2rem",
+         "space-lg": "1.5rem",
+         "space-md": "1rem",
+         "space-sm": "0.5rem",
+         "space-xl": "2rem",
+         "space-xs": "0.25rem"
+        },
+        "spacingScale": 2,
+        "typography": {
+         "body-lg": {
+          "fontFamily": "Inter",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "24px"
+         },
+         "body-md": {
+          "fontFamily": "Inter",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20px"
+         },
+         "body-sm": {
+          "fontFamily": "Inter",
+          "fontSize": "13px",
+          "fontWeight": "400",
+          "lineHeight": "18px"
+         },
+         "display-lg": {
+          "fontFamily": "Inter",
+          "fontSize": "36px",
+          "fontWeight": "600",
+          "letterSpacing": "-0.02em",
+          "lineHeight": "44px"
+         },
+         "display-lg-mobile": {
+          "fontFamily": "Inter",
+          "fontSize": "28px",
+          "fontWeight": "600",
+          "letterSpacing": "-0.02em",
+          "lineHeight": "36px"
+         },
+         "headline-lg": {
+          "fontFamily": "Inter",
+          "fontSize": "24px",
+          "fontWeight": "600",
+          "letterSpacing": "-0.015em",
+          "lineHeight": "32px"
+         },
+         "headline-md": {
+          "fontFamily": "Inter",
+          "fontSize": "20px",
+          "fontWeight": "600",
+          "letterSpacing": "-0.01em",
+          "lineHeight": "28px"
+         },
+         "headline-sm": {
+          "fontFamily": "Inter",
+          "fontSize": "16px",
+          "fontWeight": "600",
+          "letterSpacing": "-0.005em",
+          "lineHeight": "24px"
+         },
+         "label-lg": {
+          "fontFamily": "Inter",
+          "fontSize": "14px",
+          "fontWeight": "500",
+          "lineHeight": "20px"
+         },
+         "label-md": {
+          "fontFamily": "Inter",
+          "fontSize": "12px",
+          "fontWeight": "500",
+          "letterSpacing": "0.01em",
+          "lineHeight": "16px"
+         },
+         "label-sm": {
+          "fontFamily": "Inter",
+          "fontSize": "11px",
+          "fontWeight": "600",
+          "letterSpacing": "0.03em",
+          "lineHeight": "16px"
+         }
+        }
+       }
+      },
+      "name": "assets/7a5332077b3e4404bfbc95b53d85eeea",
+      "version": "1"
+     }
+    },
+    {
+     "design": {
+      "screens": [
+       {
+        "designSystem": {
+         "designSystem": {
+          "displayName": "Clarity Admin",
+          "styleGuidelines": "## Brand & Style\n\nThis design system embodies **Minimalism** paired with **Corporate / Modern** precision. Built for operations teams, data analysts, and SaaS administrators, it prioritizes cognitive ease and rapid information scanning over decorative flair.\n\nThe interface evokes a sense of calm authority and effortless clarity. By stripping away visual noise and relying on generous whitespace, crisp surface boundaries, and disciplined typographic hierarchy, the UI allows complex datasets, metrics, and workflows to take center stage without overwhelming the user.\n\n## Layout & Spacing\n\nThe design system uses a **fluid 12-column grid** on desktop (`>= 1024px`) with `1.5rem` (24px) gutters and `2rem` (32px) outer canvas margins, allowing dashboard widgets and tables to breathe while adapting smoothly to wide monitors.\n\n- **Desktop (`>= 1024px`):** Fixed-width collapsible sidebar (`240px`) paired with a fluid 12-column main content area. KPI cards typically span 3 or 4 columns; primary charts and tables span 8 or 12 columns.\n- **Tablet (`640px – 1023px`):** Collapses to an 8-column grid with `1rem` (16px) gutters and `1.5rem` (24px) margins. The sidebar converts into a slide-over drawer.\n- **Mobile (`< 640px`):** Stacks into a 4-column grid with `1rem` (16px) gutters and `1rem` (16px) margins. Multi-column cards stack vertically, and horizontal tables scroll within their container.\n\n## Elevation & Depth\n\nVisual hierarchy is achieved through **low-contrast outlines** and **tonal layering** rather than heavy drop shadows:\n\n- **Base & Surface Separation:** Crisp white (`#FFFFFF`) cards sit directly on the soft neutral (`#F9FAFB`) canvas, framed by a `1px solid #E5E7EB` border.\n- **Floating Overlays:** Subtle ambient shadows (`0 4px 12px rgba(17, 24, 39, 0.06)`, `0 1px 3px rgba(17, 24, 39, 0.04)`) are reserved strictly for elevated transient elements such as dropdown menus, date pickers, popovers, and modal dialogs.\n\n## Components\n\n- **Buttons:**\n  - *Primary:* Solid indigo (`#4F46E5`) background, crisp white text, `8px` radius, `label-lg` typography, and `0.5rem 1rem` padding.\n  - *Secondary:* White (`#FFFFFF`) background, `1px solid #E5E7EB` border, deep slate (`#111827`) text, subtle `#F9FAFB` hover state.\n  - *Ghost:* Transparent background, muted slate (`#6B7280`) text, `#F3F4F6` hover background.\n- **Cards:** White (`#FFFFFF`) background, `1px solid #E5E7EB` border, `12px` border radius, and `1.5rem` (`space-lg`) internal padding.\n- **Input Fields:** White (`#FFFFFF`) background, `1px solid #E5E7EB` border, `8px` radius, `body-md` text. Focus states apply a `1px solid #4F46E5` border with a soft `3px` indigo ring (`rgba(79, 70, 229, 0.15)`).\n- **Checkboxes & Radio Buttons:** `16px` size, `1px solid #D1D5DB` border, `4px` radius for checkboxes. Checked states fill with `#4F46E5` and a crisp white indicator.\n- **Chips & Status Badges:** Compact `label-md` text with `0.25rem 0.625rem` padding and `6px` or full pill radius. Use soft tinted backgrounds with matching dark text (e.g., `#EEF2FF` / `#4F46E5` for active states).\n- **Lists & Data Tables:** Full-width white containers with `1px solid #E5E7EB` horizontal row dividers. Table headers use `#F9FAFB` background, `label-sm` uppercase muted slate (`#6B7280`) text, and generous cell padding (`0.75rem 1rem`).\n- **Sidebar Navigation:** Fixed `240px` panel on `#FFFFFF` with a right-side `1px solid #E5E7EB` border. Active items feature a soft `#EEF2FF` background and `#4F46E5` text/icon.",
+          "theme": {
+           "bodyFont": "INTER",
+           "bodyFontFamily": "Inter",
+           "colorMode": "LIGHT",
+           "colorVariant": "FIDELITY",
+           "customColor": "#4f46e5",
+           "font": "INTER",
+           "headlineFont": "INTER",
+           "headlineFontFamily": "Inter",
+           "labelFont": "INTER",
+           "labelFontFamily": "Inter",
+           "namedColors": {
+            "background": "#f8f9fa",
+            "error": "#ba1a1a",
+            "error_container": "#ffdad6",
+            "inverse_on_surface": "#f0f1f2",
+            "inverse_primary": "#c3c0ff",
+            "inverse_surface": "#2e3132",
+            "on_background": "#191c1d",
+            "on_error": "#ffffff",
+            "on_error_container": "#93000a",
+            "on_primary": "#ffffff",
+            "on_primary_container": "#dad7ff",
+            "on_primary_fixed": "#0f0069",
+            "on_primary_fixed_variant": "#3323cc",
+            "on_secondary": "#ffffff",
+            "on_secondary_container": "#454386",
+            "on_secondary_fixed": "#140f54",
+            "on_secondary_fixed_variant": "#413f82",
+            "on_surface": "#191c1d",
+            "on_surface_variant": "#464555",
+            "on_tertiary": "#ffffff",
+            "on_tertiary_container": "#ffd2be",
+            "on_tertiary_fixed": "#351000",
+            "on_tertiary_fixed_variant": "#7b2f00",
+            "outline": "#777587",
+            "outline_variant": "#c7c4d8",
+            "primary": "#3525cd",
+            "primary_container": "#4f46e5",
+            "primary_fixed": "#e2dfff",
+            "primary_fixed_dim": "#c3c0ff",
+            "secondary": "#58579b",
+            "secondary_container": "#b6b4ff",
+            "secondary_fixed": "#e2dfff",
+            "secondary_fixed_dim": "#c3c0ff",
+            "surface": "#f8f9fa",
+            "surface_bright": "#f8f9fa",
+            "surface_container": "#edeeef",
+            "surface_container_high": "#e7e8e9",
+            "surface_container_highest": "#e1e3e4",
+            "surface_container_low": "#f3f4f5",
+            "surface_container_lowest": "#ffffff",
+            "surface_dim": "#d9dadb",
+            "surface_tint": "#4d44e3",
+            "surface_variant": "#e1e3e4",
+            "tertiary": "#7e3000",
+            "tertiary_container": "#a44100",
+            "tertiary_fixed": "#ffdbcc",
+            "tertiary_fixed_dim": "#ffb695"
+           },
+           "overrideNeutralColor": "#f9fafb",
+           "overridePrimaryColor": "#4f46e5",
+           "roundness": "ROUND_EIGHT",
+           "spacing": {
+            "gutter": "1.5rem",
+            "margin": "2rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2rem",
+            "space-xs": "0.25rem"
+           },
+           "spacingScale": 2,
+           "typography": {
+            "body-lg": {
+             "fontFamily": "Inter",
+             "fontSize": "16px",
+             "fontWeight": "400",
+             "lineHeight": "24px"
+            },
+            "body-md": {
+             "fontFamily": "Inter",
+             "fontSize": "14px",
+             "fontWeight": "400",
+             "lineHeight": "20px"
+            },
+            "body-sm": {
+             "fontFamily": "Inter",
+             "fontSize": "13px",
+             "fontWeight": "400",
+             "lineHeight": "18px"
+            },
+            "display-lg": {
+             "fontFamily": "Inter",
+             "fontSize": "36px",
+             "fontWeight": "600",
+             "letterSpacing": "-0.02em",
+             "lineHeight": "44px"
+            },
+            "display-lg-mobile": {
+             "fontFamily": "Inter",
+             "fontSize": "28px",
+             "fontWeight": "600",
+             "letterSpacing": "-0.02em",
+             "lineHeight": "36px"
+            },
+            "headline-lg": {
+             "fontFamily": "Inter",
+             "fontSize": "24px",
+             "fontWeight": "600",
+             "letterSpacing": "-0.015em",
+             "lineHeight": "32px"
+            },
+            "headline-md": {
+             "fontFamily": "Inter",
+             "fontSize": "20px",
+             "fontWeight": "600",
+             "letterSpacing": "-0.01em",
+             "lineHeight": "28px"
+            },
+            "headline-sm": {
+             "fontFamily": "Inter",
+             "fontSize": "16px",
+             "fontWeight": "600",
+             "letterSpacing": "-0.005em",
+             "lineHeight": "24px"
+            },
+            "label-lg": {
+             "fontFamily": "Inter",
+             "fontSize": "14px",
+             "fontWeight": "500",
+             "lineHeight": "20px"
+            },
+            "label-md": {
+             "fontFamily": "Inter",
+             "fontSize": "12px",
+             "fontWeight": "500",
+             "letterSpacing": "0.01em",
+             "lineHeight": "16px"
+            },
+            "label-sm": {
+             "fontFamily": "Inter",
+             "fontSize": "11px",
+             "fontWeight": "600",
+             "letterSpacing": "0.03em",
+             "lineHeight": "16px"
+            }
+           }
+          }
+         },
+         "name": "assets/7a5332077b3e4404bfbc95b53d85eeea",
+         "version": "1"
+        },
+        "deviceType": "DESKTOP",
+        "generatedBy": "figaro_agent",
+        "height": "2048",
+        "htmlCode": {
+         "downloadUrl": "https://stitch.googleapis.com/v1/projects/682574750538115619/files/ff3a75ab4cef4903a357b63905800b95:download",
+         "mimeType": "text/html",
+         "name": "projects/682574750538115619/files/ff3a75ab4cef4903a357b63905800b95"
+        },
+        "id": "a3150d183ab24bd2b9aa60953d510492",
+        "name": "projects/682574750538115619/screens/a3150d183ab24bd2b9aa60953d510492",
+        "prompt": "A minimal desktop admin dashboard. On the left, a clean fixed sidebar navigation (240px wide) with a subtle right border, containing a simple brand mark at the top, 4 concise navigation links (Dashboard active, Analytics, Users, Settings), and a minimal user/help footer. On the right, a spacious main content area with generous padding, a clean page header titled 'Dashboard', and exactly one prominent, minimal stat card (e.g., 'Total Revenue' or 'Active Users' with a clear metric value, a subtle percentage change badge, and a brief comparison label like 'vs. last month'). Keep the rest of the canvas open and uncluttered—no extra charts, tables, or additional cards.",
+        "screenMetadata": {
+         "agentType": "PRO_AGENT",
+         "status": "COMPLETE"
+        },
+        "screenType": "DESIGN",
+        "screenshot": {
+         "downloadUrl": "https://stitch.googleapis.com/v1/projects/682574750538115619/files/55478753b67d4384957f4dd4e9701462:download",
+         "name": "projects/682574750538115619/files/55478753b67d4384957f4dd4e9701462"
+        },
+        "theme": {
+         "bodyFont": "INTER",
+         "bodyFontFamily": "Inter",
+         "colorMode": "LIGHT",
+         "colorVariant": "FIDELITY",
+         "customColor": "#4f46e5",
+         "font": "INTER",
+         "headlineFont": "INTER",
+         "headlineFontFamily": "Inter",
+         "labelFont": "INTER",
+         "labelFontFamily": "Inter",
+         "namedColors": {
+          "background": "#f8f9fa",
+          "error": "#ba1a1a",
+          "error_container": "#ffdad6",
+          "inverse_on_surface": "#f0f1f2",
+          "inverse_primary": "#c3c0ff",
+          "inverse_surface": "#2e3132",
+          "on_background": "#191c1d",
+          "on_error": "#ffffff",
+          "on_error_container": "#93000a",
+          "on_primary": "#ffffff",
+          "on_primary_container": "#dad7ff",
+          "on_primary_fixed": "#0f0069",
+          "on_primary_fixed_variant": "#3323cc",
+          "on_secondary": "#ffffff",
+          "on_secondary_container": "#454386",
+          "on_secondary_fixed": "#140f54",
+          "on_secondary_fixed_variant": "#413f82",
+          "on_surface": "#191c1d",
+          "on_surface_variant": "#464555",
+          "on_tertiary": "#ffffff",
+          "on_tertiary_container": "#ffd2be",
+          "on_tertiary_fixed": "#351000",
+          "on_tertiary_fixed_variant": "#7b2f00",
+          "outline": "#777587",
+          "outline_variant": "#c7c4d8",
+          "primary": "#3525cd",
+          "primary_container": "#4f46e5",
+          "primary_fixed": "#e2dfff",
+          "primary_fixed_dim": "#c3c0ff",
+          "secondary": "#58579b",
+          "secondary_container": "#b6b4ff",
+          "secondary_fixed": "#e2dfff",
+          "secondary_fixed_dim": "#c3c0ff",
+          "surface": "#f8f9fa",
+          "surface_bright": "#f8f9fa",
+          "surface_container": "#edeeef",
+          "surface_container_high": "#e7e8e9",
+          "surface_container_highest": "#e1e3e4",
+          "surface_container_low": "#f3f4f5",
+          "surface_container_lowest": "#ffffff",
+          "surface_dim": "#d9dadb",
+          "surface_tint": "#4d44e3",
+          "surface_variant": "#e1e3e4",
+          "tertiary": "#7e3000",
+          "tertiary_container": "#a44100",
+          "tertiary_fixed": "#ffdbcc",
+          "tertiary_fixed_dim": "#ffb695"
+         },
+         "overrideNeutralColor": "#f9fafb",
+         "overridePrimaryColor": "#4f46e5",
+         "roundness": "ROUND_EIGHT",
+         "spacing": {
+          "gutter": "1.5rem",
+          "margin": "2rem",
+          "space-lg": "1.5rem",
+          "space-md": "1rem",
+          "space-sm": "0.5rem",
+          "space-xl": "2rem",
+          "space-xs": "0.25rem"
+         },
+         "spacingScale": 2,
+         "typography": {
+          "body-lg": {
+           "fontFamily": "Inter",
+           "fontSize": "16px",
+           "fontWeight": "400",
+           "lineHeight": "24px"
+          },
+          "body-md": {
+           "fontFamily": "Inter",
+           "fontSize": "14px",
+           "fontWeight": "400",
+           "lineHeight": "20px"
+          },
+          "body-sm": {
+           "fontFamily": "Inter",
+           "fontSize": "13px",
+           "fontWeight": "400",
+           "lineHeight": "18px"
+          },
+          "display-lg": {
+           "fontFamily": "Inter",
+           "fontSize": "36px",
+           "fontWeight": "600",
+           "letterSpacing": "-0.02em",
+           "lineHeight": "44px"
+          },
+          "display-lg-mobile": {
+           "fontFamily": "Inter",
+           "fontSize": "28px",
+           "fontWeight": "600",
+           "letterSpacing": "-0.02em",
+           "lineHeight": "36px"
+          },
+          "headline-lg": {
+           "fontFamily": "Inter",
+           "fontSize": "24px",
+           "fontWeight": "600",
+           "letterSpacing": "-0.015em",
+           "lineHeight": "32px"
+          },
+          "headline-md": {
+           "fontFamily": "Inter",
+           "fontSize": "20px",
+           "fontWeight": "600",
+           "letterSpacing": "-0.01em",
+           "lineHeight": "28px"
+          },
+          "headline-sm": {
+           "fontFamily": "Inter",
+           "fontSize": "16px",
+           "fontWeight": "600",
+           "letterSpacing": "-0.005em",
+           "lineHeight": "24px"
+          },
+          "label-lg": {
+           "fontFamily": "Inter",
+           "fontSize": "14px",
+           "fontWeight": "500",
+           "lineHeight": "20px"
+          },
+          "label-md": {
+           "fontFamily": "Inter",
+           "fontSize": "12px",
+           "fontWeight": "500",
+           "letterSpacing": "0.01em",
+           "lineHeight": "16px"
+          },
+          "label-sm": {
+           "fontFamily": "Inter",
+           "fontSize": "11px",
+           "fontWeight": "600",
+           "letterSpacing": "0.03em",
+           "lineHeight": "16px"
+          }
+         }
+        },
+        "title": "Minimal Admin Dashboard",
+        "width": "2560"
+       }
+      ],
+      "theme": {}
+     }
+    },
+    {
+     "text": "I've designed the minimal desktop admin dashboard with a clean sidebar navigation and a single stat card.\n\n### Design Highlights\n- **Sidebar Navigation**: A fixed 240px left sidebar with a subtle right border, featuring the brand header, four navigation items (*Dashboard*, *Analytics*, *Users*, *Settings*) with an active indigo state, and a compact footer (*Help*, *Logout*).\n- **Main Content & Stat Card**: A spacious, uncluttered canvas with a **Dashboard** header and a single **Total Revenue** stat card (`$48,290`, `+12.4%` vs. last month), using crisp white surfaces, subtle borders, and generous whitespace.\n\nWould you like to adjust the metric, add more cards, or customize the color palette?"
+    },
+    {
+     "suggestion": "Change the stat card metric"
+    },
+    {
+     "suggestion": "Add a second stat card"
+    },
+    {
+     "suggestion": "Switch to dark mode"
+    }
+   ],
+   "projectId": "682574750538115619",
+   "sessionId": "14995283201090825390"
+  }
+ }
+}

@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>竞品文章 - ScriptDesk Admin</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-low": "#f2f4f6",
+            "on-tertiary": "#ffffff",
+            "primary": "#3525cd",
+            "on-tertiary-fixed-variant": "#7b2f00",
+            "surface-tint": "#4d44e3",
+            "on-primary": "#ffffff",
+            "surface": "#f8f9fb",
+            "on-tertiary-fixed": "#351000",
+            "error-container": "#ffdad6",
+            "surface-bright": "#f8f9fb",
+            "primary-fixed": "#e2dfff",
+            "on-tertiary-container": "#ffd2be",
+            "inverse-on-surface": "#f0f1f3",
+            "on-background": "#191c1e",
+            "secondary-fixed": "#e2dfff",
+            "on-error": "#ffffff",
+            "inverse-primary": "#c3c0ff",
+            "on-primary-fixed-variant": "#3323cc",
+            "tertiary": "#7e3000",
+            "secondary-container": "#b6b4ff",
+            "on-primary-container": "#dad7ff",
+            "tertiary-container": "#a44100",
+            "on-secondary-fixed": "#140f54",
+            "error": "#ba1a1a",
+            "secondary": "#58579b",
+            "outline": "#777587",
+            "surface-container-high": "#e7e8ea",
+            "on-surface-variant": "#464555",
+            "on-primary-fixed": "#0f0069",
+            "on-surface": "#191c1e",
+            "background": "#f8f9fb",
+            "on-secondary-fixed-variant": "#413f82",
+            "secondary-fixed-dim": "#c3c0ff",
+            "tertiary-fixed-dim": "#ffb695",
+            "inverse-surface": "#2e3132",
+            "tertiary-fixed": "#ffdbcc",
+            "on-secondary-container": "#454386",
+            "surface-container-lowest": "#ffffff",
+            "outline-variant": "#c7c4d8",
+            "on-error-container": "#93000a",
+            "surface-container": "#edeef0",
+            "on-secondary": "#ffffff",
+            "surface-container-highest": "#e1e2e4",
+            "surface-dim": "#d9dadc",
+            "primary-fixed-dim": "#c3c0ff",
+            "primary-container": "#4f46e5",
+            "surface-variant": "#e1e2e4"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "2rem",
+            "gutter": "1rem",
+            "space-sm": "0.5rem",
+            "margin": "1.5rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "card-title": ["Inter"],
+            "metric-value": ["Inter"],
+            "section-title": ["Inter"],
+            "body-medium": ["Inter"],
+            "body-default": ["Inter"],
+            "badge-label": ["Inter"],
+            "page-title": ["Inter"],
+            "table-header": ["Inter"],
+            "caption": ["Inter"]
+          },
+          "fontSize": {
+            "card-title": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "metric-value": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "section-title": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-medium": ["13px", { "lineHeight": "1.5", "fontWeight": "500" }],
+            "body-default": ["13px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "badge-label": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "page-title": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "table-header": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "caption": ["12px", { "lineHeight": "16px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 18px;
+      line-height: 1;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-default text-body-default antialiased">
+<div class="flex min-h-screen">
+<aside class="bg-surface-container-lowest dark:bg-inverse-surface border-r border-outline-variant dark:border-outline fixed left-0 top-0 h-screen w-60 flex flex-col justify-between z-40 px-3 py-4">
+<div class="flex flex-col gap-6">
+<div class="flex items-center gap-3 px-2 py-1">
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center text-primary-container font-card-title text-card-title shrink-0">
+            主
+          </div>
+<div class="flex flex-col min-w-0">
+<span class="font-card-title text-card-title text-on-surface dark:text-inverse-on-surface truncate">主账号</span>
+<span class="font-caption text-caption text-on-surface-variant truncate">@creator_admin</span>
+</div>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded-lg hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>工作台</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded-lg hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">lightbulb</span>
+<span>选题工作台</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded-lg hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">edit_note</span>
+<span>写稿工作台</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded-lg hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">folder</span>
+<span>资产</span>
+</a>
+<a class="flex items-center gap-3 bg-primary-fixed/50 text-primary-container dark:text-inverse-primary font-body-medium text-body-medium px-3 py-2 rounded-lg transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">library_books</span>
+<span>语料库</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded-lg hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">person</span>
+<span>账号档案</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded-lg hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>设置</span>
+</a>
+</nav>
+</div>
+<div class="px-3 py-2 border-t border-outline-variant/60 flex items-center justify-between text-on-surface-variant">
+<span class="font-caption text-caption">ScriptDesk v2.4</span>
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+</div>
+</aside>
+<main class="ml-60 flex-1 min-w-0 bg-surface p-6">
+<div class="max-w-[1440px] mx-auto flex flex-col gap-4">
+<header class="flex items-center justify-between gap-4">
+<h1 class="font-page-title text-page-title text-on-surface">竞品文章</h1>
+<div class="flex items-center gap-2.5">
+<button class="bg-surface-container-lowest border border-outline-variant text-on-surface font-body-medium text-body-medium px-3.5 py-2 rounded-lg hover:bg-surface-container-low transition-colors duration-150" type="button">
+              待采集清单
+            </button>
+<button class="bg-primary-container text-on-primary font-body-medium text-body-medium px-3.5 py-2 rounded-lg hover:bg-primary transition-colors duration-150 flex items-center gap-1.5" type="button">
+<span class="material-symbols-outlined" style="font-size: 18px;">add</span>
+<span>录入竞品</span>
+</button>
+</div>
+</header>
+<section class="flex flex-wrap items-center gap-3">
+<div class="relative">
+<select aria-label="对标账号筛选" class="h-9 pl-3 pr-8 bg-surface-container-lowest border border-outline-variant rounded-lg font-body-default text-body-default text-on-surface focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container appearance-none cursor-pointer">
+<option selected="" value="all">对标账号：全部账号</option>
+<option value="geekpark">@极客公园</option>
+<option value="kazike">@数字生命卡兹克</option>
+<option value="hardcore">@硬核技术流</option>
+<option value="aiproduct">@AI产品榜</option>
+<option value="founderpark">@FounderPark</option>
+</select>
+<span class="material-symbols-outlined pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-on-surface-variant" style="font-size: 16px;">expand_more</span>
+</div>
+<div class="relative">
+<select aria-label="类型筛选" class="h-9 pl-3 pr-8 bg-surface-container-lowest border border-outline-variant rounded-lg font-body-default text-body-default text-on-surface focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container appearance-none cursor-pointer">
+<option selected="" value="all">类型：全部类型</option>
+<option value="review">深度测评</option>
+<option value="observation">行业观察</option>
+<option value="script">口播稿</option>
+<option value="tool">工具实测</option>
+</select>
+<span class="material-symbols-outlined pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-on-surface-variant" style="font-size: 16px;">expand_more</span>
+</div>
+<div class="relative flex-1 min-w-[240px] max-w-sm">
+<span class="material-symbols-outlined pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant" style="font-size: 17px;">search</span>
+<input class="w-full h-9 pl-9 pr-3 bg-surface-container-lowest border border-outline-variant rounded-lg font-body-default text-body-default text-on-surface placeholder:text-on-surface-variant/70 focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" placeholder="搜索竞品文章标题..." type="text"/>
+</div>
+</section>
+<section class="bg-surface-container-lowest border border-outline-variant rounded-lg shadow-[0_1px_2px_rgba(0,0,0,0.04)] overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full border-collapse text-left">
+<thead>
+<tr class="border-b border-outline-variant bg-surface-container-low/60">
+<th class="py-2.5 px-4 font-table-header text-table-header text-on-surface-variant">标题</th>
+<th class="py-2.5 px-4 font-table-header text-table-header text-on-surface-variant whitespace-nowrap">对标账号</th>
+<th class="py-2.5 px-4 font-table-header text-table-header text-on-surface-variant whitespace-nowrap">互动数据</th>
+<th class="py-2.5 px-4 font-table-header text-table-header text-on-surface-variant whitespace-nowrap">类型</th>
+<th class="py-2.5 px-4 font-table-header text-table-header text-on-surface-variant whitespace-nowrap">拆解完整度</th>
+<th class="py-2.5 px-4 font-table-header text-table-header text-on-surface-variant whitespace-nowrap text-center">原文链接</th>
+<th class="py-2.5 px-4 font-table-header text-table-header text-on-surface-variant whitespace-nowrap text-right">操作</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/70">
+<tr class="hover:bg-surface-container-low/50 transition-colors duration-100">
+<td class="py-3 px-4">
+<div class="flex items-center gap-2">
+<span class="font-body-medium text-body-medium text-on-surface">Cursor + Claude 3.5 实战：我是如何用 3 小时重构整个 SaaS 后台的</span>
+</div>
+</td>
+<td class="py-3 px-4 font-body-default text-body-default text-on-surface-variant whitespace-nowrap">@硬核技术流</td>
+<td class="py-3 px-4 font-body-default text-body-default text-on-surface tabular-nums whitespace-nowrap">18,420 · 1,240 · 680</td>
+<td class="py-3 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-badge-label text-badge-label">工具实测</span>
+</td>
+<td class="py-3 px-4 whitespace-nowrap">
+<div class="flex items-center gap-1" title="Hook / 结构 / 论据 / 转化：4/4">
+<span class="w-2.5 h-2.5 rounded-sm bg-primary-container" title="Hook 已拆解"></span>
+<span class="w-2.5 h-2.5 rounded-sm bg-primary-container" title="结构 已拆解"></span>
+<span class="w-2.5 h-2.5 rounded-sm bg-primary-container" title="论据 已拆解"></span>
+<span class="w-2.5 h-2.5 rounded-sm bg-primary-container" title="转化 已拆解"></span>
+<span class="ml-1.5 font-caption text-caption text-on-surface-variant tabular-nums">4/4</span>
+</div>
+</td>
+<td class="py-3 px-4 text-center whitespace-nowrap">
+<a class="inline-flex items-center justify-center w-7 h-7 rounded hover:bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors" href="#" title="打开原文">
+<span class="material-symbols-outlined" style="font-size: 16px;">open_in_new</span>
+</a>
+</td>
+<td class="py-3 px-4 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-3">
+<a class="font-body-medium text-body-medium text-primary-container hover:text-primary" href="#">查看</a>
+<a class="font-body-medium text-body-medium text-on-surface-variant hover:text-on-surface" href="#">拆解</a>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors duration-100">
+<td class="py-3 px-4">
+<div class="flex items-center gap-2">
+<span class="font-body-medium text-body-medium text-on-surface">2025 年 AI Agent 商业化落地复盘：为什么 80% 的套壳应用活不过半年</span>
+</div>
+</td>
+<td class="py-3 px-4 font-body-default text-body-default text-on-surface-variant whitespace-nowrap">@极客公园</td>
+<td class="py-3 px-4 font-body-default text-body-default text-on-surface tabular-nums whitespace-nowrap">24,910 · 1,890 · 1,120</td>
+<td class="py-3 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-badge-label text-badge-label">行业观察</span>
+</td>
+<td class="py-3 px-4 whitespace-nowrap">
+<div class="flex items-center gap-1" title="Hook / 结构 / 论据 / 转化：4/4">
+<span class="w-2.5 h-2.5 rounded-sm bg-primary-container" title="Hook 已拆解"></span>
+<span class="w-2.5 h-2.5 rounded-sm bg-primary-container" title="结构 已拆解"></span>
+<span class="w-2.5 h-2.5 rounded-sm bg-primary-container" title="论据 已拆解"></span>
+<span class="w-2.5 h-2.5 rounded-sm bg-primary-container" title="转化 已拆解"></span>
+<span class="ml-1.5 font-caption text-caption text-on-surface-variant tabular-nums">4/4</span>
+</div>
+</td>
+<td class="py-3 px-4 text-center whitespace-nowrap">
+<a class="inline-flex items-center justify-center w-7 h-7 rounded hover:bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors" href="#" title="打开原文">
+<span class="material-symbols-outlined" style="font-size: 16px;">open_in_new</span>
+</a>
+</td>
+<td class="py-3 px-4 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-3">
+<a class="font-body-medium text-body-medium text-primary-container hover:text-primary" href="#">查看</a>
+<a class="font-body-medium text-body-medium text-on-surface-variant hover:text-on-surface" href="#">拆解</a>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors duration-100">
+<td class="py-3 px-4">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-body-medium text-body-medium text-on-surface">实测 6 款国产大模型长文本能力，有一款表现完全超出预期</span>
+<span class="inline-flex items-center px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-badge-label text-badge-label">低置信</span>
+</div>
+</td>
+<td class="py-3 px-4 font-body-default text-body-default text-on-surface-variant whitespace-nowrap">@数字生命卡兹克</td>
+<td class="py-3 px-4 font-body-default text-body-default text-on-surface tabular-nums whitespace-nowrap">12,480 · 892 · 340</td>
+<td class="py-3 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-badge-label text-badge-label">深度测评</span>
+</td>
+<td class="py-3 px-4 whitespace-nowrap">
+<div class="flex items-center gap-1" title="Hook / 结构 / 论据 / 转化：3/4">
+<span class="w-2.5 h-2.5 rounded-sm bg-primary-container" title="Hook 已拆解"></span>
+<span class="w-2.5 h-2.5 rounded-sm bg-primary-container" title="结构 已拆解"></span>
+<span class="w-2.5 h-2.5 rounded-sm bg-primary-container" title="论据 已拆解"></span>
+<span class="w-2.5 h-2.5 rounded-sm border border-outline-variant bg-transparent" title="转化 待拆解"></span>
+<span class="ml-1.5 font-caption text-caption text-on-surface-variant tabular-nums">3/4</span>
+</div>
+</td>
+<td class="py-3 px-4 text-center whitespace-nowrap">
+<a class="inline-flex items-center justify-center w-7 h-7 rounded hover:bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors" href="#" title="打开原文">
+<span class="material-symbols-outlined" style="font-size: 16px;">open_in_new</span>
+</a>
+</td>
+<td class="py-3 px-4 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-3">
+<a class="font-body-medium text-body-medium text-primary-container hover:text-primary" href="#">查看</a>
+<a class="font-body-medium text-body-medium text-on-surface-variant hover:text-on-surface" href="#">拆解</a>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors duration-100">
+<td class="py-3 px-4">
+<div class="flex items-center gap-2">
+<span class="font-body-medium text-body-medium text-on-surface">别再盲目追新模型了！普通开发者如何搭建低成本 RAG 知识库</span>
+</div>
+</td>
+<td class="py-3 px-4 font-body-default text-body-default text-on-surface-variant whitespace-nowrap">@硬核技术流</td>
+<td class="py-3 px-4 font-body-default text-body-default text-on-surface tabular-nums whitespace-nowrap">9,310 · 615 · 290</td>
+<td class="py-3 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-badge-label text-badge-label">口播稿</span>
+</td>
+<td class="py-3 px-4 whitespace-nowrap">
+<div class="flex items-center gap-1" title="Hook / 结构 / 论据 / 转化：3/4">
+<span class="w-2.5 h-2.5 rounded-sm bg-primary-container" title="Hook 已拆解"></span>
+<span class="w-2.5 h-2.5 rounded-sm bg-primary-container" title="结构 已拆解"></span>
+<span class="w-2.5 h-2.5 rounded-sm bg-primary-container" title="论据 已拆解"></span>
+<span class="w-2.5 h-2.5 rounded-sm border border-outline-variant bg-transparent" title="转化 待拆解"></span>
+<span class="ml-1.5 font-caption text-caption text-on-surface-variant tabular-nums">3/4</span>
+</div>
+</td>
+<td class="py-3 px-4 text-center whitespace-nowrap">
+<a class="inline-flex items-center justify-center w-7 h-7 rounded hover:bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors" href="#" title="打开原文">
+<span class="material-symbols-outlined" style="font-size: 16px;">open_in_new</span>
+</a>
+</td>
+<td class="py-3 px-4 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-3">
+<a class="font-body-medium text-body-medium text-primary-container hover:text-primary" href="#">查看</a>
+<a class="font-body-medium text-body-medium text-on-surface-variant hover:text-on-surface" href="#">拆解</a>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors duration-100">
+<td class="py-3 px-4">
+<div class="flex items-center gap-2">
+<span class="font-body-medium text-body-medium text-on-surface">从 0 到 10 万订阅：海外独立开发者做 AI 播客剪辑工具的增长密码</span>
+</div>
+</td>
+<td class="py-3 px-4 font-body-default text-body-default text-on-surface-variant whitespace-nowrap">@FounderPark</td>
+<td class="py-3 px-4 font-body-default text-body-default text-on-surface tabular-nums whitespace-nowrap">15,640 · 1,030 · 520</td>
+<td class="py-3 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-badge-label text-badge-label">行业观察</span>
+</td>
+<td class="py-3 px-4 whitespace-nowrap">
+<div class="flex items-center gap-1" title="Hook / 结构 / 论据 / 转化：4/4">
+<span class="w-2.5 h-2.5 rounded-sm bg-primary-container" title="Hook 已拆解"></span>
+<span class="w-2.5 h-2.5 rounded-sm bg-primary-container" title="结构 已拆解"></span>
+<span class="w-2.5 h-2.5 rounded-sm bg-primary-container" title="论据 已拆解"></span>
+<span class="w-2.5 h-2.5 rounded-sm bg-primary-container" title="转化 已拆解"></span>
+<span class="ml-1.5 font-caption text-caption text-on-surface-variant tabular-nums">4/4</span>
+</div>
+</td>
+<td class="py-3 px-4 text-center whitespace-nowrap">
+<a class="inline-flex items-center justify-center w-7 h-7 rounded hover:bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors" href="#" title="打开原文">
+<span class="material-symbols-outlined" style="font-size: 16px;">open_in_new</span>
+</a>
+</td>
+<td class="py-3 px-4 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-3">
+<a class="font-body-medium text-body-medium text-primary-container hover:text-primary" href="#">查看</a>
+<a class="font-body-medium text-body-medium text-on-surface-variant hover:text-on-surface" href="#">拆解</a>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors duration-100">
+<td class="py-3 px-4">
+<div class="flex items-center gap-2">
+<span class="font-body-medium text-body-medium text-on-surface">Notion AI 与飞书多维表格深度对比：谁才是团队知识管理的最优解</span>
+</div>
+</td>
+<td class="py-3 px-4 font-body-default text-body-default text-on-surface-variant whitespace-nowrap">@AI产品榜</td>
+<td class="py-3 px-4 font-body-default text-body-default text-on-surface tabular-nums whitespace-nowrap">7,840 · 420 · 185</td>
+<td class="py-3 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-badge-label text-badge-label">深度测评</span>
+</td>
+<td class="py-3 px-4 whitespace-nowrap">
+<div class="flex items-center gap-1" title="Hook / 结构 / 论据 / 转化：2/4">
+<span class="w-2.5 h-2.5 rounded-sm bg-primary-container" title="Hook 已拆解"></span>
+<span class="w-2.5 h-2.5 rounded-sm bg-primary-container" title="结构 已拆解"></span>
+<span class="w-2.5 h-2.5 rounded-sm border border-outline-variant bg-transparent" title="论据 待拆解"></span>
+<span class="w-2.5 h-2.5 rounded-sm border border-outline-variant bg-transparent" title="转化 待拆解"></span>
+<span class="ml-1.5 font-caption text-caption text-on-surface-variant tabular-nums">2/4</span>
+</div>
+</td>
+<td class="py-3 px-4 text-center whitespace-nowrap">
+<a class="inline-flex items-center justify-center w-7 h-7 rounded hover:bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors" href="#" title="打开原文">
+<span class="material-symbols-outlined" style="font-size: 16px;">open_in_new</span>
+</a>
+</td>
+<td class="py-3 px-4 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-3">
+<a class="font-body-medium text-body-medium text-primary-container hover:text-primary" href="#">查看</a>
+<a class="font-body-medium text-body-medium text-on-surface-variant hover:text-on-surface" href="#">拆解</a>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors duration-100">
+<td class="py-3 px-4">
+<div class="flex items-center gap-2">
+<span class="font-body-medium text-body-medium text-on-surface">3 分钟讲透 MCP 协议：为什么说它是大模型连接万物的 USB-C 接口</span>
+</div>
+</td>
+<td class="py-3 px-4 font-body-default text-body-default text-on-surface-variant whitespace-nowrap">@数字生命卡兹克</td>
+<td class="py-3 px-4 font-body-default text-body-default text-on-surface tabular-nums whitespace-nowrap">21,150 · 1,640 · 910</td>
+<td class="py-3 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-badge-label text-badge-label">口播稿</span>
+</td>
+<td class="py-3 px-4 whitespace-nowrap">
+<div class="flex items-center gap-1" title="Hook / 结构 / 论据 / 转化：3/4">
+<span class="w-2.5 h-2.5 rounded-sm bg-primary-container" title="Hook 已拆解"></span>
+<span class="w-2.5 h-2.5 rounded-sm bg-primary-container" title="结构 已拆解"></span>
+<span class="w-2.5 h-2.5 rounded-sm bg-primary-container" title="论据 已拆解"></span>
+<span class="w-2.5 h-2.5 rounded-sm border border-outline-variant bg-transparent" title="转化 待拆解"></span>
+<span class="ml-1.5 font-caption text-caption text-on-surface-variant tabular-nums">3/4</span>
+</div>
+</td>
+<td class="py-3 px-4 text-center whitespace-nowrap">
+<a class="inline-flex items-center justify-center w-7 h-7 rounded hover:bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors" href="#" title="打开原文">
+<span class="material-symbols-outlined" style="font-size: 16px;">open_in_new</span>
+</a>
+</td>
+<td class="py-3 px-4 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-3">
+<a class="font-body-medium text-body-medium text-primary-container hover:text-primary" href="#">查看</a>
+<a class="font-body-medium text-body-medium text-on-surface-variant hover:text-on-surface" href="#">拆解</a>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors duration-100">
+<td class="py-3 px-4">
+<div class="flex items-center gap-2">
+<span class="font-body-medium text-body-medium text-on-surface">Perplexity 最新 Pages 功能体验：AI 搜索引擎正在杀死传统内容农场</span>
+</div>
+</td>
+<td class="py-3 px-4 font-body-default text-body-default text-on-surface-variant whitespace-nowrap">@极客公园</td>
+<td class="py-3 px-4 font-body-default text-body-default text-on-surface tabular-nums whitespace-nowrap">6,490 · 310 · 142</td>
+<td class="py-3 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-badge-label text-badge-label">工具实测</span>
+</td>
+<td class="py-3 px-4 whitespace-nowrap">
+<div class="flex items-center gap-1" title="Hook / 结构 / 论据 / 转化：2/4">
+<span class="w-2.5 h-2.5 rounded-sm bg-primary-container" title="Hook 已拆解"></span>
+<span class="w-2.5 h-2.5 rounded-sm bg-primary-container" title="结构 已拆解"></span>
+<span class="w-2.5 h-2.5 rounded-sm border border-outline-variant bg-transparent" title="论据 待拆解"></span>
+<span class="w-2.5 h-2.5 rounded-sm border border-outline-variant bg-transparent" title="转化 待拆解"></span>
+<span class="ml-1.5 font-caption text-caption text-on-surface-variant tabular-nums">2/4</span>
+</div>
+</td>
+<td class="py-3 px-4 text-center whitespace-nowrap">
+<a class="inline-flex items-center justify-center w-7 h-7 rounded hover:bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors" href="#" title="打开原文">
+<span class="material-symbols-outlined" style="font-size: 16px;">open_in_new</span>
+</a>
+</td>
+<td class="py-3 px-4 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-3">
+<a class="font-body-medium text-body-medium text-primary-container hover:text-primary" href="#">查看</a>
+<a class="font-body-medium text-body-medium text-on-surface-variant hover:text-on-surface" href="#">拆解</a>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-4 py-3 border-t border-outline-variant flex items-center justify-between bg-surface-container-lowest">
+<span class="font-caption text-caption text-on-surface-variant tabular-nums">共 64 篇竞品文章</span>
+<div class="flex items-center gap-1">
+<button class="w-7 h-7 inline-flex items-center justify-center rounded border border-outline-variant text-on-surface-variant hover:bg-surface-container-low disabled:opacity-40" disabled="" type="button">
+<span class="material-symbols-outlined" style="font-size: 16px;">chevron_left</span>
+</button>
+<button class="w-7 h-7 inline-flex items-center justify-center rounded bg-primary-container text-on-primary font-body-medium text-body-medium tabular-nums" type="button">1</button>
+<button class="w-7 h-7 inline-flex items-center justify-center rounded border border-transparent hover:bg-surface-container-low text-on-surface-variant font-body-default text-body-default tabular-nums" type="button">2</button>
+<button class="w-7 h-7 inline-flex items-center justify-center rounded border border-transparent hover:bg-surface-container-low text-on-surface-variant font-body-default text-body-default tabular-nums" type="button">3</button>
+<span class="px-1 text-on-surface-variant font-caption text-caption">...</span>
+<button class="w-7 h-7 inline-flex items-center justify-center rounded border border-transparent hover:bg-surface-container-low text-on-surface-variant font-body-default text-body-default tabular-nums" type="button">8</button>
+<button class="w-7 h-7 inline-flex items-center justify-center rounded border border-outline-variant text-on-surface-variant hover:bg-surface-container-low" type="button">
+<span class="material-symbols-outlined" style="font-size: 16px;">chevron_right</span>
+</button>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+</body></html>

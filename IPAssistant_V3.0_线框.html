@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IPAssistant V3.0 · 低保真线框（21 屏）</title>
+<style>
+:root{--bg:#F7F8FA;--card:#fff;--line:#E5E7EB;--line2:#F1F3F6;--ink:#111827;--sub:#6B7280;--mini:#9CA3AF;
+--primary:#4F46E5;--ok:#16A34A;--bad:#DC2626;--block:#EA580C;--low:#6B7280;--unpub:#F59E0B;--manual:#7C3AED}
+*{box-sizing:border-box}
+body{margin:0;background:#EDEFF3;color:var(--ink);font-size:13px;line-height:1.55;
+font-family:"PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1280px;margin:0 auto;padding:0 20px 80px}
+.toc{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.96);border-bottom:1px solid #DDE1E7;
+padding:10px 20px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.toc .tt{font-size:12px;font-weight:600;margin-right:6px}
+.toc a{font-size:11.5px;color:#4B5563;border:1px solid #E1E5EB;background:#fff;border-radius:6px;padding:3px 8px;white-space:nowrap}
+.toc a:hover{border-color:var(--primary);color:var(--primary)}
+.toc a em{font-style:normal;color:var(--mini);margin-right:4px}
+.cap{display:flex;align-items:center;gap:9px;margin:28px 0 10px;font-size:12px}
+.cap b{font-size:12px;font-weight:700;color:#fff;background:#334155;border-radius:5px;padding:2px 7px}
+.cap span.n{font-weight:600;font-size:13px}
+.cap span.d{color:var(--sub)}
+.cap i{font-style:normal;font-size:11px;color:#92400E;background:#FEF3C7;border:1px solid #FCD34D;border-radius:4px;padding:1px 6px}
+.frame{border:1px solid #D5DAE2;border-radius:10px;overflow:hidden;background:var(--card);box-shadow:0 2px 12px rgba(16,24,40,.07)}
+.shell{display:flex;min-height:600px;background:var(--bg)}
+.side{width:190px;flex:0 0 190px;background:var(--card);border-right:1px solid var(--line);padding:10px 0}
+.prof{margin:2px 10px 12px;border:1px solid var(--line);border-radius:7px;padding:8px 9px;display:flex;align-items:center;justify-content:space-between;background:#FAFBFC}
+.prof span{font-size:12px;font-weight:600}
+.prof i{font-style:normal;color:var(--mini);font-size:10px}
+.nav{display:flex;flex-direction:column;gap:1px;padding:0 8px}
+.ni{display:flex;align-items:center;gap:8px;padding:6px 9px;border-radius:6px;color:#374151;font-size:12.5px}
+.ni b{font-weight:400;color:var(--mini);font-size:12px;width:14px;text-align:center}
+.ni.on{background:#EEF0FF;color:var(--primary);font-weight:600}
+.ni.on b{color:var(--primary)}
+.ng{padding:9px 9px 3px;font-size:11px;color:var(--mini)}
+.ni.sub{padding-left:20px;color:#4B5563}
+.main{flex:1;min-width:0;padding:16px 18px 22px;display:flex;flex-direction:column;gap:13px}
+.ph{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.ph h2{margin:0;font-size:19px;font-weight:700;letter-spacing:-.01em}
+.ph .sub{margin-top:3px;color:var(--sub);font-size:12px}
+.ph .acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{border:1px solid #D9DEE6;background:#fff;color:#374151;border-radius:6px;padding:6px 12px;font-size:12.5px;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.btn.pri{background:var(--primary);border-color:var(--primary);color:#fff}
+.btn.ok{border-color:#86D3A5;color:#15803D}
+.btn.red{color:var(--bad);border-color:#F3C6C6}
+.btn.mini{padding:3px 8px;font-size:11.5px;border-radius:5px}
+.card{border:1px solid var(--line);border-radius:9px;background:#fff;padding:13px}
+.card.hd{padding:0;overflow:hidden}
+.hh{padding:9px 13px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hh span.t{font-weight:600;font-size:13px}
+.hh span.x{font-size:11.5px;color:var(--sub)}
+.cc{padding:13px}
+.strip{border:1px solid var(--line);border-radius:8px;background:#fff;padding:9px 14px;display:flex;gap:22px;flex-wrap:wrap;font-size:12px;color:var(--sub)}
+.strip b{color:var(--ink);font-weight:600}
+.note{background:#F9FAFB;border:1px solid #E8EBF0;border-radius:7px;padding:8px 11px;font-size:11.5px;color:var(--sub)}
+.chip{border:1px solid #E1E5EB;background:#fff;border-radius:20px;padding:3px 10px;font-size:11.5px;color:#4B5563}
+.chip.on{background:#EEF0FF;border-color:#C7CBFB;color:var(--primary);font-weight:600}
+.tag{font-size:10.5px;border-radius:4px;padding:1px 6px;border:1px solid #E1E5EB;background:#F9FAFB;color:#4B5563}
+.badge{font-size:10.5px;border-radius:20px;padding:2px 8px;border:1px solid;display:inline-flex;align-items:center;gap:4px}
+.b-ok{color:#15803D;background:#ECFDF3;border-color:#A7E6C3}
+.b-bad{color:#B91C1C;background:#FEF2F2;border-color:#F5C2C2}
+.b-block{color:#C2410C;background:#FFF7ED;border-color:#FDBA74}
+.b-low{color:#4B5563;background:#F3F4F6;border-color:#DDE1E7}
+.b-unpub{color:#92400E;background:#FFFBEB;border-color:#FCD34D}
+.b-manual{color:#5B21B6;background:#F5F3FF;border-color:#C4B5FD}
+.dotm{display:inline-block;width:6px;height:6px;border-radius:50%;background:#9CA3AF;margin-right:4px;vertical-align:1px}
+hr.sep{border:0;border-top:1px solid var(--line2);margin:0}
+.tb{width:100%;border-collapse:collapse;font-size:12.5px}
+.tb th{text-align:left;font-weight:500;color:var(--sub);font-size:11.5px;padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap;background:#FCFCFD}
+.tb td{padding:10px 12px;border-bottom:1px solid var(--line2)}
+.tb tr:last-child td{border-bottom:0}
+.tb .num{text-align:right;font-variant-numeric:tabular-nums;color:#374151}
+.tb .acts{white-space:nowrap;text-align:right}
+.tb .acts span{margin-left:8px;color:var(--primary);font-size:11.5px}
+.tbleaf{display:flex;justify-content:space-between;padding:9px 12px;border-top:1px solid var(--line);font-size:11.5px;color:var(--sub)}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.tb-search{border:1px solid #DDE1E7;border-radius:6px;padding:6px 10px;width:170px;color:var(--mini);font-size:12px;background:#fff}
+.seg{display:inline-flex;border:1px solid #DDE1E7;border-radius:6px;overflow:hidden;background:#fff}
+.seg span{padding:5px 10px;font-size:11.5px;color:#4B5563;border-right:1px solid #E8EBF0}
+.seg span:last-child{border-right:0}
+.seg span.on{background:#EEF0FF;color:var(--primary);font-weight:600}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px 18px}
+.f label{display:block;font-size:11.5px;color:var(--sub);margin-bottom:5px}
+.f label b{color:var(--bad);font-weight:400;margin-left:2px}
+.inp{border:1px solid #DDE1E7;background:#fff;border-radius:6px;padding:7px 10px;font-size:12.5px;color:#374151;min-height:33px;display:flex;align-items:center}
+.inp.ta{min-height:64px;align-items:flex-start;color:var(--mini)}
+.hint{font-size:11px;color:var(--mini);margin-top:4px}
+.stickybar{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding:10px 14px;background:#FCFCFD;border-radius:0 0 9px 9px}
+.steps{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.steps .s{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--mini)}
+.steps .s i{font-style:normal;width:18px;height:18px;border-radius:50%;border:1px solid #DDE1E7;background:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:10px;color:var(--mini)}
+.steps .s.done{color:#374151}
+.steps .s.done i{background:#ECFDF3;border-color:#A7E6C3;color:#15803D}
+.steps .s.on{color:var(--primary);font-weight:600}
+.steps .s.on i{background:#EEF0FF;border-color:#C7CBFB;color:var(--primary)}
+.steps .ln{width:16px;height:1px;background:#E1E5EB}
+.nodes{display:flex;flex-direction:column;gap:2px}
+.nd{display:flex;gap:9px;align-items:flex-start;padding:6px 8px;border-radius:6px;font-size:12px}
+.nd.on{background:#F5F6FF}
+.nd i{font-style:normal;width:15px;height:15px;border-radius:50%;border:1px solid #DDE1E7;background:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:9.5px;color:var(--mini);flex:0 0 15px}
+.nd.ok i{background:#ECFDF3;border-color:#A7E6C3;color:#15803D}
+.nd.on i{background:#EEF0FF;border-color:#C7CBFB;color:var(--primary)}
+.nd.err i{background:#FEF2F2;border-color:#F5C2C2;color:var(--bad)}
+.nd span.nm{flex:1;color:#374151}
+.nd span.tm{color:var(--mini);font-size:11px;font-variant-numeric:tabular-nums}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.g21{display:grid;grid-template-columns:1.9fr 1fr;gap:13px}
+.tcard{border:1px solid var(--line);border-radius:9px;background:#fff;padding:12px;display:flex;flex-direction:column;gap:9px}
+.tcard .th{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--mini)}
+.tcard .th span.id{font-weight:700;color:#334155}
+.tcard .claim{font-size:15px;font-weight:700;line-height:1.45}
+.subttl{font-size:10.5px;color:var(--mini);letter-spacing:.03em}
+.ht{display:flex;gap:7px;align-items:flex-start;font-size:12px;color:#374151;padding:3px 0}
+.ht em{font-style:normal;font-size:10px;border:1px solid #E1E5EB;background:#F9FAFB;color:#4B5563;border-radius:3px;padding:0 4px;flex:0 0 auto}
+.ht span.tx{flex:1}
+.ht span.cp{color:var(--mini);font-size:10px}
+.angle{background:#F8F9FB;border:1px solid #EEF0F3;border-radius:6px;padding:8px 9px;font-size:11.5px;color:#4B5563}
+.angle b{display:block;color:var(--ink);font-size:11px;margin-bottom:2px;font-weight:600}
+.quote{border-left:2px solid #E1E5EB;padding-left:8px;font-size:11.5px;color:var(--sub)}
+.sc{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--sub)}
+.sc span.k{flex:0 0 54px}
+.sc .track{flex:1;height:5px;background:#F1F3F6;border-radius:3px;overflow:hidden}
+.sc .track i{display:block;height:5px;background:#C7CBFB;border-radius:3px}
+.sc span.v{width:16px;text-align:right;font-variant-numeric:tabular-nums;color:#374151}
+.total{display:flex;align-items:baseline;justify-content:flex-end;gap:5px}
+.total b{font-size:18px;font-weight:700}
+.total span{font-size:10.5px;color:var(--mini)}
+.risk{font-size:11px;color:#4B5563;display:flex;flex-direction:column;gap:3px}
+.risk div{display:flex;gap:6px;align-items:flex-start}
+.risk em{font-style:normal;font-size:9.5px;border-radius:3px;padding:0 4px;flex:0 0 auto}
+.risk em.m{background:#EEF2FF;color:#4338CA;border:1px solid #C7D2FE}
+.risk em.s{background:#FFF7ED;color:#C2410C;border:1px solid #FDBA74}
+.cfoot{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:4px}
+.cfoot span.g{flex:1;font-size:10.5px;color:var(--mini)}
+.tcard.blocked{position:relative}
+.tcard.blocked:after{content:"";position:absolute;inset:0;background:rgba(234,88,12,.07);border-radius:9px}
+.tcard.blocked > *{position:relative;z-index:1}
+.doc{display:flex;flex-direction:column;gap:10px}
+.seg-l{font-size:10px;color:var(--mini);letter-spacing:.04em}
+.doc p{margin:0;font-size:13px;line-height:1.85;color:#1F2937}
+.metrics{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;border-top:1px solid var(--line2);padding-top:9px}
+.metrics div{font-size:10.5px;color:var(--mini);display:flex;flex-direction:column}
+.metrics div b{font-size:12.5px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.metrics div b.g{color:#15803D}
+.metrics div b.r{color:#B91C1C}
+.metrics div.hi{background:#FFFBEB;border-radius:4px;padding:2px 5px;margin:-2px -5px}
+.drawer{position:absolute;right:0;top:0;bottom:0;width:42%;background:#fff;border-left:1px solid var(--line);box-shadow:-12px 0 24px rgba(16,24,40,.06);padding:13px;display:flex;flex-direction:column;gap:9px}
+.dwrap{position:relative}
+.pane{border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;min-height:330px}
+.padt{border-bottom:1px solid var(--line);padding:6px 10px;font-size:11px;color:var(--sub);background:#FCFCFD;display:flex;justify-content:space-between}
+.pbody{padding:12px;font-size:12.5px;line-height:1.9;flex:1}
+.pane.snap{background:#FAFAFA}
+.unpub-bar{background:#FFFBEB;border-bottom:1px solid #FCD34D;color:#92400E;font-size:11px;padding:4px 10px}
+.ins{background:#ECFDF3;border-radius:2px}
+.del{background:#FEF2F2;color:#9CA3AF;text-decoration:line-through;border-radius:2px}
+.login{display:flex;align-items:center;justify-content:center;min-height:560px;background:#F7F8FA}
+.lcard{width:390px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px;box-shadow:0 6px 24px rgba(16,24,40,.06);display:flex;flex-direction:column;gap:11px}
+.lcard .lg{font-size:17px;font-weight:700}
+.lcard .lsub{font-size:11.5px;color:var(--sub);margin-top:-6px}
+.tp{max-width:800px;margin:0 auto;padding:20px;background:#fff;display:flex;flex-direction:column;gap:11px}
+.tp h3{margin:0;font-size:18px}
+.tp .meta{display:flex;gap:18px;font-size:11.5px;color:var(--sub);border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);padding:7px 0}
+.tp .meta b{color:var(--ink);font-weight:600}
+.tp table{width:100%;border-collapse:collapse;font-size:12px}
+.tp th{background:#F9FAFB;text-align:left;font-size:10.5px;color:var(--sub);font-weight:500;padding:6px 8px;border:1px solid var(--line)}
+.tp td{border:1px solid var(--line);padding:8px;vertical-align:top}
+.tp td.seg{font-size:10.5px;color:var(--sub);white-space:nowrap}
+.tp td.first{font-weight:600;font-size:12.5px}
+.tp td.num{text-align:right;font-variant-numeric:tabular-nums;color:#374151}
+.emph{background:#FEF3C7;border-radius:2px;padding:0 2px}
+.riskbar{background:#FFF7ED;border:1px solid #FDBA74;color:#9A3412;border-radius:6px;padding:7px 10px;font-size:11.5px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;padding:12px 14px;background:#fff;border:1px solid #DDE1E7;border-radius:9px;font-size:11.5px;color:var(--sub);margin-top:16px;align-items:center}
+.legend b{color:var(--ink);font-weight:600}
+</style>
+</head>
+<body>
+
+<nav class="toc">
+  <span class="tt">IPAssistant V3.0 线框</span>
+  <a href="#p00"><em>P00</em>工作台</a><a href="#p01"><em>P01</em>登录</a><a href="#p02"><em>P02</em>档案</a>
+  <a href="#p03"><em>P03</em>类型标签</a><a href="#p04"><em>P04</em>历史列表</a><a href="#p05"><em>P05</em>历史详情</a>
+  <a href="#p06"><em>P06</em>竞品列表</a><a href="#p07"><em>P07</em>竞品详情</a><a href="#p08"><em>P08</em>备选选题</a>
+  <a href="#p09"><em>P09</em>选题详情</a><a href="#p10"><em>P10</em>备选文章</a><a href="#p11"><em>P11</em>文章详情</a>
+  <a href="#p12"><em>P12</em>选题输入</a><a href="#p13"><em>P13</em>选题运行</a><a href="#p14"><em>P14</em>卡片裁决</a>
+  <a href="#p15"><em>P15</em>写稿输入</a><a href="#p16"><em>P16</em>写稿运行</a><a href="#p17"><em>P17</em>A/B 裁决</a>
+  <a href="#p18"><em>P18</em>快照对比</a><a href="#p19"><em>P19</em>提词卡</a><a href="#p20"><em>P20</em>运行记录</a><a href="#p21"><em>P21</em>设置</a>
+</nav>
+
+<div class="wrap">
+<div class="legend">
+  <span><b>线框约定</b></span><span>灰字 = 占位文案，真实文案见《页面详细描述》</span>
+  <span><span class="badge b-ok">采纳·成功</span></span><span><span class="badge b-bad">驳回·失败</span></span>
+  <span><span class="badge b-block">blocked</span></span><span><span class="badge b-low">低置信</span></span>
+  <span><span class="badge b-unpub">未发布</span></span><span><span class="badge b-manual">人工放行</span></span>
+  <span>框架 1240 宽，真实基准 1440；只钉结构，不做视觉打磨</span>
+</div>
+
+<!-- ===== P00 工作台 ===== -->
+<section id="p00">
+<div class="cap"><b>P00</b><span class="n">工作台首页</span><span class="d">进系统第一眼知道该干哪三件事</span><i>⚠️ 建议新增</i></div>
+<div class="frame"><div class="shell">
+<aside class="side"><div class="prof"><span>AI 工具观察</span><i>admin</i></div><div class="nav">
+<div class="ni on"><b>▦</b><span>工作台</span></div><div class="ni"><b>✎</b><span>选题工作台</span></div><div class="ni"><b>✍</b><span>写稿工作台</span></div>
+<div class="ng">资产</div><div class="ni sub"><span>备选选题库</span></div><div class="ni sub"><span>备选文章库</span></div><div class="ni sub"><span>提词卡</span></div>
+<div class="ng">语料库</div><div class="ni sub"><span>历史文章</span></div><div class="ni sub"><span>竞品文章</span></div><div class="ni sub"><span>类型标签</span></div>
+<div class="ng">账号</div><div class="ni"><b>◍</b><span>账号档案</span></div><div class="ni"><b>⚙</b><span>设置</span></div></div></aside>
+<main class="main">
+<div class="ph"><div><h2>工作台</h2><div class="sub">2026-12-12 周六</div></div>
+<div class="acts"><a class="btn">开始写稿</a><a class="btn pri">新建选题</a></div></div>
+<div class="strip"><span>档案 <b>AI 工具观察</b></span><span>赛道 <b>AI 应用 × 职场效率</b></span><span>实测语速 <b>260 字每分</b></span><span>档案版本 <b>v2</b></span></div>
+<div class="g3">
+<div class="card"><div class="subttl">待裁决选题卡</div><div style="font-size:26px;font-weight:700">12</div><div class="sub">上一轮停在关卡 1</div></div>
+<div class="card"><div class="subttl">待采纳稿件</div><div style="font-size:26px;font-weight:700">4</div><div class="sub">2 轮写稿未裁决</div></div>
+<div class="card" style="background:#FAFAFB"><div class="subttl">低置信运行</div><div style="font-size:26px;font-weight:700">0</div><div class="sub">暂无</div></div>
+</div>
+<div class="g21">
+<div class="card hd"><div class="hh"><span class="t">最近运行</span><span class="x">查看全部 →</span></div>
+<table class="tb"><tr><th>Run</th><th>类型</th><th>状态</th><th class="num">时间</th><th class="num">耗时</th></tr>
+<tr><td><b>#R18</b></td><td>选题</td><td><span class="badge b-ok">success</span></td><td class="num">14:30</td><td class="num">1m42s</td></tr>
+<tr><td><b>#R17</b></td><td>写稿</td><td><span class="badge b-block">blocked</span></td><td class="num">13:52</td><td class="num">2m06s</td></tr>
+<tr><td><b>#R16</b></td><td>选题</td><td><span class="badge b-low">low_confidence</span></td><td class="num">11:08</td><td class="num">1m55s</td></tr></table></div>
+<div class="card hd"><div class="hh"><span class="t">语料体检</span><span class="x">去补素材</span></div>
+<div class="cc" style="display:flex;flex-direction:column;gap:9px">
+<div class="sc"><span class="k">竞品文章</span><span class="v">2</span></div>
+<div class="note" style="background:#FFFBEB;border-color:#FCD34D;color:#92400E">不足 3 篇，选题置信度会下降</div>
+<div class="sc"><span class="k">历史文章</span><span class="v">14</span></div>
+<div class="sc"><span class="k">类型标签</span><span class="v">5</span></div>
+<div class="sc"><span class="k">未发布备选</span><span class="v">3</span></div></div></div>
+</div>
+</main></div></div>
+</section>
+
+<!-- ===== P01 登录 ===== -->
+<section id="p01">
+<div class="cap"><b>P01</b><span class="n">登录 / 注册 / 首次强制改密</span><span class="d">改密态不可关闭，未改密不得进业务页</span></div>
+<div class="frame"><div class="login"><div class="lcard">
+<div class="lg">IPAssistant V3.0</div><div class="lsub">口播播主助手 · 选题与写稿工作台</div>
+<div class="f"><label>用户名</label><div class="inp" style="color:var(--mini)">请输入用户名</div></div>
+<div class="f"><label>密码</label><div class="inp" style="color:var(--mini)">请输入密码　⌾</div></div>
+<div class="btn pri" style="justify-content:center;padding:8px">登录</div>
+<div style="text-align:center;font-size:11.5px">还没有账号？<span style="color:var(--primary)">注册</span></div>
+</div></div></div>
+<div class="cap" style="margin-top:16px"><b>P01b</b><span class="n">强制改密弹层</span><span class="d">无关闭按钮、无取消</span></div>
+<div class="frame"><div class="login" style="background:#E9EBF0"><div class="lcard" style="width:410px">
+<div class="lg" style="font-size:15px">首次登录请修改密码</div><div class="lsub">初始密码不可继续使用</div>
+<div class="f"><label>新密码</label><div class="inp" style="color:var(--mini)">至少 10 位，含字母与数字</div></div>
+<div class="f"><label>确认新密码</label><div class="inp" style="color:var(--mini)">再输入一次</div></div>
+<div style="display:flex;gap:3px;align-items:center"><div style="flex:1;height:4px;background:#A7E6C3;border-radius:2px"></div><div style="flex:1;height:4px;background:#A7E6C3;border-radius:2px"></div><div style="flex:1;height:4px;background:#F1F3F6;border-radius:2px"></div><span style="font-size:10.5px;color:#15803D">强度：中</span></div>
+<div class="btn pri" style="justify-content:center;padding:8px">修改后继续</div>
+</div></div></div>
+</section>
+
+<!-- ===== P02 账号档案 ===== -->
+<section id="p02">
+<div class="cap"><b>P02</b><span class="n">账号档案</span><span class="d">一账号一档案：无档案名、无切换；个人合规规则已并入本页；多档案为二期能力</span></div>
+<div class="frame"><div class="shell">
+<aside class="side"><div class="prof"><span>AI 工具观察</span><i>admin</i></div><div class="nav">
+<div class="ni"><b>▦</b><span>工作台</span></div><div class="ni"><b>✎</b><span>选题工作台</span></div><div class="ni"><b>✍</b><span>写稿工作台</span></div>
+<div class="ng">资产</div><div class="ni sub"><span>备选选题库</span></div><div class="ni sub"><span>备选文章库</span></div><div class="ni sub"><span>提词卡</span></div>
+<div class="ng">语料库</div><div class="ni sub"><span>历史文章</span></div><div class="ni sub"><span>竞品文章</span></div><div class="ni sub"><span>类型标签</span></div>
+<div class="ng">账号</div><div class="ni on"><b>◍</b><span>账号档案</span></div><div class="ni"><b>⚙</b><span>设置</span></div></div></aside>
+<main class="main">
+<div class="ph"><div><h2>账号档案</h2><div class="sub">填得越具体，生成越像你；改动不会回溯已生成的稿件</div></div>
+<div class="acts"><a class="btn">取消</a><a class="btn pri">保存</a></div></div>
+<div style="display:grid;grid-template-columns:1.9fr 1fr;gap:13px">
+<div>
+<div class="card"><div class="fgrid">
+<div class="f" style="grid-column:span 2"><label>赛道 / 领域<b>*</b></label><div class="inp">AI 应用 × 职场效率</div></div>
+<div class="f" style="grid-column:span 2"><label>目标人群<b>*</b></label><div class="inp ta">一线产品经理、技术转岗者，想用 AI 提效但被工具淹没…</div></div>
+<div class="f" style="grid-column:span 2"><label>账号定位与差异化<b>*</b></label><div class="inp ta">不吹神工具，只讲被验证跑通的工作流…</div></div>
+<div class="f" style="grid-column:span 2"><label>内容边界（不讲什么）<b>*</b></label>
+<div style="display:flex;gap:6px;flex-wrap:wrap"><span class="chip">不荐股</span><span class="chip">不聊参数</span><span class="chip">不做工具搬运</span><span class="chip">＋</span></div></div>
+<div class="f" style="grid-column:span 2"><label>语言习惯与口头禅<b>*</b></label>
+<div style="display:flex;gap:6px;flex-wrap:wrap"><span class="chip">说人话</span><span class="chip">我个人踩过的坑</span><span class="chip">别急，先看这一层</span><span class="chip">＋</span></div>
+<div class="hint">进入 colloquial 节点，直接决定口语初稿的语感</div></div>
+<div class="f" style="grid-column:span 2"><label>禁用词（个人合规规则）</label>
+<div style="display:flex;gap:6px;flex-wrap:wrap"><span class="chip">最强</span><span class="chip">保证</span><span class="chip">包治</span><span class="chip">＋</span></div></div>
+<div class="f" style="grid-column:span 2"><label>价值观底线</label><div class="inp ta">不承诺效果、不制造焦虑、不贬低同行…</div></div>
+<div class="f" style="grid-column:span 2"><label>敏感话题清单</label>
+<div style="display:flex;gap:6px;flex-wrap:wrap"><span class="chip">医疗建议</span><span class="chip">投资收益</span><span class="chip">＋</span></div>
+<div class="hint">命中即 blocked，不进备选库</div></div>
+<div class="f"><label>实测语速 字每分<b>*</b></label><div class="inp">260</div><div class="hint" style="color:var(--primary)">用历史文章反算 →</div></div>
+<div class="f"><label>单句上限 字<b>*</b></label><div class="inp">30</div><div class="hint">超标率 &gt; 20% 强制重写</div></div>
+<div class="f" style="grid-column:span 2"><label>系列钩子 / 固定栏目</label><div class="inp ta">「每天吃透一个 AI 知识点」系列固定开场…</div></div>
+</div>
+<div class="stickybar" style="margin-top:6px"><span class="hint">有 2 处未保存改动</span><a class="btn pri">保存并离开</a></div>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px">
+<div class="card hd"><div class="hh"><span class="t">合规规则在本页</span></div>
+<div class="cc" style="font-size:11.5px;color:#4B5563;display:flex;flex-direction:column;gap:8px">
+<div>禁用词与价值观底线会进入每次生成与合规校验。</div>
+<hr class="sep">
+<div>命中高危 → 该稿 blocked，不落库；中危 → 总分扣 0.5 并标记。</div>
+<hr class="sep">
+<div style="color:var(--mini)">原「设置 · 个人规则」已合并到这里，不再单独存在。</div></div></div>
+<div class="card hd"><div class="hh"><span class="t">档案信息</span></div>
+<div class="cc" style="display:flex;flex-direction:column;gap:7px;font-size:11.5px">
+<div style="display:flex;justify-content:space-between"><span style="color:var(--sub)">所属账号</span><b>admin · AI 工具观察</b></div>
+<div style="display:flex;justify-content:space-between"><span style="color:var(--sub)">档案基数</span><span>1 个账号 = 1 个档案</span></div>
+<div style="display:flex;justify-content:space-between"><span style="color:var(--sub)">最近更新</span><span>2026-12-10 16:20</span></div>
+<div style="display:flex;justify-content:space-between"><span style="color:var(--sub)">生效范围</span><span>改动不回溯已生成稿件</span></div>
+<div class="hint" style="margin-top:2px">多档案（矩阵号）为二期能力：本期不提供新建档案、不提供档案切换入口。</div>
+</div></div>
+</div>
+</div>
+</main></div></div>
+</section>
+
+<!-- ===== P03 类型标签 ===== -->
+<section id="p03">
+<div class="cap"><b>P03</b><span class="n">类型标签管理</span><span class="d">列表撑满右侧；新增/编辑用居中弹出层</span></div>
+<div class="frame"><div class="shell">
+<aside class="side"><div class="prof"><span>AI 工具观察</span><i>admin</i></div><div class="nav">
+<div class="ni"><b>▦</b><span>工作台</span></div><div class="ni"><b>✎</b><span>选题工作台</span></div><div class="ni"><b>✍</b><span>写稿工作台</span></div>
+<div class="ng">资产</div><div class="ni sub"><span>备选选题库</span></div><div class="ni sub"><span>备选文章库</span></div><div class="ni sub"><span>提词卡</span></div>
+<div class="ng">语料库</div><div class="ni sub"><span>历史文章</span></div><div class="ni sub"><span>竞品文章</span></div><div class="ni sub on"><span>类型标签</span></div>
+<div class="ng">账号</div><div class="ni"><b>◍</b><span>账号档案</span></div><div class="ni"><b>⚙</b><span>设置</span></div></div></aside>
+<main class="main">
+<div class="ph"><div><h2>类型标签</h2><div class="sub">5 个 · 仅用于归类与筛选</div></div><div class="acts"><a class="btn pri">新建类型</a></div></div>
+<div class="note">V3.0 阶段类型仅用于归类与筛选，不影响生成内容与评分。系统不预置任何类型。</div>
+<div class="card" style="padding:0"><table class="tb">
+<tr><th>名称</th><th>备注</th><th>状态</th><th class="num">被引用</th><th class="num">最近更新</th><th class="acts">操作</th></tr>
+<tr><td><b>工具测评</b></td><td>实测类，讲值不值得用</td><td><span class="badge b-ok">启用</span></td><td class="num">18</td><td class="num">12-08</td><td class="acts"><span>编辑</span><span>停用</span></td></tr>
+<tr><td><b>方法论</b></td><td>可跟做的步骤</td><td><span class="badge b-ok">启用</span></td><td class="num">22</td><td class="num">12-08</td><td class="acts"><span>编辑</span><span>停用</span></td></tr>
+<tr><td><b>避坑</b></td><td>常见错误与代价</td><td><span class="badge b-ok">启用</span></td><td class="num">9</td><td class="num">11-26</td><td class="acts"><span>编辑</span><span>停用</span></td></tr>
+<tr><td><b>行业观察</b></td><td>趋势与判断</td><td><span class="badge b-low">停用</span></td><td class="num">6</td><td class="num">11-12</td><td class="acts"><span>编辑</span><span>启用</span></td></tr>
+<tr><td><b>概念科普</b></td><td>解释一个术语或原理</td><td><span class="badge b-ok">启用</span></td><td class="num">14</td><td class="num">10-30</td><td class="acts"><span>编辑</span><span>停用</span></td></tr>
+</table><div class="tbleaf"><span>共 5 条</span><span>1 / 1</span></div></div>
+<div class="note" style="background:#F1F2F5;border-color:#E1E5EB;padding:16px;display:flex;justify-content:center">
+<div style="width:480px;background:#fff;border:1px solid #C9D0DA;border-radius:10px;padding:16px;box-shadow:0 8px 24px rgba(16,24,40,.10)">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><b style="font-size:14px">新建类型标签</b><span style="font-size:11px;color:var(--mini)">弹出层 · 480px</span></div>
+<div class="f" style="margin-bottom:9px"><label>名称（≤ 20 字）<b>*</b></label><div class="inp" style="color:var(--mini)">如：工具测评</div></div>
+<div class="f" style="margin-bottom:9px"><label>备注（≤ 100 字）</label><div class="inp" style="color:var(--mini)">一句话说明这个标签指什么</div></div>
+<div class="f"><label>状态</label><div style="display:flex;gap:6px"><span class="chip on">启用</span><span class="chip">停用</span></div></div>
+<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:13px"><span class="btn mini">取消</span><span class="btn pri mini">创建</span></div>
+</div></div>
+</main></div></div>
+</section>
+
+<!-- ===== P04 历史文章列表 ===== -->
+<section id="p04">
+<div class="cap"><b>P04</b><span class="n">历史文章列表</span><span class="d">类型用下拉筛选；历史文章一律已发布，不设状态与日期筛选</span></div>
+<div class="frame"><div class="shell">
+<aside class="side"><div class="prof"><span>AI 工具观察</span><i>admin</i></div><div class="nav">
+<div class="ni"><b>▦</b><span>工作台</span></div><div class="ni"><b>✎</b><span>选题工作台</span></div><div class="ni"><b>✍</b><span>写稿工作台</span></div>
+<div class="ng">资产</div><div class="ni sub"><span>备选选题库</span></div><div class="ni sub"><span>备选文章库</span></div><div class="ni sub"><span>提词卡</span></div>
+<div class="ng">语料库</div><div class="ni sub on"><span>历史文章</span></div><div class="ni sub"><span>竞品文章</span></div><div class="ni sub"><span>类型标签</span></div>
+<div class="ng">账号</div><div class="ni"><b>◍</b><span>账号档案</span></div><div class="ni"><b>⚙</b><span>设置</span></div></div></aside>
+<main class="main">
+<div class="ph"><div><h2>历史文章</h2><div class="sub">14 篇 · 含生成稿发布回流</div></div><div class="acts"><a class="btn pri">手工录入</a></div></div>
+<div class="toolbar">
+<div style="display:flex;gap:8px;align-items:center">
+<div class="inp" style="width:156px;justify-content:space-between"><span>全部类型</span><span style="color:var(--mini)">▾</span></div></div>
+<div style="display:flex;gap:8px;align-items:center"><div class="tb-search">搜索标题…</div>
+<div class="inp" style="width:132px;justify-content:space-between"><span>被引用次数</span><span style="color:var(--mini)">▾</span></div></div>
+</div>
+<div class="card" style="padding:0"><table class="tb">
+<tr><th>标题</th><th>类型</th><th>发布日期</th><th class="num">字数</th><th class="num">时长</th><th class="num">被引用</th><th class="acts">操作</th></tr>
+<tr><td><span class="dotm"></span><b>为什么你的 AI 工作流总是跑一半就断</b> <span class="tag">生成</span></td><td><span class="tag">方法论</span></td><td>2026-12-08</td><td class="num">312</td><td class="num">1:58</td><td class="num">7</td><td class="acts"><span>查看</span><span>编辑</span><span>删除</span></td></tr>
+<tr><td><b>三个我用了半年没删的提效工具</b></td><td><span class="tag">工具测评</span></td><td>2026-11-26</td><td class="num">386</td><td class="num">2:26</td><td class="num">11</td><td class="acts"><span>查看</span><span>编辑</span><span>删除</span></td></tr>
+<tr><td><b>别再用提示词模板了，先改这一层</b></td><td><span class="tag">避坑</span></td><td>2026-11-12</td><td class="num">298</td><td class="num">1:52</td><td class="num">3</td><td class="acts"><span>查看</span><span>编辑</span><span>删除</span></td></tr>
+<tr><td><span class="dotm"></span><b>我让 AI 写周报，结果翻车了三次</b> <span class="tag">生成</span></td><td><span class="tag">方法论</span></td><td>2026-10-30</td><td class="num">341</td><td class="num">2:11</td><td class="num">5</td><td class="acts"><span>查看</span><span>编辑</span><span>删除</span></td></tr>
+</table><div class="tbleaf"><span>共 14 条</span><span>1 / 2 ›</span></div></div>
+<div class="note">发布日期只做展示，不参与筛选 —— 历史文章都是已发布内容。文章可随时改动，引用时系统自动存快照。</div>
+</main></div></div>
+</section>
+
+<!-- ===== P05 历史文章详情 ===== -->
+<section id="p05">
+<div class="cap"><b>P05</b><span class="n">历史文章详情 / 编辑</span><span class="d">主体只有标题 + 正文；拆解是模型的分析结果，不是人工填写；无版本管理</span></div>
+<div class="frame"><div class="shell">
+<aside class="side"><div class="prof"><span>AI 工具观察</span><i>admin</i></div><div class="nav">
+<div class="ni"><b>▦</b><span>工作台</span></div><div class="ni"><b>✎</b><span>选题工作台</span></div><div class="ni"><b>✍</b><span>写稿工作台</span></div>
+<div class="ng">资产</div><div class="ni sub"><span>备选选题库</span></div><div class="ni sub"><span>备选文章库</span></div><div class="ni sub"><span>提词卡</span></div>
+<div class="ng">语料库</div><div class="ni sub on"><span>历史文章</span></div><div class="ni sub"><span>竞品文章</span></div><div class="ni sub"><span>类型标签</span></div>
+<div class="ng">账号</div><div class="ni"><b>◍</b><span>账号档案</span></div><div class="ni"><b>⚙</b><span>设置</span></div></div></aside>
+<main class="main">
+<div class="ph"><div><h2>为什么你的 AI 工作流总是跑一半就断</h2><div class="sub">历史文章 · 发布于 2026-12-08 · 最后修改 12-11</div></div>
+<div class="acts"><a class="btn">删除</a><a class="btn pri">编辑</a></div></div>
+<div style="display:grid;grid-template-columns:1.6fr 1fr;gap:13px">
+<div class="card">
+<div class="f" style="margin-bottom:11px"><label>标题</label><div class="inp" style="font-weight:600">为什么你的 AI 工作流总是跑一半就断</div></div>
+<div class="doc">
+<p>你搭的 AI 工作流，是不是跑完第一步就没下文了？</p>
+<p>我见过太多人把流程画得很漂亮，真正跑起来第三天就放弃。上周有个朋友发我他的流程图，十二个节点，每个都标着模型名字，但我问了一句「第三步的产出你肉眼看过吗」，他愣住了。</p>
+<p>断的不是流程，是你没给每一步留一个能看懂的出口。第一个坑，把中间产出藏在黑盒节点里；第二个坑，只在最后一步做校验，错了就整条重跑。</p>
+<p>流程不是画给别人看的，是画给三天后的自己看的。今天就把你的流程打开，找出那个看不见中间的节点。</p>
+</div>
+<div class="note" style="margin-top:11px">正文就是纯文本，不拆段。文章可随时修改，不记录版本；被引用时系统自动保存快照。</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px">
+<div class="card hd"><div class="hh"><span class="t">基本信息</span></div>
+<div class="cc" style="display:flex;flex-direction:column;gap:8px;font-size:11.5px">
+<div style="display:flex;justify-content:space-between"><span style="color:var(--sub)">分类</span><span class="tag">方法论</span></div>
+<div style="display:flex;justify-content:space-between"><span style="color:var(--sub)">字数</span><b>312</b></div>
+<div style="display:flex;justify-content:space-between"><span style="color:var(--sub)">时长</span><b>1:58</b></div>
+<div style="display:flex;justify-content:space-between"><span style="color:var(--sub)">发布日期</span><span>2026-12-08</span></div>
+<div style="display:flex;justify-content:space-between"><span style="color:var(--sub)">来源</span><span>手工录入</span></div>
+</div></div>
+<div class="card hd"><div class="hh"><span class="t">被引用</span><span class="x">新 tab 打开</span></div>
+<div class="cc" style="display:flex;flex-direction:column;gap:9px;font-size:11.5px">
+<div style="display:flex;justify-content:space-between"><span>被 <b>Run#R12</b> 的选题引用</span><span style="color:var(--mini)">12-09 10:22</span></div><hr class="sep">
+<div style="display:flex;justify-content:space-between"><span>被 <b>S-004</b> 的稿件引用</span><span style="color:var(--mini)">12-10 16:40</span></div><hr class="sep">
+<div style="display:flex;justify-content:space-between"><span>被 <b>S-011</b> 的稿件引用</span><span style="color:var(--mini)">12-11 09:15</span></div>
+</div></div>
+</div>
+</div>
+<div class="card hd"><div class="hh"><span class="t">模型分析结果</span><span class="x">自动生成 · 非人工填写 <span class="btn mini" style="margin-left:6px">重新分析</span></span></div>
+<div class="cc"><div class="g3" style="gap:10px">
+<div class="angle"><b>钩子 <span class="tag">模型分析</span></b>反问式开场，先扎「没下文」这个具体场景</div>
+<div class="angle"><b>共鸣场景 <span class="tag">模型分析</span></b>朋友发流程图、被一句问住，属高可信的第三方细节</div>
+<div class="angle"><b>主张 <span class="tag">模型分析</span></b>把原因归到「可观测性」而非模型能力</div>
+<div class="angle"><b>论证 <span class="tag">模型分析</span></b>两个坑并列递进，配一个反例</div>
+<div class="angle"><b>金句 <span class="tag">模型分析</span></b>画给三天后的自己看，可复用句式</div>
+<div class="angle"><b>行动指令 <span class="tag">模型分析</span></b>低门槛单步动作，落在今天</div>
+</div>
+<div class="note" style="margin-top:10px">这些是系统调用模型对正文做的拆解，写稿与选题时作为同化参照使用；人工不填写这些字段。</div>
+</div></div>
+</main></div></div>
+</section>
+
+<!-- ===== P06 竞品列表 ===== -->
+<section id="p06">
+<div class="cap"><b>P06</b><span class="n">竞品文章列表</span><span class="d">四层拆解完整度是本页第二眼信息</span></div>
+<div class="frame"><div class="shell">
+<aside class="side"><div class="prof"><span>AI 工具观察</span><i>admin</i></div><div class="nav">
+<div class="ni"><b>▦</b><span>工作台</span></div><div class="ni"><b>✎</b><span>选题工作台</span></div><div class="ni"><b>✍</b><span>写稿工作台</span></div>
+<div class="ng">资产</div><div class="ni sub"><span>备选选题库</span></div><div class="ni sub"><span>备选文章库</span></div><div class="ni sub"><span>提词卡</span></div>
+<div class="ng">语料库</div><div class="ni sub"><span>历史文章</span></div><div class="ni sub on"><span>竞品文章</span></div><div class="ni sub"><span>类型标签</span></div>
+<div class="ng">账号</div><div class="ni"><b>◍</b><span>账号档案</span></div><div class="ni"><b>⚙</b><span>设置</span></div></div></aside>
+<main class="main">
+<div class="ph"><div><h2>竞品文章</h2><div class="sub">3 篇 · 距建议数量已达标</div></div>
+<div class="acts"><a class="btn">待采集清单</a><a class="btn pri">录入竞品</a></div></div>
+<div class="note">竞品不足 3 篇时选题会标 low_confidence；0 篇则无法启动选题。系统不做自动抓取。</div>
+<div class="toolbar">
+<div class="inp" style="width:170px;justify-content:space-between"><span>全部账号</span><span style="color:var(--mini)">▾</span></div>
+<div style="display:flex;gap:8px;align-items:center"><div class="inp" style="width:150px;justify-content:space-between"><span>全部类型</span><span style="color:var(--mini)">▾</span></div><div class="tb-search">搜索标题…</div></div>
+</div>
+<div class="card" style="padding:0"><table class="tb">
+<tr><th>标题</th><th>对标账号</th><th class="num">互动数据</th><th>类型</th><th>拆解完整度</th><th>原文</th><th class="acts">操作</th></tr>
+<tr><td><b>我把 12 个 AI 工具砍到 3 个之后</b></td><td>@效率工具研究所</td><td class="num">1.2w · 8k · 340</td><td><span class="tag">工具测评</span></td>
+<td><span style="display:inline-flex;align-items:center;gap:3px"><span class="dotm" style="background:#16A34A"></span><span class="dotm" style="background:#16A34A"></span><span class="dotm" style="background:#16A34A"></span><span class="dotm" style="background:#16A34A"></span><span style="font-size:10.5px;color:var(--mini);margin-left:4px">4/4</span></span></td>
+<td>↗</td><td class="acts"><span>查看</span><span>编辑</span></td></tr>
+<tr><td><b>为什么 90% 的人用不起来 AI</b></td><td>@老张聊 AI</td><td class="num">8600 · 4.1k · 210</td><td><span class="tag">避坑</span></td>
+<td><span style="display:inline-flex;align-items:center;gap:3px"><span class="dotm" style="background:#16A34A"></span><span class="dotm" style="background:#16A34A"></span><span class="dotm" style="background:#fff;border:1px solid #D1D5DB"></span><span class="dotm" style="background:#fff;border:1px solid #D1D5DB"></span><span style="font-size:10.5px;color:var(--mini);margin-left:4px">2/4</span></span></td>
+<td>↗</td><td class="acts"><span>查看</span><span>编辑</span></td></tr>
+<tr><td><b>一个提示词吃掉一整天的工作</b></td><td>@效率工具研究所</td><td class="num">2.4w · 1.6w · 520</td><td><span class="tag">方法论</span></td>
+<td><span style="display:inline-flex;align-items:center;gap:3px"><span class="dotm" style="background:#16A34A"></span><span class="dotm" style="background:#16A34A"></span><span class="dotm" style="background:#16A34A"></span><span class="dotm" style="background:#fff;border:1px solid #D1D5DB"></span><span class="badge b-low" style="margin-left:5px">低置信</span></span></td>
+<td>↗</td><td class="acts"><span>查看</span><span>编辑</span></td></tr>
+</table><div class="tbleaf"><span>共 3 条</span><span>1 / 1</span></div></div>
+</main></div></div>
+</section>
+
+<!-- ===== P07 竞品详情 ===== -->
+<section id="p07">
+<div class="cap"><b>P07</b><span class="n">竞品文章详情 / 编辑</span><span class="d">主体只有标题 + 正文；四层拆解是模型分析结果，只读展示</span></div>
+<div class="frame"><div class="shell">
+<aside class="side"><div class="prof"><span>AI 工具观察</span><i>admin</i></div><div class="nav">
+<div class="ni"><b>▦</b><span>工作台</span></div><div class="ni"><b>✎</b><span>选题工作台</span></div><div class="ni"><b>✍</b><span>写稿工作台</span></div>
+<div class="ng">资产</div><div class="ni sub"><span>备选选题库</span></div><div class="ni sub"><span>备选文章库</span></div><div class="ni sub"><span>提词卡</span></div>
+<div class="ng">语料库</div><div class="ni sub"><span>历史文章</span></div><div class="ni sub on"><span>竞品文章</span></div><div class="ni sub"><span>类型标签</span></div>
+<div class="ng">账号</div><div class="ni"><b>◍</b><span>账号档案</span></div><div class="ni"><b>⚙</b><span>设置</span></div></div></aside>
+<main class="main">
+<div class="ph"><div><h2>我把 12 个 AI 工具砍到 3 个之后</h2><div class="sub">竞品文章 · 拆解完整度 4/4</div></div></div>
+<div class="card hd"><div class="hh"><span class="t">基础信息</span></div><div class="cc"><div class="fgrid">
+<div class="f"><label>标题<b>*</b></label><div class="inp">我把 12 个 AI 工具砍到 3 个之后</div></div>
+<div class="f"><label>对标账号<b>*</b></label><div class="inp">@效率工具研究所</div></div>
+<div class="f"><label>原文链接<b>*</b></label><div class="inp" style="color:var(--primary)">https://www.xiaohongshu.com/… ↗</div></div>
+<div class="f"><label>发布时间</label><div class="inp">2026-11-28</div></div>
+<div class="f"><label>类型标签<b>*</b></label><div class="inp">工具测评 ▾</div></div>
+<div class="f"><label>互动数据</label><div style="display:flex;gap:6px"><div class="inp" style="flex:1">1.2w 赞</div><div class="inp" style="flex:1">8k 藏</div><div class="inp" style="flex:1">340 评</div></div></div>
+</div></div></div>
+<div class="card hd"><div class="hh"><span class="t">文章内容</span><span class="x">粘贴口播稿原文即可，不需要人工拆段</span></div>
+<div class="cc"><div class="f"><label>正文</label>
+<div class="inp ta" style="min-height:130px;color:#374151;align-items:flex-start;line-height:1.7">我上个月把 12 个 AI 工具砍到 3 个。先说结论：剩下的这三个，不是因为最强，是因为它们的出错成本最低……</div></div></div></div>
+<div class="card hd"><div class="hh"><span class="t">模型分析 · 爆款四层拆解</span><span class="x">自动生成 · 非人工填写 <span class="btn mini" style="margin-left:6px">重新分析</span></span></div>
+<div class="cc"><div class="fgrid">
+<div class="angle"><b>hook 钩子 <span class="tag">模型分析</span></b>「砍到 3 个」制造减法反差，前 3 秒先给结论不定性</div>
+<div class="angle"><b>structure 结构 <span class="tag">模型分析</span></b>清单式倒叙：先给结果，再逐个回放被砍掉的理由</div>
+<div class="angle"><b>evidence 证据 <span class="tag">模型分析</span></b>账单截图 1 处、使用时长数据 1 组、失败案例 1 个</div>
+<div class="angle"><b>conversion 转化 <span class="tag">模型分析</span></b>结尾落「先砍再加」，引导读者今晚做减法</div>
+</div>
+<div class="note" style="margin-top:10px">拆解由系统调用模型生成，人工只在录入时提供标题、正文、链接与互动数据。</div></div></div>
+<div class="card hd"><div class="hh"><span class="t">引用记录</span></div>
+<div class="cc"><div style="display:flex;justify-content:space-between;font-size:11.5px"><span>被 Run#R12 的选题引用（deconstruct_viral）</span><span style="color:var(--mini)">12-09 10:22</span></div></div></div>
+<div class="stickybar" style="border:1px solid var(--line);border-radius:9px">
+<span class="hint">保存后触发一次模型重新分析，也立即刷新拆解结果</span><div style="display:flex;gap:8px"><a class="btn">保存</a><a class="btn pri">保存并去选题</a></div></div>
+</main></div></div>
+</section>
+
+<!-- ===== P08 备选选题库 ===== -->
+<section id="p08">
+<div class="cap"><b>P08</b><span class="n">备选选题库</span><span class="d">状态列是重点：可无限复用，无终态</span></div>
+<div class="frame"><div class="shell">
+<aside class="side"><div class="prof"><span>AI 工具观察</span><i>admin</i></div><div class="nav">
+<div class="ni"><b>▦</b><span>工作台</span></div><div class="ni"><b>✎</b><span>选题工作台</span></div><div class="ni"><b>✍</b><span>写稿工作台</span></div>
+<div class="ng">资产</div><div class="ni sub on"><span>备选选题库</span></div><div class="ni sub"><span>备选文章库</span></div><div class="ni sub"><span>提词卡</span></div>
+<div class="ng">语料库</div><div class="ni sub"><span>历史文章</span></div><div class="ni sub"><span>竞品文章</span></div><div class="ni sub"><span>类型标签</span></div>
+<div class="ng">账号</div><div class="ni"><b>◍</b><span>账号档案</span></div><div class="ni"><b>⚙</b><span>设置</span></div></div></aside>
+<main class="main">
+<div class="ph"><div><h2>备选选题库</h2><div class="sub">9 条 · 采纳即入库，可反复生成稿件</div></div></div>
+<div class="toolbar">
+<div style="display:flex;gap:8px;align-items:center">
+<div class="inp" style="width:150px;justify-content:space-between"><span>全部类型</span><span style="color:var(--mini)">▾</span></div></div>
+<div style="display:flex;gap:8px;align-items:center"><div class="seg"><span class="on">全部</span><span>未生成</span><span>已生成</span></div><div class="tb-search">搜索主张…</div></div>
+</div>
+<div class="card" style="padding:0"><table class="tb">
+<tr><th>编号</th><th>一句话主张</th><th>类型</th><th>四维分</th><th class="num">已生成</th><th>状态</th><th class="num">最近生成</th><th class="acts">操作</th></tr>
+<tr><td><b>T-012</b></td><td>断的不是流程，是你没给每一步留出口</td><td><span class="tag">方法论</span></td>
+<td><span style="display:inline-flex;align-items:center;gap:2px"><span style="width:8px;height:8px;background:#4F46E5;border-radius:2px"></span><span style="width:8px;height:8px;background:#4F46E5;border-radius:2px"></span><span style="width:8px;height:8px;background:#C7CBFB;border-radius:2px"></span><span style="width:8px;height:8px;background:#C7CBFB;border-radius:2px"></span><b style="margin-left:5px;font-size:12px">3.8</b></span></td>
+<td class="num"><b>3</b></td><td><span class="badge b-ok">已生成 3 篇</span></td><td class="num">12-10</td><td class="acts"><span>查看</span><span>用它写稿</span></td></tr>
+<tr><td><b>T-009</b></td><td>工具不是越多越好，是你没算过切换成本</td><td><span class="tag">工具测评</span></td>
+<td><span style="display:inline-flex;align-items:center;gap:2px"><span style="width:8px;height:8px;background:#4F46E5;border-radius:2px"></span><span style="width:8px;height:8px;background:#4F46E5;border-radius:2px"></span><span style="width:8px;height:8px;background:#4F46E5;border-radius:2px"></span><span style="width:8px;height:8px;background:#C7CBFB;border-radius:2px"></span><b style="margin-left:5px;font-size:12px">4.1</b></span></td>
+<td class="num"><b>0</b></td><td><span class="badge b-low">未生成</span></td><td class="num">—</td><td class="acts"><span>查看</span><span>用它写稿</span></td></tr>
+<tr><td><b>T-015</b></td><td>你不是不会用 AI，是不敢让它出错</td><td><span class="tag">避坑</span></td>
+<td><span style="display:inline-flex;align-items:center;gap:2px"><span style="width:8px;height:8px;background:#4F46E5;border-radius:2px"></span><span style="width:8px;height:8px;background:#C7CBFB;border-radius:2px"></span><span style="width:8px;height:8px;background:#C7CBFB;border-radius:2px"></span><span style="width:8px;height:8px;background:#C7CBFB;border-radius:2px"></span><b style="margin-left:5px;font-size:12px">3.2</b></span></td>
+<td class="num"><b>1</b></td><td><span class="badge b-low">生成中</span></td><td class="num">12-12</td><td class="acts"><span style="color:#9CA3AF">查看</span><span style="color:#9CA3AF">用它写稿</span></td></tr>
+</table><div class="tbleaf"><span>共 9 条</span><span>1 / 3 ›</span></div></div>
+</main></div></div>
+</section>
+
+<!-- ===== P09 选题详情 ===== -->
+<section id="p09">
+<div class="cap"><b>P09</b><span class="n">备选选题详情</span><span class="d">先给全量基本信息，再给三钩子 / 差异化 / 引用 / 已生成稿件</span></div>
+<div class="frame"><div class="shell">
+<aside class="side"><div class="prof"><span>AI 工具观察</span><i>admin</i></div><div class="nav">
+<div class="ni"><b>▦</b><span>工作台</span></div><div class="ni"><b>✎</b><span>选题工作台</span></div><div class="ni"><b>✍</b><span>写稿工作台</span></div>
+<div class="ng">资产</div><div class="ni sub on"><span>备选选题库</span></div><div class="ni sub"><span>备选文章库</span></div><div class="ni sub"><span>提词卡</span></div>
+<div class="ng">语料库</div><div class="ni sub"><span>历史文章</span></div><div class="ni sub"><span>竞品文章</span></div><div class="ni sub"><span>类型标签</span></div>
+<div class="ng">账号</div><div class="ni"><b>◍</b><span>账号档案</span></div><div class="ni"><b>⚙</b><span>设置</span></div></div></aside>
+<main class="main">
+<div class="ph">
+<div><div style="font-size:11px;color:var(--mini);letter-spacing:.04em">一句话主张 · T-012</div>
+<div style="font-size:22px;font-weight:700;line-height:1.4;max-width:740px">断的不是流程，是你没给每一步留一个能看懂的出口</div>
+<div style="display:flex;gap:6px;margin-top:7px"><span class="tag">方法论</span><span class="badge b-ok">已生成 3 篇</span></div></div>
+<div class="acts"><a class="btn">查看来源运行</a><a class="btn pri">用它写稿</a></div></div>
+<div class="card hd"><div class="hh"><span class="t">基本信息</span><span class="x">全部字段</span></div>
+<div class="cc" style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px 18px;font-size:11.5px">
+<div><div class="subttl">编号</div><b>T-012</b></div>
+<div><div class="subttl">类型</div><span class="tag">方法论</span></div>
+<div><div class="subttl">状态</div><span class="badge b-ok">已生成 3 篇</span></div>
+<div><div class="subttl">已生成</div><b>3 篇</b><span style="color:var(--mini)"> · 可无限复用</span></div>
+<div><div class="subttl">四维分</div><b style="color:#15803D">3.8</b><span style="color:var(--mini)"> / 5 · 达标</span></div>
+<div><div class="subttl">来源运行</div><span style="color:var(--primary)">Run#R19 ↗</span></div>
+<div><div class="subttl">创建时间</div><span>2026-12-09 10:30</span></div>
+<div><div class="subttl">最近生成</div><span>2026-12-10 16:20</span></div>
+<div style="grid-column:span 2"><div class="subttl">各维得分</div>
+<div style="display:flex;gap:10px;margin-top:3px">
+<span class="sc" style="flex:1"><span class="k">痛点 4</span><div class="track"><i style="width:80%"></i></div></span>
+<span class="sc" style="flex:1"><span class="k">差异 4</span><div class="track"><i style="width:80%"></i></div></span>
+<span class="sc" style="flex:1"><span class="k">可讲 3</span><div class="track"><i style="width:60%"></i></div></span>
+<span class="sc" style="flex:1"><span class="k">钩子 4</span><div class="track"><i style="width:80%"></i></div></span></div></div>
+<div style="grid-column:span 2"><div class="subttl">风险说明</div>
+<div style="margin-top:3px"><em style="font-style:normal;font-size:9.5px;background:#EEF2FF;color:#4338CA;border:1px solid #C7D2FE;border-radius:3px;padding:0 4px">模型说的</em> 与 T-010 角度接近，注意区分讲法</div></div>
+</div></div>
+<div class="g3">
+<div class="card hd"><div class="hh"><span class="t">三个标题方向</span></div><div class="cc">
+<div class="ht"><em>冲突</em><span class="tx">你的 AI 流程不是断了，是被你自己藏断了</span></div>
+<div class="ht"><em>利益</em><span class="tx">给每一步留个出口，流程能多跑 30 天</span></div>
+<div class="ht"><em>好奇</em><span class="tx">为什么别人 12 步能跑通，你 3 步就断</span></div></div></div>
+<div class="card hd"><div class="hh"><span class="t">差异化角度</span></div><div class="cc">
+<div class="angle"><b>别人怎么讲</b>教你搭更复杂的流程、换更强的模型</div>
+<div class="angle" style="margin-top:8px"><b>我怎么讲</b>先说可观测性：每一步都要有能被看懂的中间产出</div></div></div>
+<div class="card hd"><div class="hh"><span class="t">痛点与对标引用</span></div><div class="cc" style="display:flex;flex-direction:column;gap:9px">
+<div class="quote">P-03 搭好的流程第三次就放弃，怀疑自己不会用 AI</div>
+<div style="display:flex;gap:6px;flex-wrap:wrap"><span class="chip">◧ 竞品快照 12-09 10:22</span><span class="chip">◧ 历史快照 12-09 10:22</span></div></div></div>
+</div>
+<div class="card hd"><div class="hh"><span class="t">已生成稿件</span><span class="x">每次生成新建一条 Run，选题可无限复用</span></div>
+<table class="tb"><tr><th>编号</th><th>版本</th><th class="num">字数</th><th class="num">时长</th><th>状态</th><th class="num">时间</th><th class="acts">操作</th></tr>
+<tr><td><b>S-004</b></td><td>v3</td><td class="num">312</td><td class="num">1:58</td><td><span class="badge b-ok">已发布</span></td><td class="num">12-10</td><td class="acts"><span>查看</span><span>导出提词卡</span></td></tr>
+<tr><td><b>S-010</b></td><td>v2</td><td class="num">298</td><td class="num">1:52</td><td><span class="badge b-unpub">已采纳</span></td><td class="num">12-11</td><td class="acts"><span>查看</span><span>导出提词卡</span></td></tr>
+<tr><td><b>S-014</b></td><td>v1</td><td class="num">—</td><td class="num">—</td><td><span class="badge b-bad">未通过</span></td><td class="num">12-12</td><td class="acts"><span style="color:#9CA3AF">不可查看</span></td></tr>
+</table></div>
+</main></div></div>
+</section>
+
+<!-- ===== P10 备选文章库 ===== -->
+<section id="p10">
+<div class="cap"><b>P10</b><span class="n">备选文章库</span><span class="d">标记已发布 = 只改状态 + 回流历史视图</span></div>
+<div class="frame"><div class="shell">
+<aside class="side"><div class="prof"><span>AI 工具观察</span><i>admin</i></div><div class="nav">
+<div class="ni"><b>▦</b><span>工作台</span></div><div class="ni"><b>✎</b><span>选题工作台</span></div><div class="ni"><b>✍</b><span>写稿工作台</span></div>
+<div class="ng">资产</div><div class="ni sub"><span>备选选题库</span></div><div class="ni sub on"><span>备选文章库</span></div><div class="ni sub"><span>提词卡</span></div>
+<div class="ng">语料库</div><div class="ni sub"><span>历史文章</span></div><div class="ni sub"><span>竞品文章</span></div><div class="ni sub"><span>类型标签</span></div>
+<div class="ng">账号</div><div class="ni"><b>◍</b><span>账号档案</span></div><div class="ni"><b>⚙</b><span>设置</span></div></div></aside>
+<main class="main">
+<div class="ph"><div><h2>备选文章库</h2><div class="sub">6 条 · 已采纳即合格稿，发布后仍是同一条目</div></div></div>
+<div class="note">已采纳 = 合格稿。标记已发布后，会同时出现在「历史文章」视图里，供以后的选题与写稿参考。</div>
+<div class="toolbar"><div style="display:flex;gap:8px;align-items:center"><div class="seg"><span class="on">全部</span><span>已采纳</span><span>已发布</span></div><div class="tb-search">搜索标题或 S 编号…</div></div></div>
+<div class="card" style="padding:0"><table class="tb">
+<tr><th>编号</th><th>标题</th><th>类型</th><th>来源选题</th><th class="num">版本</th><th class="num">字数</th><th class="num">时长</th><th>状态</th><th class="acts">操作</th></tr>
+<tr><td><b>S-011</b></td><td>你不是不会用 AI，是不敢让它出错</td><td><span class="tag">避坑</span></td><td>T-015</td><td class="num">v2</td><td class="num">305</td><td class="num">1:55</td><td><span class="badge b-unpub">已采纳</span></td>
+<td class="acts"><span>查看</span><span>修订</span><span>标记已发布</span><span>导出</span></td></tr>
+<tr><td><b>S-010</b></td><td>断的不是流程，是你没给每一步留出口</td><td><span class="tag">方法论</span></td><td>T-012</td><td class="num">v2</td><td class="num">298</td><td class="num">1:52</td><td><span class="badge b-unpub">已采纳</span></td>
+<td class="acts"><span>查看</span><span>修订</span><span>标记已发布</span><span>导出</span></td></tr>
+<tr><td><b>S-004</b></td><td>为什么你的 AI 工作流总是跑一半就断</td><td><span class="tag">方法论</span></td><td>T-012</td><td class="num">v3</td><td class="num">312</td><td class="num">1:58</td><td><span class="badge b-ok">已发布</span></td>
+<td class="acts"><span>查看</span><span>修订</span><span style="color:#9CA3AF">已发布</span><span>导出</span></td></tr>
+</table><div class="tbleaf"><span>共 6 条</span><span>1 / 2 ›</span></div></div>
+<div class="note" style="display:flex;gap:14px;align-items:center;max-width:540px">
+<div style="flex:1"><b style="font-size:12px;color:var(--ink)">将把这条稿件标记为已发布</b>
+<div style="margin-top:4px">· 正文不变，不产生新版本<br>· 会同时出现在「历史文章」视图里，供以后参考</div></div>
+<div style="display:flex;flex-direction:column;gap:6px;flex:0 0 88px"><span class="btn mini" style="justify-content:center">取消</span><span class="btn pri mini" style="justify-content:center">确认标记</span></div></div>
+</main></div></div>
+</section>
+
+<!-- ===== P11 备选文章详情 ===== -->
+<section id="p11">
+<div class="cap"><b>P11</b><span class="n">备选文章详情</span><span class="d">主体只有标题 + 正文；结构说明与合规结论来自模型，只读展示</span></div>
+<div class="frame"><div class="shell">
+<aside class="side"><div class="prof"><span>AI 工具观察</span><i>admin</i></div><div class="nav">
+<div class="ni"><b>▦</b><span>工作台</span></div><div class="ni"><b>✎</b><span>选题工作台</span></div><div class="ni"><b>✍</b><span>写稿工作台</span></div>
+<div class="ng">资产</div><div class="ni sub"><span>备选选题库</span></div><div class="ni sub on"><span>备选文章库</span></div><div class="ni sub"><span>提词卡</span></div>
+<div class="ng">语料库</div><div class="ni sub"><span>历史文章</span></div><div class="ni sub"><span>竞品文章</span></div><div class="ni sub"><span>类型标签</span></div>
+<div class="ng">账号</div><div class="ni"><b>◍</b><span>账号档案</span></div><div class="ni"><b>⚙</b><span>设置</span></div></div></aside>
+<main class="main">
+<div class="ph"><div><h2>你不是不会用 AI，是不敢让它出错</h2><div class="sub">S-011 · v2 · 已采纳</div></div>
+<div class="acts"><a class="btn">修订</a><a class="btn">标记已发布</a><a class="btn pri">导出提词卡</a></div></div>
+<div style="display:grid;grid-template-columns:1.6fr 1fr;gap:13px">
+<div class="card">
+<div class="f" style="margin-bottom:11px"><label>标题</label><div class="inp" style="font-weight:600">你不是不会用 AI，是不敢让它出错</div></div>
+<div class="doc">
+<p>你是不是每次让 AI 做决定，最后都要自己复核三遍？</p>
+<p>上周我把一份周报交给 AI，它写得很漂亮，但一个数字是错的。幸好我看了，但也正因为每次都看，AI 一直没帮上真正的忙。</p>
+<p>你缺的不是信任，是给 AI 划一个只让它做小决定的边界。第一步，把可逆和不可逆的活儿分开；能撤回的交给它，签出去的人来签。</p>
+<p>敢用 AI 的人，不是不怕错，是错得起。今天就把手上的任务分一遍：哪些错了能改，哪些不能。</p>
+</div>
+<div class="note" style="margin-top:11px">正文即口播稿全文，不拆段；修订生成新版本，旧版本仍可追溯。</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px">
+<div class="card hd"><div class="hh"><span class="t">基本信息</span></div>
+<div class="cc" style="display:flex;flex-direction:column;gap:8px;font-size:11.5px">
+<div style="display:flex;justify-content:space-between"><span style="color:var(--sub)">编号</span><b>S-011</b></div>
+<div style="display:flex;justify-content:space-between"><span style="color:var(--sub)">状态</span><span class="badge b-unpub">已采纳</span></div>
+<div style="display:flex;justify-content:space-between"><span style="color:var(--sub)">类型</span><span class="tag">避坑</span></div>
+<div style="display:flex;justify-content:space-between"><span style="color:var(--sub)">来源选题</span><span style="color:var(--primary)">T-015 ↗</span></div>
+<div style="display:flex;justify-content:space-between"><span style="color:var(--sub)">当前版本</span><span><b>v2</b> ▾</span></div></div></div>
+<div class="card hd"><div class="hh"><span class="t">指标</span><span class="x">随版本重算</span></div>
+<div class="cc" style="display:flex;flex-direction:column;gap:6px;font-size:11.5px">
+<div style="display:flex;justify-content:space-between"><span>字数</span><b>305</b></div>
+<div style="display:flex;justify-content:space-between"><span>预估时长</span><span><b>1:55</b> <span class="badge b-ok">达标</span></span></div>
+<div style="display:flex;justify-content:space-between"><span>单句超标率</span><b style="color:#B91C1C">24%</b></div>
+<div style="display:flex;justify-content:space-between"><span>书面词命中</span><b style="color:#15803D">1</b></div>
+<div style="display:flex;justify-content:space-between"><span>模板句复用率</span><b style="color:#15803D">12%</b></div></div></div>
+<div class="card hd"><div class="hh"><span class="t">参考文章</span><span class="x">3 条快照</span></div>
+<div class="cc" style="display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:6px;padding:6px 8px;font-size:11.5px">
+<span><span class="dotm" style="background:#16A34A"></span>为什么你的工作流跑一半就断<br><span style="color:var(--mini);font-size:10.5px">快照 12-10 16:40</span></span><span style="color:var(--primary)">›</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:6px;padding:6px 8px;font-size:11.5px">
+<span><span class="dotm" style="background:#16A34A"></span>我把 12 个工具砍到 3 个<br><span style="color:var(--mini);font-size:10.5px">快照 12-10 16:40</span></span><span style="color:var(--primary)">›</span></div>
+</div></div>
+</div>
+</div>
+<div class="card hd"><div class="hh"><span class="t">模型分析结果</span><span class="x">自动生成 · 非人工填写</span></div>
+<div class="cc"><div class="g3" style="gap:10px">
+<div class="angle"><b>采用结构 <span class="tag">模型分析</span></b>痛点反转型：扎心场景 → 认知反转 → 给方法</div>
+<div class="angle"><b>结构选择理由 <span class="tag">模型分析</span></b>主张含「边界」，反转型比重述型更能承接</div>
+<div class="angle"><b>合规结论 <span class="tag">系统判的</span></b>无高危命中；含 1 处「翻倍」类表述已改写</div>
+</div>
+<div class="note" style="margin-top:10px">结构、理由与合规结论均由模型/规则产出，人工只改正文；正文改动后指标与结论同步重算。</div></div></div>
+</main></div></div>
+</section>
+
+<!-- ===== P12 选题输入 ===== -->
+<section id="p12">
+<div class="cap"><b>P12</b><span class="n">选题工作台 · 输入</span><span class="d">步骤条第 1 步；竞品不足 3 篇即在选材区警示</span></div>
+<div class="frame"><div class="shell">
+<aside class="side"><div class="prof"><span>AI 工具观察</span><i>admin</i></div><div class="nav">
+<div class="ni"><b>▦</b><span>工作台</span></div><div class="ni on"><b>✎</b><span>选题工作台</span></div><div class="ni"><b>✍</b><span>写稿工作台</span></div>
+<div class="ng">资产</div><div class="ni sub"><span>备选选题库</span></div><div class="ni sub"><span>备选文章库</span></div><div class="ni sub"><span>提词卡</span></div>
+<div class="ng">语料库</div><div class="ni sub"><span>历史文章</span></div><div class="ni sub"><span>竞品文章</span></div><div class="ni sub"><span>类型标签</span></div>
+<div class="ng">账号</div><div class="ni"><b>◍</b><span>账号档案</span></div><div class="ni"><b>⚙</b><span>设置</span></div></div></aside>
+<main class="main">
+<div class="steps"><div class="s on"><i>1</i><span>配置输入</span></div><div class="ln"></div>
+<div class="s"><i>2</i><span>运行中</span></div><div class="ln"></div>
+<div class="s"><i>3</i><span>卡片裁决</span></div><div class="ln"></div>
+<div class="s"><i>4</i><span>入库</span></div></div>
+<div class="card hd"><div class="hh"><span class="t">本次选题的输入</span><span class="x">每轮独立快照，改动不影响历史运行</span></div>
+<div class="cc" style="display:flex;flex-direction:column;gap:13px">
+<div class="f"><label>竞品文章<b>*</b>（推荐 ≥ 3 篇）</label>
+<div class="chip" style="border-radius:7px;padding:7px 10px;width:100%;display:flex;align-items:center;justify-content:space-between"><span>已选 2 篇：我把 12 个工具砍到 3 个 · 为什么 90% 的人用不起来</span><span style="color:var(--primary);font-size:11px">更换 ‹</span></div>
+<div class="hint" style="color:#B45309">不足 3 篇，本轮会标注 low_confidence，卡面质量可能下降</div></div>
+<div class="f"><label>历史文章（选填，用于保持你的语气 + 避免重复自己）</label>
+<div class="inp" style="justify-content:space-between"><span>已选 3 篇</span><span style="color:var(--primary);font-size:11px">选择 ‹</span></div></div>
+<div class="fgrid">
+<div class="f"><label>文章类型<b>*</b></label><div class="inp">方法论 ▾</div></div>
+<div class="f"><label>对标账号（选填）</label><div class="inp" style="color:var(--mini)">@效率工具研究所 ▾</div></div>
+<div class="f" style="grid-column:span 2"><label>选题方向（≤ 200 字）</label><div class="inp ta">想聊「为什么搭好的流程跑不起来」，别讲工具，讲可观测性…</div>
+<div class="hint" style="text-align:right">86 / 200</div></div>
+<div class="f"><label>本轮卡数</label><div class="inp" style="justify-content:space-between;width:150px"><span>−</span><b>10</b><span>＋</span></div><div class="hint">范围 8–12</div></div>
+</div></div>
+<div class="stickybar"><span class="hint">本轮预计消耗约 12–18 次模型调用</span><a class="btn pri">开始生成选题</a></div>
+</div>
+</main></div></div>
+</section>
+
+<!-- ===== P13 选题运行 ===== -->
+<section id="p13">
+<div class="cap"><b>P13</b><span class="n">选题工作台 · 运行中</span><span class="d">8 节点竖向步骤 + 右侧流式输出；失败节点带重试计数</span></div>
+<div class="frame"><div class="shell">
+<aside class="side"><div class="prof"><span>AI 工具观察</span><i>admin</i></div><div class="nav">
+<div class="ni"><b>▦</b><span>工作台</span></div><div class="ni on"><b>✎</b><span>选题工作台</span></div><div class="ni"><b>✍</b><span>写稿工作台</span></div>
+<div class="ng">资产</div><div class="ni sub"><span>备选选题库</span></div><div class="ni sub"><span>备选文章库</span></div><div class="ni sub"><span>提词卡</span></div>
+<div class="ng">语料库</div><div class="ni sub"><span>历史文章</span></div><div class="ni sub"><span>竞品文章</span></div><div class="ni sub"><span>类型标签</span></div>
+<div class="ng">账号</div><div class="ni"><b>◍</b><span>账号档案</span></div><div class="ni"><b>⚙</b><span>设置</span></div></div></aside>
+<main class="main">
+<div class="ph"><div><h2>选题运行 #R19</h2><div class="sub">8 节点流水线 · 已运行 1m12s</div></div><div class="acts"><span class="btn">取消运行</span></div></div>
+<div style="display:grid;grid-template-columns:300px 1fr;gap:13px">
+<div class="card"><div class="nodes">
+<div class="nd ok"><i>✓</i><span class="nm">read_profile</span><span class="tm">0.4s</span></div>
+<div class="nd ok"><i>✓</i><span class="nm">deconstruct_audience</span><span class="tm">8.2s</span></div>
+<div class="nd ok"><i>✓</i><span class="nm">collect</span><span class="tm">0.1s</span></div>
+<div class="nd ok"><i>✓</i><span class="nm">deconstruct_viral</span><span class="tm">16.0s</span></div>
+<div class="nd on"><i>·</i><span class="nm">cluster_demand</span><span class="tm">运行中…</span></div>
+<div class="nd"><i>·</i><span class="nm">generate</span><span class="tm">—</span></div>
+<div class="nd err"><i>!</i><span class="nm">score</span><span class="tm">—</span>
+<div class="err-line" style="grid-column:span 2">第 3 张卡结构校验失败 · 重试 1/3</div></div>
+<div class="nd"><i>·</i><span class="nm">gate1</span><span class="tm">—</span></div>
+</div></div>
+<div style="display:flex;flex-direction:column;gap:11px">
+<div class="note" style="background:#EEF0FF;border-color:#C7CBFB;color:#3730A3">运行中 · 素材快照已生成 5 条，本轮复算只读快照</div>
+<div class="card"><div style="display:flex;flex-direction:column;gap:9px;font-size:12px;color:#374151">
+<div><span class="badge b-ok">需求簇</span> 已识别 3 个簇：流程可观测性 / 工具切换成本 / 对 AI 的信任边界</div>
+<hr class="sep">
+<div><span class="badge b-ok">骨架拆解</span> 2 篇竞品 → hook 反差型 ×2，structure 清单倒叙 ×1、痛点递进 ×1</div>
+<hr class="sep">
+<div><span class="badge b-low">生成中</span> 已完成 6 / 10 张，第 3 张因缺「差异化角度」被打回重试</div>
+<hr class="sep">
+<div style="color:var(--mini)">score 节点：先全量结构校验，再逐张过合规闸门 —— 两者失败范围不同</div>
+</div></div>
+</div>
+</div>
+</main></div></div>
+</section>
+
+<!-- ===== P14 卡片裁决 ===== -->
+<section id="p14">
+<div class="cap"><b>P14</b><span class="n">选题工作台 · 卡片裁决</span><span class="d">全系统信息最密的一屏；1440 下三列不出现横向滚动</span></div>
+<div class="frame"><div class="shell">
+<aside class="side"><div class="prof"><span>AI 工具观察</span><i>admin</i></div><div class="nav">
+<div class="ni"><b>▦</b><span>工作台</span></div><div class="ni on"><b>✎</b><span>选题工作台</span></div><div class="ni"><b>✍</b><span>写稿工作台</span></div>
+<div class="ng">资产</div><div class="ni sub"><span>备选选题库</span></div><div class="ni sub"><span>备选文章库</span></div><div class="ni sub"><span>提词卡</span></div>
+<div class="ng">语料库</div><div class="ni sub"><span>历史文章</span></div><div class="ni sub"><span>竞品文章</span></div><div class="ni sub"><span>类型标签</span></div>
+<div class="ng">账号</div><div class="ni"><b>◍</b><span>账号档案</span></div><div class="ni"><b>⚙</b><span>设置</span></div></div></aside>
+<main class="main">
+<div class="ph"><div><h2>卡片裁决 · #R19</h2><div class="sub">10 张 · 已裁决 3 张 · 1 张被闸门拦截</div></div>
+<div class="acts"><span class="btn">导出本轮</span><a class="btn">批量采纳未裁决</a></div></div>
+<div style="display:flex;align-items:center;gap:10px">
+<div style="flex:1;height:5px;background:#F1F3F6;border-radius:3px;overflow:hidden"><div style="width:30%;height:5px;background:#4F46E5"></div></div>
+<span style="font-size:11.5px;color:var(--sub)">3 / 10</span></div>
+<div class="g3">
+<div class="tcard">
+<div class="th"><span class="id">#04</span><span class="tag">方法论</span><span class="dotm" style="background:#16A34A"></span><span style="flex:1"></span><span>待裁决</span></div>
+<div class="claim">你不是不会用 AI，是不敢让它出错</div>
+<div><div class="subttl">三个标题方向</div>
+<div class="ht"><em>冲突</em><span class="tx">越怕出错的人，越容易把 AI 用废</span><span class="cp">⧉</span></div>
+<div class="ht"><em>利益</em><span class="tx">给 AI 划一条边界，敢用的人效率翻倍</span><span class="cp">⧉</span></div>
+<div class="ht"><em>好奇</em><span class="tx">为什么你总要多复核三遍</span><span class="cp">⧉</span></div></div>
+<div class="angle"><b>差异化角度</b>别人讲怎么信任 AI；我讲怎么给它划一个只做小决定的边界</div>
+<div class="quote">P-03 怕出错 → 每次都要人工兜底</div>
+<div><span class="chip">◧ C-02 快照 · 清单倒叙</span></div>
+<div class="score">
+<div class="sc"><span class="k">痛点</span><div class="track"><i style="width:80%"></i></div><span class="v">4</span></div>
+<div class="sc"><span class="k">差异</span><div class="track"><i style="width:80%"></i></div><span class="v">4</span></div>
+<div class="sc"><span class="k">可讲</span><div class="track"><i style="width:60%"></i></div><span class="v">3</span></div>
+<div class="sc"><span class="k">钩子</span><div class="track"><i style="width:80%"></i></div><span class="v">4</span></div>
+<div class="total"><b style="color:#15803D">3.8</b><span>/ 5 · 达标</span></div></div>
+<div class="risk"><div><em class="m">模型说的</em><span>「效率翻倍」类表述易被平台判为夸大</span></div>
+<div><em class="s">系统判的</em><span>命中个人禁词「保证」→ 已改写</span></div></div>
+<div class="cfoot"><span class="g">已生成 0 篇</span><span class="btn ok mini">采纳</span><span class="btn red mini">驳回</span></div>
+</div>
+<div class="tcard">
+<div class="th"><span class="id">#07</span><span class="tag">方法论</span><span class="dotm" style="background:#16A34A"></span><span style="flex:1"></span><span>待裁决</span></div>
+<div class="claim">流程跑不通，问题不在模型，在中间产出没人看得懂</div>
+<div><div class="subttl">三个标题方向</div>
+<div class="ht"><em>冲突</em><span class="tx">别换模型了，先修你那一步丢掉的输出</span><span class="cp">⧉</span></div>
+<div class="ht"><em>利益</em><span class="tx">加一个中间检查点，返工率少一半</span><span class="cp">⧉</span></div>
+<div class="ht"><em>好奇</em><span class="tx">为什么你的第 3 步永远跑不通</span><span class="cp">⧉</span></div></div>
+<div class="angle"><b>差异化角度</b>多数人讲换模型提效；我讲在流程里加可读的中间态</div>
+<div class="quote">P-05 卡在某一步，只能整条重跑</div>
+<div><span class="chip">◧ C-01 快照 · hook 反差</span></div>
+<div class="score">
+<div class="sc"><span class="k">痛点</span><div class="track"><i style="width:100%"></i></div><span class="v">5</span></div>
+<div class="sc"><span class="k">差异</span><div class="track"><i style="width:60%"></i></div><span class="v">3</span></div>
+<div class="sc"><span class="k">可讲</span><div class="track"><i style="width:80%"></i></div><span class="v">4</span></div>
+<div class="sc"><span class="k">钩子</span><div class="track"><i style="width:60%"></i></div><span class="v">3</span></div>
+<div class="total"><b style="color:#15803D">3.9</b><span>/ 5 · 达标</span></div></div>
+<div class="risk"><div><em class="m">模型说的</em><span>与 T-012 角度接近，注意区分讲法</span></div></div>
+<div class="cfoot"><span class="g">已生成 0 篇</span><span class="btn ok mini">采纳</span><span class="btn red mini">驳回</span></div>
+</div>
+<div class="tcard blocked">
+<div class="th"><span class="id">#09</span><span class="tag">工具测评</span><span class="dotm" style="background:#EA580C"></span><span style="flex:1"></span><span class="badge b-block">blocked</span></div>
+<div class="claim">这三款工具让我一个人顶一个团队</div>
+<div><div class="subttl">三个标题方向</div>
+<div class="ht"><em>冲突</em><span class="tx">团队裁员不用怕，这三款就够了</span><span class="cp">⧉</span></div>
+<div class="ht"><em>利益</em><span class="tx">用它，你一个人能交付四份活</span><span class="cp">⧉</span></div>
+<div class="ht"><em>好奇</em><span class="tx">我为什么把助理岗位撤了</span><span class="cp">⧉</span></div></div>
+<div class="angle"><b>差异化角度</b>别人讲工具参数；我讲人力替代</div>
+<div class="quote">P-08 人力成本压力</div>
+<div class="score">
+<div class="sc"><span class="k">痛点</span><div class="track"><i style="width:80%"></i></div><span class="v">4</span></div>
+<div class="sc"><span class="k">差异</span><div class="track"><i style="width:40%"></i></div><span class="v">2</span></div>
+<div class="sc"><span class="k">可讲</span><div class="track"><i style="width:60%"></i></div><span class="v">3</span></div>
+<div class="sc"><span class="k">钩子</span><div class="track"><i style="width:100%"></i></div><span class="v">5</span></div>
+<div class="total"><b style="color:#B91C1C">2.7</b><span>/ 5 · 未达标</span></div></div>
+<div class="risk"><div><em class="s">系统判的</em><span>命中高危：涉及裁员与替代性表述，不落库</span></div></div>
+<div class="cfoot"><span class="g">已拦截</span><span class="btn mini">查看拦截原因</span></div>
+</div>
+</div>
+<div class="note" style="max-width:640px"><b style="color:var(--ink);font-size:12px">驳回弹层（示例）</b>
+<div style="margin-top:4px">驳回理由 ≥ 10 字 · 不计入列表 · 下一轮生成作为负样本避开</div>
+<div class="inp ta" style="margin-top:6px;background:#fff;color:var(--mini)">这个说法别人已经讲烂了，我不想再跟…</div>
+<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:6px"><span class="btn mini">取消</span><span class="btn red mini">确认驳回</span></div></div>
+</main></div></div>
+</section>
+
+<!-- ===== P15 写稿输入 ===== -->
+<section id="p15">
+<div class="cap"><b>P15</b><span class="n">写稿工作台 · 输入</span><span class="d">两组参考文章必须分区并各带一句说明，否则用户不知道为何分开</span></div>
+<div class="frame"><div class="shell">
+<aside class="side"><div class="prof"><span>AI 工具观察</span><i>admin</i></div><div class="nav">
+<div class="ni"><b>▦</b><span>工作台</span></div><div class="ni"><b>✎</b><span>选题工作台</span></div><div class="ni on"><b>✍</b><span>写稿工作台</span></div>
+<div class="ng">资产</div><div class="ni sub"><span>备选选题库</span></div><div class="ni sub"><span>备选文章库</span></div><div class="ni sub"><span>提词卡</span></div>
+<div class="ng">语料库</div><div class="ni sub"><span>历史文章</span></div><div class="ni sub"><span>竞品文章</span></div><div class="ni sub"><span>类型标签</span></div>
+<div class="ng">账号</div><div class="ni"><b>◍</b><span>账号档案</span></div><div class="ni"><b>⚙</b><span>设置</span></div></div></aside>
+<main class="main">
+<div class="steps"><div class="s done"><i>✓</i><span>选择选题</span></div><div class="ln"></div>
+<div class="s on"><i>2</i><span>配置</span></div><div class="ln"></div>
+<div class="s"><i>3</i><span>运行中</span></div><div class="ln"></div>
+<div class="s"><i>4</i><span>双稿裁决</span></div></div>
+<div class="card hd"><div class="hh"><span class="t">本次写稿的输入</span><span class="x">两篇共用同一主张，讲法必须不同</span></div>
+<div class="cc" style="display:flex;flex-direction:column;gap:12px">
+<div class="f"><label>选题<b>*</b></label>
+<div style="border:1px solid var(--line);border-radius:7px;padding:9px 11px;display:flex;justify-content:space-between;align-items:center;gap:10px">
+<div><div style="font-size:13px;font-weight:700">T-012 断的不是流程，是你没给每一步留一个能看懂的出口</div>
+<div style="font-size:11px;color:var(--mini);margin-top:3px">方法论 · 已生成 3 篇 · 可继续复用</div></div>
+<span style="color:var(--primary);font-size:11.5px">更改</span></div></div>
+<div class="fgrid">
+<div class="f"><label>目标时长<b>*</b></label><div class="seg"><span>60</span><span class="on">90</span><span>120</span><span>180</span><span>240</span><span>自定义</span></div>
+<div class="hint">按 260 字每分估算 ≈ 312 字</div></div>
+<div class="f"><label>补充口径（≤ 100 字）</label><div class="inp" style="color:var(--mini)">本次不要提价格</div></div>
+</div>
+<div class="f"><label>structure_type<b>*</b>（两篇必须不同）</label>
+<div class="g3" style="gap:8px">
+<div style="border:1px solid #C7CBFB;background:#EEF0FF;border-radius:7px;padding:8px 9px"><div style="font-size:12px;font-weight:600;color:var(--primary)">模型随机</div><div style="font-size:10.5px;color:var(--sub);margin-top:2px">由模型按主张与时长选，并给出理由</div></div>
+<div style="border:1px solid var(--line);border-radius:7px;padding:8px 9px"><div style="font-size:12px">痛点反转型</div><div style="font-size:10.5px;color:var(--mini);margin-top:2px">A 篇建议</div></div>
+<div style="border:1px solid var(--line);border-radius:7px;padding:8px 9px"><div style="font-size:12px">清单盘点型</div><div style="font-size:10.5px;color:var(--mini);margin-top:2px">B 篇建议</div></div>
+</div></div>
+<div class="fgrid">
+<div class="f"><label>参考文章 · 同化</label>
+<div class="inp" style="justify-content:space-between"><span>已选 4 篇（历史 3 + 备选 1）</span><span style="color:var(--primary);font-size:11px">选择 ‹</span></div>
+<div class="hint">保持你的语言风格，避免重复自己讲过的论点</div></div>
+<div class="f"><label>参考文章 · 异化</label>
+<div class="inp" style="justify-content:space-between"><span>已选 2 篇竞品</span><span style="color:var(--primary);font-size:11px">选择 ‹</span></div>
+<div class="hint">借爆款骨架，避开它们已经占用的角度</div></div>
+</div>
+</div>
+<div class="stickybar"><span class="hint">参考文章弹层会加载全部历史文章 + 全部备选文章，未发布的打「未发布」标</span><a class="btn pri">开始写稿</a></div>
+</div>
+</main></div></div>
+</section>
+
+<!-- ===== P16 写稿运行 ===== -->
+<section id="p16">
+<div class="cap"><b>P16</b><span class="n">写稿工作台 · 运行中</span><span class="d">6 节点 + 双稿预演；claim 二选一与合规命中是两种特殊态</span></div>
+<div class="frame"><div class="shell">
+<aside class="side"><div class="prof"><span>AI 工具观察</span><i>admin</i></div><div class="nav">
+<div class="ni"><b>▦</b><span>工作台</span></div><div class="ni"><b>✎</b><span>选题工作台</span></div><div class="ni on"><b>✍</b><span>写稿工作台</span></div>
+<div class="ng">资产</div><div class="ni sub"><span>备选选题库</span></div><div class="ni sub"><span>备选文章库</span></div><div class="ni sub"><span>提词卡</span></div>
+<div class="ng">语料库</div><div class="ni sub"><span>历史文章</span></div><div class="ni sub"><span>竞品文章</span></div><div class="ni sub"><span>类型标签</span></div>
+<div class="ng">账号</div><div class="ni"><b>◍</b><span>账号档案</span></div><div class="ni"><b>⚙</b><span>设置</span></div></div></aside>
+<main class="main">
+<div class="ph"><div><h2>写稿运行 #R20</h2><div class="sub">同一主张 · 两种讲法 · 已运行 2m04s</div></div><div class="acts"><span class="btn">取消运行</span></div></div>
+<div style="display:grid;grid-template-columns:280px 1fr;gap:13px">
+<div class="card"><div class="nodes">
+<div class="nd ok"><i>✓</i><span class="nm">claim</span><span class="tm">6.1s</span></div>
+<div class="nd ok"><i>✓</i><span class="nm">structure</span><span class="tm">9.4s</span></div>
+<div class="nd ok"><i>✓</i><span class="nm">colloquial</span><span class="tm">22.0s</span></div>
+<div class="nd err"><i>!</i><span class="nm">timing</span><span class="tm">—</span>
+<div class="err-line" style="grid-column:span 2">偏离目标 +31%，已退回重写 · 第 1 / 2 次</div></div>
+<div class="nd"><i>·</i><span class="nm">compliance</span><span class="tm">—</span></div>
+<div class="nd"><i>·</i><span class="nm">package</span><span class="tm">—</span></div>
+</div></div>
+<div style="display:flex;flex-direction:column;gap:11px">
+<div class="note" style="background:#FEF2F2;border-color:#F5C2C2;color:#B91C1C">timing 未达标：字数 408 / 目标 312，偏差 +31%。不自行削字，退回 colloquial 重写</div>
+<div class="g2" style="gap:11px">
+<div class="card" style="min-height:230px"><div class="subttl" style="margin-bottom:8px">稿 A · 痛点反转型</div>
+<div class="doc"><div><div class="seg-l">钩子</div><p>你是不是每次让 AI 做决定，最后都要复核三遍？</p></div>
+<div><div class="seg-l">共鸣场景</div><p>上周我把周报交给 AI，写得漂亮，但数字是错的…</p></div>
+<div><div class="seg-l">主张</div><div style="height:10px;background:#F3F4F6;border-radius:4px"></div></div>
+<div><div class="seg-l">论证</div><div style="height:10px;background:#F3F4F6;border-radius:4px;margin-bottom:5px"></div><div style="height:10px;background:#F3F4F6;border-radius:4px"></div></div></div></div>
+<div class="card" style="min-height:230px"><div class="subttl" style="margin-bottom:8px">稿 B · 清单盘点型</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<div style="height:10px;background:#F3F4F6;border-radius:4px;width:80%"></div>
+<div style="height:10px;background:#F3F4F6;border-radius:4px;width:92%"></div>
+<div style="height:10px;background:#F3F4F6;border-radius:4px;width:66%"></div>
+<div style="display:flex;gap:6px;margin-top:4px"><span class="badge b-low">骨架已出</span><span class="badge b-low">正文待生成</span></div></div></div>
+</div>
+<div class="note" style="max-width:620px"><b style="color:var(--ink);font-size:12px">特殊态：claim 二选一（节点失败，必须人工裁决）</b>
+<div style="display:flex;gap:9px;margin-top:8px">
+<div style="flex:1;border:1px solid #C7CBFB;background:#fff;border-radius:7px;padding:9px"><div style="font-size:12px;font-weight:700">主张 A</div><div style="font-size:11.5px;color:#4B5563;margin-top:3px">你缺的不是信任，是给 AI 划边界</div></div>
+<div style="flex:1;border:1px solid var(--line);background:#fff;border-radius:7px;padding:9px"><div style="font-size:12px;font-weight:700">主张 B</div><div style="font-size:11.5px;color:#4B5563;margin-top:3px">不敢用 AI，是因为没算过错的成本</div></div>
+</div>
+<div class="hint" style="margin-top:6px">不做选择无法继续；选定后从 structure 续跑，已完成节点不重跑</div></div>
+</div>
+</div>
+</main></div></div>
+</section>
+
+<!-- ===== P17 A/B 裁决 ===== -->
+<section id="p17">
+<div class="cap"><b>P17</b><span class="n">写稿工作台 · A/B 裁决</span><span class="d">共用主张条必须固定可见；两栏指标严格同行对齐</span></div>
+<div class="frame"><div class="shell">
+<aside class="side"><div class="prof"><span>AI 工具观察</span><i>admin</i></div><div class="nav">
+<div class="ni"><b>▦</b><span>工作台</span></div><div class="ni"><b>✎</b><span>选题工作台</span></div><div class="ni on"><b>✍</b><span>写稿工作台</span></div>
+<div class="ng">资产</div><div class="ni sub"><span>备选选题库</span></div><div class="ni sub"><span>备选文章库</span></div><div class="ni sub"><span>提词卡</span></div>
+<div class="ng">语料库</div><div class="ni sub"><span>历史文章</span></div><div class="ni sub"><span>竞品文章</span></div><div class="ni sub"><span>类型标签</span></div>
+<div class="ng">账号</div><div class="ni"><b>◍</b><span>账号档案</span></div><div class="ni"><b>⚙</b><span>设置</span></div></div></aside>
+<main class="main">
+<div class="note" style="background:#EEF0FF;border-color:#C7CBFB;display:flex;gap:9px;align-items:center">
+<span style="font-size:10.5px;color:#4338CA;flex:0 0 auto">本轮共用主张</span>
+<span style="font-size:14px;font-weight:700;color:#1E1B4B">你缺的不是信任，是给 AI 划一个只让它做小决定的边界</span></div>
+<div class="g2">
+<div class="card" style="display:flex;flex-direction:column;gap:11px">
+<div style="display:flex;align-items:center;gap:8px"><b>稿 A</b><span class="tag">痛点反转型</span></div>
+<div class="doc">
+<div><div class="seg-l">钩子 · 3 秒</div><p>你是不是每次让 AI 做决定，最后都要自己复核三遍？</p></div>
+<div><div class="seg-l">共鸣场景 · 12 秒</div><p>上周我把一份周报交给 AI，它写得很漂亮，但一个数字是错的…</p></div>
+<div><div class="seg-l">主张 · 8 秒</div><p>你缺的不是信任，是给 AI 划一个只做小决定的边界。</p></div>
+<div><div class="seg-l">论证 · 45 秒</div><p>第一步，把可逆和不可逆的活儿分开…</p></div>
+<div><div class="seg-l">金句 · 6 秒</div><p>敢用 AI 的人，不是不怕错，是错得起。</p></div>
+<div><div class="seg-l">行动 · 10 秒</div><p>今天就把手上的任务分一遍。</p></div>
+</div>
+<div class="metrics"><div><span>字数</span><b>312</b></div><div><span>时长</span><b class="g">1:58</b></div><div><span>单句超标率</span><b class="g">8%</b></div><div><span>书面词</span><b>2</b></div><div class="hi"><span>复用率</span><b>18%</b></div></div>
+<div style="display:flex;justify-content:flex-end;align-items:center;gap:8px"><span style="font-size:11px;color:var(--mini);margin-right:auto">未通过项：复用率接近上限</span><span class="btn red mini">驳回</span><span class="btn ok mini">采纳</span></div>
+</div>
+<div class="card" style="display:flex;flex-direction:column;gap:11px">
+<div style="display:flex;align-items:center;gap:8px"><b>稿 B</b><span class="tag">清单盘点型</span></div>
+<div class="doc">
+<div><div class="seg-l">钩子 · 3 秒</div><p>三件事，做完你就敢把活儿交给 AI 了。</p></div>
+<div><div class="seg-l">共鸣场景 · 10 秒</div><p>先说一个我上周的错误：让 AI 直接改了合同…</p></div>
+<div><div class="seg-l">主张 · 6 秒</div><p>边界不是限制 AI，是把错误的代价压到你付得起。</p></div>
+<div><div class="seg-l">论证 · 48 秒</div><p>第一，可逆的事随便交；第二，对外的话要人签；第三…</p></div>
+<div><div class="seg-l">金句 · 6 秒</div><p>能兜底的流程，才配叫自动化。</p></div>
+<div><div class="seg-l">行动 · 8 秒</div><p>现在就去分你的清单。</p></div>
+</div>
+<div class="metrics"><div><span>字数</span><b>296</b></div><div><span>时长</span><b class="g">1:52</b></div><div><span>单句超标率</span><b class="r">17%</b></div><div><span>书面词</span><b class="g">0</b></div><div class="hi"><span>复用率</span><b>6%</b></div></div>
+<div style="display:flex;justify-content:flex-end;align-items:center;gap:8px"><span style="font-size:11px;color:var(--mini);margin-right:auto">未通过项：单句超标率偏高</span><span class="btn red mini">驳回</span><span class="btn ok mini">采纳</span></div>
+</div>
+</div>
+<div style="display:flex;justify-content:flex-end"><span class="btn pri">导出提词卡（采纳后可用）</span></div>
+</main></div></div>
+</section>
+
+<!-- ===== P18 快照对比 ===== -->
+<section id="p18">
+<div class="cap"><b>P18</b><span class="n">快照页</span><span class="d">单栏只读快照 + 原文外链；不做逐句对比</span></div>
+<div class="frame"><div class="shell">
+<aside class="side"><div class="prof"><span>AI 工具观察</span><i>admin</i></div><div class="nav">
+<div class="ni"><b>▦</b><span>工作台</span></div><div class="ni"><b>✎</b><span>选题工作台</span></div><div class="ni"><b>✍</b><span>写稿工作台</span></div>
+<div class="ng">资产</div><div class="ni sub"><span>备选选题库</span></div><div class="ni sub on"><span>备选文章库</span></div><div class="ni sub"><span>提词卡</span></div>
+<div class="ng">语料库</div><div class="ni sub"><span>历史文章</span></div><div class="ni sub"><span>竞品文章</span></div><div class="ni sub"><span>类型标签</span></div>
+<div class="ng">账号</div><div class="ni"><b>◍</b><span>账号档案</span></div><div class="ni"><b>⚙</b><span>设置</span></div></div></aside>
+<main class="main">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+<div><div style="font-size:11.5px;color:var(--sub)">S-011 → 参考文章 → 快照</div>
+<div style="font-size:11.5px;color:var(--mini)">快照生成于 2026-12-10 16:40 · 存于 Run#R18</div></div>
+<div style="display:flex;gap:8px;align-items:center"><span class="btn">查看原文 ↗</span><span class="btn">返回稿件</span></div>
+</div>
+<div class="pane snap" style="max-width:860px">
+<div class="unpub-bar">这是快照，不随原文变化</div>
+<div class="padt"><span>快照正文 · 历史文章「断的不是流程」</span><span>只读</span></div>
+<div class="pbody">
+<p style="margin:0 0 10px">你搭的 AI 工作流，是不是跑完第一步就没下文了？</p>
+<p style="margin:0 0 10px">我见过太多人把流程画得很漂亮，真正跑起来第三天就放弃。上周有个朋友发我他的流程图，十二个节点，每个都标着模型名字，但我问了一句「第三步的产出你肉眼看过吗」，他愣住了。</p>
+<p style="margin:0 0 10px">断的不是流程，是你没给每一步留一个能看懂的出口。第一个坑，把中间产出藏在黑盒节点里；第二个坑，只在最后一步做校验，错了就整条重跑。</p>
+<p style="margin:0">流程不是画给别人看的，是画给三天后的自己看的。</p>
+</div></div>
+<div class="note" style="max-width:860px">原文被修改或被删除，都不影响这条快照；这一轮的写稿与复算只读快照。需要看最新内容，点右上「查看原文」到原平台。</div>
+</main></div></div>
+</section>
+
+<!-- ===== P19 提词卡 ===== -->
+<section id="p19">
+<div class="cap"><b>P19</b><span class="n">提词卡</span><span class="d">打印友好：无侧导航、无阴影、表格不跨页断行</span></div>
+<div class="frame">
+<div class="tp">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+<div><h3>你不是不会用 AI，是不敢让它出错</h3>
+<div style="font-size:11px;color:var(--mini);margin-top:3px">S-011 · v2 · 痛点反转型</div></div>
+<div style="display:flex;gap:7px"><span class="btn mini">导出 Markdown</span><span class="btn mini">打印</span><span class="btn mini">复制全文</span></div></div>
+<div class="meta"><span>预估时长 <b>1:55</b></span><span>字数 <b>305</b></span><span>语速 <b>260 字每分</b></span><span>结构 <b>痛点反转型</b></span></div>
+<table>
+<tr><th style="width:64px">段落</th><th>首句提示</th><th style="width:64px">秒数</th><th style="width:64px">累计</th><th style="width:52px">换气</th><th style="width:96px">强调词</th></tr>
+<tr><td class="seg">钩子</td><td class="first">你是不是每次让 AI 做决定…</td><td class="num">3</td><td class="num">3</td><td class="breath">▾</td><td><span class="emph">复核三遍</span></td></tr>
+<tr><td class="seg">共鸣</td><td class="first">上周我把一份周报交给 AI…</td><td class="num">12</td><td class="num">15</td><td class="breath">▾▾</td><td><span class="emph">数字是错的</span></td></tr>
+<tr><td class="seg">主张</td><td class="first">你缺的不是信任…</td><td class="num">8</td><td class="num">23</td><td class="breath">▾</td><td><span class="emph">边界</span></td></tr>
+<tr><td class="seg">论证</td><td class="first">第一步，把可逆和不可逆…</td><td class="num">45</td><td class="num">68</td><td class="breath">▾▾▾</td><td><span class="emph">可逆</span></td></tr>
+<tr><td class="seg">金句</td><td class="first">敢用 AI 的人…</td><td class="num">6</td><td class="num">74</td><td class="breath">▾</td><td><span class="emph">错得起</span></td></tr>
+<tr><td class="seg">行动</td><td class="first">今天就把手上的任务分一遍</td><td class="num">10</td><td class="num">84</td><td class="breath">▾</td><td><span class="emph">分一遍</span></td></tr>
+</table>
+<div class="riskbar">本稿为人工放行稿件：发布前请人工核对事实与合规。</div>
+<div style="font-size:10.5px;color:var(--mini)">字数口径：中文按字符计，不含标点与空格；与 timing 节点同一套口径。</div>
+</div>
+</div>
+</section>
+
+<!-- ===== P20 运行记录 ===== -->
+<section id="p20">
+<div class="cap"><b>P20</b><span class="n">运行记录</span><span class="d">抽屉里 partial / failed 一律不给正文入口</span></div>
+<div class="frame"><div class="shell">
+<aside class="side"><div class="prof"><span>AI 工具观察</span><i>admin</i></div><div class="nav">
+<div class="ni"><b>▦</b><span>工作台</span></div><div class="ni"><b>✎</b><span>选题工作台</span></div><div class="ni"><b>✍</b><span>写稿工作台</span></div>
+<div class="ng">资产</div><div class="ni sub"><span>备选选题库</span></div><div class="ni sub"><span>备选文章库</span></div><div class="ni sub"><span>提词卡</span></div>
+<div class="ng">语料库</div><div class="ni sub"><span>历史文章</span></div><div class="ni sub"><span>竞品文章</span></div><div class="ni sub"><span>类型标签</span></div>
+<div class="ng">账号</div><div class="ni"><b>◍</b><span>账号档案</span></div><div class="ni on"><b>⚙</b><span>设置 · 运行记录</span></div></div></aside>
+<main class="main">
+<div class="ph"><div><h2>运行记录</h2><div class="sub">24 条 · 只展示状态与日志，不展示未采纳正文</div></div></div>
+<div class="toolbar"><div class="seg"><span class="on">全部</span><span>success</span><span>partial</span><span>blocked</span><span>failed</span></div>
+<div class="tb-search">搜索 Run ID…</div></div>
+<div class="dwrap">
+<div class="card" style="padding:0;margin-right:44%"><table class="tb">
+<tr><th>Run</th><th>类型</th><th>状态</th><th>发起</th><th class="num">耗时</th><th>节点</th><th class="num">token</th><th class="acts">操作</th></tr>
+<tr><td><b>#R19</b></td><td>选题</td><td><span class="badge b-ok">success</span></td><td>12-12 14:30</td><td class="num">1m42s</td><td>8/8</td><td class="num">12.4k</td><td class="acts"><span>查看节点</span></td></tr>
+<tr><td><b>#R18</b></td><td>写稿</td><td><span class="badge b-block">blocked</span></td><td>12-12 13:52</td><td class="num">2m06s</td><td>5/6</td><td class="num">18.1k</td><td class="acts"><span>查看节点</span><span>复用快照重跑</span></td></tr>
+<tr><td><b>#R17</b></td><td>写稿</td><td><span class="badge b-bad">partial</span></td><td>12-12 11:08</td><td class="num">2m31s</td><td>6/6</td><td class="num">21.7k</td><td class="acts"><span>查看节点</span><span>复用快照重跑</span></td></tr>
+<tr><td><b>#R16</b></td><td>选题</td><td><span class="badge b-low">failed</span></td><td>12-12 10:02</td><td class="num">0m48s</td><td>3/8</td><td class="num">3.2k</td><td class="acts"><span>查看节点</span><span>复用快照重跑</span></td></tr>
+</table></div>
+<div class="drawer">
+<div style="display:flex;justify-content:space-between;align-items:center"><b>#R18 · 写稿</b><span class="badge b-block">blocked</span></div>
+<div style="display:flex;gap:14px;font-size:11px;color:var(--mini)"><span>耗时 2m06s</span><span>token 18.1k</span><span>2026-12-12 13:52</span></div>
+<hr class="sep">
+<div style="display:flex;flex-direction:column;gap:6px">
+<div style="display:flex;justify-content:space-between;font-size:11.5px"><span>claim</span><span style="color:#15803D">success · 6.1s</span></div>
+<div style="display:flex;justify-content:space-between;font-size:11.5px"><span>structure</span><span style="color:#15803D">success · 9.4s</span></div>
+<div style="display:flex;justify-content:space-between;font-size:11.5px"><span>colloquial</span><span style="color:#15803D">success · 22.0s</span></div>
+<div style="display:flex;justify-content:space-between;font-size:11.5px"><span>timing</span><span style="color:#15803D">success · 31.2s</span></div>
+<div style="display:flex;justify-content:space-between;font-size:11.5px"><span>compliance</span><span style="color:#C2410C">blocked · 高危 2 项</span></div>
+<div style="display:flex;justify-content:space-between;font-size:11.5px"><span>package</span><span style="color:#9CA3AF">skipped</span></div>
+</div>
+<hr class="sep">
+<div class="note">未采纳产物不对外展示。本轮两篇稿件均未落库，驳回理由已归档为负样本。</div>
+<div style="margin-top:auto;display:flex;flex-direction:column;gap:7px">
+<span class="btn pri" style="justify-content:center">复用输入快照重跑</span>
+<span class="btn" style="justify-content:center">导出节点日志</span></div>
+</div>
+</div>
+</main></div></div>
+</section>
+
+<!-- ===== P21 设置 ===== -->
+<section id="p21">
+<div class="cap"><b>P21</b><span class="n">设置</span><span class="d">与 P02 已去重：个人规则并入档案；本页只留账号安全、运行记录、用户管理</span></div>
+<div class="frame"><div class="shell">
+<aside class="side"><div class="prof"><span>AI 工具观察</span><i>admin</i></div><div class="nav">
+<div class="ni"><b>▦</b><span>工作台</span></div><div class="ni"><b>✎</b><span>选题工作台</span></div><div class="ni"><b>✍</b><span>写稿工作台</span></div>
+<div class="ng">资产</div><div class="ni sub"><span>备选选题库</span></div><div class="ni sub"><span>备选文章库</span></div><div class="ni sub"><span>提词卡</span></div>
+<div class="ng">语料库</div><div class="ni sub"><span>历史文章</span></div><div class="ni sub"><span>竞品文章</span></div><div class="ni sub"><span>类型标签</span></div>
+<div class="ng">账号</div><div class="ni"><b>◍</b><span>账号档案</span></div><div class="ni on"><b>⚙</b><span>设置</span></div></div></aside>
+<main class="main">
+<div class="ph"><div><h2>设置</h2><div class="sub">系统级配置，不含内容口径</div></div></div>
+<div class="toolbar" style="justify-content:flex-start"><div class="seg"><span class="on">账号与安全</span><span>运行记录</span><span>用户管理</span></div></div>
+<div class="note">禁用词、价值观底线等内容口径统一放在「账号档案」，本页不再重复。个人规则不再是独立 tab。</div>
+<div class="g2">
+<div class="card hd"><div class="hh"><span class="t">账号与安全</span></div>
+<div class="cc" style="display:flex;flex-direction:column;gap:10px">
+<div class="f"><label>当前账号</label><div class="inp">admin · 超级管理员</div></div>
+<div class="f"><label>修改密码</label><div style="display:flex;gap:6px"><div class="inp" style="flex:1;color:var(--mini)">旧密码</div><div class="inp" style="flex:1;color:var(--mini)">新密码</div><div class="inp" style="flex:1;color:var(--mini)">确认</div></div></div>
+<div class="hint">首次登录已强制改密；初始密码不再可用，也不在任何页面出现。</div>
+<div style="display:flex;justify-content:space-between;font-size:11.5px;padding-top:4px"><span style="color:var(--sub)">最近登录</span><span>2026-12-12 14:20 · 本机</span></div>
+</div></div>
+<div style="display:flex;flex-direction:column;gap:12px">
+<div class="card hd"><div class="hh"><span class="t">运行记录</span><span class="x">进入 →</span></div>
+<div class="cc" style="font-size:11.5px;color:#4B5563">24 条运行；最近一条 Run#R19 · success · 1m42s。<br><span style="color:var(--mini)">只展示状态与日志，不展示未采纳正文。</span></div></div>
+<div class="card hd"><div class="hh"><span class="t">用户管理（仅 admin 可见）</span><span class="x">新建用户</span></div>
+<table class="tb"><tr><th>用户名</th><th>角色</th><th>最近登录</th></tr>
+<tr><td><b>admin</b></td><td><span class="tag">超级管理员</span></td><td>12-12 14:20</td></tr>
+<tr><td><b>yiran</b></td><td><span class="tag">普通用户</span></td><td>12-11 09:02</td></tr></table>
+<div class="cc" style="padding-top:8px"><div class="hint">一个用户对应一个账号档案，不设档案切换；多档案（矩阵号）为二期能力。</div></div></div>
+</div></div>
+</main></div></div>
+</section>
+
+</div>
+</body>
+</html>

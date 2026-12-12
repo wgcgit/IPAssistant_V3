@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>写稿向导 — 运行中 | ScriptDesk Admin</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary-fixed-dim": "#c3c0ff",
+            "on-primary": "#ffffff",
+            "on-primary-fixed-variant": "#3323cc",
+            "on-tertiary-container": "#ffd2be",
+            "on-secondary-fixed": "#140f54",
+            "surface-variant": "#e1e2e4",
+            "secondary-container": "#b6b4ff",
+            "surface-container-highest": "#e1e2e4",
+            "tertiary-container": "#a44100",
+            "on-surface-variant": "#464555",
+            "on-tertiary-fixed-variant": "#7b2f00",
+            "surface": "#f8f9fb",
+            "primary-fixed": "#e2dfff",
+            "secondary-fixed": "#e2dfff",
+            "surface-container-high": "#e7e8ea",
+            "tertiary": "#7e3000",
+            "primary": "#3525cd",
+            "on-error-container": "#93000a",
+            "background": "#f8f9fb",
+            "on-primary-fixed": "#0f0069",
+            "on-tertiary-fixed": "#351000",
+            "on-background": "#191c1e",
+            "primary-container": "#4f46e5",
+            "on-primary-container": "#dad7ff",
+            "on-surface": "#191c1e",
+            "on-secondary-container": "#454386",
+            "surface-container": "#edeef0",
+            "outline": "#777587",
+            "on-tertiary": "#ffffff",
+            "inverse-surface": "#2e3132",
+            "surface-tint": "#4d44e3",
+            "inverse-primary": "#c3c0ff",
+            "tertiary-fixed": "#ffdbcc",
+            "surface-bright": "#f8f9fb",
+            "on-secondary": "#ffffff",
+            "inverse-on-surface": "#f0f1f3",
+            "surface-container-low": "#f2f4f6",
+            "error": "#ba1a1a",
+            "on-error": "#ffffff",
+            "secondary": "#58579b",
+            "outline-variant": "#c7c4d8",
+            "surface-dim": "#d9dadc",
+            "primary-fixed-dim": "#c3c0ff",
+            "tertiary-fixed-dim": "#ffb695",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary-fixed-variant": "#413f82",
+            "error-container": "#ffdad6"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "2rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "gutter": "1rem",
+            "space-xs": "0.25rem",
+            "margin": "1.5rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "body-medium": ["Inter"],
+            "metric-value": ["Inter"],
+            "body-default": ["Inter"],
+            "section-title": ["Inter"],
+            "page-title": ["Inter"],
+            "badge-label": ["Inter"],
+            "card-title": ["Inter"],
+            "caption": ["Inter"],
+            "table-header": ["Inter"]
+          },
+          "fontSize": {
+            "body-medium": ["13px", { "lineHeight": "1.5", "fontWeight": "500" }],
+            "metric-value": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "body-default": ["13px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "section-title": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "page-title": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "badge-label": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "card-title": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "caption": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "table-header": ["12px", { "lineHeight": "16px", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 18px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+    .streaming-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 14px;
+      vertical-align: text-bottom;
+      animation: blink 1s step-end infinite;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased">
+<!-- Fixed Left SideNavBar (240px) -->
+<aside class="fixed left-0 top-0 h-screen w-60 flex flex-col justify-between z-40 px-3 py-4 bg-surface-container-lowest dark:bg-inverse-surface border-r border-outline-variant dark:border-outline">
+<div class="flex flex-col gap-5">
+<!-- Brand / Account Header -->
+<div class="flex items-center gap-3 px-2 py-1">
+<img alt="Creator account avatar" class="w-8 h-8 rounded-lg object-cover border border-outline-variant shrink-0" data-alt="Minimalist corporate avatar portrait of a modern Chinese digital content creator and administrator, clean studio lighting, neutral light gray background, crisp professional attire, subtle indigo accent tone matching a clean minimalist light-mode SaaS dashboard aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCss9LExjjTp-eLoCsMSimNSRQXk19Vs7hBtO6ZBeHfA9LI5n-iYyvV_iQrvZaY9zcI8tICN2HOcqRYcA5748Lsr13-zmYDMeTfiBQ2d1zj7_u9sP4w01x_WDnfYFgvv9PhFgPukipbknSHOZ427aB8bgSaLwSYeyejWZpIDjCc4Xu0D6eijbfAL9e90rC-IyTfVgfHOHRPPGFabVcwF-JFYIiDy7rnADGF4NbLjxYrveKLAendFcnI4FxLbsCf"/>
+<div class="min-w-0">
+<div class="font-card-title text-card-title text-on-surface dark:text-inverse-on-surface truncate">主账号</div>
+<div class="font-caption text-caption text-on-surface-variant truncate">@creator_admin</div>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="主导航" class="flex flex-col gap-1">
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded-lg hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>工作台</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded-lg hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">lightbulb</span>
+<span>选题工作台</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 bg-primary-fixed/50 text-primary-container dark:text-inverse-primary font-body-medium text-body-medium px-3 py-2 rounded-lg transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">edit_note</span>
+<span>写稿工作台</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded-lg hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">folder</span>
+<span>资产</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded-lg hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">library_books</span>
+<span>语料库</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded-lg hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">person</span>
+<span>账号档案</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded-lg hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>设置</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Sidebar Status -->
+<div class="px-3 py-2.5 rounded-lg bg-surface-container-low border border-outline-variant/60">
+<div class="flex items-center justify-between">
+<span class="font-caption text-caption text-on-surface-variant">引擎状态</span>
+<span class="inline-flex items-center gap-1.5 font-badge-label text-badge-label text-primary-container">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container animate-pulse"></span>
+          运行中
+        </span>
+</div>
+</div>
+</aside>
+<!-- Main Fluid Workspace -->
+<main class="ml-60 min-h-screen bg-surface p-6 flex flex-col gap-4">
+<!-- Top Header Area -->
+<header class="flex flex-col gap-4">
+<div class="flex items-start justify-between gap-4">
+<div class="flex flex-col gap-1">
+<nav aria-label="面包屑" class="font-caption text-caption text-on-surface-variant flex items-center gap-1.5">
+<span>写稿工作台</span>
+<span>/</span>
+<span class="text-on-surface font-body-medium">新建写稿</span>
+</nav>
+<div class="flex items-center gap-3">
+<h1 class="font-page-title text-page-title text-on-surface">写稿向导 — 运行中</h1>
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-primary-fixed/60 text-primary-container font-badge-label text-badge-label border border-primary-fixed-dim">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container animate-ping"></span>
+              正在生成双稿
+            </span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-body-medium text-body-medium hover:bg-surface-container-low transition-colors" id="toggleOverlayBtn" type="button">
+            查看主张分支决策
+          </button>
+<button class="px-3.5 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface font-body-medium text-body-medium hover:bg-surface-container-low transition-colors" type="button">
+            取消运行
+          </button>
+</div>
+</div>
+<!-- Horizontal 4-Step Wizard Progress Bar -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg px-5 py-3 shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
+<ol class="grid grid-cols-4 gap-4 items-center">
+<!-- Step 1: Completed -->
+<li class="flex items-center gap-2.5">
+<span class="w-6 h-6 rounded-full bg-primary-container text-on-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined" style="font-size: 15px;">check</span>
+</span>
+<div class="flex items-center gap-2 min-w-0">
+<span class="font-body-medium text-body-medium text-on-surface truncate">1 选择选题</span>
+</div>
+<div class="flex-1 h-px bg-primary-container/40 ml-2"></div>
+</li>
+<!-- Step 2: Completed -->
+<li class="flex items-center gap-2.5">
+<span class="w-6 h-6 rounded-full bg-primary-container text-on-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined" style="font-size: 15px;">check</span>
+</span>
+<div class="flex items-center gap-2 min-w-0">
+<span class="font-body-medium text-body-medium text-on-surface truncate">2 配置</span>
+</div>
+<div class="flex-1 h-px bg-primary-container/40 ml-2"></div>
+</li>
+<!-- Step 3: Active -->
+<li class="flex items-center gap-2.5">
+<span class="w-6 h-6 rounded-full bg-primary-fixed text-primary-container border border-primary-container flex items-center justify-center font-badge-label text-badge-label shrink-0">
+              3
+            </span>
+<div class="flex items-center gap-2 min-w-0">
+<span class="font-body-medium text-body-medium text-primary-container truncate">3 运行中</span>
+</div>
+<div class="flex-1 h-px bg-outline-variant ml-2"></div>
+</li>
+<!-- Step 4: Pending -->
+<li class="flex items-center gap-2.5">
+<span class="w-6 h-6 rounded-full bg-surface-container text-on-surface-variant border border-outline-variant flex items-center justify-center font-badge-label text-badge-label shrink-0">
+              4
+            </span>
+<div class="flex items-center gap-2 min-w-0">
+<span class="font-body-default text-body-default text-on-surface-variant truncate">4 双稿裁决</span>
+</div>
+</li>
+</ol>
+</div>
+</header>
+<!-- Main Two-Column Workspace -->
+<div class="flex items-start gap-4 flex-1 min-h-0">
+<!-- Left 300px Vertical Stepper Card -->
+<section class="w-[300px] shrink-0 bg-surface-container-lowest border border-outline-variant rounded-lg p-4 shadow-[0_1px_2px_rgba(0,0,0,0.04)] flex flex-col gap-3">
+<div class="flex items-center justify-between pb-2 border-b border-outline-variant/60">
+<h2 class="font-card-title text-card-title text-on-surface">执行步骤</h2>
+<span class="font-badge-label text-badge-label text-on-surface-variant tabular-nums bg-surface-container-low px-2 py-0.5 rounded border border-outline-variant/60">3 / 6</span>
+</div>
+<div class="flex flex-col gap-2">
+<!-- 1. claim (completed) -->
+<div class="flex items-start justify-between gap-2.5 p-2.5 rounded-lg bg-surface-container-low/50 border border-transparent">
+<div class="flex items-start gap-2.5 min-w-0">
+<span class="material-symbols-outlined text-primary-container shrink-0 mt-0.5" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<div class="min-w-0">
+<div class="font-body-medium text-body-medium text-on-surface">claim</div>
+<div class="font-caption text-caption text-on-surface-variant truncate">核心主张提炼</div>
+</div>
+</div>
+<span class="font-caption text-caption text-on-surface-variant tabular-nums shrink-0">1.8s</span>
+</div>
+<!-- 2. structure (completed) -->
+<div class="flex items-start justify-between gap-2.5 p-2.5 rounded-lg bg-surface-container-low/50 border border-transparent">
+<div class="flex items-start gap-2.5 min-w-0">
+<span class="material-symbols-outlined text-primary-container shrink-0 mt-0.5" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<div class="min-w-0">
+<div class="font-body-medium text-body-medium text-on-surface">structure</div>
+<div class="font-caption text-caption text-on-surface-variant truncate">叙事结构编排</div>
+</div>
+</div>
+<span class="font-caption text-caption text-on-surface-variant tabular-nums shrink-0">3.2s</span>
+</div>
+<!-- 3. colloquial (running - highlighted) -->
+<div class="flex items-start justify-between gap-2.5 p-2.5 rounded-lg bg-primary-fixed/40 border border-primary-container/40">
+<div class="flex items-start gap-2.5 min-w-0">
+<span class="material-symbols-outlined text-primary-container shrink-0 mt-0.5 animate-spin">progress_activity</span>
+<div class="min-w-0">
+<div class="font-body-medium text-body-medium text-primary-container">colloquial</div>
+<div class="font-caption text-caption text-on-secondary-container truncate">口播化改写</div>
+</div>
+</div>
+<span class="font-caption text-caption text-primary-container font-body-medium tabular-nums shrink-0">8.4s</span>
+</div>
+<!-- 4. timing (warning/pending) -->
+<div class="flex items-start justify-between gap-2.5 p-2.5 rounded-lg border border-transparent">
+<div class="flex items-start gap-2.5 min-w-0">
+<span class="material-symbols-outlined text-tertiary shrink-0 mt-0.5">warning</span>
+<div class="min-w-0">
+<div class="font-body-medium text-body-medium text-on-surface">timing</div>
+<div class="font-caption text-caption text-on-surface-variant truncate">时长与字数校准</div>
+</div>
+</div>
+<span class="font-caption text-caption text-tertiary tabular-nums shrink-0">待校准</span>
+</div>
+<!-- 5. compliance (pending) -->
+<div class="flex items-start justify-between gap-2.5 p-2.5 rounded-lg border border-transparent opacity-70">
+<div class="flex items-start gap-2.5 min-w-0">
+<span class="material-symbols-outlined text-outline shrink-0 mt-0.5">radio_button_unchecked</span>
+<div class="min-w-0">
+<div class="font-body-default text-body-default text-on-surface-variant">compliance</div>
+<div class="font-caption text-caption text-on-surface-variant truncate">合规与禁用词检查</div>
+</div>
+</div>
+<span class="font-caption text-caption text-on-surface-variant tabular-nums shrink-0">--</span>
+</div>
+<!-- 6. package (pending) -->
+<div class="flex items-start justify-between gap-2.5 p-2.5 rounded-lg border border-transparent opacity-70">
+<div class="flex items-start gap-2.5 min-w-0">
+<span class="material-symbols-outlined text-outline shrink-0 mt-0.5">radio_button_unchecked</span>
+<div class="min-w-0">
+<div class="font-body-default text-body-default text-on-surface-variant">package</div>
+<div class="font-caption text-caption text-on-surface-variant truncate">双稿打包输出</div>
+</div>
+</div>
+<span class="font-caption text-caption text-on-surface-variant tabular-nums shrink-0">--</span>
+</div>
+</div>
+</section>
+<!-- Right Area: Alert Banners + Side-by-Side Document Frames -->
+<section class="flex-1 min-w-0 flex flex-col gap-4">
+<!-- Stacked Alert Banners -->
+<div class="flex flex-col gap-2">
+<!-- Red Banner: Timing Deviation Alert -->
+<div class="flex items-center justify-between gap-3 px-4 py-2.5 rounded-lg bg-error-container/60 border border-error/30 text-on-error-container">
+<div class="flex items-center gap-2.5 min-w-0">
+<span class="material-symbols-outlined text-error shrink-0">schedule</span>
+<p class="font-body-default text-body-default">
+<span class="font-body-medium">时长偏差提示：</span>当前稿 B 预计时长 <span class="tabular-nums font-body-medium">142s</span>，超出目标 <span class="tabular-nums font-body-medium">120s（+18.3%）</span>，建议在 timing 阶段自动压缩。
+              </p>
+</div>
+<span class="font-badge-label text-badge-label px-2 py-0.5 rounded bg-surface-container-lowest/80 border border-error/20 text-error shrink-0">timing 预警</span>
+</div>
+<!-- Orange Banner: Compliance Hits Alert -->
+<div class="flex items-center justify-between gap-3 px-4 py-2.5 rounded-lg bg-tertiary-fixed/70 border border-tertiary/25 text-on-tertiary-fixed-variant">
+<div class="flex items-center gap-2.5 flex-wrap min-w-0">
+<span class="material-symbols-outlined text-tertiary shrink-0">gpp_maybe</span>
+<p class="font-body-default text-body-default">
+<span class="font-body-medium">合规命中提示：</span>检测到 2 处潜在风险词
+              </p>
+<div class="flex items-center gap-1.5">
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest border border-tertiary/30 font-badge-label text-badge-label text-tertiary">绝对</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest border border-tertiary/30 font-badge-label text-badge-label text-tertiary">稳赚</span>
+</div>
+</div>
+<span class="font-caption text-caption text-tertiary shrink-0">将在 compliance 阶段替换</span>
+</div>
+</div>
+<!-- Side-by-Side Document Frames: 稿 A and 稿 B -->
+<div class="grid grid-cols-2 gap-4">
+<!-- 稿 A Frame -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-lg shadow-[0_1px_2px_rgba(0,0,0,0.04)] flex flex-col overflow-hidden">
+<div class="px-4 py-3 border-b border-outline-variant flex items-center justify-between bg-surface-container-low/40">
+<div class="flex items-center gap-2">
+<span class="font-card-title text-card-title text-on-surface">稿 A</span>
+<span class="px-2 py-0.5 rounded bg-primary-fixed/60 text-primary-container font-badge-label text-badge-label">结构稳健型</span>
+</div>
+<div class="flex items-center gap-3 font-caption text-caption text-on-surface-variant tabular-nums">
+<span>预计 116s</span>
+<span>465 字</span>
+</div>
+</div>
+<div class="p-4 flex flex-col gap-4">
+<!-- Section 1 -->
+<div class="flex flex-col gap-1.5">
+<h3 class="font-body-medium text-body-medium text-on-surface">一、开篇钩子（0-15s）</h3>
+<p class="font-body-default text-body-default text-on-surface-variant leading-relaxed">
+                  很多人做短视频总觉得流量不稳定，其实问题往往不在拍摄设备，而在前三秒有没有把观众的真实痛点点透。今天我们拆解一套可以直接复用的开篇结构，帮你把完播率拉高一个台阶。
+                </p>
+</div>
+<!-- Section 2 -->
+<div class="flex flex-col gap-1.5">
+<h3 class="font-body-medium text-body-medium text-on-surface">二、核心论点展开</h3>
+<p class="font-body-default text-body-default text-on-surface-variant leading-relaxed">
+                  第一步是把抽象概念翻译成具体场景。与其说“提升效率”，不如直接说“每天少加一小时班”。观众在刷到视频的第一反应是“这跟我有什么关系”<span class="streaming-cursor bg-primary-container ml-0.5"></span>
+</p>
+</div>
+<!-- Streaming Skeleton for Next Section -->
+<div class="flex flex-col gap-2 pt-2 border-t border-outline-variant/50">
+<div class="h-3.5 w-36 rounded bg-surface-container animate-pulse"></div>
+<div class="h-3 w-full rounded bg-surface-container-low animate-pulse"></div>
+<div class="h-3 w-5/6 rounded bg-surface-container-low animate-pulse"></div>
+</div>
+</div>
+</article>
+<!-- 稿 B Frame -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-lg shadow-[0_1px_2px_rgba(0,0,0,0.04)] flex flex-col overflow-hidden">
+<div class="px-4 py-3 border-b border-outline-variant flex items-center justify-between bg-surface-container-low/40">
+<div class="flex items-center gap-2">
+<span class="font-card-title text-card-title text-on-surface">稿 B</span>
+<span class="px-2 py-0.5 rounded bg-tertiary-fixed text-tertiary font-badge-label text-badge-label">强情绪冲突型</span>
+</div>
+<div class="flex items-center gap-3 font-caption text-caption text-error tabular-nums font-body-medium">
+<span>预计 142s (+18.3%)</span>
+<span>580 字</span>
+</div>
+</div>
+<div class="p-4 flex flex-col gap-4">
+<!-- Section 1 -->
+<div class="flex flex-col gap-1.5">
+<h3 class="font-body-medium text-body-medium text-on-surface">一、开篇钩子（0-15s）</h3>
+<p class="font-body-default text-body-default text-on-surface-variant leading-relaxed">
+                  如果你还在用老套路写口播脚本，那这条视频可能会直接省掉你三个月的试错成本。过去半年，我们测试了超过两百条同类选题，发现真正能跑出自然流量的账号，几乎都做对了同一件事。
+                </p>
+</div>
+<!-- Section 2 -->
+<div class="flex flex-col gap-1.5">
+<h3 class="font-body-medium text-body-medium text-on-surface">二、核心论点展开</h3>
+<p class="font-body-default text-body-default text-on-surface-variant leading-relaxed">
+                  不要一上来就讲大道理，先抛出一个反常识的结论。只要前十秒能引发评论区讨论，系统的推荐权重就会明显上升……
+                </p>
+</div>
+<!-- Empty / Loading Placeholder Block -->
+<div class="flex flex-col items-center justify-center gap-1.5 py-6 px-4 rounded-lg bg-surface-container-low border border-dashed border-outline-variant text-center">
+<span class="material-symbols-outlined text-primary-container animate-spin">progress_activity</span>
+<span class="font-caption text-caption text-on-surface-variant">正在生成第三部分：案例拆解与结尾行动号召...</span>
+</div>
+</div>
+</article>
+</div>
+</section>
+</div>
+</main>
+<!-- Centered Overlay Decision Modal -->
+<div aria-labelledby="overlayTitle" aria-modal="true" class="fixed inset-0 z-50 flex items-center justify-center bg-on-surface/40 p-6" id="claimOverlay" role="dialog">
+<div class="w-full max-w-2xl bg-surface-container-lowest border border-outline-variant rounded-lg shadow-lg p-6 flex flex-col gap-5">
+<div class="flex items-start justify-between gap-4">
+<div class="flex flex-col gap-1">
+<h2 class="font-page-title text-page-title text-on-surface" id="overlayTitle">模型给出了两个并列主张，请选一个继续</h2>
+<p class="font-body-default text-body-default text-on-surface-variant">
+            以下两个主张均符合账号定位，请选择更贴合本轮表达重心的一项以继续生成后续段落。
+          </p>
+</div>
+<button aria-label="关闭弹窗" class="text-on-surface-variant hover:text-on-surface p-1 rounded transition-colors" id="closeOverlayBtn" type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Two Side-by-Side Selectable Claim Option Cards -->
+<div class="grid grid-cols-2 gap-4">
+<!-- Option A (Selected by default) -->
+<label class="claim-option cursor-pointer rounded-lg border-2 border-primary-container bg-primary-fixed/25 p-4 flex flex-col gap-2.5 transition-colors">
+<div class="flex items-center justify-between gap-2">
+<span class="font-badge-label text-badge-label text-primary-container bg-primary-fixed px-2 py-0.5 rounded">主张 A</span>
+<input checked="" class="text-primary-container focus:ring-primary-container border-outline-variant" name="claim_choice" type="radio" value="A"/>
+</div>
+<div class="font-card-title text-card-title text-on-surface">
+            把复杂方法论拆成「当天就能用」的三步清单
+          </div>
+<p class="font-caption text-caption text-on-surface-variant leading-relaxed">
+            强调低门槛与即时可操作性，适合泛职场与效率类受众，完播率与收藏率预期更稳健。
+          </p>
+</label>
+<!-- Option B -->
+<label class="claim-option cursor-pointer rounded-lg border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low p-4 flex flex-col gap-2.5 transition-colors">
+<div class="flex items-center justify-between gap-2">
+<span class="font-badge-label text-badge-label text-on-surface-variant bg-surface-container px-2 py-0.5 rounded">主张 B</span>
+<input class="text-primary-container focus:ring-primary-container border-outline-variant" name="claim_choice" type="radio" value="B"/>
+</div>
+<div class="font-card-title text-card-title text-on-surface">
+            指出行业常见误区，用反常识结论建立专业权威
+          </div>
+<p class="font-caption text-caption text-on-surface-variant leading-relaxed">
+            强化观点锋芒与对比冲突，更容易激发评论区互动与转发讨论，适合打造高传播单条。
+          </p>
+</label>
+</div>
+<!-- Modal Footer Actions -->
+<div class="flex items-center justify-end gap-2 pt-2 border-t border-outline-variant/60">
+<button class="px-4 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface font-body-medium text-body-medium hover:bg-surface-container-low transition-colors" id="cancelOverlayBtn" type="button">
+          暂不选择
+        </button>
+<button class="px-4 py-2 rounded-lg bg-primary-container text-on-primary font-body-medium text-body-medium hover:bg-primary transition-colors" id="confirmOverlayBtn" type="button">
+          确认主张并继续生成
+        </button>
+</div>
+</div>
+</div>
+<script>
+    (function () {
+      const overlay = document.getElementById('claimOverlay');
+      const toggleBtn = document.getElementById('toggleOverlayBtn');
+      const closeBtn = document.getElementById('closeOverlayBtn');
+      const cancelBtn = document.getElementById('cancelOverlayBtn');
+      const confirmBtn = document.getElementById('confirmOverlayBtn');
+      const optionCards = document.querySelectorAll('.claim-option');
+
+      function hideOverlay() {
+        overlay.classList.add('hidden');
+      }
+
+      function showOverlay() {
+        overlay.classList.remove('hidden');
+      }
+
+      toggleBtn.addEventListener('click', showOverlay);
+      closeBtn.addEventListener('click', hideOverlay);
+      cancelBtn.addEventListener('click', hideOverlay);
+      confirmBtn.addEventListener('click', hideOverlay);
+
+      optionCards.forEach((card) => {
+        const radio = card.querySelector('input[type="radio"]');
+        radio.addEventListener('change', () => {
+          optionCards.forEach((c) => {
+            c.classList.remove('border-2', 'border-primary-container', 'bg-primary-fixed/25');
+            c.classList.add('border', 'border-outline-variant', 'bg-surface-container-lowest');
+          });
+          if (radio.checked) {
+            card.classList.remove('border', 'border-outline-variant', 'bg-surface-container-lowest');
+            card.classList.add('border-2', 'border-primary-container', 'bg-primary-fixed/25');
+          }
+        });
+      });
+    })();
+  </script>
+</body></html>

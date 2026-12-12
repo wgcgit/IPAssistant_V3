@@ -1,0 +1,13 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 基线（对齐设计基调：紧凑、冷静、工具感） */
+body {
+  @apply bg-bg text-ink font-sans text-[13px];
+}
+
+/* 表格行高与等宽数字的全局基线（44px 行高在组件层做） */
+.num {
+  font-variant-numeric: tabular-nums;
+}

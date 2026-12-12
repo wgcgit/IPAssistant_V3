@@ -1,0 +1,20 @@
+{
+ "id": 7,
+ "jsonrpc": "2.0",
+ "result": {
+  "content": [
+   {
+    "text": "{\"id\":\"node_10516840878159912853\",\"width\":960,\"height\":540,\"label\":\"DESIGN.md\",\"sourceAsset\":\"assets/canvas_node_node_10516840878159912853\",\"type\":\"DESIGN_SYSTEM_INSTANCE\"}",
+    "type": "text"
+   }
+  ],
+  "structuredContent": {
+   "height": 540,
+   "id": "node_10516840878159912853",
+   "label": "DESIGN.md",
+   "sourceAsset": "assets/canvas_node_node_10516840878159912853",
+   "type": "DESIGN_SYSTEM_INSTANCE",
+   "width": 960
+  }
+ }
+}

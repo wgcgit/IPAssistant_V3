@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>运行详情 #RUN-8493 - ScriptDesk Admin</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary-container": "#dad7ff",
+            "error": "#ba1a1a",
+            "on-secondary-fixed-variant": "#413f82",
+            "inverse-primary": "#c3c0ff",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary-fixed": "#351000",
+            "surface-tint": "#4d44e3",
+            "outline": "#777587",
+            "surface-container-high": "#e7e8ea",
+            "surface-container": "#edeef0",
+            "on-surface-variant": "#464555",
+            "tertiary": "#7e3000",
+            "surface-variant": "#e1e2e4",
+            "secondary-fixed-dim": "#c3c0ff",
+            "on-secondary": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "on-surface": "#191c1e",
+            "primary": "#3525cd",
+            "tertiary-fixed-dim": "#ffb695",
+            "secondary-container": "#b6b4ff",
+            "on-background": "#191c1e",
+            "on-primary-fixed": "#0f0069",
+            "on-error-container": "#93000a",
+            "on-tertiary-container": "#ffd2be",
+            "on-tertiary-fixed-variant": "#7b2f00",
+            "on-secondary-fixed": "#140f54",
+            "tertiary-container": "#a44100",
+            "surface-container-highest": "#e1e2e4",
+            "surface": "#f8f9fb",
+            "error-container": "#ffdad6",
+            "secondary-fixed": "#e2dfff",
+            "on-primary": "#ffffff",
+            "on-primary-fixed-variant": "#3323cc",
+            "tertiary-fixed": "#ffdbcc",
+            "on-error": "#ffffff",
+            "outline-variant": "#c7c4d8",
+            "surface-bright": "#f8f9fb",
+            "inverse-surface": "#2e3132",
+            "primary-fixed-dim": "#c3c0ff",
+            "primary-container": "#4f46e5",
+            "surface-container-low": "#f2f4f6",
+            "surface-dim": "#d9dadc",
+            "on-secondary-container": "#454386",
+            "background": "#f8f9fb",
+            "primary-fixed": "#e2dfff",
+            "secondary": "#58579b",
+            "inverse-on-surface": "#f0f1f3"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "margin": "1.5rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "gutter": "1rem",
+            "space-xl": "2rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "body-medium": [
+              "Inter"
+            ],
+            "caption": [
+              "Inter"
+            ],
+            "table-header": [
+              "Inter"
+            ],
+            "section-title": [
+              "Inter"
+            ],
+            "card-title": [
+              "Inter"
+            ],
+            "metric-value": [
+              "Inter"
+            ],
+            "badge-label": [
+              "Inter"
+            ],
+            "body-default": [
+              "Inter"
+            ],
+            "page-title": [
+              "Inter"
+            ]
+          },
+          "fontSize": {
+            "body-medium": [
+              "13px",
+              {
+                "lineHeight": "1.5",
+                "fontWeight": "500"
+              }
+            ],
+            "caption": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "fontWeight": "400"
+              }
+            ],
+            "table-header": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "fontWeight": "500"
+              }
+            ],
+            "section-title": [
+              "16px",
+              {
+                "lineHeight": "24px",
+                "fontWeight": "600"
+              }
+            ],
+            "card-title": [
+              "14px",
+              {
+                "lineHeight": "20px",
+                "fontWeight": "600"
+              }
+            ],
+            "metric-value": [
+              "20px",
+              {
+                "lineHeight": "28px",
+                "fontWeight": "600"
+              }
+            ],
+            "badge-label": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "fontWeight": "500"
+              }
+            ],
+            "body-default": [
+              "13px",
+              {
+                "lineHeight": "1.5",
+                "fontWeight": "400"
+              }
+            ],
+            "page-title": [
+              "20px",
+              {
+                "lineHeight": "28px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "600"
+              }
+            ]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 18px;
+      line-height: 1;
+      user-select: none;
+    }
+    .status-success {
+      color: #16a34a;
+    }
+    @keyframes spin-slow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .animate-spin-slow {
+      animation: spin-slow 1.4s linear infinite;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background antialiased">
+<!-- Fixed Left Sidebar (SideNavBar) -->
+<aside class="fixed left-0 top-0 h-screen w-60 flex flex-col justify-between z-40 px-3 py-4 bg-surface-container-lowest dark:bg-inverse-surface border-r border-outline-variant dark:border-outline">
+<div class="flex flex-col gap-6">
+<!-- Brand / Workspace Header -->
+<div class="flex items-center gap-2.5 px-2">
+<div class="w-7 h-7 rounded bg-primary-container flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined" style="font-size: 16px;">auto_awesome</span>
+</div>
+<span class="font-card-title text-card-title text-on-surface dark:text-inverse-on-surface tracking-tight">ScriptDesk Admin</span>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="主导航" class="flex flex-col gap-1">
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>工作台</span>
+</a>
+<a class="flex items-center gap-3 bg-primary-fixed/40 text-primary-container dark:text-inverse-primary font-body-medium text-body-medium px-3 py-2 rounded transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">lightbulb</span>
+<span>选题工作台</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">edit_note</span>
+<span>写稿工作台</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">folder</span>
+<span>资产</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">library_books</span>
+<span>语料库</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">person</span>
+<span>账号档案</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>设置</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Account Profile -->
+<div class="flex items-center gap-3 px-2 py-2 border-t border-outline-variant/60 pt-3">
+<img alt="Creator account avatar" class="w-8 h-8 rounded-full object-cover border border-outline-variant shrink-0" data-alt="Minimalist clean corporate avatar portrait of a Chinese digital content creator in a bright modern studio, soft neutral background, crisp light-mode aesthetic with subtle indigo accent." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCjh4ISnmsgRDYiX4ps8eBzygiVzVCp3EMVYNOjDaiUQQHvEttgYlCpGgBU0cCIbhyVE1eZ__JOsL3tZ4DUnpXyzz-84Voa45Zxrc03vgEYhHPVoVKeQ0Mn9_r9rrvrjMZV4ulLZoFTSdSClhrNxx0-P4wAwIc39VUkCmMAoLS5dDCl52gfVZhoUQyJh04Dmr4ZabgCjJe8CjrWgKYzsaZILpqqqZt0_mbtBZx2uw8NvUuuux6Uooe4WwOED1m1"/>
+<div class="flex flex-col min-w-0">
+<span class="font-body-medium text-body-medium text-on-surface truncate">主账号</span>
+<span class="font-caption text-caption text-outline truncate">@creator_admin</span>
+</div>
+</div>
+</aside>
+<!-- Main Workspace -->
+<div class="ml-60 min-h-screen flex flex-col">
+<!-- Top Header Bar -->
+<header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant px-6 py-3.5 flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<a class="text-on-surface-variant hover:text-on-surface transition-colors flex items-center" href="#">
+<span class="material-symbols-outlined" style="font-size: 18px;">arrow_back</span>
+</a>
+<h1 class="font-page-title text-page-title text-on-surface flex items-center gap-2">
+<span>运行详情</span>
+<span class="font-mono-tech text-primary-container">#RUN-8493</span>
+<span class="text-outline-variant font-normal">·</span>
+<span class="font-section-title text-section-title text-on-surface-variant">自动化选题与写稿流水线</span>
+</h1>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-3 py-1.5 rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-body-medium text-body-medium hover:bg-surface-container-low transition-colors flex items-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-on-surface-variant" style="font-size: 16px;">stop_circle</span>
+<span>取消运行</span>
+</button>
+</div>
+</header>
+<!-- Main Content Area: 2-Column Split -->
+<main class="flex-1 p-6 flex gap-4 items-start">
+<!-- Left Column: Fixed 320px Vertical Stepper Card -->
+<section class="w-80 shrink-0 bg-surface-container-lowest border border-outline-variant rounded-lg p-4 shadow-sm">
+<div class="flex items-center justify-between pb-3 mb-3 border-b border-outline-variant/60">
+<h2 class="font-section-title text-section-title text-on-surface">执行步骤</h2>
+<span class="font-caption text-caption text-outline font-mono-tech">6 / 8</span>
+</div>
+<div class="flex flex-col">
+<!-- Node 1: read_profile -->
+<div class="flex items-start justify-between py-2 px-2 rounded hover:bg-surface-container-low/60 transition-colors">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined status-success" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-mono-tech font-body-medium text-body-medium text-on-surface">read_profile</span>
+</div>
+<span class="font-mono-tech font-caption text-caption text-outline">0.8s</span>
+</div>
+<!-- Node 2: deconstruct_audience -->
+<div class="flex items-start justify-between py-2 px-2 rounded hover:bg-surface-container-low/60 transition-colors">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined status-success" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-mono-tech font-body-medium text-body-medium text-on-surface">deconstruct_audience</span>
+</div>
+<span class="font-mono-tech font-caption text-caption text-outline">2.4s</span>
+</div>
+<!-- Node 3: collect -->
+<div class="flex items-start justify-between py-2 px-2 rounded hover:bg-surface-container-low/60 transition-colors">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined status-success" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-mono-tech font-body-medium text-body-medium text-on-surface">collect</span>
+</div>
+<span class="font-mono-tech font-caption text-caption text-outline">12.6s</span>
+</div>
+<!-- Node 4: deconstruct_viral (Failed with indented error + retry) -->
+<div class="flex flex-col py-2 px-2 rounded bg-error-container/25 border border-error-container/60 my-0.5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">cancel</span>
+<span class="font-mono-tech font-body-medium text-body-medium text-on-error-container">deconstruct_viral</span>
+</div>
+<span class="font-mono-tech font-caption text-caption text-error">5.1s</span>
+</div>
+<div class="ml-7 mt-1.5 flex items-center justify-between gap-2 text-error">
+<span class="font-caption text-caption truncate">API 超时：爆款拆解请求响应失败</span>
+<span class="font-mono-tech font-badge-label text-badge-label px-1.5 py-0.5 rounded bg-error-container text-on-error-container shrink-0">重试 2/3</span>
+</div>
+</div>
+<!-- Node 5: cluster_demand -->
+<div class="flex items-start justify-between py-2 px-2 rounded hover:bg-surface-container-low/60 transition-colors">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined status-success" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-mono-tech font-body-medium text-body-medium text-on-surface">cluster_demand</span>
+</div>
+<span class="font-mono-tech font-caption text-caption text-outline">3.7s</span>
+</div>
+<!-- Node 6: generate (Active Running) -->
+<div class="flex items-start justify-between py-2.5 px-2 rounded bg-primary-fixed/35 border border-primary-container/30 my-0.5">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary-container animate-spin-slow">progress_activity</span>
+<span class="font-mono-tech font-body-medium text-body-medium text-primary-container">generate</span>
+</div>
+<span class="font-mono-tech font-caption text-caption text-primary-container font-medium">18.4s</span>
+</div>
+<!-- Node 7: score (Blocked) -->
+<div class="flex items-start justify-between py-2 px-2 rounded hover:bg-surface-container-low/60 transition-colors">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-tertiary">gpp_maybe</span>
+<span class="font-mono-tech font-body-medium text-body-medium text-on-surface-variant">score</span>
+</div>
+<span class="font-mono-tech font-caption text-caption text-outline">--</span>
+</div>
+<!-- Node 8: gate1 (Pending) -->
+<div class="flex items-start justify-between py-2 px-2 rounded hover:bg-surface-container-low/60 transition-colors">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-outline">radio_button_unchecked</span>
+<span class="font-mono-tech font-body-medium text-body-medium text-outline">gate1</span>
+</div>
+<span class="font-mono-tech font-caption text-caption text-outline">--</span>
+</div>
+</div>
+</section>
+<!-- Right Column: Flexible Remaining Width -->
+<section class="flex-1 min-w-0 flex flex-col gap-4">
+<!-- Top Running Status Banner -->
+<div class="bg-primary-fixed/40 border border-primary-container/30 rounded-lg px-4 py-3 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary-container animate-spin-slow">sync</span>
+<span class="font-body-medium text-body-medium text-on-primary-fixed-variant">
+              正在运行 · <span class="font-mono-tech">generate</span> 阶段处理中，已耗时 <span class="font-mono-tech">43.0s</span>
+</span>
+</div>
+<span class="font-badge-label text-badge-label px-2 py-0.5 rounded bg-primary-container text-on-primary">实时流式输出</span>
+</div>
+<!-- Streaming Output Log Container -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-5 shadow-sm flex flex-col gap-5">
+<div class="flex items-center justify-between border-b border-outline-variant/60 pb-3">
+<h2 class="font-section-title text-section-title text-on-surface">实时输出日志</h2>
+<span class="font-mono-tech font-caption text-caption text-outline">UTC+8 14:22:08</span>
+</div>
+<!-- Block A: 需求聚类摘要 -->
+<div class="flex flex-col gap-2.5">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container" style="font-size: 16px;">hub</span>
+<h3 class="font-card-title text-card-title text-on-surface">需求聚类摘要</h3>
+<span class="font-caption text-caption text-outline">（共识别 3 个高潜需求簇）</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+<div class="p-3 rounded border border-outline-variant bg-surface-container-low/50 flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<span class="font-body-medium text-body-medium text-on-surface">AI 效率工具测评</span>
+<span class="font-mono-tech font-badge-label text-badge-label px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface-variant">42 条</span>
+</div>
+<div class="flex flex-wrap gap-1.5">
+<span class="font-caption text-caption px-2 py-0.5 rounded bg-surface-container-lowest border border-outline-variant text-on-surface-variant">工作流</span>
+<span class="font-caption text-caption px-2 py-0.5 rounded bg-surface-container-lowest border border-outline-variant text-on-surface-variant">提示词</span>
+<span class="font-caption text-caption px-2 py-0.5 rounded bg-surface-container-lowest border border-outline-variant text-on-surface-variant">自动化</span>
+</div>
+</div>
+<div class="p-3 rounded border border-outline-variant bg-surface-container-low/50 flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<span class="font-body-medium text-body-medium text-on-surface">副业变现避坑指南</span>
+<span class="font-mono-tech font-badge-label text-badge-label px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface-variant">28 条</span>
+</div>
+<div class="flex flex-wrap gap-1.5">
+<span class="font-caption text-caption px-2 py-0.5 rounded bg-surface-container-lowest border border-outline-variant text-on-surface-variant">低成本</span>
+<span class="font-caption text-caption px-2 py-0.5 rounded bg-surface-container-lowest border border-outline-variant text-on-surface-variant">起号</span>
+<span class="font-caption text-caption px-2 py-0.5 rounded bg-surface-container-lowest border border-outline-variant text-on-surface-variant">实操</span>
+</div>
+</div>
+<div class="p-3 rounded border border-outline-variant bg-surface-container-low/50 flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<span class="font-body-medium text-body-medium text-on-surface">职场沟通向上管理</span>
+<span class="font-mono-tech font-badge-label text-badge-label px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface-variant">19 条</span>
+</div>
+<div class="flex flex-wrap gap-1.5">
+<span class="font-caption text-caption px-2 py-0.5 rounded bg-surface-container-lowest border border-outline-variant text-on-surface-variant">汇报</span>
+<span class="font-caption text-caption px-2 py-0.5 rounded bg-surface-container-lowest border border-outline-variant text-on-surface-variant">跨部门</span>
+<span class="font-caption text-caption px-2 py-0.5 rounded bg-surface-container-lowest border border-outline-variant text-on-surface-variant">话术</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Block B: 单篇骨架生成结果 -->
+<div class="flex flex-col gap-2.5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container" style="font-size: 16px;">article</span>
+<h3 class="font-card-title text-card-title text-on-surface">单篇骨架生成结果</h3>
+</div>
+<span class="font-caption text-caption text-outline">实时流式追加中</span>
+</div>
+<div class="border border-outline-variant rounded-lg divide-y divide-outline-variant/60">
+<!-- Row 1 -->
+<div class="p-3.5 flex items-start justify-between gap-4 hover:bg-surface-container-low/40 transition-colors">
+<div class="flex flex-col gap-1 min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-mono-tech font-caption text-caption text-outline">#04</span>
+<span class="font-body-medium text-body-medium text-on-surface truncate">别再手动整理周报了！这套 AI 自动化工作流帮你每周省出 3 小时</span>
+</div>
+<p class="font-caption text-caption text-on-surface-variant">
+<span class="text-outline">黄金前3秒：</span>“周五下午5点还在加班写周报？其实你只需要把飞书多维表格接上这个指令……”
+                  </p>
+</div>
+<span class="font-badge-label text-badge-label px-2 py-0.5 rounded bg-surface-container-low border border-outline-variant text-on-surface shrink-0">已生成</span>
+</div>
+<!-- Row 2 -->
+<div class="p-3.5 flex items-start justify-between gap-4 hover:bg-surface-container-low/40 transition-colors">
+<div class="flex flex-col gap-1 min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-mono-tech font-caption text-caption text-outline">#05</span>
+<span class="font-body-medium text-body-medium text-on-surface truncate">普通人做副业最容易踩的 3 个坑，第 2 个 90% 的人都中招了</span>
+</div>
+<p class="font-caption text-caption text-on-surface-variant">
+<span class="text-outline">黄金前3秒：</span>“交了 2980 学费后我才明白，所有让你先囤货的项目本质上都在……”
+                  </p>
+</div>
+<span class="font-badge-label text-badge-label px-2 py-0.5 rounded bg-surface-container-low border border-outline-variant text-on-surface shrink-0">已生成</span>
+</div>
+<!-- Row 3 (Currently Generating) -->
+<div class="p-3.5 flex items-start justify-between gap-4 bg-primary-fixed/20">
+<div class="flex flex-col gap-1 min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-mono-tech font-caption text-caption text-primary-container">#06</span>
+<span class="font-body-medium text-body-medium text-primary-container truncate">向老板汇报工作只讲苦劳？学会这 3 句结构化话术直接拿高绩效</span>
+</div>
+<p class="font-caption text-caption text-on-surface-variant">
+<span class="text-outline">黄金前3秒：</span>“正在生成正文分镜与口播钩子……”
+                  </p>
+</div>
+<span class="font-badge-label text-badge-label px-2 py-0.5 rounded bg-primary-fixed text-on-primary-fixed-variant shrink-0 flex items-center gap-1">
+<span class="material-symbols-outlined animate-spin-slow" style="font-size: 13px;">progress_activity</span>
+                  生成中
+                </span>
+</div>
+</div>
+</div>
+<!-- Block C: Progress Line -->
+<div class="pt-2 border-t border-outline-variant/60 flex items-center justify-between gap-4">
+<div class="flex items-center gap-2">
+<span class="font-body-medium text-body-medium text-on-surface">当前生成进度</span>
+<span class="font-mono-tech font-body-medium text-body-medium text-primary-container">第 6 / 10 张</span>
+</div>
+<div class="flex-1 max-w-md h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full transition-all duration-300" style="width: 60%;"></div>
+</div>
+<span class="font-mono-tech font-caption text-caption text-outline">60%</span>
+</div>
+</div>
+</section>
+</main>
+</div>
+</body></html>

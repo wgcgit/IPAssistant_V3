@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>备选选题库 - ScriptDesk Admin</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-error": "#ffffff",
+            "on-secondary-fixed": "#140f54",
+            "surface-container": "#edeef0",
+            "on-tertiary-container": "#ffd2be",
+            "secondary-fixed-dim": "#c3c0ff",
+            "on-secondary-container": "#454386",
+            "on-primary-fixed-variant": "#3323cc",
+            "error-container": "#ffdad6",
+            "primary-fixed": "#e2dfff",
+            "tertiary-fixed": "#ffdbcc",
+            "primary": "#3525cd",
+            "on-primary": "#ffffff",
+            "surface-dim": "#d9dadc",
+            "on-secondary": "#ffffff",
+            "on-primary-fixed": "#0f0069",
+            "error": "#ba1a1a",
+            "surface": "#f8f9fb",
+            "primary-container": "#4f46e5",
+            "secondary": "#58579b",
+            "surface-container-high": "#e7e8ea",
+            "tertiary": "#7e3000",
+            "on-tertiary-fixed": "#351000",
+            "outline-variant": "#c7c4d8",
+            "on-primary-container": "#dad7ff",
+            "surface-bright": "#f8f9fb",
+            "secondary-fixed": "#e2dfff",
+            "surface-container-highest": "#e1e2e4",
+            "tertiary-container": "#a44100",
+            "inverse-on-surface": "#f0f1f3",
+            "on-error-container": "#93000a",
+            "on-surface": "#191c1e",
+            "on-tertiary": "#ffffff",
+            "on-background": "#191c1e",
+            "background": "#f8f9fb",
+            "primary-fixed-dim": "#c3c0ff",
+            "tertiary-fixed-dim": "#ffb695",
+            "inverse-surface": "#2e3132",
+            "surface-container-lowest": "#ffffff",
+            "outline": "#777587",
+            "surface-tint": "#4d44e3",
+            "surface-variant": "#e1e2e4",
+            "inverse-primary": "#c3c0ff",
+            "on-tertiary-fixed-variant": "#7b2f00",
+            "surface-container-low": "#f2f4f6",
+            "on-surface-variant": "#464555",
+            "on-secondary-fixed-variant": "#413f82",
+            "secondary-container": "#b6b4ff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "margin": "1.5rem",
+            "space-xl": "2rem",
+            "gutter": "1rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "metric-value": ["Inter"],
+            "card-title": ["Inter"],
+            "section-title": ["Inter"],
+            "badge-label": ["Inter"],
+            "body-default": ["Inter"],
+            "body-medium": ["Inter"],
+            "table-header": ["Inter"],
+            "caption": ["Inter"],
+            "page-title": ["Inter"]
+          },
+          "fontSize": {
+            "metric-value": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "card-title": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "section-title": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "badge-label": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "body-default": ["13px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "body-medium": ["13px", { "lineHeight": "1.5", "fontWeight": "500" }],
+            "table-header": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "caption": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "page-title": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 18px;
+      line-height: 1;
+    }
+    .material-symbols-outlined.filled {
+      font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 20;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased">
+<!-- Fixed 240px Left Sidebar (SideNavBar) -->
+<aside class="bg-surface-container-lowest dark:bg-inverse-surface border-r border-outline-variant dark:border-outline fixed left-0 top-0 h-screen w-60 flex flex-col justify-between z-40 px-3 py-4">
+<div>
+<!-- Brand / Workspace Header -->
+<div class="flex items-center gap-2.5 px-3 py-2 mb-4">
+<div class="w-7 h-7 rounded-lg bg-primary-container flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined" style="font-size: 16px;">edit_note</span>
+</div>
+<span class="font-card-title text-card-title text-on-surface dark:text-inverse-on-surface tracking-tight">ScriptDesk Admin</span>
+</div>
+<!-- Navigation Links -->
+<nav class="space-y-1">
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded-lg hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>工作台</span>
+</a>
+<a class="flex items-center gap-3 bg-primary-fixed/40 text-primary-container dark:text-inverse-primary font-body-medium text-body-medium px-3 py-2 rounded-lg transition-colors duration-150" href="#">
+<span class="material-symbols-outlined filled">lightbulb</span>
+<span>选题工作台</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded-lg hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">edit_note</span>
+<span>写稿工作台</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded-lg hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">folder</span>
+<span>资产</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded-lg hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">library_books</span>
+<span>语料库</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded-lg hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">person</span>
+<span>账号档案</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded-lg hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>设置</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Account Profile -->
+<div class="pt-3 border-t border-outline-variant/60">
+<div class="flex items-center gap-3 px-2 py-2 rounded-lg hover:bg-surface-container-low transition-colors duration-150 cursor-pointer">
+<img alt="Creator account avatar" class="w-8 h-8 rounded-full object-cover border border-outline-variant/60 bg-surface-container" data-alt="Minimalist corporate avatar portrait of a Chinese digital content creator in a clean studio setting, neutral light gray background, soft studio lighting, modern professional aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9iPtLLy8mULyaVptSddyNYvQO_zlQVT_V4kCh4ySS1WH6Cc3RxmgW5aVNhD9EeG4WJamA4jnXnGQ1qUWBedrrQUucsTaS6E4QWdGg0MX9sLFkEaF97uc7sUVzQFppabj0HqYAmpS5UXE9DtfxphNcPvE1dT7GyecDILLuOnD0OeSJFMZA8lR8tmV_JB0I-umepdWh2Cz-ZSP4y_2G_TNDvbIYt6bcYDtHC8GrhAcSE7vpgWH6-uZ6a0fV0shq"/>
+<div class="min-w-0 flex-1">
+<div class="font-body-medium text-body-medium text-on-surface truncate">主账号</div>
+<div class="font-caption text-caption text-outline truncate">@creator_admin</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-60 min-h-screen p-6">
+<!-- Top Header -->
+<header class="flex items-center justify-between mb-5">
+<div class="flex items-baseline gap-3">
+<h1 class="font-page-title text-page-title text-on-surface">备选选题库</h1>
+<span class="font-caption text-caption text-outline tabular-nums">共 64 个备选选题 · 支持四维评分与一键写稿</span>
+</div>
+<button class="inline-flex items-center gap-1.5 bg-primary-container hover:bg-primary text-on-primary font-body-medium text-body-medium px-3.5 py-2 rounded-lg transition-colors duration-150" onclick="showToast('已打开新建选题弹窗')">
+<span>+ 新建选题</span>
+</button>
+</header>
+<!-- Toolbar Card -->
+<section class="bg-surface-container-lowest border border-outline-variant/70 rounded-lg p-3 mb-4 flex flex-wrap items-center justify-between gap-3 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+<!-- Type Filter Chips -->
+<div class="flex items-center gap-1.5 flex-wrap" id="type-filters">
+<button class="type-chip active px-2.5 py-1 rounded-md font-badge-label text-badge-label border border-primary-container bg-primary-fixed/30 text-primary-container transition-colors duration-150" data-type="全部">全部</button>
+<button class="type-chip px-2.5 py-1 rounded-md font-badge-label text-badge-label border border-outline-variant/70 bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-low transition-colors duration-150" data-type="深度测评">深度测评</button>
+<button class="type-chip px-2.5 py-1 rounded-md font-badge-label text-badge-label border border-outline-variant/70 bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-low transition-colors duration-150" data-type="口播脚本">口播脚本</button>
+<button class="type-chip px-2.5 py-1 rounded-md font-badge-label text-badge-label border border-outline-variant/70 bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-low transition-colors duration-150" data-type="行业观察">行业观察</button>
+<button class="type-chip px-2.5 py-1 rounded-md font-badge-label text-badge-label border border-outline-variant/70 bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-low transition-colors duration-150" data-type="工具实测">工具实测</button>
+</div>
+<!-- Right Controls: Segmented Control & Search Input -->
+<div class="flex items-center gap-3">
+<!-- Segmented Control -->
+<div class="inline-flex items-center bg-surface-container-low p-0.5 rounded-lg border border-outline-variant/60" id="status-segmented">
+<button class="seg-btn active px-2.5 py-1 rounded-md font-badge-label text-badge-label bg-surface-container-lowest text-on-surface shadow-sm transition-all duration-150" data-status="全部">全部</button>
+<button class="seg-btn px-2.5 py-1 rounded-md font-badge-label text-badge-label text-on-surface-variant hover:text-on-surface transition-all duration-150" data-status="未生成">未生成</button>
+<button class="seg-btn px-2.5 py-1 rounded-md font-badge-label text-badge-label text-on-surface-variant hover:text-on-surface transition-all duration-150" data-status="已生成">已生成</button>
+</div>
+<!-- Search Input -->
+<div class="relative w-64">
+<span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-outline" style="font-size: 16px;">search</span>
+<input class="w-full h-8 pl-8 pr-3 bg-surface-container-lowest border border-outline-variant/80 rounded-lg font-body-default text-body-default text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container/20 transition-colors duration-150" id="search-input" placeholder="搜索编号或一句话主张..." type="text"/>
+</div>
+</div>
+</section>
+<!-- Data Table Container -->
+<section class="bg-surface-container-lowest border border-outline-variant/70 rounded-lg overflow-hidden shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant/70 bg-surface-container-low/60">
+<th class="py-2.5 px-4 font-table-header text-table-header text-on-surface-variant whitespace-nowrap">T 编号</th>
+<th class="py-2.5 px-4 font-table-header text-table-header text-on-surface-variant">一句话主张</th>
+<th class="py-2.5 px-4 font-table-header text-table-header text-on-surface-variant whitespace-nowrap">类型</th>
+<th class="py-2.5 px-4 font-table-header text-table-header text-on-surface-variant whitespace-nowrap">四维分</th>
+<th class="py-2.5 px-4 font-table-header text-table-header text-on-surface-variant whitespace-nowrap">已生成 N 篇</th>
+<th class="py-2.5 px-4 font-table-header text-table-header text-on-surface-variant whitespace-nowrap">状态</th>
+<th class="py-2.5 px-4 font-table-header text-table-header text-on-surface-variant whitespace-nowrap">最近生成时间</th>
+<th class="py-2.5 px-4 font-table-header text-table-header text-on-surface-variant text-right whitespace-nowrap">操作</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/60" id="topic-table-body">
+<!-- Row 1: T-1048 -->
+<tr class="topic-row hover:bg-surface-container-low/50 transition-colors duration-100" data-id="T-1048" data-status-group="已生成" data-type="深度测评">
+<td class="py-3 px-4 font-body-medium text-body-medium text-on-surface tabular-nums whitespace-nowrap">T-1048</td>
+<td class="py-3 px-4 font-body-default text-body-default text-on-surface max-w-sm">
+<div class="truncate" title="为什么 90% 的 AI 视频剪辑工具在长视频口播场景下依然无法替代人工粗剪？">为什么 90% 的 AI 视频剪辑工具在长视频口播场景下依然无法替代人工粗剪？</div>
+</td>
+<td class="py-3 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-surface-container-low border border-outline-variant/60 font-badge-label text-badge-label text-on-surface-variant">深度测评</span>
+</td>
+<td class="py-3 px-4 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<div class="flex items-center gap-0.5" title="传播度 / 差异化 / 转化力 / 制作成本">
+<span class="w-2 h-1.5 rounded-sm bg-primary-container"></span>
+<span class="w-2 h-1.5 rounded-sm bg-primary-container"></span>
+<span class="w-2 h-1.5 rounded-sm bg-primary-container"></span>
+<span class="w-2 h-1.5 rounded-sm bg-primary-fixed-dim"></span>
+</div>
+<span class="font-body-medium text-body-medium text-on-surface tabular-nums">4.6</span>
+</div>
+</td>
+<td class="py-3 px-4 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<span class="font-body-default text-body-default text-on-surface tabular-nums">3 篇</span>
+<div class="flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+</div>
+</div>
+</td>
+<td class="py-3 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-primary-fixed/60 text-primary-container font-badge-label text-badge-label">已生成 3 篇</span>
+</td>
+<td class="py-3 px-4 font-body-default text-body-default text-on-surface-variant tabular-nums whitespace-nowrap">2025-05-12 14:20</td>
+<td class="py-3 px-4 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-3">
+<button class="font-body-medium text-body-medium text-on-surface-variant hover:text-on-surface transition-colors" onclick="showToast('正在查看 T-1048 详情')">查看</button>
+<button class="font-body-medium text-body-medium text-primary-container hover:text-primary transition-colors" onclick="showToast('已将 T-1048 发送至写稿工作台')">用它写稿</button>
+</div>
+</td>
+</tr>
+<!-- Row 2: T-1047 -->
+<tr class="topic-row hover:bg-surface-container-low/50 transition-colors duration-100" data-id="T-1047" data-status-group="未生成" data-type="口播脚本">
+<td class="py-3 px-4 font-body-medium text-body-medium text-on-surface tabular-nums whitespace-nowrap">T-1047</td>
+<td class="py-3 px-4 font-body-default text-body-default text-on-surface max-w-sm">
+<div class="truncate" title="个人创作者如何用 3 个低成本提示词模板，把单条口播的完播率从 18% 拉到 42%？">个人创作者如何用 3 个低成本提示词模板，把单条口播的完播率从 18% 拉到 42%？</div>
+</td>
+<td class="py-3 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-surface-container-low border border-outline-variant/60 font-badge-label text-badge-label text-on-surface-variant">口播脚本</span>
+</td>
+<td class="py-3 px-4 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<div class="flex items-center gap-0.5">
+<span class="w-2 h-1.5 rounded-sm bg-primary-container"></span>
+<span class="w-2 h-1.5 rounded-sm bg-primary-container"></span>
+<span class="w-2 h-1.5 rounded-sm bg-primary-fixed-dim"></span>
+<span class="w-2 h-1.5 rounded-sm bg-surface-container-highest"></span>
+</div>
+<span class="font-body-medium text-body-medium text-on-surface tabular-nums">4.1</span>
+</div>
+</td>
+<td class="py-3 px-4 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<span class="font-body-default text-body-default text-outline tabular-nums">0 篇</span>
+</div>
+</td>
+<td class="py-3 px-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-primary-fixed/40 text-primary-container font-badge-label text-badge-label">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container animate-pulse"></span>
+                  生成中
+                </span>
+</td>
+<td class="py-3 px-4 font-body-default text-body-default text-outline tabular-nums whitespace-nowrap">-</td>
+<td class="py-3 px-4 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-3">
+<button class="font-body-medium text-body-medium text-on-surface-variant hover:text-on-surface transition-colors" onclick="showToast('正在查看 T-1047 详情')">查看</button>
+<button class="font-body-medium text-body-medium text-primary-container hover:text-primary transition-colors" onclick="showToast('已将 T-1047 发送至写稿工作台')">用它写稿</button>
+</div>
+</td>
+</tr>
+<!-- Row 3: T-1046 -->
+<tr class="topic-row hover:bg-surface-container-low/50 transition-colors duration-100" data-id="T-1046" data-status-group="已生成" data-type="行业观察">
+<td class="py-3 px-4 font-body-medium text-body-medium text-on-surface tabular-nums whitespace-nowrap">T-1046</td>
+<td class="py-3 px-4 font-body-default text-body-default text-on-surface max-w-sm">
+<div class="truncate" title="2025 年知识付费短视频的流量密码正在从“情绪焦虑”转向“可复制的工作流”">2025 年知识付费短视频的流量密码正在从“情绪焦虑”转向“可复制的工作流”</div>
+</td>
+<td class="py-3 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-surface-container-low border border-outline-variant/60 font-badge-label text-badge-label text-on-surface-variant">行业观察</span>
+</td>
+<td class="py-3 px-4 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<div class="flex items-center gap-0.5">
+<span class="w-2 h-1.5 rounded-sm bg-primary-container"></span>
+<span class="w-2 h-1.5 rounded-sm bg-primary-container"></span>
+<span class="w-2 h-1.5 rounded-sm bg-primary-container"></span>
+<span class="w-2 h-1.5 rounded-sm bg-surface-container-highest"></span>
+</div>
+<span class="font-body-medium text-body-medium text-on-surface tabular-nums">4.3</span>
+</div>
+</td>
+<td class="py-3 px-4 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<span class="font-body-default text-body-default text-on-surface tabular-nums">2 篇</span>
+<div class="flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+</div>
+</div>
+</td>
+<td class="py-3 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-primary-fixed/60 text-primary-container font-badge-label text-badge-label">已生成 2 篇</span>
+</td>
+<td class="py-3 px-4 font-body-default text-body-default text-on-surface-variant tabular-nums whitespace-nowrap">2025-05-11 19:05</td>
+<td class="py-3 px-4 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-3">
+<button class="font-body-medium text-body-medium text-on-surface-variant hover:text-on-surface transition-colors" onclick="showToast('正在查看 T-1046 详情')">查看</button>
+<button class="font-body-medium text-body-medium text-primary-container hover:text-primary transition-colors" onclick="showToast('已将 T-1046 发送至写稿工作台')">用它写稿</button>
+</div>
+</td>
+</tr>
+<!-- Row 4: T-1045 -->
+<tr class="topic-row hover:bg-surface-container-low/50 transition-colors duration-100" data-id="T-1045" data-status-group="未生成" data-type="工具实测">
+<td class="py-3 px-4 font-body-medium text-body-medium text-on-surface tabular-nums whitespace-nowrap">T-1045</td>
+<td class="py-3 px-4 font-body-default text-body-default text-on-surface max-w-sm">
+<div class="truncate" title="实测 5 款本地部署的语音克隆模型：哪一款最适合做中文科技类长视频配音？">实测 5 款本地部署的语音克隆模型：哪一款最适合做中文科技类长视频配音？</div>
+</td>
+<td class="py-3 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-surface-container-low border border-outline-variant/60 font-badge-label text-badge-label text-on-surface-variant">工具实测</span>
+</td>
+<td class="py-3 px-4 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<div class="flex items-center gap-0.5">
+<span class="w-2 h-1.5 rounded-sm bg-primary-container"></span>
+<span class="w-2 h-1.5 rounded-sm bg-primary-fixed-dim"></span>
+<span class="w-2 h-1.5 rounded-sm bg-surface-container-highest"></span>
+<span class="w-2 h-1.5 rounded-sm bg-surface-container-highest"></span>
+</div>
+<span class="font-body-medium text-body-medium text-on-surface tabular-nums">3.6</span>
+</div>
+</td>
+<td class="py-3 px-4 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<span class="font-body-default text-body-default text-outline tabular-nums">0 篇</span>
+</div>
+</td>
+<td class="py-3 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-badge-label text-badge-label">未生成</span>
+</td>
+<td class="py-3 px-4 font-body-default text-body-default text-outline tabular-nums whitespace-nowrap">-</td>
+<td class="py-3 px-4 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-3">
+<button class="font-body-medium text-body-medium text-on-surface-variant hover:text-on-surface transition-colors" onclick="showToast('正在查看 T-1045 详情')">查看</button>
+<button class="font-body-medium text-body-medium text-primary-container hover:text-primary transition-colors" onclick="showToast('已将 T-1045 发送至写稿工作台')">用它写稿</button>
+</div>
+</td>
+</tr>
+<!-- Row 5: T-1044 -->
+<tr class="topic-row hover:bg-surface-container-low/50 transition-colors duration-100" data-id="T-1044" data-status-group="已生成" data-type="口播脚本">
+<td class="py-3 px-4 font-body-medium text-body-medium text-on-surface tabular-nums whitespace-nowrap">T-1044</td>
+<td class="py-3 px-4 font-body-default text-body-default text-on-surface max-w-sm">
+<div class="truncate" title="别再盲目追热点了：中小账号如何靠“长尾搜索词库”实现稳定日更与精准获客">别再盲目追热点了：中小账号如何靠“长尾搜索词库”实现稳定日更与精准获客</div>
+</td>
+<td class="py-3 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-surface-container-low border border-outline-variant/60 font-badge-label text-badge-label text-on-surface-variant">口播脚本</span>
+</td>
+<td class="py-3 px-4 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<div class="flex items-center gap-0.5">
+<span class="w-2 h-1.5 rounded-sm bg-primary-container"></span>
+<span class="w-2 h-1.5 rounded-sm bg-primary-container"></span>
+<span class="w-2 h-1.5 rounded-sm bg-primary-fixed-dim"></span>
+<span class="w-2 h-1.5 rounded-sm bg-surface-container-highest"></span>
+</div>
+<span class="font-body-medium text-body-medium text-on-surface tabular-nums">3.9</span>
+</div>
+</td>
+<td class="py-3 px-4 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<span class="font-body-default text-body-default text-on-surface tabular-nums">1 篇</span>
+<div class="flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+</div>
+</div>
+</td>
+<td class="py-3 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-primary-fixed/60 text-primary-container font-badge-label text-badge-label">已生成 1 篇</span>
+</td>
+<td class="py-3 px-4 font-body-default text-body-default text-on-surface-variant tabular-nums whitespace-nowrap">2025-05-10 11:42</td>
+<td class="py-3 px-4 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-3">
+<button class="font-body-medium text-body-medium text-on-surface-variant hover:text-on-surface transition-colors" onclick="showToast('正在查看 T-1044 详情')">查看</button>
+<button class="font-body-medium text-body-medium text-primary-container hover:text-primary transition-colors" onclick="showToast('已将 T-1044 发送至写稿工作台')">用它写稿</button>
+</div>
+</td>
+</tr>
+<!-- Row 6: T-1043 -->
+<tr class="topic-row hover:bg-surface-container-low/50 transition-colors duration-100" data-id="T-1043" data-status-group="未生成" data-type="深度测评">
+<td class="py-3 px-4 font-body-medium text-body-medium text-on-surface tabular-nums whitespace-nowrap">T-1043</td>
+<td class="py-3 px-4 font-body-default text-body-default text-on-surface max-w-sm">
+<div class="truncate" title="拆解 10 万粉科技博主的工作流：从选题抓取到脚本定稿只需要 45 分钟">拆解 10 万粉科技博主的工作流：从选题抓取到脚本定稿只需要 45 分钟</div>
+</td>
+<td class="py-3 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-surface-container-low border border-outline-variant/60 font-badge-label text-badge-label text-on-surface-variant">深度测评</span>
+</td>
+<td class="py-3 px-4 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<div class="flex items-center gap-0.5">
+<span class="w-2 h-1.5 rounded-sm bg-primary-container"></span>
+<span class="w-2 h-1.5 rounded-sm bg-primary-container"></span>
+<span class="w-2 h-1.5 rounded-sm bg-primary-container"></span>
+<span class="w-2 h-1.5 rounded-sm bg-primary-fixed-dim"></span>
+</div>
+<span class="font-body-medium text-body-medium text-on-surface tabular-nums">4.5</span>
+</div>
+</td>
+<td class="py-3 px-4 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<span class="font-body-default text-body-default text-outline tabular-nums">0 篇</span>
+</div>
+</td>
+<td class="py-3 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-badge-label text-badge-label">未生成</span>
+</td>
+<td class="py-3 px-4 font-body-default text-body-default text-outline tabular-nums whitespace-nowrap">-</td>
+<td class="py-3 px-4 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-3">
+<button class="font-body-medium text-body-medium text-on-surface-variant hover:text-on-surface transition-colors" onclick="showToast('正在查看 T-1043 详情')">查看</button>
+<button class="font-body-medium text-body-medium text-primary-container hover:text-primary transition-colors" onclick="showToast('已将 T-1043 发送至写稿工作台')">用它写稿</button>
+</div>
+</td>
+</tr>
+<!-- Row 7: T-1042 -->
+<tr class="topic-row hover:bg-surface-container-low/50 transition-colors duration-100" data-id="T-1042" data-status-group="已生成" data-type="行业观察">
+<td class="py-3 px-4 font-body-medium text-body-medium text-on-surface tabular-nums whitespace-nowrap">T-1042</td>
+<td class="py-3 px-4 font-body-default text-body-default text-on-surface max-w-sm">
+<div class="truncate" title="为什么越是干货满满的教程视频，在公域流量池里的自然推荐反而越低？">为什么越是干货满满的教程视频，在公域流量池里的自然推荐反而越低？</div>
+</td>
+<td class="py-3 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-surface-container-low border border-outline-variant/60 font-badge-label text-badge-label text-on-surface-variant">行业观察</span>
+</td>
+<td class="py-3 px-4 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<div class="flex items-center gap-0.5">
+<span class="w-2 h-1.5 rounded-sm bg-primary-container"></span>
+<span class="w-2 h-1.5 rounded-sm bg-primary-container"></span>
+<span class="w-2 h-1.5 rounded-sm bg-surface-container-highest"></span>
+<span class="w-2 h-1.5 rounded-sm bg-surface-container-highest"></span>
+</div>
+<span class="font-body-medium text-body-medium text-on-surface tabular-nums">3.4</span>
+</div>
+</td>
+<td class="py-3 px-4 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<span class="font-body-default text-body-default text-on-surface tabular-nums">2 篇</span>
+<div class="flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+</div>
+</div>
+</td>
+<td class="py-3 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-primary-fixed/60 text-primary-container font-badge-label text-badge-label">已生成 2 篇</span>
+</td>
+<td class="py-3 px-4 font-body-default text-body-default text-on-surface-variant tabular-nums whitespace-nowrap">2025-05-09 16:30</td>
+<td class="py-3 px-4 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-3">
+<button class="font-body-medium text-body-medium text-on-surface-variant hover:text-on-surface transition-colors" onclick="showToast('正在查看 T-1042 详情')">查看</button>
+<button class="font-body-medium text-body-medium text-primary-container hover:text-primary transition-colors" onclick="showToast('已将 T-1042 发送至写稿工作台')">用它写稿</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Footer -->
+<div class="flex items-center justify-between px-4 py-3 border-t border-outline-variant/60 bg-surface-container-lowest">
+<div class="font-caption text-caption text-outline tabular-nums">
+          共 <span id="visible-count">64</span> 条选题
+        </div>
+<div class="flex items-center gap-1">
+<button class="px-2.5 py-1 rounded border border-outline-variant/70 bg-surface-container-lowest font-caption text-caption text-on-surface-variant hover:bg-surface-container-low transition-colors">上一页</button>
+<button class="w-7 h-7 rounded bg-primary-container text-on-primary font-caption text-caption tabular-nums">1</button>
+<button class="w-7 h-7 rounded border border-transparent hover:bg-surface-container-low text-on-surface-variant font-caption text-caption tabular-nums">2</button>
+<button class="w-7 h-7 rounded border border-transparent hover:bg-surface-container-low text-on-surface-variant font-caption text-caption tabular-nums">3</button>
+<span class="px-1.5 text-outline font-caption text-caption">...</span>
+<button class="px-2.5 py-1 rounded border border-outline-variant/70 bg-surface-container-lowest font-caption text-caption text-on-surface-variant hover:bg-surface-container-low transition-colors">下一页</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Subtle Toast Notification -->
+<div class="fixed bottom-5 right-5 bg-inverse-surface text-inverse-on-surface px-4 py-2.5 rounded-lg font-body-default text-body-default shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 z-50" id="toast">
+    操作成功
+  </div>
+<script>
+    const typeChips = document.querySelectorAll('.type-chip');
+    const segBtns = document.querySelectorAll('.seg-btn');
+    const searchInput = document.getElementById('search-input');
+    const rows = document.querySelectorAll('.topic-row');
+
+    let activeType = '全部';
+    let activeStatus = '全部';
+    let searchQuery = '';
+
+    function filterTable() {
+      rows.forEach(row => {
+        const rowType = row.getAttribute('data-type');
+        const rowStatus = row.getAttribute('data-status-group');
+        const rowText = row.innerText.toLowerCase();
+
+        const matchesType = activeType === '全部' || rowType === activeType;
+        const matchesStatus = activeStatus === '全部' || rowStatus === activeStatus;
+        const matchesSearch = !searchQuery || rowText.includes(searchQuery.toLowerCase());
+
+        if (matchesType && matchesStatus && matchesSearch) {
+          row.style.display = '';
+        } else {
+          row.style.display = 'none';
+        }
+      });
+    }
+
+    typeChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        typeChips.forEach(c => {
+          c.classList.remove('active', 'border-primary-container', 'bg-primary-fixed/30', 'text-primary-container');
+          c.classList.add('border-outline-variant/70', 'bg-surface-container-lowest', 'text-on-surface-variant');
+        });
+        chip.classList.add('active', 'border-primary-container', 'bg-primary-fixed/30', 'text-primary-container');
+        chip.classList.remove('border-outline-variant/70', 'bg-surface-container-lowest', 'text-on-surface-variant');
+        activeType = chip.getAttribute('data-type');
+        filterTable();
+      });
+    });
+
+    segBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        segBtns.forEach(b => {
+          b.classList.remove('active', 'bg-surface-container-lowest', 'text-on-surface', 'shadow-sm');
+          b.classList.add('text-on-surface-variant');
+        });
+        btn.classList.add('active', 'bg-surface-container-lowest', 'text-on-surface', 'shadow-sm');
+        btn.classList.remove('text-on-surface-variant');
+        activeStatus = btn.getAttribute('data-status');
+        filterTable();
+      });
+    });
+
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value.trim();
+      filterTable();
+    });
+
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2200);
+    }
+  </script>
+</body></html>

@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>首次登录请修改密码</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "error": "#ba1a1a",
+            "tertiary-fixed": "#ffdbcc",
+            "tertiary": "#7e3000",
+            "on-error-container": "#93000a",
+            "on-primary": "#ffffff",
+            "on-background": "#191c1e",
+            "secondary-fixed": "#e2dfff",
+            "on-tertiary-container": "#ffd2be",
+            "surface-container-lowest": "#ffffff",
+            "surface-container": "#edeef0",
+            "surface-container-highest": "#e1e2e4",
+            "surface-container-high": "#e7e8ea",
+            "tertiary-fixed-dim": "#ffb695",
+            "surface-tint": "#4d44e3",
+            "secondary-container": "#b6b4ff",
+            "on-surface-variant": "#464555",
+            "on-primary-container": "#dad7ff",
+            "on-primary-fixed-variant": "#3323cc",
+            "on-error": "#ffffff",
+            "surface-variant": "#e1e2e4",
+            "primary": "#3525cd",
+            "surface-bright": "#f8f9fb",
+            "secondary-fixed-dim": "#c3c0ff",
+            "surface-dim": "#d9dadc",
+            "primary-fixed": "#e2dfff",
+            "on-secondary-fixed-variant": "#413f82",
+            "outline": "#777587",
+            "surface": "#f8f9fb",
+            "on-tertiary": "#ffffff",
+            "primary-fixed-dim": "#c3c0ff",
+            "on-tertiary-fixed": "#351000",
+            "outline-variant": "#c7c4d8",
+            "inverse-on-surface": "#f0f1f3",
+            "background": "#f8f9fb",
+            "on-primary-fixed": "#0f0069",
+            "tertiary-container": "#a44100",
+            "secondary": "#58579b",
+            "inverse-primary": "#c3c0ff",
+            "primary-container": "#4f46e5",
+            "error-container": "#ffdad6",
+            "on-secondary-container": "#454386",
+            "on-secondary": "#ffffff",
+            "on-tertiary-fixed-variant": "#7b2f00",
+            "inverse-surface": "#2e3132",
+            "on-secondary-fixed": "#140f54",
+            "on-surface": "#191c1e",
+            "surface-container-low": "#f2f4f6"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "margin": "1.5rem",
+            "space-lg": "1.5rem",
+            "gutter": "1rem",
+            "space-xl": "2rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "section-title": [
+              "Inter"
+            ],
+            "caption": [
+              "Inter"
+            ],
+            "card-title": [
+              "Inter"
+            ],
+            "body-default": [
+              "Inter"
+            ],
+            "metric-value": [
+              "Inter"
+            ],
+            "page-title": [
+              "Inter"
+            ],
+            "body-medium": [
+              "Inter"
+            ],
+            "badge-label": [
+              "Inter"
+            ],
+            "table-header": [
+              "Inter"
+            ]
+          },
+          "fontSize": {
+            "section-title": [
+              "16px",
+              {
+                "lineHeight": "24px",
+                "fontWeight": "600"
+              }
+            ],
+            "caption": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "fontWeight": "400"
+              }
+            ],
+            "card-title": [
+              "14px",
+              {
+                "lineHeight": "20px",
+                "fontWeight": "600"
+              }
+            ],
+            "body-default": [
+              "13px",
+              {
+                "lineHeight": "1.5",
+                "fontWeight": "400"
+              }
+            ],
+            "metric-value": [
+              "20px",
+              {
+                "lineHeight": "28px",
+                "fontWeight": "600"
+              }
+            ],
+            "page-title": [
+              "20px",
+              {
+                "lineHeight": "28px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "600"
+              }
+            ],
+            "body-medium": [
+              "13px",
+              {
+                "lineHeight": "1.5",
+                "fontWeight": "500"
+              }
+            ],
+            "badge-label": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "fontWeight": "500"
+              }
+            ],
+            "table-header": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "fontWeight": "500"
+              }
+            ]
+          }
+        },
+      },
+    }
+  </script>
+</head>
+<body class="bg-background text-on-background font-body-default text-body-default antialiased min-h-screen flex items-center justify-center p-4">
+<!-- Subtle Modal Backdrop -->
+<div aria-labelledby="modal-title" aria-modal="true" class="fixed inset-0 bg-on-surface/40 flex items-center justify-center p-4 z-50" role="dialog">
+<!-- Centered 400px White Card -->
+<div class="w-full max-w-[400px] bg-surface-container-lowest border border-outline-variant/60 rounded-lg shadow-sm p-6">
+<!-- Modal Header -->
+<div class="mb-5">
+<h1 class="font-page-title text-page-title text-on-surface" id="modal-title">首次登录请修改密码</h1>
+<p class="font-body-default text-body-default text-on-surface-variant mt-1">为保障账号安全，请设置新的登录密码后继续使用</p>
+</div>
+<!-- Form -->
+<form class="space-y-4" id="password-form" novalidate="">
+<!-- New Password Field -->
+<div>
+<label class="block font-body-medium text-body-medium text-on-surface mb-1.5" for="new-password">新密码</label>
+<div class="relative">
+<input autocomplete="new-password" class="w-full h-9 px-3 pr-9 bg-surface-container-lowest border border-outline-variant rounded font-body-default text-body-default text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors" id="new-password" name="newPassword" placeholder="请输入至少 8 位字符，包含字母和数字" required="" type="password"/>
+<button aria-label="显示或隐藏新密码" class="absolute inset-y-0 right-0 px-2.5 flex items-center text-outline hover:text-on-surface transition-colors" id="toggle-new-password" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="visibility_off">visibility_off</span>
+</button>
+</div>
+</div>
+<!-- Password Strength Indicator -->
+<div class="space-y-1.5">
+<div class="flex items-center justify-between">
+<span class="font-caption text-caption text-on-surface-variant">密码强度</span>
+<span class="font-badge-label text-badge-label text-outline" id="strength-label">未输入</span>
+</div>
+<div class="grid grid-cols-3 gap-1.5 h-1.5">
+<div class="rounded-full bg-surface-container-high transition-colors duration-200" id="strength-bar-1"></div>
+<div class="rounded-full bg-surface-container-high transition-colors duration-200" id="strength-bar-2"></div>
+<div class="rounded-full bg-surface-container-high transition-colors duration-200" id="strength-bar-3"></div>
+</div>
+</div>
+<!-- Confirm Password Field -->
+<div>
+<label class="block font-body-medium text-body-medium text-on-surface mb-1.5" for="confirm-password">确认新密码</label>
+<div class="relative">
+<input autocomplete="new-password" class="w-full h-9 px-3 pr-9 bg-surface-container-lowest border border-outline-variant rounded font-body-default text-body-default text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors" id="confirm-password" name="confirmPassword" placeholder="请再次输入新密码" required="" type="password"/>
+<button aria-label="显示或隐藏确认新密码" class="absolute inset-y-0 right-0 px-2.5 flex items-center text-outline hover:text-on-surface transition-colors" id="toggle-confirm-password" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="visibility_off">visibility_off</span>
+</button>
+</div>
+<p class="hidden font-caption text-caption text-error mt-1.5" id="error-message"></p>
+</div>
+<!-- Primary Submit Button -->
+<div class="pt-2">
+<button class="w-full h-9 bg-primary-container hover:bg-primary text-on-primary font-body-medium text-body-medium rounded-lg transition-colors duration-150 flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2" id="submit-btn" type="submit">
+            修改后继续
+          </button>
+</div>
+</form>
+</div>
+</div>
+<script>
+    (function () {
+      const newPasswordInput = document.getElementById('new-password');
+      const confirmPasswordInput = document.getElementById('confirm-password');
+      const toggleNewBtn = document.getElementById('toggle-new-password');
+      const toggleConfirmBtn = document.getElementById('toggle-confirm-password');
+      const strengthLabel = document.getElementById('strength-label');
+      const bars = [
+        document.getElementById('strength-bar-1'),
+        document.getElementById('strength-bar-2'),
+        document.getElementById('strength-bar-3')
+      ];
+      const errorMessage = document.getElementById('error-message');
+      const form = document.getElementById('password-form');
+
+      function setupToggle(button, input) {
+        button.addEventListener('click', () => {
+          const isPassword = input.type === 'password';
+          input.type = isPassword ? 'text' : 'password';
+          const iconSpan = button.querySelector('.material-symbols-outlined');
+          iconSpan.textContent = isPassword ? 'visibility' : 'visibility_off';
+        });
+      }
+
+      setupToggle(toggleNewBtn, newPasswordInput);
+      setupToggle(toggleConfirmBtn, confirmPasswordInput);
+
+      function evaluateStrength(val) {
+        if (!val) return 0;
+        let score = 0;
+        if (val.length >= 8) score++;
+        if (/[a-z]/.test(val) && /[A-Z0-9]/.test(val)) score++;
+        if (/[^A-Za-z0-9]/.test(val) && val.length >= 10) score++;
+        return Math.max(1, score);
+      }
+
+      function updateStrengthUI(val) {
+        const level = evaluateStrength(val);
+        bars.forEach(bar => {
+          bar.className = 'rounded-full transition-colors duration-200 bg-surface-container-high';
+        });
+
+        if (level === 0) {
+          strengthLabel.textContent = '未输入';
+          strengthLabel.className = 'font-badge-label text-badge-label text-outline';
+        } else if (level === 1) {
+          bars[0].classList.replace('bg-surface-container-high', 'bg-error');
+          strengthLabel.textContent = '弱';
+          strengthLabel.className = 'font-badge-label text-badge-label text-error';
+        } else if (level === 2) {
+          bars[0].classList.replace('bg-surface-container-high', 'bg-tertiary-container');
+          bars[1].classList.replace('bg-surface-container-high', 'bg-tertiary-container');
+          strengthLabel.textContent = '中';
+          strengthLabel.className = 'font-badge-label text-badge-label text-tertiary-container';
+        } else {
+          bars.forEach(bar => bar.classList.replace('bg-surface-container-high', 'bg-primary-container'));
+          strengthLabel.textContent = '强';
+          strengthLabel.className = 'font-badge-label text-badge-label text-primary-container';
+        }
+      }
+
+      newPasswordInput.addEventListener('input', (e) => {
+        updateStrengthUI(e.target.value);
+        if (!errorMessage.classList.contains('hidden')) {
+          errorMessage.classList.add('hidden');
+        }
+      });
+
+      confirmPasswordInput.addEventListener('input', () => {
+        if (!errorMessage.classList.contains('hidden')) {
+          errorMessage.classList.add('hidden');
+        }
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const pwd = newPasswordInput.value;
+        const confirmPwd = confirmPasswordInput.value;
+
+        if (pwd.length < 8) {
+          errorMessage.textContent = '新密码长度不能少于 8 位';
+          errorMessage.classList.remove('hidden');
+          newPasswordInput.focus();
+          return;
+        }
+
+        if (pwd !== confirmPwd) {
+          errorMessage.textContent = '两次输入的密码不一致，请重新确认';
+          errorMessage.classList.remove('hidden');
+          confirmPasswordInput.focus();
+          return;
+        }
+
+        errorMessage.classList.add('hidden');
+      });
+    })();
+  </script>
+</body></html>

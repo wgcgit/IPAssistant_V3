@@ -1,0 +1,336 @@
+{
+ "id": 7,
+ "jsonrpc": "2.0",
+ "result": {
+  "_meta": {
+   "ui": {
+    "resourceUri": "ui://stitch.googleapis.com/project-viewer",
+    "visibility": [
+     "model"
+    ]
+   }
+  },
+  "content": [
+   {
+    "text": "{\"projectId\":\"1829072604663856110\",\"sessionId\":\"14715234793818209371\",\"outputComponents\":[{\"design\":{\"screens\":[{\"screenshot\":{\"name\":\"projects/1829072604663856110/files/927146774a78481e8f28999ff2614530\",\"downloadUrl\":\"https://stitch.googleapis.com/v1/projects/1829072604663856110/files/927146774a78481e8f28999ff2614530:download\"},\"htmlCode\":{\"name\":\"projects/1829072604663856110/files/6d5b441e53864113a4248a60fbdd8d8c\",\"downloadUrl\":\"https://stitch.googleapis.com/v1/projects/1829072604663856110/files/6d5b441e53864113a4248a60fbdd8d8c:download\",\"mimeType\":\"text/html\"},\"id\":\"7b49027a144a4b74be396ea32d3925a4\",\"generatedBy\":\"HatterAgent\",\"width\":\"2560\",\"height\":\"2048\",\"title\":\"ScriptDesk Admin — 备选选题库\",\"prompt\":\"In the toolbar above the table, replace the row of type filter chips (全部, 深度测评, 口播脚本, 行业观察, 工具实测) on the left side with ONE dropdown select component showing \\\"全部类型\\\" with a small downward caret/chevron icon, matching the app's dropdown select styling used on other table pages (clean border, rounded-lg, subtle text, chevron-down icon). Keep the segmented control (全部 / 未生成 / 已生成) and the search input (搜索编号或一句话主张...) completely unchanged. Change nothing else on the screen.\",\"name\":\"projects/1829072604663856110/screens/7b49027a144a4b74be396ea32d3925a4\",\"theme\":{\"colorMode\":\"LIGHT\",\"font\":\"INTER\",\"roundness\":\"ROUND_EIGHT\",\"customColor\":\"#4f46e5\",\"headlineFont\":\"INTER\",\"bodyFont\":\"INTER\",\"labelFont\":\"INTER\",\"namedColors\":{\"primary\":\"#3525cd\",\"error_container\":\"#ffdad6\",\"secondary_fixed\":\"#e2dfff\",\"on_surface\":\"#191c1e\",\"on_primary_fixed\":\"#0f0069\",\"on_background\":\"#191c1e\",\"on_primary_fixed_variant\":\"#3323cc\",\"secondary\":\"#58579b\",\"on_primary_container\":\"#dad7ff\",\"primary_container\":\"#4f46e5\",\"on_secondary_container\":\"#454386\",\"surface_dim\":\"#d9dadc\",\"primary_fixed\":\"#e2dfff\",\"surface_bright\":\"#f8f9fb\",\"inverse_surface\":\"#2e3132\",\"primary_fixed_dim\":\"#c3c0ff\",\"tertiary_fixed\":\"#ffdbcc\",\"surface_container\":\"#edeef0\",\"surface_container_high\":\"#e7e8ea\",\"on_secondary_fixed\":\"#140f54\",\"on_tertiary_fixed\":\"#351000\",\"tertiary_container\":\"#a44100\",\"on_surface_variant\":\"#464555\",\"error\":\"#ba1a1a\",\"outline_variant\":\"#c7c4d8\",\"on_error_container\":\"#93000a\",\"on_tertiary\":\"#ffffff\",\"secondary_container\":\"#b6b4ff\",\"tertiary\":\"#7e3000\",\"surface_container_lowest\":\"#ffffff\",\"outline\":\"#777587\",\"on_primary\":\"#ffffff\",\"surface_tint\":\"#4d44e3\",\"on_tertiary_container\":\"#ffd2be\",\"surface\":\"#f8f9fb\",\"surface_container_low\":\"#f2f4f6\",\"on_tertiary_fixed_variant\":\"#7b2f00\",\"background\":\"#f8f9fb\",\"secondary_fixed_dim\":\"#c3c0ff\",\"on_secondary_fixed_variant\":\"#413f82\",\"inverse_on_surface\":\"#f0f1f3\",\"on_error\":\"#ffffff\",\"on_secondary\":\"#ffffff\",\"surface_container_highest\":\"#e1e2e4\",\"inverse_primary\":\"#c3c0ff\",\"surface_variant\":\"#e1e2e4\",\"tertiary_fixed_dim\":\"#ffb695\"},\"colorVariant\":\"FIDELITY\",\"overridePrimaryColor\":\"#4f46e5\",\"overrideNeutralColor\":\"#f7f8fa\",\"spacingScale\":2,\"typography\":{\"body-medium\":{\"fontFamily\":\"Inter\",\"fontSize\":\"13px\",\"fontWeight\":\"500\",\"lineHeight\":\"1.5\"},\"metric-value\":{\"fontFamily\":\"Inter\",\"fontSize\":\"20px\",\"fontWeight\":\"600\",\"lineHeight\":\"28px\"},\"section-title\":{\"fontFamily\":\"Inter\",\"fontSize\":\"16px\",\"fontWeight\":\"600\",\"lineHeight\":\"24px\"},\"page-title\":{\"fontFamily\":\"Inter\",\"fontSize\":\"20px\",\"fontWeight\":\"600\",\"lineHeight\":\"28px\",\"letterSpacing\":\"-0.01em\"},\"caption\":{\"fontFamily\":\"Inter\",\"fontSize\":\"12px\",\"fontWeight\":\"400\",\"lineHeight\":\"16px\"},\"badge-label\":{\"fontFamily\":\"Inter\",\"fontSize\":\"12px\",\"fontWeight\":\"500\",\"lineHeight\":\"16px\"},\"body-default\":{\"fontFamily\":\"Inter\",\"fontSize\":\"13px\",\"fontWeight\":\"400\",\"lineHeight\":\"1.5\"},\"card-title\":{\"fontFamily\":\"Inter\",\"fontSize\":\"14px\",\"fontWeight\":\"600\",\"lineHeight\":\"20px\"},\"table-header\":{\"fontFamily\":\"Inter\",\"fontSize\":\"12px\",\"fontWeight\":\"500\",\"lineHeight\":\"16px\"}},\"spacing\":{\"space-lg\":\"1.5rem\",\"space-xs\":\"0.25rem\",\"gutter\":\"1rem\",\"space-md\":\"1rem\",\"space-sm\":\"0.5rem\",\"space-xl\":\"2rem\",\"margin\":\"1.5rem\"},\"headlineFontFamily\":\"Inter\",\"bodyFontFamily\":\"Inter\",\"labelFontFamily\":\"Inter\"},\"deviceType\":\"DESKTOP\",\"screenType\":\"DESIGN\",\"screenMetadata\":{\"agentType\":\"PRO_AGENT\",\"status\":\"COMPLETE\"},\"designSystem\":{\"name\":\"assets/5daadafe63a44e57862591b05bea93bd\",\"designSystem\":{\"displayName\":\"ScriptDesk Admin\",\"styleGuidelines\":\"## Brand & Style\\n\\nThis design system is built for a desktop web administration tool serving a Chinese video-script creator. The target audience works in high-frequency content operations—managing script libraries, categorizing tags, tracking production statuses, and filtering large datasets.\\n\\nThe emotional response is calm, focused, and utilitarian. The interface eliminates visual noise: no decorative illustrations, no gradients, and no marketing banners. Information density is prioritized so creators and editors can scan metrics, tables, and tag hierarchies without fatigue.\\n\\nThe visual style is **Corporate / Modern** blended with **Minimalism**—relying on crisp 1px structural borders, high-legibility typography, and a restrained neutral canvas punctuated by a single purposeful indigo action color.\\n\\n## Layout & Spacing\\n\\nThis design system uses a **Fixed-Sidebar Fluid Workspace** tailored for desktop viewports:\\n\\n- **Sidebar**: A fixed `240px` left navigation rail on `#FFFFFF`, separated from the main content area by a `1px solid #E5E7EB` vertical divider.\\n- **Main Content Area**: Fluid width filling the remaining viewport on `#F7F8FA`, with `24px` (`1.5rem`) outer margins and `16px` (`1rem`) gutters between cards or grid columns.\\n- **Density**: Component internal padding stays compact (`8px` to `16px`) to maximize visible rows and controls above the fold.\\n\\n## Elevation & Depth\\n\\nDepth is communicated primarily through **Low-Contrast Outlines** rather than heavy drop shadows:\\n\\n- **Structural Borders**: Cards, tables, sidebar, and inputs use `1px solid #E5E7EB` to define boundaries cleanly against `#F7F8FA`.\\n- **Subtle Card Shadow**: Elevated surfaces such as cards and data containers pair their `1px` border with a minimal ambient shadow (`0 1px 2px rgba(0, 0, 0, 0.04)`).\\n- **Modals**: Centered modal dialogs sit above a subtle dark backdrop (`rgba(17, 24, 39, 0.4)`) with a crisp `1px solid #E5E7EB` border.\\n\\n## Components\\n\\n- **Left Sidebar (`240px` fixed)**: White (`#FFFFFF`) background with a `1px solid #E5E7EB` right border. Navigation items use `13px` text; active items feature a subtle `#F7F8FA` or `#EEF2FF` fill with `#4F46E5` text/icon.\\n- **Buttons**:\\n  - *Primary*: `#4F46E5` background, `#FFFFFF` text, `13px` medium weight, `6px` radius. Hover state `#4338CA`.\\n  - *Secondary*: `#FFFFFF` background, `1px solid #E5E7EB` border, `#111827` text. Hover state `#F9FAFB`.\\n- **Tag Chip & Status Badge**: `12px` font size, compact horizontal padding (`8px`), `1px` border or soft tinted background. Status badges clearly differentiate script states (e.g., Draft, In Review, Published).\\n- **Filter Chip**: Interactive `12px`–`13px` chip with `#FFFFFF` background and `1px solid #E5E7EB` border; active state highlights with `#4F46E5` border/text.\\n- **Single Dropdown Select**: Compact `32px`–`36px` height control for type filters, `#FFFFFF` background, `1px solid #E5E7EB` border, `13px` text, and a subtle chevron indicator.\\n- **Data Table Row**: `13px` text, `1px solid #E5E7EB` bottom divider, generous horizontal cell padding, and `tabular-nums` for all count/metric columns. Hovering a row applies a subtle `#F9FAFB` background.\\n- **Centered Modal Dialog (Create-Tag)**: `8px` radius, `#FFFFFF` surface, `1px solid #E5E7EB` border, `20px` header title, compact form inputs, and right-aligned Secondary (Cancel) + Primary (Create) buttons.\\n- **Empty Page State**: Centered, text-only layout with no illustrations—featuring a `14px` `#111827` heading, `13px` `#9CA3AF` helper text, and a single Primary CTA button.\",\"theme\":{\"colorMode\":\"LIGHT\",\"font\":\"INTER\",\"roundness\":\"ROUND_EIGHT\",\"customColor\":\"#4f46e5\",\"headlineFont\":\"INTER\",\"bodyFont\":\"INTER\",\"labelFont\":\"INTER\",\"namedColors\":{\"inverse_on_surface\":\"#f0f1f3\",\"secondary_fixed_dim\":\"#c3c0ff\",\"secondary\":\"#58579b\",\"inverse_surface\":\"#2e3132\",\"error_container\":\"#ffdad6\",\"on_error\":\"#ffffff\",\"secondary_fixed\":\"#e2dfff\",\"tertiary_fixed_dim\":\"#ffb695\",\"surface_container_low\":\"#f2f4f6\",\"error\":\"#ba1a1a\",\"on_tertiary_container\":\"#ffd2be\",\"secondary_container\":\"#b6b4ff\",\"outline_variant\":\"#c7c4d8\",\"on_secondary_fixed_variant\":\"#413f82\",\"outline\":\"#777587\",\"primary_fixed\":\"#e2dfff\",\"background\":\"#f8f9fb\",\"on_primary_fixed\":\"#0f0069\",\"tertiary\":\"#7e3000\",\"on_background\":\"#191c1e\",\"surface\":\"#f8f9fb\",\"surface_container_lowest\":\"#ffffff\",\"on_primary\":\"#ffffff\",\"surface_container_high\":\"#e7e8ea\",\"on_secondary_fixed\":\"#140f54\",\"on_secondary\":\"#ffffff\",\"on_surface_variant\":\"#464555\",\"tertiary_container\":\"#a44100\",\"on_tertiary_fixed\":\"#351000\",\"surface_bright\":\"#f8f9fb\",\"primary_fixed_dim\":\"#c3c0ff\",\"on_error_container\":\"#93000a\",\"surface_container\":\"#edeef0\",\"on_tertiary_fixed_variant\":\"#7b2f00\",\"on_tertiary\":\"#ffffff\",\"surface_tint\":\"#4d44e3\",\"surface_variant\":\"#e1e2e4\",\"primary_container\":\"#4f46e5\",\"surface_container_highest\":\"#e1e2e4\",\"tertiary_fixed\":\"#ffdbcc\",\"primary\":\"#3525cd\",\"surface_dim\":\"#d9dadc\",\"on_primary_fixed_variant\":\"#3323cc\",\"on_surface\":\"#191c1e\",\"on_secondary_container\":\"#454386\",\"on_primary_container\":\"#dad7ff\",\"inverse_primary\":\"#c3c0ff\"},\"colorVariant\":\"FIDELITY\",\"overridePrimaryColor\":\"#4f46e5\",\"overrideNeutralColor\":\"#f7f8fa\",\"spacingScale\":2,\"typography\":{\"table-header\":{\"fontFamily\":\"Inter\",\"fontSize\":\"12px\",\"fontWeight\":\"500\",\"lineHeight\":\"16px\"},\"body-medium\":{\"fontFamily\":\"Inter\",\"fontSize\":\"13px\",\"fontWeight\":\"500\",\"lineHeight\":\"1.5\"},\"body-default\":{\"fontFamily\":\"Inter\",\"fontSize\":\"13px\",\"fontWeight\":\"400\",\"lineHeight\":\"1.5\"},\"section-title\":{\"fontFamily\":\"Inter\",\"fontSize\":\"16px\",\"fontWeight\":\"600\",\"lineHeight\":\"24px\"},\"caption\":{\"fontFamily\":\"Inter\",\"fontSize\":\"12px\",\"fontWeight\":\"400\",\"lineHeight\":\"16px\"},\"card-title\":{\"fontFamily\":\"Inter\",\"fontSize\":\"14px\",\"fontWeight\":\"600\",\"lineHeight\":\"20px\"},\"metric-value\":{\"fontFamily\":\"Inter\",\"fontSize\":\"20px\",\"fontWeight\":\"600\",\"lineHeight\":\"28px\"},\"page-title\":{\"fontFamily\":\"Inter\",\"fontSize\":\"20px\",\"fontWeight\":\"600\",\"lineHeight\":\"28px\",\"letterSpacing\":\"-0.01em\"},\"badge-label\":{\"fontFamily\":\"Inter\",\"fontSize\":\"12px\",\"fontWeight\":\"500\",\"lineHeight\":\"16px\"}},\"spacing\":{\"space-md\":\"1rem\",\"space-sm\":\"0.5rem\",\"space-xl\":\"2rem\",\"margin\":\"1.5rem\",\"space-xs\":\"0.25rem\",\"space-lg\":\"1.5rem\",\"gutter\":\"1rem\"},\"headlineFontFamily\":\"Inter\",\"bodyFontFamily\":\"Inter\",\"labelFontFamily\":\"Inter\"}},\"version\":\"1\"}}],\"theme\":{}}},{\"text\":\"Updated the toolbar type filter on **ScriptDesk Admin — 备选选题库**:\\n\\n- Replaced the row of type filter chips (`全部`, `深度测评`, `口播脚本`, `行业观察`, `工具实测`) with a single **全部类型** dropdown select with a caret icon, matching the app's dropdown styling.\\n- Kept the segmented control (`全部 / 未生成 / 已生成`), search input (`搜索编号或一句话主张...`), and all other elements on the screen unchanged.\"},{\"suggestion\":\"Add an open dropdown menu state for 全部类型\"},{\"suggestion\":\"Adjust the toolbar spacing or alignment\"}]}",
+    "type": "text"
+   }
+  ],
+  "structuredContent": {
+   "outputComponents": [
+    {
+     "design": {
+      "screens": [
+       {
+        "designSystem": {
+         "designSystem": {
+          "displayName": "ScriptDesk Admin",
+          "styleGuidelines": "## Brand & Style\n\nThis design system is built for a desktop web administration tool serving a Chinese video-script creator. The target audience works in high-frequency content operations—managing script libraries, categorizing tags, tracking production statuses, and filtering large datasets.\n\nThe emotional response is calm, focused, and utilitarian. The interface eliminates visual noise: no decorative illustrations, no gradients, and no marketing banners. Information density is prioritized so creators and editors can scan metrics, tables, and tag hierarchies without fatigue.\n\nThe visual style is **Corporate / Modern** blended with **Minimalism**—relying on crisp 1px structural borders, high-legibility typography, and a restrained neutral canvas punctuated by a single purposeful indigo action color.\n\n## Layout & Spacing\n\nThis design system uses a **Fixed-Sidebar Fluid Workspace** tailored for desktop viewports:\n\n- **Sidebar**: A fixed `240px` left navigation rail on `#FFFFFF`, separated from the main content area by a `1px solid #E5E7EB` vertical divider.\n- **Main Content Area**: Fluid width filling the remaining viewport on `#F7F8FA`, with `24px` (`1.5rem`) outer margins and `16px` (`1rem`) gutters between cards or grid columns.\n- **Density**: Component internal padding stays compact (`8px` to `16px`) to maximize visible rows and controls above the fold.\n\n## Elevation & Depth\n\nDepth is communicated primarily through **Low-Contrast Outlines** rather than heavy drop shadows:\n\n- **Structural Borders**: Cards, tables, sidebar, and inputs use `1px solid #E5E7EB` to define boundaries cleanly against `#F7F8FA`.\n- **Subtle Card Shadow**: Elevated surfaces such as cards and data containers pair their `1px` border with a minimal ambient shadow (`0 1px 2px rgba(0, 0, 0, 0.04)`).\n- **Modals**: Centered modal dialogs sit above a subtle dark backdrop (`rgba(17, 24, 39, 0.4)`) with a crisp `1px solid #E5E7EB` border.\n\n## Components\n\n- **Left Sidebar (`240px` fixed)**: White (`#FFFFFF`) background with a `1px solid #E5E7EB` right border. Navigation items use `13px` text; active items feature a subtle `#F7F8FA` or `#EEF2FF` fill with `#4F46E5` text/icon.\n- **Buttons**:\n  - *Primary*: `#4F46E5` background, `#FFFFFF` text, `13px` medium weight, `6px` radius. Hover state `#4338CA`.\n  - *Secondary*: `#FFFFFF` background, `1px solid #E5E7EB` border, `#111827` text. Hover state `#F9FAFB`.\n- **Tag Chip & Status Badge**: `12px` font size, compact horizontal padding (`8px`), `1px` border or soft tinted background. Status badges clearly differentiate script states (e.g., Draft, In Review, Published).\n- **Filter Chip**: Interactive `12px`–`13px` chip with `#FFFFFF` background and `1px solid #E5E7EB` border; active state highlights with `#4F46E5` border/text.\n- **Single Dropdown Select**: Compact `32px`–`36px` height control for type filters, `#FFFFFF` background, `1px solid #E5E7EB` border, `13px` text, and a subtle chevron indicator.\n- **Data Table Row**: `13px` text, `1px solid #E5E7EB` bottom divider, generous horizontal cell padding, and `tabular-nums` for all count/metric columns. Hovering a row applies a subtle `#F9FAFB` background.\n- **Centered Modal Dialog (Create-Tag)**: `8px` radius, `#FFFFFF` surface, `1px solid #E5E7EB` border, `20px` header title, compact form inputs, and right-aligned Secondary (Cancel) + Primary (Create) buttons.\n- **Empty Page State**: Centered, text-only layout with no illustrations—featuring a `14px` `#111827` heading, `13px` `#9CA3AF` helper text, and a single Primary CTA button.",
+          "theme": {
+           "bodyFont": "INTER",
+           "bodyFontFamily": "Inter",
+           "colorMode": "LIGHT",
+           "colorVariant": "FIDELITY",
+           "customColor": "#4f46e5",
+           "font": "INTER",
+           "headlineFont": "INTER",
+           "headlineFontFamily": "Inter",
+           "labelFont": "INTER",
+           "labelFontFamily": "Inter",
+           "namedColors": {
+            "background": "#f8f9fb",
+            "error": "#ba1a1a",
+            "error_container": "#ffdad6",
+            "inverse_on_surface": "#f0f1f3",
+            "inverse_primary": "#c3c0ff",
+            "inverse_surface": "#2e3132",
+            "on_background": "#191c1e",
+            "on_error": "#ffffff",
+            "on_error_container": "#93000a",
+            "on_primary": "#ffffff",
+            "on_primary_container": "#dad7ff",
+            "on_primary_fixed": "#0f0069",
+            "on_primary_fixed_variant": "#3323cc",
+            "on_secondary": "#ffffff",
+            "on_secondary_container": "#454386",
+            "on_secondary_fixed": "#140f54",
+            "on_secondary_fixed_variant": "#413f82",
+            "on_surface": "#191c1e",
+            "on_surface_variant": "#464555",
+            "on_tertiary": "#ffffff",
+            "on_tertiary_container": "#ffd2be",
+            "on_tertiary_fixed": "#351000",
+            "on_tertiary_fixed_variant": "#7b2f00",
+            "outline": "#777587",
+            "outline_variant": "#c7c4d8",
+            "primary": "#3525cd",
+            "primary_container": "#4f46e5",
+            "primary_fixed": "#e2dfff",
+            "primary_fixed_dim": "#c3c0ff",
+            "secondary": "#58579b",
+            "secondary_container": "#b6b4ff",
+            "secondary_fixed": "#e2dfff",
+            "secondary_fixed_dim": "#c3c0ff",
+            "surface": "#f8f9fb",
+            "surface_bright": "#f8f9fb",
+            "surface_container": "#edeef0",
+            "surface_container_high": "#e7e8ea",
+            "surface_container_highest": "#e1e2e4",
+            "surface_container_low": "#f2f4f6",
+            "surface_container_lowest": "#ffffff",
+            "surface_dim": "#d9dadc",
+            "surface_tint": "#4d44e3",
+            "surface_variant": "#e1e2e4",
+            "tertiary": "#7e3000",
+            "tertiary_container": "#a44100",
+            "tertiary_fixed": "#ffdbcc",
+            "tertiary_fixed_dim": "#ffb695"
+           },
+           "overrideNeutralColor": "#f7f8fa",
+           "overridePrimaryColor": "#4f46e5",
+           "roundness": "ROUND_EIGHT",
+           "spacing": {
+            "gutter": "1rem",
+            "margin": "1.5rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2rem",
+            "space-xs": "0.25rem"
+           },
+           "spacingScale": 2,
+           "typography": {
+            "badge-label": {
+             "fontFamily": "Inter",
+             "fontSize": "12px",
+             "fontWeight": "500",
+             "lineHeight": "16px"
+            },
+            "body-default": {
+             "fontFamily": "Inter",
+             "fontSize": "13px",
+             "fontWeight": "400",
+             "lineHeight": "1.5"
+            },
+            "body-medium": {
+             "fontFamily": "Inter",
+             "fontSize": "13px",
+             "fontWeight": "500",
+             "lineHeight": "1.5"
+            },
+            "caption": {
+             "fontFamily": "Inter",
+             "fontSize": "12px",
+             "fontWeight": "400",
+             "lineHeight": "16px"
+            },
+            "card-title": {
+             "fontFamily": "Inter",
+             "fontSize": "14px",
+             "fontWeight": "600",
+             "lineHeight": "20px"
+            },
+            "metric-value": {
+             "fontFamily": "Inter",
+             "fontSize": "20px",
+             "fontWeight": "600",
+             "lineHeight": "28px"
+            },
+            "page-title": {
+             "fontFamily": "Inter",
+             "fontSize": "20px",
+             "fontWeight": "600",
+             "letterSpacing": "-0.01em",
+             "lineHeight": "28px"
+            },
+            "section-title": {
+             "fontFamily": "Inter",
+             "fontSize": "16px",
+             "fontWeight": "600",
+             "lineHeight": "24px"
+            },
+            "table-header": {
+             "fontFamily": "Inter",
+             "fontSize": "12px",
+             "fontWeight": "500",
+             "lineHeight": "16px"
+            }
+           }
+          }
+         },
+         "name": "assets/5daadafe63a44e57862591b05bea93bd",
+         "version": "1"
+        },
+        "deviceType": "DESKTOP",
+        "generatedBy": "HatterAgent",
+        "height": "2048",
+        "htmlCode": {
+         "downloadUrl": "https://stitch.googleapis.com/v1/projects/1829072604663856110/files/6d5b441e53864113a4248a60fbdd8d8c:download",
+         "mimeType": "text/html",
+         "name": "projects/1829072604663856110/files/6d5b441e53864113a4248a60fbdd8d8c"
+        },
+        "id": "7b49027a144a4b74be396ea32d3925a4",
+        "name": "projects/1829072604663856110/screens/7b49027a144a4b74be396ea32d3925a4",
+        "prompt": "In the toolbar above the table, replace the row of type filter chips (全部, 深度测评, 口播脚本, 行业观察, 工具实测) on the left side with ONE dropdown select component showing \"全部类型\" with a small downward caret/chevron icon, matching the app's dropdown select styling used on other table pages (clean border, rounded-lg, subtle text, chevron-down icon). Keep the segmented control (全部 / 未生成 / 已生成) and the search input (搜索编号或一句话主张...) completely unchanged. Change nothing else on the screen.",
+        "screenMetadata": {
+         "agentType": "PRO_AGENT",
+         "status": "COMPLETE"
+        },
+        "screenType": "DESIGN",
+        "screenshot": {
+         "downloadUrl": "https://stitch.googleapis.com/v1/projects/1829072604663856110/files/927146774a78481e8f28999ff2614530:download",
+         "name": "projects/1829072604663856110/files/927146774a78481e8f28999ff2614530"
+        },
+        "theme": {
+         "bodyFont": "INTER",
+         "bodyFontFamily": "Inter",
+         "colorMode": "LIGHT",
+         "colorVariant": "FIDELITY",
+         "customColor": "#4f46e5",
+         "font": "INTER",
+         "headlineFont": "INTER",
+         "headlineFontFamily": "Inter",
+         "labelFont": "INTER",
+         "labelFontFamily": "Inter",
+         "namedColors": {
+          "background": "#f8f9fb",
+          "error": "#ba1a1a",
+          "error_container": "#ffdad6",
+          "inverse_on_surface": "#f0f1f3",
+          "inverse_primary": "#c3c0ff",
+          "inverse_surface": "#2e3132",
+          "on_background": "#191c1e",
+          "on_error": "#ffffff",
+          "on_error_container": "#93000a",
+          "on_primary": "#ffffff",
+          "on_primary_container": "#dad7ff",
+          "on_primary_fixed": "#0f0069",
+          "on_primary_fixed_variant": "#3323cc",
+          "on_secondary": "#ffffff",
+          "on_secondary_container": "#454386",
+          "on_secondary_fixed": "#140f54",
+          "on_secondary_fixed_variant": "#413f82",
+          "on_surface": "#191c1e",
+          "on_surface_variant": "#464555",
+          "on_tertiary": "#ffffff",
+          "on_tertiary_container": "#ffd2be",
+          "on_tertiary_fixed": "#351000",
+          "on_tertiary_fixed_variant": "#7b2f00",
+          "outline": "#777587",
+          "outline_variant": "#c7c4d8",
+          "primary": "#3525cd",
+          "primary_container": "#4f46e5",
+          "primary_fixed": "#e2dfff",
+          "primary_fixed_dim": "#c3c0ff",
+          "secondary": "#58579b",
+          "secondary_container": "#b6b4ff",
+          "secondary_fixed": "#e2dfff",
+          "secondary_fixed_dim": "#c3c0ff",
+          "surface": "#f8f9fb",
+          "surface_bright": "#f8f9fb",
+          "surface_container": "#edeef0",
+          "surface_container_high": "#e7e8ea",
+          "surface_container_highest": "#e1e2e4",
+          "surface_container_low": "#f2f4f6",
+          "surface_container_lowest": "#ffffff",
+          "surface_dim": "#d9dadc",
+          "surface_tint": "#4d44e3",
+          "surface_variant": "#e1e2e4",
+          "tertiary": "#7e3000",
+          "tertiary_container": "#a44100",
+          "tertiary_fixed": "#ffdbcc",
+          "tertiary_fixed_dim": "#ffb695"
+         },
+         "overrideNeutralColor": "#f7f8fa",
+         "overridePrimaryColor": "#4f46e5",
+         "roundness": "ROUND_EIGHT",
+         "spacing": {
+          "gutter": "1rem",
+          "margin": "1.5rem",
+          "space-lg": "1.5rem",
+          "space-md": "1rem",
+          "space-sm": "0.5rem",
+          "space-xl": "2rem",
+          "space-xs": "0.25rem"
+         },
+         "spacingScale": 2,
+         "typography": {
+          "badge-label": {
+           "fontFamily": "Inter",
+           "fontSize": "12px",
+           "fontWeight": "500",
+           "lineHeight": "16px"
+          },
+          "body-default": {
+           "fontFamily": "Inter",
+           "fontSize": "13px",
+           "fontWeight": "400",
+           "lineHeight": "1.5"
+          },
+          "body-medium": {
+           "fontFamily": "Inter",
+           "fontSize": "13px",
+           "fontWeight": "500",
+           "lineHeight": "1.5"
+          },
+          "caption": {
+           "fontFamily": "Inter",
+           "fontSize": "12px",
+           "fontWeight": "400",
+           "lineHeight": "16px"
+          },
+          "card-title": {
+           "fontFamily": "Inter",
+           "fontSize": "14px",
+           "fontWeight": "600",
+           "lineHeight": "20px"
+          },
+          "metric-value": {
+           "fontFamily": "Inter",
+           "fontSize": "20px",
+           "fontWeight": "600",
+           "lineHeight": "28px"
+          },
+          "page-title": {
+           "fontFamily": "Inter",
+           "fontSize": "20px",
+           "fontWeight": "600",
+           "letterSpacing": "-0.01em",
+           "lineHeight": "28px"
+          },
+          "section-title": {
+           "fontFamily": "Inter",
+           "fontSize": "16px",
+           "fontWeight": "600",
+           "lineHeight": "24px"
+          },
+          "table-header": {
+           "fontFamily": "Inter",
+           "fontSize": "12px",
+           "fontWeight": "500",
+           "lineHeight": "16px"
+          }
+         }
+        },
+        "title": "ScriptDesk Admin — 备选选题库",
+        "width": "2560"
+       }
+      ],
+      "theme": {}
+     }
+    },
+    {
+     "text": "Updated the toolbar type filter on **ScriptDesk Admin — 备选选题库**:\n\n- Replaced the row of type filter chips (`全部`, `深度测评`, `口播脚本`, `行业观察`, `工具实测`) with a single **全部类型** dropdown select with a caret icon, matching the app's dropdown styling.\n- Kept the segmented control (`全部 / 未生成 / 已生成`), search input (`搜索编号或一句话主张...`), and all other elements on the screen unchanged."
+    },
+    {
+     "suggestion": "Add an open dropdown menu state for 全部类型"
+    },
+    {
+     "suggestion": "Adjust the toolbar spacing or alignment"
+    }
+   ],
+   "projectId": "1829072604663856110",
+   "sessionId": "14715234793818209371"
+  }
+ }
+}

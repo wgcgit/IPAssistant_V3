@@ -1,0 +1,1 @@
+{"projectId": "1829072604663856110", "selectedScreenIds": ["aab21fa6152743758d478312db386662"], "prompt": "Small fix only: in the hero block at the top, the status badge next to the type chip currently reads 已确认 — change its badge text to 已生成 3 篇, keeping the same badge style. Change nothing else.", "deviceType": "DESKTOP"}

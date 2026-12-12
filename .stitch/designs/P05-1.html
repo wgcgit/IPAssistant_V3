@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>文章详情 - 编辑中</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-tertiary-container": "#ffd2be",
+            "secondary-fixed": "#e2dfff",
+            "on-primary-fixed-variant": "#3323cc",
+            "on-background": "#191c1e",
+            "background": "#f8f9fb",
+            "inverse-primary": "#c3c0ff",
+            "on-surface": "#191c1e",
+            "on-tertiary": "#ffffff",
+            "surface-container": "#edeef0",
+            "inverse-surface": "#2e3132",
+            "surface-variant": "#e1e2e4",
+            "on-surface-variant": "#464555",
+            "on-tertiary-fixed-variant": "#7b2f00",
+            "on-error-container": "#93000a",
+            "surface-container-highest": "#e1e2e4",
+            "on-primary": "#ffffff",
+            "on-tertiary-fixed": "#351000",
+            "surface": "#f8f9fb",
+            "tertiary-fixed": "#ffdbcc",
+            "outline-variant": "#c7c4d8",
+            "inverse-on-surface": "#f0f1f3",
+            "on-primary-fixed": "#0f0069",
+            "primary-fixed": "#e2dfff",
+            "surface-tint": "#4d44e3",
+            "on-error": "#ffffff",
+            "tertiary-fixed-dim": "#ffb695",
+            "on-secondary-container": "#454386",
+            "on-secondary-fixed-variant": "#413f82",
+            "tertiary-container": "#a44100",
+            "secondary": "#58579b",
+            "on-secondary": "#ffffff",
+            "error-container": "#ffdad6",
+            "error": "#ba1a1a",
+            "primary": "#3525cd",
+            "primary-container": "#4f46e5",
+            "outline": "#777587",
+            "surface-dim": "#d9dadc",
+            "surface-container-low": "#f2f4f6",
+            "secondary-container": "#b6b4ff",
+            "on-primary-container": "#dad7ff",
+            "on-secondary-fixed": "#140f54",
+            "surface-bright": "#f8f9fb",
+            "surface-container-lowest": "#ffffff",
+            "tertiary": "#7e3000",
+            "primary-fixed-dim": "#c3c0ff",
+            "surface-container-high": "#e7e8ea",
+            "secondary-fixed-dim": "#c3c0ff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "margin": "1.5rem",
+            "space-xl": "2rem",
+            "space-xs": "0.25rem",
+            "gutter": "1rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "metric-value": ["Inter"],
+            "badge-label": ["Inter"],
+            "table-header": ["Inter"],
+            "section-title": ["Inter"],
+            "body-default": ["Inter"],
+            "body-medium": ["Inter"],
+            "caption": ["Inter"],
+            "page-title": ["Inter"],
+            "card-title": ["Inter"]
+          },
+          "fontSize": {
+            "metric-value": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "badge-label": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "table-header": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "section-title": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-default": ["13px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "body-medium": ["13px", { "lineHeight": "1.5", "fontWeight": "500" }],
+            "caption": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "page-title": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "card-title": ["14px", { "lineHeight": "20px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 18px;
+      line-height: 1;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-default text-body-default antialiased">
+<!-- Fixed Left Sidebar -->
+<aside class="fixed left-0 top-0 h-screen w-60 flex flex-col justify-between z-40 px-3 py-4 bg-surface-container-lowest dark:bg-inverse-surface border-r border-outline-variant dark:border-outline">
+<div class="flex flex-col gap-4">
+<!-- Brand / Account Header -->
+<div class="flex items-center gap-3 px-3 py-2">
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center text-primary font-card-title text-card-title shrink-0">
+          主
+        </div>
+<div class="flex flex-col min-w-0">
+<span class="font-card-title text-card-title text-on-surface dark:text-inverse-on-surface truncate">主账号</span>
+<span class="font-caption text-caption text-on-surface-variant truncate">@creator_admin</span>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>工作台</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">lightbulb</span>
+<span>选题工作台</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">edit_note</span>
+<span>写稿工作台</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">folder</span>
+<span>资产</span>
+</a>
+<!-- Active Tab: 语料库 -->
+<a class="flex items-center gap-3 bg-surface-container-low text-primary-container dark:text-inverse-primary font-body-medium text-body-medium px-3 py-2 rounded transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">library_books</span>
+<span>语料库</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">person</span>
+<span>账号档案</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>设置</span>
+</a>
+</nav>
+</div>
+</aside>
+<!-- Main Workspace -->
+<main class="ml-60 min-h-screen bg-background p-space-lg">
+<div class="max-w-7xl mx-auto flex flex-col gap-space-md">
+<!-- Page Header -->
+<header class="flex items-center justify-between pb-2">
+<div class="flex items-center gap-3">
+<button aria-label="返回" class="inline-flex items-center justify-center w-8 h-8 rounded border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low transition-colors duration-150" type="button">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-page-title text-page-title text-on-surface">文章详情</h1>
+</div>
+<div class="flex items-center gap-space-sm">
+<button class="px-4 py-1.5 rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-body-medium text-body-medium hover:bg-surface-container-low transition-colors duration-150" type="button">
+            取消
+          </button>
+<button class="px-4 py-1.5 rounded bg-primary-container text-on-primary font-body-medium text-body-medium hover:bg-primary transition-colors duration-150" type="button">
+            保存
+          </button>
+</div>
+</header>
+<!-- Top Section: Two-Column Layout -->
+<div class="flex flex-col lg:flex-row gap-gutter items-start">
+<!-- Left: Wide Editable Document Card -->
+<section class="flex-1 min-w-0 w-full bg-surface-container-lowest border border-outline-variant rounded-lg p-space-lg flex flex-col gap-space-md shadow-sm">
+<!-- Editable Title -->
+<div class="flex flex-col gap-1.5">
+<label class="font-table-header text-table-header text-on-surface-variant" for="article-title">标题</label>
+<input class="w-full px-3 py-2 rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-section-title text-section-title focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors duration-150" id="article-title" type="text" value="为什么大多数知识付费课程，买完之后就再也没有打开过？"/>
+</div>
+<!-- Editable Body -->
+<div class="flex flex-col gap-1.5">
+<label class="font-table-header text-table-header text-on-surface-variant" for="article-body">正文</label>
+<textarea class="w-full px-3 py-2.5 rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-body-default text-body-default leading-relaxed focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors duration-150 resize-y" id="article-body" rows="14">昨天我翻了一下自己过去三年买过的线上课程，总共花了将近两万块钱，但真正从头到尾看完的，不到十分之一。
+
+很多人以为这是自律不够，或者时间太少。但其实恰恰相反，大多数人买课的那一刻，大脑就已经完成了一次多巴胺奖赏——你买到的不是知识本身，而是「我正在变好」的错觉。
+
+真正决定你能不能学下去的，从来不是课程大纲有多完整，而是你在打开第一节课的前三分钟，有没有遇到一个能立刻解决当前痛点的具体动作。
+
+如果一门课前二十分钟都在讲宏大背景和底层逻辑，却不告诉你今天晚上回家就能用上的方法，大脑就会本能地把它归类为「以后再说」。而「以后再说」在互联网语境里，基本等于永不打开。
+
+所以，下次你在做内容或者选课的时候，不妨先问自己一个问题：听完这一段，观众今天就能改变哪一个小习惯？</textarea>
+</div>
+</section>
+<!-- Right: 340px Info Panel Card -->
+<aside class="w-full lg:w-[340px] shrink-0 bg-surface-container-lowest border border-outline-variant rounded-lg p-space-md flex flex-col gap-space-md shadow-sm">
+<!-- Upper Half: Key-Value Rows -->
+<div class="flex flex-col gap-2.5">
+<h2 class="font-card-title text-card-title text-on-surface pb-1 border-b border-outline-variant">基础信息</h2>
+<div class="flex items-center justify-between py-1">
+<span class="font-body-default text-body-default text-on-surface-variant">分类</span>
+<span class="font-body-medium text-body-medium text-on-surface">认知洞察</span>
+</div>
+<div class="flex items-center justify-between py-1">
+<span class="font-body-default text-body-default text-on-surface-variant">字数</span>
+<span class="font-body-medium text-body-medium text-on-surface tabular-nums">386 字</span>
+</div>
+<div class="flex items-center justify-between py-1">
+<span class="font-body-default text-body-default text-on-surface-variant">时长</span>
+<span class="font-body-medium text-body-medium text-on-surface tabular-nums">01:45</span>
+</div>
+<div class="flex items-center justify-between py-1">
+<span class="font-body-default text-body-default text-on-surface-variant">发布日期</span>
+<span class="font-body-medium text-body-medium text-on-surface tabular-nums">2025-02-18</span>
+</div>
+<div class="flex items-center justify-between py-1">
+<span class="font-body-default text-body-default text-on-surface-variant">来源</span>
+<span class="font-body-medium text-body-medium text-on-surface">公众号精选</span>
+</div>
+</div>
+<!-- Lower Half: Citations List -->
+<div class="flex flex-col gap-2 pt-2 border-t border-outline-variant">
+<h2 class="font-card-title text-card-title text-on-surface">被引用</h2>
+<div class="flex flex-col divide-y divide-outline-variant">
+<a class="flex items-center justify-between py-2.5 group hover:bg-surface-container-low -mx-2 px-2 rounded transition-colors duration-150" href="#">
+<div class="flex flex-col gap-0.5 min-w-0">
+<span class="font-body-medium text-body-medium text-on-surface truncate">视频脚本：为什么买课不看？</span>
+<span class="font-caption text-caption text-on-surface-variant tabular-nums">2025-02-20 14:32</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary-container shrink-0 ml-2">open_in_new</span>
+</a>
+<a class="flex items-center justify-between py-2.5 group hover:bg-surface-container-low -mx-2 px-2 rounded transition-colors duration-150" href="#">
+<div class="flex flex-col gap-0.5 min-w-0">
+<span class="font-body-medium text-body-medium text-on-surface truncate">选题拆解：成人学习心理</span>
+<span class="font-caption text-caption text-on-surface-variant tabular-nums">2025-02-19 09:15</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary-container shrink-0 ml-2">open_in_new</span>
+</a>
+</div>
+</div>
+</aside>
+</div>
+<!-- Bottom Section: Full-Width Model Analysis Card -->
+<section class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg p-space-lg flex flex-col gap-space-md shadow-sm">
+<!-- Card Header -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<h2 class="font-section-title text-section-title text-on-surface">模型分析结果</h2>
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-surface-container-low border border-outline-variant font-badge-label text-badge-label text-on-surface-variant">
+              自动生成 · 只读
+            </span>
+</div>
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-body-medium text-body-medium hover:bg-surface-container-low transition-colors duration-150" type="button">
+<span class="material-symbols-outlined">refresh</span>
+<span>重新分析</span>
+</button>
+</div>
+<!-- 6 Read-only Small Judgment Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Card 1: 钩子 -->
+<div class="p-space-md rounded border border-outline-variant bg-surface flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-card-title text-card-title text-on-surface">钩子</span>
+<span class="px-2 py-0.5 rounded bg-primary-fixed text-primary font-badge-label text-badge-label">模型分析</span>
+</div>
+<p class="font-body-default text-body-default text-on-surface-variant">
+              以「花两万买课却只看十分之一」的真实反差数据开篇，迅速建立痛点共鸣。
+            </p>
+</div>
+<!-- Card 2: 共鸣场景 -->
+<div class="p-space-md rounded border border-outline-variant bg-surface flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-card-title text-card-title text-on-surface">共鸣场景</span>
+<span class="px-2 py-0.5 rounded bg-primary-fixed text-primary font-badge-label text-badge-label">模型分析</span>
+</div>
+<p class="font-body-default text-body-default text-on-surface-variant">
+              精准命中职场人「买课即学习」的心理代偿机制与收藏夹吃灰的普遍现状。
+            </p>
+</div>
+<!-- Card 3: 主张 -->
+<div class="p-space-md rounded border border-outline-variant bg-surface flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-card-title text-card-title text-on-surface">主张</span>
+<span class="px-2 py-0.5 rounded bg-primary-fixed text-primary font-badge-label text-badge-label">模型分析</span>
+</div>
+<p class="font-body-default text-body-default text-on-surface-variant">
+              完课率低并非源于自律不足，而是课程前几分钟缺乏可立即执行的微小动作。
+            </p>
+</div>
+<!-- Card 4: 论证 -->
+<div class="p-space-md rounded border border-outline-variant bg-surface flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-card-title text-card-title text-on-surface">论证</span>
+<span class="px-2 py-0.5 rounded bg-primary-fixed text-primary font-badge-label text-badge-label">模型分析</span>
+</div>
+<p class="font-body-default text-body-default text-on-surface-variant">
+              对比「宏大背景铺垫」与「前三分钟具体动作」对大脑即时反馈截然不同的影响。
+            </p>
+</div>
+<!-- Card 5: 金句 -->
+<div class="p-space-md rounded border border-outline-variant bg-surface flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-card-title text-card-title text-on-surface">金句</span>
+<span class="px-2 py-0.5 rounded bg-primary-fixed text-primary font-badge-label text-badge-label">模型分析</span>
+</div>
+<p class="font-body-default text-body-default text-on-surface-variant">
+              「你买到的不是知识本身，而是我正在变好的错觉。」
+            </p>
+</div>
+<!-- Card 6: 行动指令 -->
+<div class="p-space-md rounded border border-outline-variant bg-surface flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-card-title text-card-title text-on-surface">行动指令</span>
+<span class="px-2 py-0.5 rounded bg-primary-fixed text-primary font-badge-label text-badge-label">模型分析</span>
+</div>
+<p class="font-body-default text-body-default text-on-surface-variant">
+              引导创作者与学习者自检：听完这一段，今天就能改变哪一个小习惯？
+            </p>
+</div>
+</div>
+<!-- Explanatory Footnote -->
+<p class="font-caption text-caption text-on-surface-variant pt-1">
+          以上分析结果由系统基于当前正文内容自动提取，仅供选题与脚本结构参考，编辑正文后可点击「重新分析」更新。
+        </p>
+</section>
+</div>
+</main>
+</body></html>

@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>选题生成向导 - ScriptDesk Admin</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-error": "#ffffff",
+            "on-primary-fixed-variant": "#3323cc",
+            "secondary-fixed-dim": "#c3c0ff",
+            "secondary-fixed": "#e2dfff",
+            "surface-dim": "#d9dadc",
+            "tertiary": "#7e3000",
+            "surface-variant": "#e1e2e4",
+            "outline-variant": "#c7c4d8",
+            "on-tertiary-container": "#ffd2be",
+            "primary-container": "#4f46e5",
+            "on-error-container": "#93000a",
+            "on-secondary-container": "#454386",
+            "secondary": "#58579b",
+            "primary": "#3525cd",
+            "on-surface": "#191c1e",
+            "inverse-on-surface": "#f0f1f3",
+            "on-tertiary-fixed-variant": "#7b2f00",
+            "on-primary-fixed": "#0f0069",
+            "on-primary-container": "#dad7ff",
+            "outline": "#777587",
+            "on-secondary": "#ffffff",
+            "on-secondary-fixed-variant": "#413f82",
+            "surface-tint": "#4d44e3",
+            "tertiary-container": "#a44100",
+            "inverse-primary": "#c3c0ff",
+            "surface": "#f8f9fb",
+            "secondary-container": "#b6b4ff",
+            "surface-container-lowest": "#ffffff",
+            "error": "#ba1a1a",
+            "inverse-surface": "#2e3132",
+            "primary-fixed": "#e2dfff",
+            "on-background": "#191c1e",
+            "tertiary-fixed-dim": "#ffb695",
+            "on-tertiary-fixed": "#351000",
+            "primary-fixed-dim": "#c3c0ff",
+            "surface-container-high": "#e7e8ea",
+            "tertiary-fixed": "#ffdbcc",
+            "surface-container": "#edeef0",
+            "surface-bright": "#f8f9fb",
+            "on-surface-variant": "#464555",
+            "error-container": "#ffdad6",
+            "on-secondary-fixed": "#140f54",
+            "on-primary": "#ffffff",
+            "background": "#f8f9fb",
+            "surface-container-highest": "#e1e2e4",
+            "on-tertiary": "#ffffff",
+            "surface-container-low": "#f2f4f6"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "margin": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "gutter": "1rem"
+          },
+          "fontFamily": {
+            "body-default": ["Inter"],
+            "card-title": ["Inter"],
+            "caption": ["Inter"],
+            "page-title": ["Inter"],
+            "badge-label": ["Inter"],
+            "body-medium": ["Inter"],
+            "table-header": ["Inter"],
+            "section-title": ["Inter"],
+            "metric-value": ["Inter"]
+          },
+          "fontSize": {
+            "body-default": ["13px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "card-title": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "caption": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "page-title": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "badge-label": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "body-medium": ["13px", { "lineHeight": "1.5", "fontWeight": "500" }],
+            "table-header": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "section-title": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "metric-value": ["20px", { "lineHeight": "28px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 18px;
+      line-height: 1;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body-default text-body-default antialiased">
+<!-- Fixed Left Sidebar (240px) -->
+<aside class="fixed left-0 top-0 h-screen w-60 flex flex-col justify-between z-40 px-3 py-4 bg-surface-container-lowest dark:bg-inverse-surface border-r border-outline-variant dark:border-outline">
+<div class="flex flex-col gap-6">
+<!-- Brand / Account Header -->
+<div class="flex items-center gap-3 px-2 py-1">
+<div class="w-8 h-8 rounded-lg bg-primary-container text-on-primary flex items-center justify-center font-card-title text-card-title shrink-0">
+          主
+        </div>
+<div class="flex flex-col min-w-0">
+<span class="font-card-title text-card-title text-on-surface dark:text-inverse-on-surface truncate">主账号</span>
+<span class="font-caption text-caption text-on-surface-variant truncate">@creator_admin</span>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="主导航" class="flex flex-col gap-1">
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded-lg hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>工作台</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 bg-surface-container-low text-primary-container dark:text-inverse-primary font-body-medium text-body-medium px-3 py-2 rounded-lg transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">lightbulb</span>
+<span>选题工作台</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded-lg hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">edit_note</span>
+<span>写稿工作台</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded-lg hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">folder</span>
+<span>资产</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded-lg hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">library_books</span>
+<span>语料库</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded-lg hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">person</span>
+<span>账号档案</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded-lg hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>设置</span>
+</a>
+</nav>
+</div>
+<!-- Sidebar Footer -->
+<div class="px-3 py-2 border-t border-outline-variant/60 flex items-center justify-between text-on-surface-variant font-caption text-caption">
+<span>ScriptDesk v2.4</span>
+<span class="inline-flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+<span>在线</span>
+</span>
+</div>
+</aside>
+<!-- Main Content Area -->
+<div class="ml-60 min-h-screen flex flex-col">
+<main class="flex-1 max-w-5xl w-full mx-auto px-6 pt-6 pb-10">
+<!-- Page Header -->
+<div class="flex items-center justify-between mb-6">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2 text-on-surface-variant font-caption text-caption">
+<span>选题工作台</span>
+<span>/</span>
+<span class="text-on-surface font-body-medium">新建选题</span>
+</div>
+<h1 class="font-page-title text-page-title text-on-surface">选题生成向导</h1>
+</div>
+<button class="bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container-low font-body-medium text-body-medium px-3 py-1.5 rounded-lg transition-colors duration-150 flex items-center gap-1.5" type="button">
+<span class="material-symbols-outlined">arrow_back</span>
+<span>返回列表</span>
+</button>
+</div>
+<!-- Horizontal 4-Step Stepper -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg px-6 py-4 mb-6">
+<ol class="flex items-center justify-between w-full">
+<!-- Step 1: Active -->
+<li class="flex items-center gap-2.5 shrink-0">
+<span class="w-6 h-6 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-badge-label text-badge-label tabular-nums">1</span>
+<span class="font-body-medium text-body-medium text-primary-container">配置输入</span>
+</li>
+<li class="flex-1 h-px bg-outline-variant mx-4"></li>
+<!-- Step 2: Inactive -->
+<li class="flex items-center gap-2.5 shrink-0">
+<span class="w-6 h-6 rounded-full bg-surface-container text-on-surface-variant border border-outline-variant flex items-center justify-center font-badge-label text-badge-label tabular-nums">2</span>
+<span class="font-body-default text-body-default text-on-surface-variant">运行中</span>
+</li>
+<li class="flex-1 h-px bg-outline-variant mx-4"></li>
+<!-- Step 3: Inactive -->
+<li class="flex items-center gap-2.5 shrink-0">
+<span class="w-6 h-6 rounded-full bg-surface-container text-on-surface-variant border border-outline-variant flex items-center justify-center font-badge-label text-badge-label tabular-nums">3</span>
+<span class="font-body-default text-body-default text-on-surface-variant">卡片裁决</span>
+</li>
+<li class="flex-1 h-px bg-outline-variant mx-4"></li>
+<!-- Step 4: Inactive -->
+<li class="flex items-center gap-2.5 shrink-0">
+<span class="w-6 h-6 rounded-full bg-surface-container text-on-surface-variant border border-outline-variant flex items-center justify-center font-badge-label text-badge-label tabular-nums">4</span>
+<span class="font-body-default text-body-default text-on-surface-variant">入库</span>
+</li>
+</ol>
+</div>
+<!-- Main Form Card -->
+<form class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6 flex flex-col gap-6 shadow-sm" id="wizard-form">
+<!-- 1. 竞品文章 (Multi-select article picker) -->
+<div class="flex flex-col gap-2.5">
+<div class="flex items-center justify-between">
+<label class="font-card-title text-card-title text-on-surface flex items-center gap-1.5">
+<span>竞品文章</span>
+<span class="text-error">*</span>
+</label>
+<span class="font-caption text-caption text-on-surface-variant tabular-nums" id="competitor-count-label">已选 2 篇</span>
+</div>
+<!-- Selected Chips -->
+<div class="flex flex-wrap gap-2" id="competitor-chips">
+<span class="inline-flex items-center gap-1.5 bg-primary-fixed/60 border border-primary-fixed-dim text-on-primary-fixed-variant font-badge-label text-badge-label px-2.5 py-1 rounded-md">
+<span class="truncate max-w-xs">Cursor + Claude 3.5 实战：独立开发者如何 3 天上线 SaaS</span>
+<button aria-label="移除" class="remove-chip hover:text-primary transition-colors" data-id="comp-1" type="button">
+<span class="material-symbols-outlined" style="font-size: 14px;">close</span>
+</button>
+</span>
+<span class="inline-flex items-center gap-1.5 bg-primary-fixed/60 border border-primary-fixed-dim text-on-primary-fixed-variant font-badge-label text-badge-label px-2.5 py-1 rounded-md">
+<span class="truncate max-w-xs">2025 年 AI Agent 商业化落地复盘：从 Demo 到生产环境</span>
+<button aria-label="移除" class="remove-chip hover:text-primary transition-colors" data-id="comp-2" type="button">
+<span class="material-symbols-outlined" style="font-size: 14px;">close</span>
+</button>
+</span>
+</div>
+<!-- Amber Hint Banner (< 3 competitors selected) -->
+<div class="flex items-center gap-2 bg-tertiary-fixed/50 border border-tertiary-fixed-dim text-on-tertiary-fixed-variant px-3 py-2 rounded-md font-caption text-caption" id="competitor-warning">
+<span class="material-symbols-outlined shrink-0" style="font-size: 16px;">info</span>
+<span>当前已选 <strong class="font-body-medium" id="warning-count">2</strong> 篇，建议至少选择 3 篇竞品文章以保证选题生成质量</span>
+</div>
+<!-- Picker Container -->
+<div class="border border-outline-variant rounded-lg overflow-hidden bg-surface-container-lowest">
+<!-- Search Input -->
+<div class="relative border-b border-outline-variant bg-surface-container-low/50">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant" style="font-size: 16px;">search</span>
+<input class="w-full pl-9 pr-3 py-2 bg-transparent border-0 focus:ring-0 font-body-default text-body-default text-on-surface placeholder:text-outline" id="competitor-search" placeholder="搜索竞品文章标题或账号..." type="text"/>
+</div>
+<!-- Scrollable Checkbox List -->
+<div class="max-h-56 overflow-y-auto divide-y divide-outline-variant/60" id="competitor-list">
+<label class="flex items-center justify-between gap-4 px-3.5 py-2.5 hover:bg-surface-container-low cursor-pointer transition-colors">
+<div class="flex items-center gap-3 min-w-0">
+<input checked="" class="comp-checkbox rounded border-outline-variant text-primary-container focus:ring-primary-container h-4 w-4" data-title="Cursor + Claude 3.5 实战：独立开发者如何 3 天上线 SaaS" type="checkbox" value="comp-1"/>
+<span class="font-body-default text-body-default text-on-surface truncate">Cursor + Claude 3.5 实战：独立开发者如何 3 天上线 SaaS</span>
+</div>
+<div class="flex items-center gap-4 shrink-0 font-caption text-caption text-on-surface-variant">
+<span>@硬核技术流</span>
+<span class="tabular-nums text-outline">18,420 · 1,240 · 680</span>
+</div>
+</label>
+<label class="flex items-center justify-between gap-4 px-3.5 py-2.5 hover:bg-surface-container-low cursor-pointer transition-colors">
+<div class="flex items-center gap-3 min-w-0">
+<input checked="" class="comp-checkbox rounded border-outline-variant text-primary-container focus:ring-primary-container h-4 w-4" data-title="2025 年 AI Agent 商业化落地复盘：从 Demo 到生产环境" type="checkbox" value="comp-2"/>
+<span class="font-body-default text-body-default text-on-surface truncate">2025 年 AI Agent 商业化落地复盘：从 Demo 到生产环境</span>
+</div>
+<div class="flex items-center gap-4 shrink-0 font-caption text-caption text-on-surface-variant">
+<span>@极客公园</span>
+<span class="tabular-nums text-outline">14,910 · 980 · 412</span>
+</div>
+</label>
+<label class="flex items-center justify-between gap-4 px-3.5 py-2.5 hover:bg-surface-container-low cursor-pointer transition-colors">
+<div class="flex items-center gap-3 min-w-0">
+<input class="comp-checkbox rounded border-outline-variant text-primary-container focus:ring-primary-container h-4 w-4" data-title="深度拆解：为什么海外个人开发者都在用 v0 + Supabase？" type="checkbox" value="comp-3"/>
+<span class="font-body-default text-body-default text-on-surface truncate">深度拆解：为什么海外个人开发者都在用 v0 + Supabase？</span>
+</div>
+<div class="flex items-center gap-4 shrink-0 font-caption text-caption text-on-surface-variant">
+<span>@AI产品观察</span>
+<span class="tabular-nums text-outline">9,340 · 720 · 215</span>
+</div>
+</label>
+<label class="flex items-center justify-between gap-4 px-3.5 py-2.5 hover:bg-surface-container-low cursor-pointer transition-colors">
+<div class="flex items-center gap-3 min-w-0">
+<input class="comp-checkbox rounded border-outline-variant text-primary-container focus:ring-primary-container h-4 w-4" data-title="别再盲目微调大模型了，RAG 架构的 5 个工程化避坑指南" type="checkbox" value="comp-4"/>
+<span class="font-body-default text-body-default text-on-surface truncate">别再盲目微调大模型了，RAG 架构的 5 个工程化避坑指南</span>
+</div>
+<div class="flex items-center gap-4 shrink-0 font-caption text-caption text-on-surface-variant">
+<span>@架构师之路</span>
+<span class="tabular-nums text-outline">22,150 · 3,410 · 890</span>
+</div>
+</label>
+<label class="flex items-center justify-between gap-4 px-3.5 py-2.5 hover:bg-surface-container-low cursor-pointer transition-colors">
+<div class="flex items-center gap-3 min-w-0">
+<input class="comp-checkbox rounded border-outline-variant text-primary-container focus:ring-primary-container h-4 w-4" data-title="实测对比：DeepSeek-R1 与 o1 在代码重构场景下的真实表现" type="checkbox" value="comp-5"/>
+<span class="font-body-default text-body-default text-on-surface truncate">实测对比：DeepSeek-R1 与 o1 在代码重构场景下的真实表现</span>
+</div>
+<div class="flex items-center gap-4 shrink-0 font-caption text-caption text-on-surface-variant">
+<span>@硅谷王川</span>
+<span class="tabular-nums text-outline">31,080 · 4,120 · 1,150</span>
+</div>
+</label>
+</div>
+</div>
+</div>
+<!-- 2. 历史文章 (选填) -->
+<div class="flex flex-col gap-2.5">
+<div class="flex items-center justify-between">
+<label class="font-card-title text-card-title text-on-surface flex items-center gap-2">
+<span>历史文章</span>
+<span class="bg-surface-container text-on-surface-variant font-badge-label text-badge-label px-2 py-0.5 rounded">选填</span>
+</label>
+<span class="font-caption text-caption text-on-surface-variant">用于避免选题重复并延续账号内容调性</span>
+</div>
+<div class="border border-outline-variant rounded-lg overflow-hidden bg-surface-container-lowest">
+<div class="relative border-b border-outline-variant bg-surface-container-low/50">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant" style="font-size: 16px;">search</span>
+<input class="w-full pl-9 pr-3 py-2 bg-transparent border-0 focus:ring-0 font-body-default text-body-default text-on-surface placeholder:text-outline" placeholder="搜索历史文章..." type="text"/>
+</div>
+<div class="max-h-44 overflow-y-auto divide-y divide-outline-variant/60">
+<label class="flex items-center justify-between gap-4 px-3.5 py-2.5 hover:bg-surface-container-low cursor-pointer transition-colors">
+<div class="flex items-center gap-3 min-w-0">
+<input class="rounded border-outline-variant text-primary-container focus:ring-primary-container h-4 w-4" type="checkbox"/>
+<span class="font-body-default text-body-default text-on-surface truncate">2024 年度效率工具盘点：我们团队每天都在用的 8 款软件</span>
+</div>
+<div class="flex items-center gap-4 shrink-0 font-caption text-caption text-on-surface-variant">
+<span>深度测评</span>
+<span class="tabular-nums text-outline">12,800 · 引用 4 次</span>
+</div>
+</label>
+<label class="flex items-center justify-between gap-4 px-3.5 py-2.5 hover:bg-surface-container-low cursor-pointer transition-colors">
+<div class="flex items-center gap-3 min-w-0">
+<input class="rounded border-outline-variant text-primary-container focus:ring-primary-container h-4 w-4" type="checkbox"/>
+<span class="font-body-default text-body-default text-on-surface truncate">如何用自动化工作流把周报撰写时间压缩到 5 分钟</span>
+</div>
+<div class="flex items-center gap-4 shrink-0 font-caption text-caption text-on-surface-variant">
+<span>工具实测</span>
+<span class="tabular-nums text-outline">8,450 · 引用 2 次</span>
+</div>
+</label>
+<label class="flex items-center justify-between gap-4 px-3.5 py-2.5 hover:bg-surface-container-low cursor-pointer transition-colors">
+<div class="flex items-center gap-3 min-w-0">
+<input class="rounded border-outline-variant text-primary-container focus:ring-primary-container h-4 w-4" type="checkbox"/>
+<span class="font-body-default text-body-default text-on-surface truncate">从 0 到 1 搭建个人知识库：Notion 与 Obsidian 终极对比</span>
+</div>
+<div class="flex items-center gap-4 shrink-0 font-caption text-caption text-on-surface-variant">
+<span>口播脚本</span>
+<span class="tabular-nums text-outline">19,200 · 引用 6 次</span>
+</div>
+</label>
+</div>
+</div>
+</div>
+<!-- 3. 文章类型 & 6. 本轮卡数 (2-column grid for compact density) -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- 文章类型 -->
+<div class="flex flex-col gap-2">
+<label class="font-card-title text-card-title text-on-surface" for="article-type">文章类型</label>
+<select class="w-full h-9 px-3 bg-surface-container-lowest border border-outline-variant rounded-lg font-body-default text-body-default text-on-surface focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="article-type">
+<option value="deep-review">深度测评</option>
+<option value="industry-insight">行业观察</option>
+<option value="oral-script">口播脚本</option>
+<option value="tool-test">工具实测</option>
+</select>
+</div>
+<!-- 本轮卡数 -->
+<div class="flex flex-col gap-2">
+<label class="font-card-title text-card-title text-on-surface">本轮卡数</label>
+<div class="flex items-center gap-3">
+<div class="inline-flex items-center border border-outline-variant rounded-lg bg-surface-container-lowest h-9">
+<button aria-label="减少" class="w-9 h-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface border-r border-outline-variant transition-colors" id="card-count-minus" type="button">
+<span class="material-symbols-outlined" style="font-size: 16px;">remove</span>
+</button>
+<input class="w-14 h-full text-center border-0 focus:ring-0 font-body-medium text-body-medium text-on-surface tabular-nums bg-transparent" id="card-count-input" max="30" min="1" type="number" value="10"/>
+<button aria-label="增加" class="w-9 h-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface border-l border-outline-variant transition-colors" id="card-count-plus" type="button">
+<span class="material-symbols-outlined" style="font-size: 16px;">add</span>
+</button>
+</div>
+<span class="font-caption text-caption text-on-surface-variant">建议 8 - 15 张，便于后续筛选裁决</span>
+</div>
+</div>
+</div>
+<!-- 4. 对标账号 (Tag-style input) -->
+<div class="flex flex-col gap-2">
+<label class="font-card-title text-card-title text-on-surface" for="account-tag-input">对标账号</label>
+<div class="flex flex-wrap items-center gap-2 p-2 min-h-[40px] bg-surface-container-lowest border border-outline-variant rounded-lg focus-within:border-primary-container focus-within:ring-1 focus-within:ring-primary-container" id="account-tags-wrapper">
+<span class="inline-flex items-center gap-1 bg-surface-container text-on-surface font-badge-label text-badge-label px-2.5 py-1 rounded-md border border-outline-variant/60">
+<span>@效率工具研究所</span>
+<button aria-label="移除账号" class="remove-account-tag text-on-surface-variant hover:text-on-surface" type="button">
+<span class="material-symbols-outlined" style="font-size: 14px;">close</span>
+</button>
+</span>
+<span class="inline-flex items-center gap-1 bg-surface-container text-on-surface font-badge-label text-badge-label px-2.5 py-1 rounded-md border border-outline-variant/60">
+<span>@FounderPark</span>
+<button aria-label="移除账号" class="remove-account-tag text-on-surface-variant hover:text-on-surface" type="button">
+<span class="material-symbols-outlined" style="font-size: 14px;">close</span>
+</button>
+</span>
+<input class="flex-1 min-w-[180px] border-0 p-1 focus:ring-0 font-body-default text-body-default text-on-surface placeholder:text-outline bg-transparent" id="account-tag-input" placeholder="输入账号名并按 Enter 添加..." type="text"/>
+</div>
+</div>
+<!-- 5. 选题方向 (Textarea with character counter) -->
+<div class="flex flex-col gap-2">
+<label class="font-card-title text-card-title text-on-surface" for="topic-direction">选题方向</label>
+<div class="relative">
+<textarea class="w-full p-3 pb-7 bg-surface-container-lowest border border-outline-variant rounded-lg font-body-default text-body-default text-on-surface placeholder:text-outline focus:border-primary-container focus:ring-1 focus:ring-primary-container resize-none" id="topic-direction" maxlength="500" placeholder="描述本轮希望聚焦的业务场景、目标受众痛点或特定切入角度（例如：面向中小团队的 AI 编程工具降本增效实测）..." rows="4"></textarea>
+<span class="absolute bottom-2.5 right-3 font-caption text-caption text-outline tabular-nums" id="char-counter">0 / 500</span>
+</div>
+</div>
+</form>
+</main>
+<!-- Sticky Bottom Bar -->
+<footer class="sticky bottom-0 z-30 bg-surface-container-lowest border-t border-outline-variant px-6 py-3.5">
+<div class="max-w-5xl mx-auto flex items-center justify-between gap-4">
+<div class="flex items-center gap-2 text-on-surface-variant font-caption text-caption">
+<span class="material-symbols-outlined text-outline" style="font-size: 16px;">bolt</span>
+<span>本次生成预计调用大模型 1 次，约消耗 3,500 Tokens，耗时约 30-60 秒</span>
+</div>
+<button class="bg-primary-container hover:bg-primary text-on-primary font-body-medium text-body-medium px-5 py-2 rounded-lg transition-colors duration-150 flex items-center gap-2 shrink-0" form="wizard-form" type="submit">
+<span>开始生成选题</span>
+<span class="material-symbols-outlined" style="font-size: 16px;">arrow_forward</span>
+</button>
+</div>
+</footer>
+</div>
+<script>
+    // 1. Competitor checkboxes & chips sync
+    const compCheckboxes = document.querySelectorAll('.comp-checkbox');
+    const chipsContainer = document.getElementById('competitor-chips');
+    const warningBanner = document.getElementById('competitor-warning');
+    const warningCount = document.getElementById('warning-count');
+    const countLabel = document.getElementById('competitor-count-label');
+
+    function updateCompetitorState() {
+      const checked = Array.from(compCheckboxes).filter(cb => cb.checked);
+      const count = checked.length;
+      countLabel.textContent = `已选 ${count} 篇`;
+
+      if (count < 3) {
+        warningBanner.classList.remove('hidden');
+        warningCount.textContent = count;
+      } else {
+        warningBanner.classList.add('hidden');
+      }
+
+      chipsContainer.innerHTML = '';
+      checked.forEach(cb => {
+        const chip = document.createElement('span');
+        chip.className = 'inline-flex items-center gap-1.5 bg-primary-fixed/60 border border-primary-fixed-dim text-on-primary-fixed-variant font-badge-label text-badge-label px-2.5 py-1 rounded-md';
+        chip.innerHTML = `
+          <span class="truncate max-w-xs">${cb.dataset.title}</span>
+          <button type="button" class="remove-chip hover:text-primary transition-colors" data-id="${cb.value}" aria-label="移除">
+            <span class="material-symbols-outlined" style="font-size: 14px;">close</span>
+          </button>
+        `;
+        chip.querySelector('.remove-chip').addEventListener('click', () => {
+          cb.checked = false;
+          updateCompetitorState();
+        });
+        chipsContainer.appendChild(chip);
+      });
+    }
+
+    compCheckboxes.forEach(cb => cb.addEventListener('change', updateCompetitorState));
+    document.querySelectorAll('.remove-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = Array.from(compCheckboxes).find(cb => cb.value === btn.dataset.id);
+        if (target) {
+          target.checked = false;
+          updateCompetitorState();
+        }
+      });
+    });
+
+    // 2. Account Tag Input
+    const tagInput = document.getElementById('account-tag-input');
+    const tagsWrapper = document.getElementById('account-tags-wrapper');
+
+    function attachTagRemove(btn) {
+      btn.addEventListener('click', () => btn.parentElement.remove());
+    }
+    document.querySelectorAll('.remove-account-tag').forEach(attachTagRemove);
+
+    tagInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        const val = tagInput.value.trim();
+        if (!val) return;
+        const formatted = val.startsWith('@') ? val : `@${val}`;
+        const tag = document.createElement('span');
+        tag.className = 'inline-flex items-center gap-1 bg-surface-container text-on-surface font-badge-label text-badge-label px-2.5 py-1 rounded-md border border-outline-variant/60';
+        tag.innerHTML = `
+          <span>${formatted}</span>
+          <button type="button" class="remove-account-tag text-on-surface-variant hover:text-on-surface" aria-label="移除账号">
+            <span class="material-symbols-outlined" style="font-size: 14px;">close</span>
+          </button>
+        `;
+        attachTagRemove(tag.querySelector('.remove-account-tag'));
+        tagsWrapper.insertBefore(tag, tagInput);
+        tagInput.value = '';
+      }
+    });
+
+    // 3. Textarea Character Counter
+    const textarea = document.getElementById('topic-direction');
+    const charCounter = document.getElementById('char-counter');
+    textarea.addEventListener('input', () => {
+      charCounter.textContent = `${textarea.value.length} / 500`;
+    });
+
+    // 4. Numeric Stepper
+    const minusBtn = document.getElementById('card-count-minus');
+    const plusBtn = document.getElementById('card-count-plus');
+    const countInput = document.getElementById('card-count-input');
+
+    minusBtn.addEventListener('click', () => {
+      const val = parseInt(countInput.value, 10) || 10;
+      if (val > 1) countInput.value = val - 1;
+    });
+    plusBtn.addEventListener('click', () => {
+      const val = parseInt(countInput.value, 10) || 10;
+      if (val < 30) countInput.value = val + 1;
+    });
+  </script>
+</body></html>

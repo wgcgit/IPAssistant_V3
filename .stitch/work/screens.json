@@ -1,0 +1,94 @@
+{
+  "shell": {
+    "title": "全局基调 · 设计系统与应用壳",
+    "prompt": "Design the design system and app shell for a desktop web admin tool used by a Chinese video-script creator. Left fixed sidebar 240px, white, thin dividers, seven nav groups: 工作台 / 选题工作台 / 写稿工作台 / 资产 / 语料库 / 账号档案 / 设置, each with a 16px line icon; a static account identity block pinned at the sidebar top showing the active account name and the logged-in username; it is informational only, with no dropdown and no create-profile action. Main area background #F7F8FA, white cards with 8px radius and very subtle shadow, 1px #E5E7EB dividers, indigo #4F46E5 primary buttons. Typography: 13px body, 20px page titles, 12px tag chips, tabular numerals for metrics. Dense and calm, no illustrations, no gradients, no marketing banners. Provide the empty page state and the component tokens: tag chip, status badge, data table row, filter chip, primary/secondary buttons. Use one dropdown select component for all type filters, and use a centered modal dialog (not a right drawer) for create-tag actions."
+  },
+  "P00": {
+    "title": "工作台首页",
+    "prompt": "Design a desktop dashboard screen for a Chinese script-production admin tool. Left 240px sidebar shell as defined. Main area: page title 工作台 with two buttons 新建选题 (filled indigo, primary) and 开始写稿 (outlined); below a single-line summary strip with four inline metrics (账号 AI 工具观察, 赛道, 实测语速 260 字每分, 档案更新于 12-11); then three equal-height stat cards in a row: 待裁决选题卡 12, 待采纳稿件 4, 低置信运行 2, each with a large number, one-line caption and a right chevron. Bottom split 2:1: left a vertical activity list titled 最近运行 with status badges (success green, partial amber, blocked orange, failed red), right a compact panel titled 语料体检 with four rows of counts and one warning row highlighted amber. Dense, calm, no illustration."
+  },
+  "P01": {
+    "title": "登录 / 注册 / 强制改密",
+    "prompt": "Design a centered login screen for a Chinese desktop admin tool, 400px card on a #F7F8FA background, no sidebar. Card contains product name IPAssistant V3.0, a subtitle line, username field, password field with a show/hide eye icon, one full-width indigo primary button 登录, and a small centered link 还没有账号？注册. Minimal, no illustration, no marketing copy. Also show a compact variant of the same card as a non-dismissible modal titled 首次登录请修改密码 with two password fields, a password strength bar and one primary button 修改后继续, with no close icon."
+  },
+  "P02": {
+    "title": "账号档案",
+    "prompt": "Design a settings-style form page titled 账号档案 for a Chinese desktop admin tool, left sidebar shell with a static account identity block at top (no profile switcher). Two columns: left 720px form split into two section cards. Card A 账号基本口径 with labeled fields — 赛道/领域, 目标人群 (textarea), 账号定位与差异化 (textarea), 内容边界 (tag input with removable chips), 语言习惯与口头禅 (textarea plus chips), 实测语速 (number + unit 字每分 with a link 用历史文章反算), 单句上限 (number + 字), 系列钩子/固定栏目 (textarea); required fields marked with a small asterisk. Card B 个人合规规则 with 禁用词 tag chips, 价值观底线 textarea and 敏感话题清单 tag chips. There is no profile-name field and no version history. Right 300px panel with one explanatory note and three short \"which field affects which step\" hint lines. Sticky bottom bar with 保存. Dense, calm, form-heavy."
+  },
+  "P03": {
+    "title": "类型标签管理",
+    "prompt": "Design a list-management page titled 类型标签 in a Chinese desktop admin tool. Top: page title plus primary button 新建类型, and directly below a pale gray info bar stating that tags are for grouping only. The list must fill the whole right content area edge to edge and stay balanced when there are few rows: a full-width data table with columns 标签名, 备注, 被引用次数 (right-aligned tabular number), 状态 (启用/停用 pill), 操作 (text buttons 编辑 停用). Include an empty state variant centered in the list area with one primary button. Also show a centered 480px modal dialog for creating a tag — name field, optional remark field, status switch, a gray footnote at bottom left, and 取消 / 保存 buttons. No right-side drawer."
+  },
+  "P04": {
+    "title": "历史文章列表",
+    "prompt": "Design a data-table page titled 历史文章 in a Chinese desktop admin tool with the 240px sidebar shell. Header with title and primary button 手工录入. A toolbar row with exactly three controls: a dropdown select for 类型 (default 全部类型), a search input, and a sort dropdown. Do not include a status segmented control and do not include a date range filter. Table columns 标题, 类型, 发布日期, 字数, 时长, 被引用, 操作 — no version-count column; rows are 44px tall, thin dividers, numbers right-aligned with tabular figures; one row is prefixed with a small dot and a gray 生成 badge. Footer with pagination and a total count. Include the empty state variant."
+  },
+  "P05": {
+    "title": "历史文章详情 / 编辑",
+    "prompt": "Design an article detail page in a Chinese desktop admin tool, 240px sidebar shell. Two columns: left a wide document card containing only a 标题 field and a plain 正文 text area with paragraph spacing — no section labels such as 钩子 or 论证. Right a 340px panel as key-value rows: 分类, 字数, 时长, 发布日期, 来源, then a titled list 被引用 with two entries each showing a timestamp and an external-link icon. Below the two columns a full-width section card titled 模型分析结果 marked as automatically generated and read-only, with a 重新分析 button at its top right; it holds six small read-only judgment cards labeled 钩子, 共鸣场景, 主张, 论证, 金句, 行动指令, each tagged 模型分析, plus one explanatory footnote. There is no version number, no version dropdown and no version history anywhere. Also show the editing variant: 标题 and 正文 become editable, header buttons 取消 / 保存."
+  },
+  "P06": {
+    "title": "竞品文章列表",
+    "prompt": "Design a competitor-content table page titled 竞品文章 in a Chinese desktop admin tool, 240px sidebar. Header: title, primary button 录入竞品, secondary button 待采集清单. Toolbar with three controls only: an account dropdown select, a 类型 dropdown select (default 全部类型), and a search input — no completeness segmented control. Table columns 标题, 对标账号, 互动数据 (three inline numbers separated by dots), 类型, 拆解完整度 (four small squares labeled hook/structure/evidence/conversion where missing ones render as hollow outlines), 原文链接 (link icon), 操作. One row shows a gray 低置信 badge. Dense table styling, tabular numerals."
+  },
+  "P07": {
+    "title": "竞品文章详情 / 编辑",
+    "prompt": "Design a competitor article detail form page in a Chinese desktop admin tool with the 240px sidebar. Stacked white section cards. Card 1 基础信息: 标题, 对标账号, 原文链接, 发布时间, 类型标签 dropdown, and three inline number inputs 点赞 收藏 评论. Card 2 文章内容: a 标题 field and one large 正文 textarea for the pasted transcript, with a muted top-right hint saying no manual segmentation is needed. Card 3 模型分析 · 爆款四层拆解: read-only, four judgment cells labeled hook 钩子, structure 结构, evidence 证据, conversion 转化, each rendering one model sentence with a 模型分析 tag and no textarea, plus a 重新分析 button at the card's top right and a footnote that the model produces this analysis. Card 4 引用记录 listing two runs. Sticky bottom action bar with 保存 and 保存并去选题."
+  },
+  "P08": {
+    "title": "备选选题库",
+    "prompt": "Design a table page titled 备选选题库 in a Chinese desktop admin tool, 240px sidebar. Toolbar with type chips, segmented control 全部/未生成/已生成, search input. Table columns: T 编号, 一句话主张 (single line truncated), 类型, 四维分 (four tiny horizontal 8px bars followed by a bold total score), 已生成 N 篇 (number plus small dot indicators), 状态 badge (未生成 / 生成中 with pulsing dot / 已生成 3 篇), 最近生成时间, 操作 with 查看 and 用它写稿. Dense table, tabular numerals, thin dividers."
+  },
+  "P09": {
+    "title": "备选选题详情",
+    "prompt": "Design a topic detail page in a Chinese desktop admin tool, 240px sidebar. Top hero block: small label 一句话主张 · T-012, a bold 22px claim sentence, a type chip, a status badge, and two buttons on the right 查看来源运行 (outlined) and 用它写稿 (primary). Directly below, a full-width card titled 基本信息 laid out as a four-column key-value grid holding 编号, 类型, 状态, 已生成数量, 四维总分, 来源运行, 创建时间, 最近生成, plus two spans-across-two-columns fields: a four-bar score strip 四维明细 and a 风险说明 line tagged 模型说的. Then three equal columns: 三个标题方向 (three stacked rows prefixed by 冲突/利益/好奇 tags), 差异化角度 (two short compared paragraphs 别人怎么讲 and 我怎么讲), 痛点与对标引用 (a quoted pain line with an ID plus chip-style snapshot buttons). Bottom a compact table 已生成稿件 with columns S 编号, 版本, 字数, 时长, 状态, 时间."
+  },
+  "P10": {
+    "title": "备选文章库",
+    "prompt": "Design a table page titled 备选文章库 in a Chinese desktop admin tool, 240px sidebar. Under the title a pale gray one-line note explaining 已采纳 and 已发布. Table columns: S 编号, 标题, 类型, 来源选题 (T-code link), 当前版本, 字数, 时长, 状态 badge (已采纳 amber / 已发布 green), 操作 with text buttons 查看 修订 标记已发布 导出提词卡. Also show a small centered confirmation dialog titled 将把这条稿件标记为已发布 with two bullet lines and buttons 取消 / 确认标记."
+  },
+  "P11": {
+    "title": "备选文章详情",
+    "prompt": "Design a script detail page in a Chinese desktop admin tool, 240px sidebar. Left 60% card containing only a 标题 field and one plain 正文 textarea with paragraph spacing — no section labels inside the body. Right 340px panel as key-value rows: S code, status badge, type chip, link to source topic, current version dropdown, then a metrics card with five rows 字数/预估时长/单句超标率/书面词命中/模板句复用率 where passing values are green and exceeding ones red, then a 参考文章 list of snapshot cards each with a title, a timestamp and a colored status dot, then action buttons 修订 标记已发布 导出提词卡. Below both columns a full-width read-only card 模型分析结果 with three judgment cells 采用结构 / 结构选择理由 / 合规结论, each tagged 模型分析 or 系统判的, plus a footnote. Variant: editing state with a version list v1/v2/v3 at the top of the panel and a sticky bar 保存为新版本 · 将重算指标."
+  },
+  "P12": {
+    "title": "选题工作台 · 输入",
+    "prompt": "Design the first step of a topic generation wizard in a Chinese desktop admin tool, 240px sidebar. A horizontal 4-step stepper at top: 配置输入 (active) → 运行中 → 卡片裁决 → 入库. Main form card with: a multi-select article picker for 竞品文章 (search field, checkbox rows showing title, account, engagement numbers, selected chips above), a second identical picker for 历史文章 marked optional, a select for 文章类型, a tag-style input for 对标账号, a textarea 选题方向 with character counter, a stepper for 本轮卡数 set to 10. Amber hint when fewer than 3 competitors selected. Sticky bottom bar with a muted note about model call cost and one primary button 开始生成选题."
+  },
+  "P13": {
+    "title": "选题工作台 · 运行中",
+    "prompt": "Design a running-state pipeline screen in a Chinese desktop admin tool, 240px sidebar. Left 320px vertical stepper with eight nodes labeled read_profile, deconstruct_audience, collect, deconstruct_viral, cluster_demand, generate, score, gate1; each row shows a status icon (pending gray ring, running spinner, success green check, failed red cross, blocked orange shield), a duration on the right; one failed node shows an indented error line with 重试 2/3. Right area: a colored status banner at top and below it a streaming output log with mixed blocks — a cluster summary, per-article skeleton results, and a progress line 第 6 / 10 张. A subtle 取消运行 button top-right."
+  },
+  "P14": {
+    "title": "选题工作台 · 卡片裁决",
+    "prompt": "Design the review step of a topic generation wizard in a Chinese desktop admin tool, 240px sidebar. Top toolbar: a progress line 已裁决 3 / 10 with a thin progress bar, a secondary button 批量采纳全部未裁决, an export button. Main area: a 3-column grid of topic cards. Each card: header with #03 and a type chip and a status dot; a bold 16px claim line; three stacked title-direction rows each prefixed by a small tag 冲突/利益/好奇 and a copy icon; a pale gray block 差异化角度 with two compared lines 别人怎么讲 and 我怎么讲; a quoted pain line with an ID; a reference chip with a snapshot icon; a four-row score strip of thin bars with a large total score at bottom-right colored green when passing; a risk list where each item carries a small badge 模型说的 (slate) or 系统判的 (orange); footer buttons 采纳 (outlined green) and 驳回 (red text). One card is dimmed with an orange overlay and shows a single 查看拦截原因 button."
+  },
+  "P15": {
+    "title": "写稿工作台 · 输入",
+    "prompt": "Design the configuration step of a script writing wizard in a Chinese desktop admin tool, 240px sidebar. A 4-step stepper 选择选题 (done) → 配置 (active) → 运行中 → 双稿裁决. Form card: a topic selector card showing the claim and type with an 更改 link; a segmented duration control 60/90/120/180/240 plus 自定义 with a computed line 预计字数 ≈ 312 字; a grid of nine selectable structure cards, the first one labeled 模型随机 with a small caption; two separate reference pickers, one labeled 参考文章（同化） explaining style consistency with an amber 未发布 badge on some rows, another labeled 参考文章（异化） explaining competitor skeleton borrowing; a single-line 补充口径 input. Sticky bottom bar with one primary button 开始写稿."
+  },
+  "P16": {
+    "title": "写稿工作台 · 运行中",
+    "prompt": "Design the running state of a script writing wizard in a Chinese desktop admin tool, 240px sidebar. Left 300px vertical stepper with six nodes claim, structure, colloquial, timing, compliance, package with status icons and durations. Right area: two side-by-side empty document frames labeled 稿 A and 稿 B that fill progressively with section headings then paragraphs. Also show an overlay variant for a decision block titled 模型给出了两个并列主张，请选一个继续 containing two large selectable claim options and a small explanatory line, plus two banner variants: a red banner showing a timing deviation and an orange banner listing compliance hits with small badges."
+  },
+  "P17": {
+    "title": "写稿工作台 · A/B 裁决",
+    "prompt": "Design the comparison step of a script writing wizard in a Chinese desktop admin tool, 240px sidebar. A pinned top strip labeled 本轮共用主张 with one bold claim sentence. Below two equal columns 稿 A and 稿 B, each header holds only the draft label and a structure-type chip — no action button in the header. Each column shows six labeled paragraph blocks each with a small gray duration estimate, then an aligned metrics row of five items with green/red status colors where values differing between columns are highlighted, and finally one bottom row per column where a muted failure-summary line sits on the left and a pair of buttons sits flush at the far right: 驳回 (red outline) then 采纳 (green filled). Buttons in the two columns must be perfectly aligned on the same baseline. A sticky bottom bar shows a disabled-until-adopted 导出提词卡 button at its right and a muted hint on the left. Dense reading layout, generous line height for the document text only."
+  },
+  "P18": {
+    "title": "快照页",
+    "prompt": "Design a snapshot page in a Chinese desktop admin tool, 240px sidebar. Top toolbar: a breadcrumb S-011 → 参考文章 → 快照 with a muted timestamp line, and exactly two buttons on the right 查看原文 ↗ (external link, opens the original post in a new tab) and 返回稿件. Below it a single centered read-only text pane, max width 860px, very pale gray background, with a pinned amber strip at its top reading 这是快照，不随原文变化 and normal paragraph typography. One muted footnote under the pane. Do not include a side-by-side comparison pane, a sentence-level diff, added/removed highlighting, or a change-amount counter."
+  },
+  "P19": {
+    "title": "提词卡",
+    "prompt": "Design a print-friendly teleprompter card page in a Chinese desktop admin tool, single column 820px centered, no sidebar visible in the print variant. Header line with script title, S code and version, estimated duration, word count, speaking rate. Main table with columns 段落, 首句提示, 预计秒数, 累计时间, 换气点, 强调词 — six rows, first-column section labels, bold first-line prompts, right-aligned tabular seconds, small ▾ marks in the breathing column, light yellow highlight on emphasis words. Top-right buttons 导出 Markdown 打印 复制全文. A conditional amber footer strip about manual review."
+  },
+  "P20": {
+    "title": "运行记录",
+    "prompt": "Design a run-history page in a Chinese desktop admin tool, 240px sidebar. A table with columns Run ID, 类型, 状态 badge (success/partial/blocked/failed in green/amber/orange/red), 发起时间, 耗时, 节点进度 (a row of tiny 6px squares colored by node status), token, 操作 with 查看节点 and 复用快照重跑. Also show a 480px right drawer with a header summary, a node list with status, duration, retry count and error code, a muted line stating that unadopted outputs are not displayed, and one primary button 复用输入快照重跑."
+  },
+  "P21": {
+    "title": "设置",
+    "prompt": "Design a settings page with a secondary tab bar in a Chinese desktop admin tool, 240px sidebar. Exactly three tabs: 账号与安全 / 运行记录 / 用户管理. Under the tab bar a pale gray note line explaining that content rules such as banned words live in 账号档案 instead. Show the first tab: current account with role, a three-field password change row, last-login line and one muted footnote. Also show a compact 用户管理 table with columns 用户名, 角色, 最近登录 and a 新建用户 button plus a footnote. Do not include a 个人规则 tab or a banned-words input."
+  }
+}

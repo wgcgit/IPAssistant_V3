@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>语料库与组件规范</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary": "#7e3000",
+            "on-tertiary-fixed-variant": "#7b2f00",
+            "inverse-on-surface": "#f0f1f3",
+            "inverse-surface": "#2e3132",
+            "on-tertiary-fixed": "#351000",
+            "on-secondary-container": "#454386",
+            "tertiary-fixed-dim": "#ffb695",
+            "primary-fixed": "#e2dfff",
+            "surface-container-high": "#e7e8ea",
+            "error": "#ba1a1a",
+            "surface-variant": "#e1e2e4",
+            "primary-container": "#4f46e5",
+            "surface-tint": "#4d44e3",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#f2f4f6",
+            "on-surface-variant": "#464555",
+            "surface": "#f8f9fb",
+            "on-primary-fixed-variant": "#3323cc",
+            "secondary": "#58579b",
+            "tertiary-container": "#a44100",
+            "surface-bright": "#f8f9fb",
+            "surface-container-highest": "#e1e2e4",
+            "inverse-primary": "#c3c0ff",
+            "primary": "#3525cd",
+            "on-secondary-fixed": "#140f54",
+            "primary-fixed-dim": "#c3c0ff",
+            "tertiary-fixed": "#ffdbcc",
+            "surface-dim": "#d9dadc",
+            "outline-variant": "#c7c4d8",
+            "secondary-container": "#b6b4ff",
+            "on-primary-fixed": "#0f0069",
+            "on-error-container": "#93000a",
+            "on-primary": "#ffffff",
+            "outline": "#777587",
+            "on-surface": "#191c1e",
+            "secondary-fixed": "#e2dfff",
+            "surface-container": "#edeef0",
+            "on-tertiary": "#ffffff",
+            "on-background": "#191c1e",
+            "on-primary-container": "#dad7ff",
+            "on-secondary": "#ffffff",
+            "secondary-fixed-dim": "#c3c0ff",
+            "on-error": "#ffffff",
+            "error-container": "#ffdad6",
+            "on-tertiary-container": "#ffd2be",
+            "on-secondary-fixed-variant": "#413f82",
+            "background": "#f8f9fb"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "2rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "margin": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "gutter": "1rem"
+          },
+          "fontFamily": {
+            "metric-value": ["Inter"],
+            "badge-label": ["Inter"],
+            "card-title": ["Inter"],
+            "table-header": ["Inter"],
+            "body-medium": ["Inter"],
+            "body-default": ["Inter"],
+            "page-title": ["Inter"],
+            "caption": ["Inter"],
+            "section-title": ["Inter"]
+          },
+          "fontSize": {
+            "metric-value": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "badge-label": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "card-title": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "table-header": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "body-medium": ["13px", { "lineHeight": "1.5", "fontWeight": "500" }],
+            "body-default": ["13px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "page-title": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "caption": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "section-title": ["16px", { "lineHeight": "24px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 16px;
+      line-height: 1;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased">
+<aside class="bg-surface-container-lowest dark:bg-inverse-surface border-r border-outline-variant dark:border-outline fixed left-0 top-0 h-screen w-60 flex flex-col justify-between z-40 px-3 py-4">
+<div>
+<div class="px-3 pb-3 mb-3 border-b border-outline-variant">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-surface-container-low border border-outline-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-surface-variant">person</span>
+</div>
+<div class="min-w-0">
+<div class="font-card-title text-card-title text-on-surface dark:text-inverse-on-surface truncate">主账号</div>
+<div class="font-caption text-caption text-on-surface-variant truncate">@creator_admin</div>
+</div>
+</div>
+</div>
+<nav class="space-y-1">
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>工作台</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">lightbulb</span>
+<span>选题工作台</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">edit_note</span>
+<span>写稿工作台</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">folder</span>
+<span>资产</span>
+</a>
+<a class="flex items-center gap-3 bg-surface-container-low text-primary-container dark:text-inverse-primary font-body-medium text-body-medium px-3 py-2 rounded transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">library_books</span>
+<span>语料库</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">person</span>
+<span>账号档案</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>设置</span>
+</a>
+</nav>
+</div>
+<div class="px-3 pt-3 border-t border-outline-variant">
+<div class="font-caption text-caption text-on-surface-variant">v2.4.0 · 内部创作系统</div>
+</div>
+</aside>
+<main class="ml-60 min-h-screen p-6 space-y-6">
+<header class="flex items-center justify-between">
+<div>
+<h1 class="font-page-title text-page-title text-on-surface">语料库与组件规范</h1>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-3.5 py-2 rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-body-medium text-body-medium hover:bg-surface-container-low transition-colors duration-150" type="button">
+          导出配置
+        </button>
+<button class="px-3.5 py-2 rounded bg-primary-container text-on-primary font-body-medium text-body-medium hover:bg-primary transition-colors duration-150" onclick="openModal()" type="button">
+          + 新建标签
+        </button>
+</div>
+</header>
+<section class="flex flex-wrap items-center gap-3 bg-surface-container-lowest border border-outline-variant rounded-lg p-3 shadow-sm">
+<div class="relative">
+<select class="h-8 pl-3 pr-8 rounded bg-surface-container-lowest border border-outline-variant font-body-default text-body-default text-on-surface focus:outline-none focus:border-primary-container focus:ring-0">
+<option value="all">类型筛选：全部类型</option>
+<option value="review">深度测评</option>
+<option value="oral">口播脚本</option>
+<option value="news">资讯快评</option>
+</select>
+</div>
+<div class="h-4 w-px bg-outline-variant"></div>
+<div class="flex flex-wrap items-center gap-2" id="active-filters">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-container-low border border-primary-container text-primary-container font-badge-label text-badge-label">
+<span>深度测评</span>
+<button class="hover:text-on-surface flex items-center" onclick="this.parentElement.remove()" type="button">
+<span class="material-symbols-outlined" style="font-size: 14px;">close</span>
+</button>
+</span>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-container-low border border-primary-container text-primary-container font-badge-label text-badge-label">
+<span>口播脚本</span>
+<button class="hover:text-on-surface flex items-center" onclick="this.parentElement.remove()" type="button">
+<span class="material-symbols-outlined" style="font-size: 14px;">close</span>
+</button>
+</span>
+</div>
+</section>
+<section class="bg-surface-container-lowest border border-outline-variant rounded-lg shadow-sm overflow-hidden">
+<div class="px-4 py-3 border-b border-outline-variant flex items-center justify-between">
+<h2 class="font-section-title text-section-title text-on-surface">基础组件规范</h2>
+<span class="font-caption text-caption text-on-surface-variant">Tokens &amp; Data Table</span>
+</div>
+<div class="p-4 space-y-6">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="space-y-2">
+<div class="font-table-header text-table-header text-on-surface-variant">标签芯片 (Tag Chips)</div>
+<div class="flex flex-wrap gap-2">
+<span class="px-2 py-0.5 rounded bg-surface-container-low border border-outline-variant text-on-surface font-badge-label text-badge-label">深度测评</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-low border border-outline-variant text-on-surface font-badge-label text-badge-label">口播脚本</span>
+<span class="px-2 py-0.5 rounded bg-primary-fixed border border-primary-container text-on-primary-fixed-variant font-badge-label text-badge-label">高完播率</span>
+</div>
+</div>
+<div class="space-y-2">
+<div class="font-table-header text-table-header text-on-surface-variant">状态徽标 (Status Badges)</div>
+<div class="flex flex-wrap gap-2">
+<span class="px-2 py-0.5 rounded bg-primary-fixed text-on-primary-fixed-variant font-badge-label text-badge-label">已发布</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-low border border-outline-variant text-on-surface-variant font-badge-label text-badge-label">草稿中</span>
+<span class="px-2 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed-variant font-badge-label text-badge-label">待审核</span>
+</div>
+</div>
+<div class="space-y-2">
+<div class="font-table-header text-table-header text-on-surface-variant">操作按钮 (Action Buttons)</div>
+<div class="flex flex-wrap gap-2">
+<button class="px-3 py-1.5 rounded bg-primary-container text-on-primary font-body-medium text-body-medium hover:bg-primary transition-colors duration-150" type="button">主要操作</button>
+<button class="px-3 py-1.5 rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-body-medium text-body-medium hover:bg-surface-container-low transition-colors duration-150" type="button">次要操作</button>
+</div>
+</div>
+</div>
+<div class="border border-outline-variant rounded-lg overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="py-2.5 px-4 font-table-header text-table-header text-on-surface-variant">脚本标题</th>
+<th class="py-2.5 px-4 font-table-header text-table-header text-on-surface-variant">标签</th>
+<th class="py-2.5 px-4 font-table-header text-table-header text-on-surface-variant">状态</th>
+<th class="py-2.5 px-4 font-table-header text-table-header text-on-surface-variant text-right">脚本字数</th>
+<th class="py-2.5 px-4 font-table-header text-table-header text-on-surface-variant text-right">预计时长</th>
+<th class="py-2.5 px-4 font-table-header text-table-header text-on-surface-variant text-right">完播率</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant font-body-default text-body-default">
+<tr class="hover:bg-surface-container-low transition-colors duration-150">
+<td class="py-2.5 px-4 font-body-medium text-body-medium text-on-surface">M4 Max 芯片深度实测：剪辑工作流全链路对比</td>
+<td class="py-2.5 px-4">
+<span class="px-2 py-0.5 rounded bg-surface-container-low border border-outline-variant text-on-surface font-badge-label text-badge-label">深度测评</span>
+</td>
+<td class="py-2.5 px-4">
+<span class="px-2 py-0.5 rounded bg-primary-fixed text-on-primary-fixed-variant font-badge-label text-badge-label">已发布</span>
+</td>
+<td class="py-2.5 px-4 text-right tabular-nums">2,480</td>
+<td class="py-2.5 px-4 text-right tabular-nums">08:15</td>
+<td class="py-2.5 px-4 text-right tabular-nums font-body-medium text-body-medium text-on-surface">64.2%</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors duration-150">
+<td class="py-2.5 px-4 font-body-medium text-body-medium text-on-surface">为什么今年旗舰机都不约而同换了直屏？</td>
+<td class="py-2.5 px-4">
+<span class="px-2 py-0.5 rounded bg-surface-container-low border border-outline-variant text-on-surface font-badge-label text-badge-label">口播脚本</span>
+</td>
+<td class="py-2.5 px-4">
+<span class="px-2 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed-variant font-badge-label text-badge-label">待审核</span>
+</td>
+<td class="py-2.5 px-4 text-right tabular-nums">1,640</td>
+<td class="py-2.5 px-4 text-right tabular-nums">05:30</td>
+<td class="py-2.5 px-4 text-right tabular-nums font-body-medium text-body-medium text-on-surface">58.7%</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors duration-150">
+<td class="py-2.5 px-4 font-body-medium text-body-medium text-on-surface">桌面极简改造：一根雷电线解决所有供电与扩展</td>
+<td class="py-2.5 px-4">
+<span class="px-2 py-0.5 rounded bg-primary-fixed border border-primary-container text-on-primary-fixed-variant font-badge-label text-badge-label">高完播率</span>
+</td>
+<td class="py-2.5 px-4">
+<span class="px-2 py-0.5 rounded bg-surface-container-low border border-outline-variant text-on-surface-variant font-badge-label text-badge-label">草稿中</span>
+</td>
+<td class="py-2.5 px-4 text-right tabular-nums">1,120</td>
+<td class="py-2.5 px-4 text-right tabular-nums">04:05</td>
+<td class="py-2.5 px-4 text-right tabular-nums font-body-medium text-body-medium text-on-surface">--</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+<section class="bg-surface-container-lowest border border-outline-variant rounded-lg shadow-sm flex flex-col">
+<div class="px-4 py-3 border-b border-outline-variant flex items-center justify-between">
+<h2 class="font-section-title text-section-title text-on-surface">空状态规范</h2>
+<span class="font-caption text-caption text-on-surface-variant">Empty Page State</span>
+</div>
+<div class="flex-1 flex flex-col items-center justify-center text-center p-10">
+<div class="w-10 h-10 rounded-lg border border-outline-variant flex items-center justify-center mb-3 text-on-surface-variant">
+<span class="material-symbols-outlined">library_books</span>
+</div>
+<div class="font-card-title text-card-title text-on-surface mb-1">暂无匹配语料</div>
+<p class="font-body-default text-body-default text-on-surface-variant max-w-xs mb-4">
+            当前筛选条件下未找到相关脚本语料，请尝试清除筛选条件或新建语料标签。
+          </p>
+<button class="px-3.5 py-1.5 rounded bg-primary-container text-on-primary font-body-medium text-body-medium hover:bg-primary transition-colors duration-150" type="button">
+            重置筛选条件
+          </button>
+</div>
+</section>
+<section class="bg-surface-container-lowest border border-outline-variant rounded-lg shadow-sm flex flex-col">
+<div class="px-4 py-3 border-b border-outline-variant flex items-center justify-between">
+<h2 class="font-section-title text-section-title text-on-surface">居中弹窗规范</h2>
+<span class="font-caption text-caption text-on-surface-variant">Centered Modal Preview</span>
+</div>
+<div class="p-6 bg-surface-container-low flex items-center justify-center flex-1">
+<div class="w-full max-w-md bg-surface-container-lowest border border-outline-variant rounded-lg shadow-sm">
+<div class="px-5 py-4 border-b border-outline-variant flex items-center justify-between">
+<h3 class="font-section-title text-section-title text-on-surface">新建标签</h3>
+<button class="text-on-surface-variant hover:text-on-surface" type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="p-5 space-y-4">
+<div class="space-y-1.5">
+<label class="block font-body-medium text-body-medium text-on-surface">标签名称</label>
+<input class="w-full h-9 px-3 rounded bg-surface-container-lowest border border-outline-variant font-body-default text-body-default text-on-surface focus:outline-none focus:border-primary-container focus:ring-0" placeholder="例如：高完播率" type="text"/>
+</div>
+<div class="space-y-1.5">
+<label class="block font-body-medium text-body-medium text-on-surface">所属类型</label>
+<select class="w-full h-9 px-3 rounded bg-surface-container-lowest border border-outline-variant font-body-default text-body-default text-on-surface focus:outline-none focus:border-primary-container focus:ring-0">
+<option>内容体裁</option>
+<option>数据表现</option>
+<option>制作阶段</option>
+</select>
+</div>
+<div class="space-y-1.5">
+<label class="block font-body-medium text-body-medium text-on-surface">颜色分类</label>
+<div class="flex flex-wrap gap-2">
+<span class="px-2.5 py-1 rounded bg-primary-fixed border border-primary-container text-on-primary-fixed-variant font-badge-label text-badge-label cursor-pointer">靛蓝（默认）</span>
+<span class="px-2.5 py-1 rounded bg-surface-container-low border border-outline-variant text-on-surface font-badge-label text-badge-label cursor-pointer">中性灰</span>
+<span class="px-2.5 py-1 rounded bg-tertiary-fixed border border-outline-variant text-on-tertiary-fixed-variant font-badge-label text-badge-label cursor-pointer">暖橙</span>
+</div>
+</div>
+</div>
+<div class="px-5 py-3 border-t border-outline-variant flex items-center justify-end gap-2">
+<button class="px-3.5 py-1.5 rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-body-medium text-body-medium hover:bg-surface-container-low transition-colors duration-150" type="button">取消</button>
+<button class="px-3.5 py-1.5 rounded bg-primary-container text-on-primary font-body-medium text-body-medium hover:bg-primary transition-colors duration-150" type="button">确认创建</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<div class="hidden fixed inset-0 z-50 flex items-center justify-center bg-on-surface/40 p-4" id="create-tag-modal">
+<div class="w-full max-w-md bg-surface-container-lowest border border-outline-variant rounded-lg shadow-sm">
+<div class="px-5 py-4 border-b border-outline-variant flex items-center justify-between">
+<h3 class="font-section-title text-section-title text-on-surface">新建标签</h3>
+<button class="text-on-surface-variant hover:text-on-surface" onclick="closeModal()" type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="p-5 space-y-4">
+<div class="space-y-1.5">
+<label class="block font-body-medium text-body-medium text-on-surface">标签名称</label>
+<input class="w-full h-9 px-3 rounded bg-surface-container-lowest border border-outline-variant font-body-default text-body-default text-on-surface focus:outline-none focus:border-primary-container focus:ring-0" placeholder="输入标签名称" type="text"/>
+</div>
+<div class="space-y-1.5">
+<label class="block font-body-medium text-body-medium text-on-surface">所属类型</label>
+<select class="w-full h-9 px-3 rounded bg-surface-container-lowest border border-outline-variant font-body-default text-body-default text-on-surface focus:outline-none focus:border-primary-container focus:ring-0">
+<option>内容体裁</option>
+<option>数据表现</option>
+<option>制作阶段</option>
+</select>
+</div>
+<div class="space-y-1.5">
+<label class="block font-body-medium text-body-medium text-on-surface">颜色分类</label>
+<div class="flex flex-wrap gap-2">
+<span class="px-2.5 py-1 rounded bg-primary-fixed border border-primary-container text-on-primary-fixed-variant font-badge-label text-badge-label cursor-pointer">靛蓝（默认）</span>
+<span class="px-2.5 py-1 rounded bg-surface-container-low border border-outline-variant text-on-surface font-badge-label text-badge-label cursor-pointer">中性灰</span>
+<span class="px-2.5 py-1 rounded bg-tertiary-fixed border border-outline-variant text-on-tertiary-fixed-variant font-badge-label text-badge-label cursor-pointer">暖橙</span>
+</div>
+</div>
+</div>
+<div class="px-5 py-3 border-t border-outline-variant flex items-center justify-end gap-2">
+<button class="px-3.5 py-1.5 rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-body-medium text-body-medium hover:bg-surface-container-low transition-colors duration-150" onclick="closeModal()" type="button">取消</button>
+<button class="px-3.5 py-1.5 rounded bg-primary-container text-on-primary font-body-medium text-body-medium hover:bg-primary transition-colors duration-150" onclick="closeModal()" type="button">确认创建</button>
+</div>
+</div>
+</div>
+<script>
+    function openModal() {
+      document.getElementById('create-tag-modal').classList.remove('hidden');
+    }
+    function closeModal() {
+      document.getElementById('create-tag-modal').classList.add('hidden');
+    }
+  </script>
+</body></html>

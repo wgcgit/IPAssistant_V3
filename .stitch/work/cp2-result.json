@@ -1,0 +1,20 @@
+{
+ "id": 7,
+ "jsonrpc": "2.0",
+ "result": {
+  "content": [
+   {
+    "text": "{\"name\":\"projects/1829072604663856110\",\"title\":\"IPAssistant_V3\",\"visibility\":\"PRIVATE\",\"projectType\":\"PROJECT_DESIGN\",\"origin\":\"MCP\",\"dataBoundary\":\"CONSUMER_3P\"}",
+    "type": "text"
+   }
+  ],
+  "structuredContent": {
+   "dataBoundary": "CONSUMER_3P",
+   "name": "projects/1829072604663856110",
+   "origin": "MCP",
+   "projectType": "PROJECT_DESIGN",
+   "title": "IPAssistant_V3",
+   "visibility": "PRIVATE"
+  }
+ }
+}

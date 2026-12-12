@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>参考文章快照 - ScriptDesk Admin</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-dim": "#d9dadc",
+            "tertiary-fixed-dim": "#ffb695",
+            "on-secondary-fixed-variant": "#413f82",
+            "surface-container-high": "#e7e8ea",
+            "on-tertiary-container": "#ffd2be",
+            "secondary-fixed-dim": "#c3c0ff",
+            "inverse-primary": "#c3c0ff",
+            "secondary-fixed": "#e2dfff",
+            "surface": "#f8f9fb",
+            "primary-fixed-dim": "#c3c0ff",
+            "surface-container": "#edeef0",
+            "outline-variant": "#c7c4d8",
+            "on-tertiary-fixed-variant": "#7b2f00",
+            "on-secondary-fixed": "#140f54",
+            "on-background": "#191c1e",
+            "on-primary": "#ffffff",
+            "on-primary-fixed-variant": "#3323cc",
+            "on-primary-container": "#dad7ff",
+            "tertiary-fixed": "#ffdbcc",
+            "surface-container-lowest": "#ffffff",
+            "primary": "#3525cd",
+            "surface-container-low": "#f2f4f6",
+            "primary-container": "#4f46e5",
+            "on-error": "#ffffff",
+            "surface-tint": "#4d44e3",
+            "on-tertiary-fixed": "#351000",
+            "on-surface": "#191c1e",
+            "inverse-on-surface": "#f0f1f3",
+            "secondary-container": "#b6b4ff",
+            "secondary": "#58579b",
+            "on-surface-variant": "#464555",
+            "on-tertiary": "#ffffff",
+            "on-secondary": "#ffffff",
+            "on-secondary-container": "#454386",
+            "outline": "#777587",
+            "tertiary": "#7e3000",
+            "on-error-container": "#93000a",
+            "tertiary-container": "#a44100",
+            "primary-fixed": "#e2dfff",
+            "error": "#ba1a1a",
+            "on-primary-fixed": "#0f0069",
+            "background": "#f8f9fb",
+            "error-container": "#ffdad6",
+            "surface-variant": "#e1e2e4",
+            "surface-container-highest": "#e1e2e4",
+            "surface-bright": "#f8f9fb",
+            "inverse-surface": "#2e3132"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "gutter": "1rem",
+            "margin": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-xl": "2rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "metric-value": ["Inter"],
+            "badge-label": ["Inter"],
+            "body-medium": ["Inter"],
+            "section-title": ["Inter"],
+            "card-title": ["Inter"],
+            "body-default": ["Inter"],
+            "page-title": ["Inter"],
+            "table-header": ["Inter"],
+            "caption": ["Inter"]
+          },
+          "fontSize": {
+            "metric-value": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "badge-label": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "body-medium": ["13px", { "lineHeight": "1.5", "fontWeight": "500" }],
+            "section-title": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "card-title": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "body-default": ["13px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "page-title": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "table-header": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "caption": ["12px", { "lineHeight": "16px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 18px;
+      line-height: 1;
+      user-select: none;
+    }
+    .snapshot-container {
+      max-width: 860px;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-default text-body-default antialiased">
+<div class="min-h-screen flex">
+<!-- Fixed Left Sidebar -->
+<aside class="fixed left-0 top-0 h-screen w-60 bg-surface-container-lowest dark:bg-inverse-surface border-r border-outline-variant dark:border-outline flex flex-col justify-between z-40 px-3 py-4">
+<div class="flex flex-col gap-6">
+<!-- Brand / Account Header -->
+<div class="flex items-center gap-3 px-3 py-1.5">
+<div aria-label="Creator account avatar" class="w-8 h-8 rounded bg-primary-fixed flex items-center justify-center text-primary font-card-title text-card-title shrink-0">
+            主
+          </div>
+<div class="flex flex-col min-w-0">
+<span class="font-card-title text-card-title text-on-surface dark:text-inverse-on-surface truncate">主账号</span>
+<span class="font-caption text-caption text-on-surface-variant truncate">@creator_admin</span>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="主导航" class="flex flex-col gap-1">
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded transition-colors duration-150 hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>工作台</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded transition-colors duration-150 hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface" href="#">
+<span class="material-symbols-outlined" data-icon="lightbulb">lightbulb</span>
+<span>选题工作台</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 bg-surface-container-low text-primary-container dark:text-inverse-primary font-body-medium text-body-medium px-3 py-2 rounded transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="edit_note">edit_note</span>
+<span>写稿工作台</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded transition-colors duration-150 hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface" href="#">
+<span class="material-symbols-outlined" data-icon="folder">folder</span>
+<span>资产</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded transition-colors duration-150 hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface" href="#">
+<span class="material-symbols-outlined" data-icon="library_books">library_books</span>
+<span>语料库</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded transition-colors duration-150 hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span>账号档案</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded transition-colors duration-150 hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>设置</span>
+</a>
+</nav>
+</div>
+<div class="px-3 py-2 border-t border-outline-variant">
+<span class="font-caption text-caption text-on-surface-variant">ScriptDesk Admin</span>
+</div>
+</aside>
+<!-- Main Workspace -->
+<main class="ml-60 flex-1 bg-surface min-h-screen flex flex-col">
+<!-- Top Toolbar -->
+<header class="bg-surface-container-lowest border-b border-outline-variant px-6 py-4 flex items-center justify-between gap-4">
+<div class="flex flex-col gap-0.5">
+<h1 class="font-page-title text-page-title text-on-surface">S-011 → 参考文章 → 快照</h1>
+<p class="font-caption text-caption text-on-surface-variant">快照采集于 2025-05-12 14:32:08</p>
+</div>
+<div class="flex items-center gap-3 shrink-0">
+<a class="inline-flex items-center justify-center px-3.5 py-2 rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-body-medium text-body-medium hover:bg-surface-container-low transition-colors duration-150" href="https://example.com/original-article" rel="noopener noreferrer" target="_blank">
+            查看原文 ↗
+          </a>
+<button class="inline-flex items-center justify-center px-3.5 py-2 rounded bg-primary-container text-on-primary font-body-medium text-body-medium hover:bg-primary transition-colors duration-150" onclick="window.history.back()" type="button">
+            返回稿件
+          </button>
+</div>
+</header>
+<!-- Workspace Content -->
+<div class="flex-1 px-6 py-8">
+<div class="snapshot-container mx-auto flex flex-col gap-3">
+<!-- Centered Read-Only Text Pane -->
+<article class="bg-surface-container-low border border-outline-variant rounded-lg overflow-hidden">
+<!-- Pinned Amber Strip -->
+<div class="bg-tertiary-fixed border-b border-tertiary-fixed-dim px-5 py-2.5 flex items-center gap-2 text-on-tertiary-fixed-variant font-body-medium text-body-medium">
+<span class="material-symbols-outlined" data-icon="info">info</span>
+<span>这是快照，不随原文变化</span>
+</div>
+<!-- Read-Only Article Content -->
+<div class="px-8 py-7 flex flex-col gap-5 text-on-surface">
+<h2 class="font-section-title text-section-title text-on-surface">
+                为什么长视频创作者正在重新回归“结构化脚本”？
+              </h2>
+<p class="font-body-default text-body-default text-on-surface leading-relaxed">
+                在过去两年的内容生态中，许多创作者倾向于采用即兴口播或碎片化剪辑来提升更新频率。然而，随着平台推荐机制逐渐向完播率与有效互动倾斜，单纯依靠情绪密度和节奏刺激的内容开始出现明显的数据波动。观众在信息过载的环境中，对“言之有物”的耐心阈值反而变得更高。
+              </p>
+<p class="font-body-default text-body-default text-on-surface leading-relaxed">
+                结构化脚本的核心价值，并不在于限制表达的自由度，而是在拍摄之前完成逻辑闭环的验证。一个成熟的参考文本通常包含三个关键节点：前三十秒的认知冲突建立、中段案例与数据的交叉印证，以及结尾处可被观众带走的行动启发。这种写作方式能够显著降低后期粗剪时的返工成本。
+              </p>
+<p class="font-body-default text-body-default text-on-surface leading-relaxed">
+                在实际的团队协作场景中，文案与剪辑往往是异步推进的。当脚本以模块化段落呈现时，剪辑师可以更准确地预判B-roll素材的调度节奏，运营人员也能更快提取出用于封面和标题的核心卖点。相比于整段式的散文叙事，分段清晰的参考文本在工业化生产流程中具备更高的复用率。
+              </p>
+<p class="font-body-default text-body-default text-on-surface leading-relaxed">
+                值得注意的是，过度依赖模板同样会带来同质化风险。优秀的创作者通常会在标准结构之上保留约百分之二十的个人化表达空间——例如独特的行业观察视角、克制的幽默感，或是基于真实一线经验的细节补充。这些无法被轻易复制的语料，才是决定账号长期辨识度的关键所在。
+              </p>
+</div>
+</article>
+<!-- Muted Footnote -->
+<p class="font-caption text-caption text-on-surface-variant text-center">
+            仅供写作参考与溯源核对，正文内容以快照生成时刻为准。
+          </p>
+</div>
+</div>
+</main>
+</div>
+</body></html>

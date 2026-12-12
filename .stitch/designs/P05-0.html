@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>文章详情 - 语料库</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-tertiary-container": "#ffd2be",
+            "secondary-fixed": "#e2dfff",
+            "on-primary-fixed-variant": "#3323cc",
+            "on-background": "#191c1e",
+            "background": "#f8f9fb",
+            "inverse-primary": "#c3c0ff",
+            "on-surface": "#191c1e",
+            "on-tertiary": "#ffffff",
+            "surface-container": "#edeef0",
+            "inverse-surface": "#2e3132",
+            "surface-variant": "#e1e2e4",
+            "on-surface-variant": "#464555",
+            "on-tertiary-fixed-variant": "#7b2f00",
+            "on-error-container": "#93000a",
+            "surface-container-highest": "#e1e2e4",
+            "on-primary": "#ffffff",
+            "on-tertiary-fixed": "#351000",
+            "surface": "#f8f9fb",
+            "tertiary-fixed": "#ffdbcc",
+            "outline-variant": "#c7c4d8",
+            "inverse-on-surface": "#f0f1f3",
+            "on-primary-fixed": "#0f0069",
+            "primary-fixed": "#e2dfff",
+            "surface-tint": "#4d44e3",
+            "on-error": "#ffffff",
+            "tertiary-fixed-dim": "#ffb695",
+            "on-secondary-container": "#454386",
+            "on-secondary-fixed-variant": "#413f82",
+            "tertiary-container": "#a44100",
+            "secondary": "#58579b",
+            "on-secondary": "#ffffff",
+            "error-container": "#ffdad6",
+            "error": "#ba1a1a",
+            "primary": "#3525cd",
+            "primary-container": "#4f46e5",
+            "outline": "#777587",
+            "surface-dim": "#d9dadc",
+            "surface-container-low": "#f2f4f6",
+            "secondary-container": "#b6b4ff",
+            "on-primary-container": "#dad7ff",
+            "on-secondary-fixed": "#140f54",
+            "surface-bright": "#f8f9fb",
+            "surface-container-lowest": "#ffffff",
+            "tertiary": "#7e3000",
+            "primary-fixed-dim": "#c3c0ff",
+            "surface-container-high": "#e7e8ea",
+            "secondary-fixed-dim": "#c3c0ff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "margin": "1.5rem",
+            "space-xl": "2rem",
+            "space-xs": "0.25rem",
+            "gutter": "1rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "metric-value": ["Inter"],
+            "badge-label": ["Inter"],
+            "table-header": ["Inter"],
+            "section-title": ["Inter"],
+            "body-default": ["Inter"],
+            "body-medium": ["Inter"],
+            "caption": ["Inter"],
+            "page-title": ["Inter"],
+            "card-title": ["Inter"]
+          },
+          "fontSize": {
+            "metric-value": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "badge-label": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "table-header": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "section-title": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-default": ["13px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "body-medium": ["13px", { "lineHeight": "1.5", "fontWeight": "500" }],
+            "caption": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "page-title": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "card-title": ["14px", { "lineHeight": "20px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 18px;
+      line-height: 1;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-default text-body-default antialiased">
+<!-- Fixed Left Sidebar (240px / w-60) -->
+<aside class="fixed left-0 top-0 h-screen w-60 flex flex-col justify-between z-40 px-3 py-4 bg-surface-container-lowest dark:bg-inverse-surface border-r border-outline-variant dark:border-outline">
+<div class="flex flex-col gap-6">
+<!-- Brand / Account Header -->
+<div class="flex items-center gap-3 px-2 py-1">
+<div aria-label="Creator account avatar" class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center text-primary font-card-title text-card-title shrink-0">
+          主
+        </div>
+<div class="flex flex-col min-w-0">
+<span class="font-card-title text-card-title text-on-surface dark:text-inverse-on-surface truncate">主账号</span>
+<span class="font-caption text-caption text-on-surface-variant truncate">@creator_admin</span>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="主导航" class="flex flex-col gap-1">
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>工作台</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="lightbulb">lightbulb</span>
+<span>选题工作台</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="edit_note">edit_note</span>
+<span>写稿工作台</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="folder">folder</span>
+<span>资产</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 bg-surface-container-low text-primary-container dark:text-inverse-primary font-body-medium text-body-medium px-3 py-2 rounded transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="library_books" data-weight="fill" style="font-variation-settings: 'FILL' 1;">library_books</span>
+<span>语料库</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span>账号档案</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant font-body-default text-body-default px-3 py-2 rounded hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>设置</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Utility Info -->
+<div class="px-3 py-2 border-t border-outline-variant">
+<span class="font-caption text-caption text-on-surface-variant">创作者内容管理系统</span>
+</div>
+</aside>
+<!-- Main Content Area -->
+<div class="pl-60 min-h-screen flex flex-col">
+<!-- Top Page Header -->
+<header class="bg-surface-container-lowest border-b border-outline-variant px-6 py-4 flex items-center justify-between sticky top-0 z-30">
+<div class="flex items-center gap-3">
+<button aria-label="返回" class="inline-flex items-center justify-center w-8 h-8 rounded border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-150" type="button">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-page-title text-page-title text-on-surface">文章详情</h1>
+</div>
+<div class="flex items-center gap-3">
+<button class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded bg-primary-container text-on-primary font-body-medium text-body-medium hover:bg-primary transition-colors duration-150" type="button">
+<span class="material-symbols-outlined" data-icon="edit" style="font-size: 16px;">edit</span>
+<span>编辑</span>
+</button>
+</div>
+</header>
+<!-- Main Workspace -->
+<main class="p-6 flex flex-col gap-4 max-w-[1440px] w-full mx-auto">
+<!-- Top Section: Two-Column Layout -->
+<div class="flex flex-col lg:flex-row gap-4 items-start">
+<!-- Left: Wide Document Card (Pure Text Only) -->
+<article class="flex-1 min-w-0 bg-surface-container-lowest border border-outline-variant rounded-lg p-6 shadow-sm">
+<!-- Title Field -->
+<div class="pb-5 mb-5 border-b border-outline-variant">
+<div class="font-caption text-caption text-on-surface-variant mb-1.5">标题</div>
+<h2 class="font-page-title text-page-title text-on-surface">
+              为什么今年所有消费品牌都在做「会员订阅制」？深度拆解背后的现金流逻辑
+            </h2>
+</div>
+<!-- Body Field (Pure Text with Clear Paragraph Spacing) -->
+<div>
+<div class="font-caption text-caption text-on-surface-variant mb-3">正文</div>
+<div class="flex flex-col gap-4 font-body-default text-body-default text-on-surface leading-relaxed">
+<p>
+                你有没有发现，过去一年里，从街角的精品咖啡店，到线上新锐护肤品牌，甚至连卖宠物鲜粮的商家，都在推自己的“月度会员卡”或“季度订阅盒”？表面上看，这是品牌为了锁住老客户、提升复购率的常规营销动作，但如果把财报摊开来看，你会发现事情远没有这么简单。
+              </p>
+<p>
+                在流量红利见顶的今天，获客成本正在以每年 25% 以上的速度攀升。过去那种“投流拉新、首单亏损、靠后续自然复购回本”的打法，在现金流越来越紧张的大环境下已经很难跑通。品牌方现在最缺的不是曝光，而是可预测的未来现金流。
+              </p>
+<p>
+                订阅制的核心价值，在于把原本高度不确定的“单次交易”，转化为可量化的“周期性预收款”。当一家品牌拥有十万名年费会员时，它在年初就已经锁定了未来十二个月的基础营收盘。这笔资金不仅能大幅降低供应链的备货风险，还能让品牌在和上游代工厂谈判时，拿到更低的采购单价和更长的账期。
+              </p>
+<p>
+                更重要的是，订阅制改变了品牌与用户之间的博弈关系。在传统零售模式中，每一次交易结束，品牌都需要重新花钱把用户“买”回来；而在订阅制下，用户已经为未来一段时间的服务付了费，品牌团队的工作重心会从“如何刺激下一次下单”，自然转移到“如何确保用户在续费周期内持续获得超预期体验”。
+              </p>
+<p>
+                当然，并不是所有品类都适合盲目上马订阅制。高频消耗、标准化程度高、且具备一定客单价门槛的产品，才更容易跑出健康的续费率模型。如果你正在经营自己的消费品牌，不妨先算一笔账：你的核心用户一年会复购几次？如果答案超过三次，或许现在就是测试最小化订阅方案的最佳时机。
+              </p>
+</div>
+</div>
+</article>
+<!-- Right: 340px Information Panel Card -->
+<aside class="w-full lg:w-[340px] shrink-0 bg-surface-container-lowest border border-outline-variant rounded-lg p-5 shadow-sm flex flex-col gap-6">
+<!-- Upper Half: Key-Value Rows -->
+<div>
+<h3 class="font-card-title text-card-title text-on-surface mb-3">基本信息</h3>
+<dl class="divide-y divide-outline-variant">
+<div class="py-2.5 flex items-center justify-between gap-4">
+<dt class="font-body-default text-body-default text-on-surface-variant">分类</dt>
+<dd class="font-body-medium text-body-medium text-on-surface">商业深度 · 消费趋势</dd>
+</div>
+<div class="py-2.5 flex items-center justify-between gap-4">
+<dt class="font-body-default text-body-default text-on-surface-variant">字数</dt>
+<dd class="font-body-medium text-body-medium text-on-surface tabular-nums">1,842 字</dd>
+</div>
+<div class="py-2.5 flex items-center justify-between gap-4">
+<dt class="font-body-default text-body-default text-on-surface-variant">时长</dt>
+<dd class="font-body-medium text-body-medium text-on-surface tabular-nums">06:15</dd>
+</div>
+<div class="py-2.5 flex items-center justify-between gap-4">
+<dt class="font-body-default text-body-default text-on-surface-variant">发布日期</dt>
+<dd class="font-body-medium text-body-medium text-on-surface tabular-nums">2025-02-18</dd>
+</div>
+<div class="py-2.5 flex items-center justify-between gap-4">
+<dt class="font-body-default text-body-default text-on-surface-variant">来源</dt>
+<dd class="font-body-medium text-body-medium text-on-surface">行业洞察专栏</dd>
+</div>
+</dl>
+</div>
+<!-- Lower Half: Citations List -->
+<div class="pt-4 border-t border-outline-variant">
+<h3 class="font-card-title text-card-title text-on-surface mb-3">被引用</h3>
+<ul class="flex flex-col gap-2.5">
+<li>
+<a class="group flex items-center justify-between gap-3 p-2.5 rounded border border-outline-variant bg-surface-container-low/50 hover:bg-surface-container-low transition-colors duration-150" href="#">
+<div class="flex flex-col min-w-0">
+<span class="font-body-medium text-body-medium text-on-surface truncate group-hover:text-primary-container transition-colors">消费品牌年度复盘视频脚本</span>
+<span class="font-caption text-caption text-on-surface-variant tabular-nums">2025-02-20 14:32</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary-container shrink-0" data-icon="open_in_new" style="font-size: 16px;">open_in_new</span>
+</a>
+</li>
+<li>
+<a class="group flex items-center justify-between gap-3 p-2.5 rounded border border-outline-variant bg-surface-container-low/50 hover:bg-surface-container-low transition-colors duration-150" href="#">
+<div class="flex flex-col min-w-0">
+<span class="font-body-medium text-body-medium text-on-surface truncate group-hover:text-primary-container transition-colors">Q1 私域运营增长策略周报</span>
+<span class="font-caption text-caption text-on-surface-variant tabular-nums">2025-02-19 09:15</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary-container shrink-0" data-icon="open_in_new" style="font-size: 16px;">open_in_new</span>
+</a>
+</li>
+</ul>
+</div>
+</aside>
+</div>
+<!-- Bottom Section: Full-Width Model Analysis Card -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6 shadow-sm">
+<!-- Card Header -->
+<div class="flex flex-wrap items-center justify-between gap-4 pb-4 mb-5 border-b border-outline-variant">
+<div class="flex items-center gap-3">
+<h2 class="font-section-title text-section-title text-on-surface">模型分析结果</h2>
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-surface-container-low border border-outline-variant font-badge-label text-badge-label text-on-surface-variant">
+              自动生成 · 只读
+            </span>
+</div>
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-body-medium text-body-medium hover:bg-surface-container-low transition-colors duration-150" type="button">
+<span class="material-symbols-outlined" data-icon="refresh" style="font-size: 16px;">refresh</span>
+<span>重新分析</span>
+</button>
+</div>
+<!-- 6 Read-Only Judgment Cards Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+<!-- 1. 钩子 -->
+<div class="p-4 rounded-lg border border-outline-variant bg-surface-container-low/40 flex flex-col gap-2">
+<div class="flex items-center justify-between gap-2">
+<span class="font-card-title text-card-title text-on-surface">钩子</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-primary-fixed/60 text-primary font-badge-label text-badge-label">模型分析</span>
+</div>
+<p class="font-body-default text-body-default text-on-surface-variant">
+              以咖啡、护肤、宠物鲜粮等日常消费场景切入，直击“都在做会员订阅制”的普遍现象，迅速引发观众好奇。
+            </p>
+</div>
+<!-- 2. 共鸣场景 -->
+<div class="p-4 rounded-lg border border-outline-variant bg-surface-container-low/40 flex flex-col gap-2">
+<div class="flex items-center justify-between gap-2">
+<span class="font-card-title text-card-title text-on-surface">共鸣场景</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-primary-fixed/60 text-primary font-badge-label text-badge-label">模型分析</span>
+</div>
+<p class="font-body-default text-body-default text-on-surface-variant">
+              精准戳中品牌方当前“流量获客成本攀升、首单亏损难回本”的经营痛点，与电商及实体商家产生高度共鸣。
+            </p>
+</div>
+<!-- 3. 主张 -->
+<div class="p-4 rounded-lg border border-outline-variant bg-surface-container-low/40 flex flex-col gap-2">
+<div class="flex items-center justify-between gap-2">
+<span class="font-card-title text-card-title text-on-surface">主张</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-primary-fixed/60 text-primary font-badge-label text-badge-label">模型分析</span>
+</div>
+<p class="font-body-default text-body-default text-on-surface-variant">
+              订阅制的本质并非单纯促销，而是将不确定的单次交易转化为可预测的周期性现金流，重构品牌与用户的博弈关系。
+            </p>
+</div>
+<!-- 4. 论证 -->
+<div class="p-4 rounded-lg border border-outline-variant bg-surface-container-low/40 flex flex-col gap-2">
+<div class="flex items-center justify-between gap-2">
+<span class="font-card-title text-card-title text-on-surface">论证</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-primary-fixed/60 text-primary font-badge-label text-badge-label">模型分析</span>
+</div>
+<p class="font-body-default text-body-default text-on-surface-variant">
+              从年初锁定基础营收、降低供应链备货风险、提升上游议价权三个维度展开，逻辑递进清晰且具商业说服力。
+            </p>
+</div>
+<!-- 5. 金句 -->
+<div class="p-4 rounded-lg border border-outline-variant bg-surface-container-low/40 flex flex-col gap-2">
+<div class="flex items-center justify-between gap-2">
+<span class="font-card-title text-card-title text-on-surface">金句</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-primary-fixed/60 text-primary font-badge-label text-badge-label">模型分析</span>
+</div>
+<p class="font-body-default text-body-default text-on-surface-variant">
+              “品牌方现在最缺的不是曝光，而是可预测的未来现金流。”
+            </p>
+</div>
+<!-- 6. 行动指令 -->
+<div class="p-4 rounded-lg border border-outline-variant bg-surface-container-low/40 flex flex-col gap-2">
+<div class="flex items-center justify-between gap-2">
+<span class="font-card-title text-card-title text-on-surface">行动指令</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-primary-fixed/60 text-primary font-badge-label text-badge-label">模型分析</span>
+</div>
+<p class="font-body-default text-body-default text-on-surface-variant">
+              引导品牌经营者盘点核心用户的年均复购次数，若超过三次即可着手测试最小化订阅方案。
+            </p>
+</div>
+</div>
+<!-- Explanatory Footnote -->
+<div class="mt-4 pt-3 border-t border-outline-variant">
+<p class="font-caption text-caption text-on-surface-variant">
+            注：以上分析结果由系统模型基于正文语义自动提取生成，仅作创作参考与结构化归档使用，不支持手动修改。
+          </p>
+</div>
+</section>
+</main>
+</div>
+</body></html>

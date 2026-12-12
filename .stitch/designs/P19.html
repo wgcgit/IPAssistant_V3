@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>提词卡 · 打印视图 - ScriptDesk Admin</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary-container": "#a44100",
+            "background": "#f8f9fb",
+            "surface": "#f8f9fb",
+            "primary-fixed-dim": "#c3c0ff",
+            "surface-container-highest": "#e1e2e4",
+            "on-primary-fixed": "#0f0069",
+            "outline-variant": "#c7c4d8",
+            "surface-tint": "#4d44e3",
+            "tertiary-fixed": "#ffdbcc",
+            "outline": "#777587",
+            "on-surface": "#191c1e",
+            "on-surface-variant": "#464555",
+            "surface-dim": "#d9dadc",
+            "surface-bright": "#f8f9fb",
+            "error-container": "#ffdad6",
+            "tertiary-fixed-dim": "#ffb695",
+            "surface-container": "#edeef0",
+            "on-error-container": "#93000a",
+            "surface-container-low": "#f2f4f6",
+            "on-tertiary-fixed-variant": "#7b2f00",
+            "secondary-fixed-dim": "#c3c0ff",
+            "tertiary": "#7e3000",
+            "error": "#ba1a1a",
+            "secondary": "#58579b",
+            "on-background": "#191c1e",
+            "inverse-surface": "#2e3132",
+            "on-tertiary-container": "#ffd2be",
+            "surface-container-lowest": "#ffffff",
+            "primary": "#3525cd",
+            "on-primary-container": "#dad7ff",
+            "surface-container-high": "#e7e8ea",
+            "on-secondary-container": "#454386",
+            "primary-fixed": "#e2dfff",
+            "on-secondary-fixed": "#140f54",
+            "on-secondary": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "on-error": "#ffffff",
+            "on-primary-fixed-variant": "#3323cc",
+            "primary-container": "#4f46e5",
+            "surface-variant": "#e1e2e4",
+            "inverse-on-surface": "#f0f1f3",
+            "on-secondary-fixed-variant": "#413f82",
+            "inverse-primary": "#c3c0ff",
+            "secondary-container": "#b6b4ff",
+            "on-primary": "#ffffff",
+            "secondary-fixed": "#e2dfff",
+            "on-tertiary-fixed": "#351000"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "space-xl": "2rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "gutter": "1rem",
+            "margin": "1.5rem"
+          },
+          "fontFamily": {
+            "body-default": ["Inter"],
+            "metric-value": ["Inter"],
+            "table-header": ["Inter"],
+            "card-title": ["Inter"],
+            "page-title": ["Inter"],
+            "caption": ["Inter"],
+            "section-title": ["Inter"],
+            "body-medium": ["Inter"],
+            "badge-label": ["Inter"]
+          },
+          "fontSize": {
+            "body-default": ["13px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "metric-value": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "table-header": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "card-title": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "page-title": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "caption": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "section-title": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-medium": ["13px", { "lineHeight": "1.5", "fontWeight": "500" }],
+            "badge-label": ["12px", { "lineHeight": "16px", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    @media print {
+      body {
+        background-color: #ffffff !important;
+        padding: 0 !important;
+      }
+      .print-card {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+      @page {
+        margin: 14mm;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased min-h-screen py-6 px-4 sm:px-6">
+<div class="max-w-[820px] mx-auto">
+<div class="flex flex-wrap items-center justify-between gap-3 mb-4 print:hidden">
+<div class="flex items-center gap-2 text-on-surface-variant font-caption text-caption">
+<span class="material-symbols-outlined text-[16px]" data-icon="description">description</span>
+<span>提词卡 · 打印视图</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-body-medium text-body-medium hover:bg-surface-container-low transition-colors duration-150" id="export-md-btn" type="button">
+<span class="material-symbols-outlined text-[16px]" data-icon="download">download</span>
+<span>导出 Markdown</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-body-medium text-body-medium hover:bg-surface-container-low transition-colors duration-150" id="copy-all-btn" type="button">
+<span class="material-symbols-outlined text-[16px]" data-icon="content_copy">content_copy</span>
+<span id="copy-all-label">复制全文</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded bg-primary-container text-on-primary font-body-medium text-body-medium hover:bg-primary transition-colors duration-150" id="print-btn" type="button">
+<span class="material-symbols-outlined text-[16px]" data-icon="print">print</span>
+<span>打印</span>
+</button>
+</div>
+</div>
+<main class="print-card bg-surface-container-lowest border border-outline-variant rounded-lg p-6 shadow-sm">
+<header class="pb-5 border-b border-outline-variant">
+<h1 class="font-page-title text-page-title text-on-surface">
+          为什么今年所有 SaaS 都在重做 AI Agent 工作流，却很少有人算过真实 ROI？
+        </h1>
+<div class="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 font-caption text-caption text-on-surface-variant tabular-nums">
+<span class="font-body-medium text-body-medium text-on-surface">S-1024 · v2.1</span>
+<span class="text-outline-variant">|</span>
+<span>预计时长 02:15</span>
+<span class="text-outline-variant">|</span>
+<span>总字数 612 字</span>
+<span class="text-outline-variant">|</span>
+<span>语速 272 字/分</span>
+</div>
+</header>
+<div class="mt-5 overflow-x-auto">
+<table class="w-full border-collapse text-left">
+<thead>
+<tr class="border-b border-outline-variant bg-surface-container-low">
+<th class="py-2.5 px-3 font-table-header text-table-header text-on-surface-variant whitespace-nowrap">段落</th>
+<th class="py-2.5 px-3 font-table-header text-table-header text-on-surface-variant">首句提示</th>
+<th class="py-2.5 px-3 font-table-header text-table-header text-on-surface-variant text-right whitespace-nowrap">预计秒数</th>
+<th class="py-2.5 px-3 font-table-header text-table-header text-on-surface-variant text-right whitespace-nowrap">累计时间</th>
+<th class="py-2.5 px-3 font-table-header text-table-header text-on-surface-variant whitespace-nowrap">换气点</th>
+<th class="py-2.5 px-3 font-table-header text-table-header text-on-surface-variant whitespace-nowrap">强调词</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant font-body-default text-body-default">
+<tr class="hover:bg-surface-container-low/60 transition-colors duration-150">
+<td class="py-3 px-3 align-top font-body-medium text-body-medium text-on-surface whitespace-nowrap">01 黄金前3秒</td>
+<td class="py-3 px-3 align-top font-semibold text-on-surface">今年几乎每家 SaaS 都在把“AI Agent 工作流”挂在首页最显眼的位置，但你有没有发现……</td>
+<td class="py-3 px-3 align-top text-right tabular-nums text-on-surface-variant whitespace-nowrap">12s</td>
+<td class="py-3 px-3 align-top text-right tabular-nums text-on-surface-variant whitespace-nowrap">00:12</td>
+<td class="py-3 px-3 align-top text-on-surface-variant whitespace-nowrap">
+<span class="inline-block">“最显眼的位置” <span class="text-outline">▾</span></span>
+</td>
+<td class="py-3 px-3 align-top">
+<div class="flex flex-wrap gap-1.5">
+<span class="bg-amber-100 text-amber-950 px-1.5 py-0.5 rounded font-badge-label text-badge-label">最显眼</span>
+<span class="bg-amber-100 text-amber-950 px-1.5 py-0.5 rounded font-badge-label text-badge-label">真正续费</span>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/60 transition-colors duration-150">
+<td class="py-3 px-3 align-top font-body-medium text-body-medium text-on-surface whitespace-nowrap">02 痛点共鸣</td>
+<td class="py-3 px-3 align-top font-semibold text-on-surface">很多团队一上来就追求全自动闭环，结果上线两周，人工兜底的成本比原来还高。</td>
+<td class="py-3 px-3 align-top text-right tabular-nums text-on-surface-variant whitespace-nowrap">24s</td>
+<td class="py-3 px-3 align-top text-right tabular-nums text-on-surface-variant whitespace-nowrap">00:36</td>
+<td class="py-3 px-3 align-top text-on-surface-variant whitespace-nowrap">
+<div class="flex flex-col gap-0.5">
+<span>“全自动闭环” <span class="text-outline">▾</span></span>
+<span>“上线两周” <span class="text-outline">▾</span></span>
+</div>
+</td>
+<td class="py-3 px-3 align-top">
+<div class="flex flex-wrap gap-1.5">
+<span class="bg-amber-100 text-amber-950 px-1.5 py-0.5 rounded font-badge-label text-badge-label">全自动闭环</span>
+<span class="bg-amber-100 text-amber-950 px-1.5 py-0.5 rounded font-badge-label text-badge-label">人工兜底</span>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/60 transition-colors duration-150">
+<td class="py-3 px-3 align-top font-body-medium text-body-medium text-on-surface whitespace-nowrap">03 核心论点</td>
+<td class="py-3 px-3 align-top font-semibold text-on-surface">判断一条 Agent 工作流值不值得做，不看它能串联多少个工具，而看“单次异常恢复成本”。</td>
+<td class="py-3 px-3 align-top text-right tabular-nums text-on-surface-variant whitespace-nowrap">28s</td>
+<td class="py-3 px-3 align-top text-right tabular-nums text-on-surface-variant whitespace-nowrap">01:04</td>
+<td class="py-3 px-3 align-top text-on-surface-variant whitespace-nowrap">
+<div class="flex flex-col gap-0.5">
+<span>“值不值得做” <span class="text-outline">▾</span></span>
+<span>“多少个工具” <span class="text-outline">▾</span></span>
+</div>
+</td>
+<td class="py-3 px-3 align-top">
+<div class="flex flex-wrap gap-1.5">
+<span class="bg-amber-100 text-amber-950 px-1.5 py-0.5 rounded font-badge-label text-badge-label">异常恢复成本</span>
+<span class="bg-amber-100 text-amber-950 px-1.5 py-0.5 rounded font-badge-label text-badge-label">返工越多</span>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/60 transition-colors duration-150">
+<td class="py-3 px-3 align-top font-body-medium text-body-medium text-on-surface whitespace-nowrap">04 案例拆解</td>
+<td class="py-3 px-3 align-top font-semibold text-on-surface">我们把客服工单流拆成两段：前段由 Agent 做意图归类与信息补全，后段保留人工一键确认。</td>
+<td class="py-3 px-3 align-top text-right tabular-nums text-on-surface-variant whitespace-nowrap">34s</td>
+<td class="py-3 px-3 align-top text-right tabular-nums text-on-surface-variant whitespace-nowrap">01:38</td>
+<td class="py-3 px-3 align-top text-on-surface-variant whitespace-nowrap">
+<div class="flex flex-col gap-0.5">
+<span>“拆成两段” <span class="text-outline">▾</span></span>
+<span>“信息补全” <span class="text-outline">▾</span></span>
+</div>
+</td>
+<td class="py-3 px-3 align-top">
+<div class="flex flex-wrap gap-1.5">
+<span class="bg-amber-100 text-amber-950 px-1.5 py-0.5 rounded font-badge-label text-badge-label">94%</span>
+<span class="bg-amber-100 text-amber-950 px-1.5 py-0.5 rounded font-badge-label text-badge-label">6分钟压到45秒</span>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/60 transition-colors duration-150">
+<td class="py-3 px-3 align-top font-body-medium text-body-medium text-on-surface whitespace-nowrap">05 行动指令</td>
+<td class="py-3 px-3 align-top font-semibold text-on-surface">下周复盘时，先把你们最耗人力的三个节点列出来，只对“错误成本最低”的那一步上 Agent。</td>
+<td class="py-3 px-3 align-top text-right tabular-nums text-on-surface-variant whitespace-nowrap">22s</td>
+<td class="py-3 px-3 align-top text-right tabular-nums text-on-surface-variant whitespace-nowrap">02:00</td>
+<td class="py-3 px-3 align-top text-on-surface-variant whitespace-nowrap">
+<span class="inline-block">“三个节点列出来” <span class="text-outline">▾</span></span>
+</td>
+<td class="py-3 px-3 align-top">
+<div class="flex flex-wrap gap-1.5">
+<span class="bg-amber-100 text-amber-950 px-1.5 py-0.5 rounded font-badge-label text-badge-label">错误成本最低</span>
+<span class="bg-amber-100 text-amber-950 px-1.5 py-0.5 rounded font-badge-label text-badge-label">跑通两周</span>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/60 transition-colors duration-150">
+<td class="py-3 px-3 align-top font-body-medium text-body-medium text-on-surface whitespace-nowrap">06 结尾钩子</td>
+<td class="py-3 px-3 align-top font-semibold text-on-surface">评论区打“ROI”，我把这套 Agent 节点核算表发你，照着填一遍就知道该砍掉哪一半无效需求。</td>
+<td class="py-3 px-3 align-top text-right tabular-nums text-on-surface-variant whitespace-nowrap">15s</td>
+<td class="py-3 px-3 align-top text-right tabular-nums text-on-surface-variant whitespace-nowrap">02:15</td>
+<td class="py-3 px-3 align-top text-on-surface-variant whitespace-nowrap">
+<span class="inline-block">“节点核算表发你” <span class="text-outline">▾</span></span>
+</td>
+<td class="py-3 px-3 align-top">
+<div class="flex flex-wrap gap-1.5">
+<span class="bg-amber-100 text-amber-950 px-1.5 py-0.5 rounded font-badge-label text-badge-label">ROI</span>
+<span class="bg-amber-100 text-amber-950 px-1.5 py-0.5 rounded font-badge-label text-badge-label">砍掉一半</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<footer class="mt-5 bg-amber-50 border border-amber-200 text-amber-900 rounded-lg px-4 py-3 flex items-start gap-2.5">
+<span class="material-symbols-outlined text-[18px] mt-0.5 shrink-0" data-icon="warning">warning</span>
+<p class="font-body-default text-body-default">
+          人工复核提示：当前稿件存在 2 处书面词及 1 处长句，建议口播前结合提词卡标注的换气点与强调词进行人工复核。
+        </p>
+</footer>
+</main>
+</div>
+<script>
+    const scriptText = [
+      '为什么今年所有 SaaS 都在重做 AI Agent 工作流，却很少有人算过真实 ROI？',
+      'S-1024 · v2.1 | 预计时长 02:15 | 总字数 612 字 | 语速 272 字/分',
+      '',
+      '01 黄金前3秒 (12s / 00:12): 今年几乎每家 SaaS 都在把“AI Agent 工作流”挂在首页最显眼的位置，但你有没有发现……',
+      '02 痛点共鸣 (24s / 00:36): 很多团队一上来就追求全自动闭环，结果上线两周，人工兜底的成本比原来还高。',
+      '03 核心论点 (28s / 01:04): 判断一条 Agent 工作流值不值得做，不看它能串联多少个工具，而看“单次异常恢复成本”。',
+      '04 案例拆解 (34s / 01:38): 我们把客服工单流拆成两段：前段由 Agent 做意图归类与信息补全，后段保留人工一键确认。',
+      '05 行动指令 (22s / 02:00): 下周复盘时，先把你们最耗人力的三个节点列出来，只对“错误成本最低”的那一步上 Agent。',
+      '06 结尾钩子 (15s / 02:15): 评论区打“ROI”，我把这套 Agent 节点核算表发你，照着填一遍就知道该砍掉哪一半无效需求。'
+    ].join('\n');
+
+    document.getElementById('print-btn').addEventListener('click', () => {
+      window.print();
+    });
+
+    document.getElementById('copy-all-btn').addEventListener('click', async () => {
+      const label = document.getElementById('copy-all-label');
+      try {
+        await navigator.clipboard.writeText(scriptText);
+        label.textContent = '已复制';
+        setTimeout(() => {
+          label.textContent = '复制全文';
+        }, 1800);
+      } catch {
+        label.textContent = '复制失败';
+        setTimeout(() => {
+          label.textContent = '复制全文';
+        }, 1800);
+      }
+    });
+
+    document.getElementById('export-md-btn').addEventListener('click', () => {
+      const mdContent = `# 为什么今年所有 SaaS 都在重做 AI Agent 工作流，却很少有人算过真实 ROI？\n\n` +
+        `> S-1024 · v2.1 | 预计时长 02:15 | 总字数 612 字 | 语速 272 字/分\n\n` +
+        `| 段落 | 首句提示 | 预计秒数 | 累计时间 | 换气点 | 强调词 |\n` +
+        `| :--- | :--- | :---: | :---: | :--- | :--- |\n` +
+        `| 01 黄金前3秒 | 今年几乎每家 SaaS 都在把“AI Agent 工作流”挂在首页最显眼的位置，但你有没有发现…… | 12s | 00:12 | “最显眼的位置” ▾ | 最显眼、真正续费 |\n` +
+        `| 02 痛点共鸣 | 很多团队一上来就追求全自动闭环，结果上线两周，人工兜底的成本比原来还高。 | 24s | 00:36 | “全自动闭环” ▾、“上线两周” ▾ | 全自动闭环、人工兜底 |\n` +
+        `| 03 核心论点 | 判断一条 Agent 工作流值不值得做，不看它能串联多少个工具，而看“单次异常恢复成本”。 | 28s | 01:04 | “值不值得做” ▾、“多少个工具” ▾ | 异常恢复成本、返工越多 |\n` +
+        `| 04 案例拆解 | 我们把客服工单流拆成两段：前段由 Agent 做意图归类与信息补全，后段保留人工一键确认。 | 34s | 01:38 | “拆成两段” ▾、“信息补全” ▾ | 94%、6分钟压到45秒 |\n` +
+        `| 05 行动指令 | 下周复盘时，先把你们最耗人力的三个节点列出来，只对“错误成本最低”的那一步上 Agent。 | 22s | 02:00 | “三个节点列出来” ▾ | 错误成本最低、跑通两周 |\n` +
+        `| 06 结尾钩子 | 评论区打“ROI”，我把这套 Agent 节点核算表发你，照着填一遍就知道该砍掉哪一半无效需求。 | 15s | 02:15 | “节点核算表发你” ▾ | ROI、砍掉一半 |\n`;
+
+      const blob = new Blob([mdContent], { type: 'text/markdown;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'S-1024-v2.1-提词卡.md';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+  </script>
+</body></html>
