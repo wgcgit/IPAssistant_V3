@@ -43,3 +43,86 @@ export interface AdminUser {
   profile_completion: number
   last_login_at: string | null
 }
+
+// ---- M2 语料库 ----
+
+export interface ArticleType {
+  id: number
+  name: string
+  remark: string
+  status: 'active' | 'inactive'
+  usage_count: number
+}
+
+export interface ArticleMetrics {
+  likes?: number
+  collects?: number
+  comments?: number
+}
+
+export interface DeconstructData {
+  mode: 'history' | 'competitor'
+  layers: Record<string, string>
+  missing: string[]
+  analyzed_at: string
+  model: string
+}
+
+export interface ArticleListItem {
+  id: number
+  origin: 'history' | 'competitor' | 'generated'
+  type_id: number | null
+  type_name: string | null
+  title: string
+  published_date: string | null
+  word_count: number
+  est_duration_sec: number
+  usage_count: number
+  status: string
+  account_name: string
+  source_url: string
+  metrics: ArticleMetrics
+  deconstruct_missing: string[]
+  low_confidence: boolean
+}
+
+export interface ArticleListResponse {
+  items: ArticleListItem[]
+  total: number
+  page: number
+  page_size: number
+}
+
+export interface ArticleDetail {
+  id: number
+  origin: 'history' | 'competitor' | 'generated'
+  type_id: number | null
+  type_name: string | null
+  title: string
+  content: string
+  source_url: string
+  account_name: string
+  metrics: ArticleMetrics
+  published_date: string | null
+  word_count: number
+  est_duration_sec: number
+  deconstruct: DeconstructData | null
+  deconstruct_status: 'pending' | 'running' | 'done' | 'failed'
+  deconstruct_queued: boolean
+  deconstruct_error: string | null
+  status: string
+  usage: { items: unknown[] }
+  created_at: string
+  updated_at: string
+}
+
+export interface ArticleWriteBody {
+  origin?: 'history' | 'competitor'
+  type_id: number | null
+  title: string
+  content: string
+  source_url: string
+  account_name: string
+  metrics: ArticleMetrics
+  published_date: string | null
+}

@@ -149,6 +149,7 @@ class ArticleListItem(BaseModel):
     usage_count: int  # M2 恒 0（无快照），列保留
     status: str
     account_name: str = ""
+    source_url: str = ""
     metrics: dict = Field(default_factory=dict)
     deconstruct_missing: list[str] = Field(default_factory=list)
     low_confidence: bool = False

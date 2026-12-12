@@ -276,7 +276,7 @@ export default function ProfilePage() {
                     <button
                       type="button"
                       disabled
-                      title="历史文章反算将在语料库（M2）上线后可用"
+                      title="将在后续版本开放（M2 评审修正：语速反算推迟到 M6 拍板）"
                       className="rounded border border-line px-2 py-1 text-xs text-sub/50"
                     >
                       用历史文章反算

@@ -1,5 +1,14 @@
 /** 统一 fetch 客户端：Bearer 注入；401 清态回登录；403 MUST_CHANGE_PWD 通知全局态。 */
-import type { AdminUser, MeInfo, ProfileData, TokenOut } from './types'
+import type {
+  AdminUser,
+  ArticleDetail,
+  ArticleListResponse,
+  ArticleType,
+  ArticleWriteBody,
+  MeInfo,
+  ProfileData,
+  TokenOut,
+} from './types'
 
 const TOKEN_KEY = 'ipa_token'
 
@@ -67,19 +76,27 @@ async function request<T>(method: string, path: string, body?: unknown): Promise
     body: body === undefined ? undefined : JSON.stringify(body),
   })
 
+  // FastAPI 错误统一是 {detail: X} 信封——拆掉信封再给 ApiError
+  const unwrapDetail = async (): Promise<unknown> => {
+    const parsed = await safeJson(resp)
+    if (parsed && typeof parsed === 'object' && 'detail' in parsed) {
+      return (parsed as { detail: unknown }).detail
+    }
+    return parsed
+  }
+
   if (resp.status === 401) {
     setToken(null)
     onUnauthorized?.()
     throw new ApiError(401, '未登录或会话已失效')
   }
   if (resp.status === 403) {
-    const detail = await safeJson(resp)
-    const err = new ApiError(403, detail)
+    const err = new ApiError(403, await unwrapDetail())
     if (err.code === 'MUST_CHANGE_PWD') onMustChangePwd?.()
     throw err
   }
   if (!resp.ok) {
-    throw new ApiError(resp.status, await safeJson(resp))
+    throw new ApiError(resp.status, await unwrapDetail())
   }
   if (resp.status === 204) return undefined as T
   return (await resp.json()) as T
@@ -112,4 +129,44 @@ export const api = {
     request<AdminUser>('POST', '/api/admin/users', { username, password, role }),
   patchUser: (id: number, status: 'active' | 'disabled') =>
     request<AdminUser>('PATCH', `/api/admin/users/${id}`, { status }),
+
+  // ---- M2 语料库 ----
+  listTypes: (status?: 'active') =>
+    request<ArticleType[]>('GET', `/api/types${status ? `?status=${status}` : ''}`),
+  createType: (name: string, remark: string) =>
+    request<ArticleType>('POST', '/api/types', { name, remark }),
+  patchType: (id: number, body: { name?: string; remark?: string; status?: 'active' | 'inactive' }) =>
+    request<ArticleType>('PATCH', `/api/types/${id}`, body),
+  deleteType: (id: number) => request<{ ok: boolean }>('DELETE', `/api/types/${id}`),
+
+  listArticles: (params: {
+    origin: 'history' | 'competitor'
+    type_id?: number
+    account?: string
+    q?: string
+    sort?: 'date' | 'words'
+    include_archived?: boolean
+    page?: number
+    page_size?: number
+  }) => {
+    const usp = new URLSearchParams({ origin: params.origin })
+    if (params.type_id != null) usp.set('type_id', String(params.type_id))
+    if (params.account) usp.set('account', params.account)
+    if (params.q) usp.set('q', params.q)
+    if (params.sort) usp.set('sort', params.sort)
+    if (params.include_archived) usp.set('include_archived', '1')
+    if (params.page) usp.set('page', String(params.page))
+    if (params.page_size) usp.set('page_size', String(params.page_size))
+    return request<ArticleListResponse>('GET', `/api/articles?${usp.toString()}`)
+  },
+  getArticle: (id: number) => request<ArticleDetail>('GET', `/api/articles/${id}`),
+  createArticle: (body: ArticleWriteBody & { origin: 'history' | 'competitor' }) =>
+    request<ArticleDetail>('POST', '/api/articles', body),
+  updateArticle: (id: number, body: ArticleWriteBody) =>
+    request<ArticleDetail>('PUT', `/api/articles/${id}`, body),
+  deleteArticle: (id: number) => request<{ ok: boolean }>('DELETE', `/api/articles/${id}`),
+  patchArticleStatus: (id: number, status: 'active' | 'archived') =>
+    request<ArticleDetail>('PATCH', `/api/articles/${id}`, { status }),
+  reanalyze: (id: number) =>
+    request<{ status: string; queued: boolean }>('POST', `/api/articles/${id}/deconstruct`),
 }

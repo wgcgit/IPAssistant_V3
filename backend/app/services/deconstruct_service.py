@@ -145,19 +145,26 @@ def _analyze(art: Article) -> dict:
     )
     user = f"模式：{mode}\n标题：{art.title}\n正文：\n{art.content}"
 
-    def _messages(extra: str = "") -> list[dict[str, str]]:
+    def _base_messages(extra: str = "") -> list[dict[str, str]]:
         msgs = [
             {"role": "system", "content": system},
             {"role": "user", "content": user + extra},
         ]
         return msgs
 
-    text = gateway.chat(_messages())
+    text = gateway.chat(_base_messages())
     try:
         data = extract_json_object(text)
     except ValueError as exc:
-        # 解析错误喂回重试一次（规格 §4.3）
-        text = gateway.chat(_messages(f"\n\n（你上一次的输出无法解析为 JSON：{exc}。请重新只输出 JSON。）"))
+        # 解析错误喂回重试一次（规格 §4.3）：带上模型上次的原样输出，让它对着改
+        retry_msgs = [
+            {"role": "system", "content": system},
+            {"role": "user", "content": user},
+            {"role": "assistant", "content": text},
+            {"role": "user", "content": f"你上面的输出不是合法 JSON（解析错误：{exc}）。"
+                                        "请修正后重新输出，只输出一个合法 JSON 对象，不要任何其它文字。"},
+        ]
+        text = gateway.chat(retry_msgs, temperature=0.1)
         data = extract_json_object(text)
 
     layers_raw = data.get("layers", {})

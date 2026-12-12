@@ -1,0 +1,13 @@
+PASS  注册新号进入档案页
+PASS  P03 空态引导
+PASS  两个类型建好并列  | rows=2
+PASS  P04 空态
+PASS  历史文章保存跳详情
+PASS  真 LLM 历史六格拆解完成
+PASS  编辑后拆解重算完成
+PASS  竞品保存跳详情
+PASS  真 LLM 竞品四层拆解完成
+PASS  P04 排序切换正常
+PASS  无结果态展示
+PASS  归档后默认列表为空  | rows=0
+PASS  全程无初始密码文案

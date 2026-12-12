@@ -72,6 +72,7 @@ def _to_list_item(art: Article) -> ArticleListItem:
         usage_count=0,  # M2 恒 0（无快照）；M3 起真实
         status=art.status,
         account_name=art.account_name,
+        source_url=art.source_url,
         metrics=art.metrics or {},
         deconstruct_missing=missing,
         low_confidence=bool(missing),
