@@ -2,7 +2,7 @@
 from sqlalchemy.orm import Session as OrmSession
 
 from app.db.base import Base
-from app.models import Article
+from app.models import Article, User
 from tests.conftest import auth_headers, register_user
 
 SAMPLE = ("你好，世界！ hello world。这是测试正文，含标点与空格。") * 3  # 有效字数 26×3=78（≥50 触发拆解）
@@ -44,6 +44,34 @@ def test_history_crud_and_word_count(client, fake_gateway):
     assert got["word_count"] == 63
     assert client.delete(f"/api/articles/{art['id']}", headers=headers).status_code == 200
     assert client.get(f"/api/articles/{art['id']}", headers=headers).status_code == 404
+
+
+def test_delete_blocked_when_snapshot_referenced(client, fake_gateway, db_session: OrmSession):
+    """被快照引用的文章禁删（快照不可变溯源链；验收 §7-8 前置）。"""
+    tok = register_user(client, "alice")["token"]
+    headers = auth_headers(tok)
+    art = client.post(
+        "/api/articles", headers=headers, json={"origin": "history", "title": "被引用稿", "content": "字" * 60}
+    ).json()
+    from app.models import Profile, Snapshot
+
+    profile = db_session.query(Profile).filter_by(user_id=db_session.query(User).filter_by(username="alice").one().id).one()
+    db_session.add(
+        Snapshot(run_id=_mk_run(db_session, profile.id), article_id=art["id"], content_copy=art["content"])
+    )
+    db_session.commit()
+    resp = client.delete(f"/api/articles/{art['id']}", headers=headers)
+    assert resp.status_code == 400
+    assert "快照" in resp.json()["detail"]
+
+
+def _mk_run(db_session: OrmSession, profile_id: int) -> int:
+    from app.models import Run
+
+    run = Run(profile_id=profile_id, kind="topic", input_snapshot={}, status="success")
+    db_session.add(run)
+    db_session.commit()
+    return run.id
 
 
 def test_competitor_required_fields_and_archive(client, fake_gateway):

@@ -45,3 +45,12 @@ class Profile(Base):
     articles: Mapped[list["Article"]] = relationship(  # noqa: F821
         back_populates="profile", cascade="all, delete-orphan"
     )
+    runs: Mapped[list["Run"]] = relationship(  # noqa: F821
+        back_populates="profile", cascade="all, delete-orphan"
+    )
+    topics: Mapped[list["Topic"]] = relationship(  # noqa: F821
+        back_populates="profile", cascade="all, delete-orphan"
+    )
+    rejections: Mapped[list["Rejection"]] = relationship(  # noqa: F821
+        back_populates="profile", cascade="all, delete-orphan"
+    )

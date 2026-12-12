@@ -84,6 +84,15 @@ def update_article(db: OrmSession, user: User, article_id: int, body: ArticleUpd
 
 def delete_article(db: OrmSession, user: User, article_id: int) -> None:
     art = _own_article(db, user, article_id)
+    # 被快照引用的文章禁物理删（快照不可变的溯源链；SQLite 不强制 RESTRICT，服务层兜底）
+    from app.models import Snapshot
+
+    ref_count = db.query(Snapshot).filter(Snapshot.article_id == article_id).count()
+    if ref_count > 0:
+        raise HTTPException(
+            status_code=400,
+            detail=f"该文章已被 {ref_count} 次运行引用为快照，为保证溯源不可删除；可先编辑或（竞品）归档",
+        )
     db.delete(art)
     db.commit()
 
