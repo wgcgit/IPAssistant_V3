@@ -24,7 +24,8 @@ def test_history_crud_and_word_count(client, fake_gateway):
     assert art["deconstruct_status"] == "done"  # 同步调度：创建即拆解完成
     assert art["deconstruct"]["mode"] == "history"
     assert art["usage"] == {"items": []}
-    assert "profile_version" not in art and "version" not in str(art.keys())
+    # §7-17：历史/竞品无版本内容——M4 起响应的 version 键对非 generated 恒 None（版本表仍只对备选稿存在）
+    assert "profile_version" not in art and art["version"] is None
 
     # 就地编辑：正文变 → 字数/时长重算；无版本表（metadata 断言，表推迟到 M4）
     resp = client.put(

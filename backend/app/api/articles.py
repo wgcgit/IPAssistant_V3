@@ -11,7 +11,7 @@ from sqlalchemy.orm import Session as OrmSession
 
 from app.core.deps import require_password_changed
 from app.db.session import get_db
-from app.models import Article, Profile, Run, Snapshot, User
+from app.models import Article, ArticleVersion, Profile, PromptCard, Run, Snapshot, User
 from app.schemas.article import (
     ArticleCreateIn,
     ArticleListItem,
@@ -53,6 +53,26 @@ def _usage_items(db: OrmSession, article_id: int) -> list[dict]:
     ]
 
 
+def _version_block(db: OrmSession, art: Article) -> dict | None:
+    """origin=generated 的当前版本全量块（M4 规格拍板⑯：含 hits 与提词卡）。"""
+    if art.origin != "generated" or not art.current_version_id:
+        return None
+    v = db.get(ArticleVersion, art.current_version_id)
+    if v is None:
+        return None
+    card = db.query(PromptCard).filter(PromptCard.article_version_id == v.id).first()
+    return {
+        "version_no": v.version_no,
+        "content": v.content,
+        "paragraphs": v.paragraphs or [],
+        "indicator": v.indicator or {},
+        "structure_type": v.structure_type,
+        "structure_reason": v.structure_reason,
+        "timing_ok": bool(v.timing_ok),
+        "prompt_card": [row for row in (card.segments or []) if isinstance(row, dict)] if card else [],
+    }
+
+
 def _to_out(art: Article, db: OrmSession) -> ArticleOut:
     usage = _usage_items(db, art.id)
     return ArticleOut(
@@ -74,6 +94,7 @@ def _to_out(art: Article, db: OrmSession) -> ArticleOut:
         deconstruct_error=art.deconstruct_error,
         status=art.status,
         usage={"items": usage},
+        version=_version_block(db, art),
         created_at=art.created_at.isoformat(timespec="seconds"),
         updated_at=art.updated_at.isoformat(timespec="seconds"),
     )

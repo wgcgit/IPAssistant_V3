@@ -41,7 +41,7 @@ def create_app() -> FastAPI:
     def healthz() -> dict:
         return {"status": "ok", "app": settings.app_name}
 
-    # 路由注册：L0 账号与档案 + L1/L2 类型与语料 + L3 选题 Run
+    # 路由注册：L0 账号与档案 + L1/L2 类型与语料 + L3 选题/写稿 Run
     from app.api import (
         admin_users,
         article_types,
@@ -50,6 +50,7 @@ def create_app() -> FastAPI:
         misc,
         profile,
         runs,
+        script_runs,
         topics,
     )
 
@@ -60,6 +61,7 @@ def create_app() -> FastAPI:
     app.include_router(articles.router)
     app.include_router(runs.router)
     app.include_router(topics.router)
+    app.include_router(script_runs.router)
     app.include_router(misc.router)
     return app
 
