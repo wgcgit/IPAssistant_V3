@@ -45,4 +45,7 @@ class ArticleVersion(Base):
     created_at: Mapped[datetime] = mapped_column(DATETIME, nullable=False, server_default=func.now())
 
     article: Mapped["Article"] = relationship(back_populates="versions")  # noqa: F821
-    prompt_card: Mapped["PromptCard | None"] = relationship(back_populates="version")  # noqa: F821
+    # 驳回/删除稿件随版本级联删卡：不配 cascade 时 ORM 会把 article_version_id 置 NULL（MySQL 1048）
+    prompt_card: Mapped["PromptCard | None"] = relationship(  # noqa: F821
+        back_populates="version", cascade="all, delete-orphan", passive_deletes=True, uselist=False
+    )

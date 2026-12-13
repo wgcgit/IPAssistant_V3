@@ -268,15 +268,20 @@ export default function ScriptReviewPage() {
         {ESSAY_KEYS.map((key) => {
           const item = metrics(key)
           if (item == null) {
-            // partial：被拦篇不落库 → 单栏缺失提示（规格 §6）
+            // 单栏缺失两种来由：被拦（partial，不落库）或已驳回（行删+负样本归档）
+            const wasBlocked = run?.result.compliance?.[key]?.blocked ?? false
             return (
               <section
                 key={`miss-${key}`}
                 className="rounded border border-blocked/30 bg-surface p-6 text-center shadow-card"
                 data-testid={`essay-missing-${key}`}
               >
-                <p className="text-sm text-blocked">本篇被拦，不可见</p>
-                <p className="mt-1 text-xs text-sub">被拦稿件不落库，拦截原因见运行页横幅</p>
+                <p className="text-sm text-blocked" data-testid={`missing-reason-${key}`}>
+                  {wasBlocked ? '本篇被拦，不可见' : '本篇已驳回，已归档为负样本'}
+                </p>
+                <p className="mt-1 text-xs text-sub">
+                  {wasBlocked ? '被拦稿件不落库，拦截原因见运行页横幅' : '下一轮写稿时作为负样本注入'}
+                </p>
               </section>
             )
           }

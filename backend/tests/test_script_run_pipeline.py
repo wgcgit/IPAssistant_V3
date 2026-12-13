@@ -474,3 +474,44 @@ def test_version_block_in_article_detail(client, db_session, monkeypatch):
     assert art2.script_no == 3
     items = client.get(f"/api/runs/{run2.id}/articles", headers=headers).json()["items"]
     assert {i["display_no"] for i in items} >= {"S-003"}
+
+
+def test_reject_packaged_article_cascades_and_archives(client, db_session, monkeypatch):
+    """§7-8 驳回：≥10 字 → 200；version/prompt_card 级联删、rejection(script) 归档、稿行删除。
+
+    回归真机 500：prompt_card 关系无 cascade 时 ORM 把 article_version_id 置 NULL（MySQL 1048）。
+    """
+    from app.models import PromptCard, Rejection
+
+    headers, gw, topic, ref_ids, comp_ids = prepare_env(client, db_session, monkeypatch)
+    script_pipeline(gw)
+    start_script_run(client, headers, topic.id, ref_ids, comp_ids)
+    run = _last_run(db_session)
+    art_id = run.result["articles"]["a"]
+    version_id = db_session.get(Article, art_id).current_version_id
+    card = db_session.query(PromptCard).filter_by(article_version_id=version_id).one()
+    assert len(card.segments or []) == 6  # 单行 JSON，六段提词
+
+    # <10 字 → 422；非本档案 → 404
+    short = client.post(f"/api/articles/{art_id}/reject", headers=headers, json={"reason": "理由太短"})
+    assert short.status_code == 422 and "驳回理由至少 10 字" in short.json()["detail"]
+
+    resp = client.post(
+        f"/api/articles/{art_id}/reject",
+        headers=headers,
+        json={"reason": "论证段例子太少，金句不够口语，语感与档案不符"},
+    )
+    assert resp.status_code == 200, resp.text
+    assert db_session.get(Article, art_id) is None
+    assert db_session.get(ArticleVersion, version_id) is None
+    assert db_session.query(PromptCard).filter_by(article_version_id=version_id).count() == 0
+    rej = db_session.query(Rejection).filter_by(target_kind="script", target_id=art_id).one()
+    assert rej.run_id is None and len(rej.reason) >= 10
+    # 已终态 run 的 articles 列表不再出现被驳回篇（只剩 b）
+    items = client.get(f"/api/runs/{run.id}/articles", headers=headers).json()["items"]
+    assert {i["id"] for i in items} == {run.result["articles"]["b"]}
+    # 再驳回/采纳 → 404（行已删）
+    again = client.post(
+        f"/api/articles/{art_id}/reject", headers=headers, json={"reason": "再次驳回应该找不到稿件了"}
+    )
+    assert again.status_code == 404

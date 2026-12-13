@@ -2,10 +2,12 @@
 
 不进 TestClient 上下文（lifespan 会连真 MySQL 做 bootstrap）；需要初始 admin 的
 用例显式调 ensure_initial_admin。覆盖 get_db 后，路由与 service 都走同一测试会话。
+SQLite 开 foreign_keys pragma：让 DB 级 ON DELETE CASCADE 与生产 MySQL 同语义
+（ORM 关系配了 passive_deletes 时靠它删级联行）。
 """
 import pytest
 from fastapi.testclient import TestClient
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, event
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
 
@@ -21,6 +23,11 @@ def db_session():
         connect_args={"check_same_thread": False},
         poolclass=StaticPool,
     )
+
+    @event.listens_for(engine, "connect")
+    def _fk_pragma(dbapi_conn, _record):
+        dbapi_conn.execute("pragma foreign_keys=ON")
+
     Base.metadata.create_all(engine)
     factory = sessionmaker(bind=engine, autoflush=False, expire_on_commit=False)
     session = factory()
