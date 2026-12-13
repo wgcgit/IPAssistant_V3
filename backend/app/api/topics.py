@@ -1,0 +1,160 @@
+"""备选选题库路由（P14 单卡裁决 / P08 库列表 / P09 详情）。
+
+驳回 = 物理删 topic 行 + rejection 归档（规格 §3.4/拍板②）；非 candidate 一律 409
+（评审收口：防物理删已采纳/被拦的库内选题）。
+"""
+from fastapi import APIRouter, Depends, HTTPException, Query
+from pydantic import BaseModel, Field
+from sqlalchemy.orm import Session as OrmSession
+
+from app.core.deps import require_password_changed
+from app.db.session import get_db
+from app.models import Profile, Rejection, Run, Topic, User
+from app.schemas.topic import TopicDetailOut, TopicListItem, TopicListOut
+
+router = APIRouter(prefix="/api/topics", tags=["topics"])
+
+_LIBRARY_STATUSES = ("adopted", "generating", "generated")
+
+
+class RejectIn(BaseModel):
+    reason: str = Field(min_length=1, max_length=500)
+
+
+def _own_topic(db: OrmSession, user: User, topic_id: int) -> Topic:
+    topic = (
+        db.query(Topic)
+        .join(Profile, Topic.profile_id == Profile.id)
+        .filter(Topic.id == topic_id, Profile.user_id == user.id)
+        .first()
+    )
+    if topic is None:
+        raise HTTPException(status_code=404, detail="选题不存在")
+    return topic
+
+
+def _bump_admitted(db: OrmSession, topic: Topic, n: int = 1) -> None:
+    run = db.get(Run, topic.run_id)
+    if run is not None:
+        result = dict(run.result or {})
+        result["admitted"] = int(result.get("admitted", 0)) + n
+        run.result = result
+
+
+@router.post("/{topic_id}/adopt")
+def adopt_topic(
+    topic_id: int,
+    db: OrmSession = Depends(get_db),
+    user: User = Depends(require_password_changed),
+) -> dict:
+    topic = _own_topic(db, user, topic_id)
+    if topic.status != "candidate":
+        raise HTTPException(status_code=409, detail="该选题不在待裁决状态")
+    topic.status = "adopted"
+    _bump_admitted(db, topic)
+    db.commit()
+    return {"id": topic.id, "status": topic.status}
+
+
+@router.post("/{topic_id}/reject")
+def reject_topic(
+    topic_id: int,
+    body: RejectIn,
+    db: OrmSession = Depends(get_db),
+    user: User = Depends(require_password_changed),
+) -> dict:
+    topic = _own_topic(db, user, topic_id)
+    if topic.status != "candidate":
+        raise HTTPException(status_code=409, detail="仅待裁决的选题可以驳回")
+    reason = body.reason.strip()
+    if len(reason) < 10:
+        # 路由层校验（而非 pydantic）：保证 422 detail 是干净的中文串（规格 §5）
+        raise HTTPException(status_code=422, detail="驳回理由至少 10 字")
+    rejection = Rejection(
+        profile_id=topic.profile_id,
+        target_kind="topic",
+        target_id=topic.id,
+        target_summary=topic.claim[:200],
+        reason=reason,
+        run_id=topic.run_id,
+    )
+    db.add(rejection)
+    db.delete(topic)
+    db.commit()
+    return {"rejected": True}
+
+
+@router.get("", response_model=TopicListOut)
+def list_topics(
+    type_id: int | None = None,
+    status: str = Query("all"),
+    q: str = Query(""),
+    page: int = Query(1, ge=1),
+    page_size: int = Query(20, ge=1, le=100),
+    db: OrmSession = Depends(get_db),
+    user: User = Depends(require_password_changed),
+) -> TopicListOut:
+    profile = db.query(Profile).filter_by(user_id=user.id).first()
+    if profile is None:
+        raise HTTPException(status_code=404, detail="档案不存在")
+    query = db.query(Topic).filter(
+        Topic.profile_id == profile.id, Topic.status.in_(_LIBRARY_STATUSES)
+    )
+    if status != "all":
+        if status not in _LIBRARY_STATUSES:
+            raise HTTPException(status_code=422, detail="status 取值非法")
+        query = query.filter(Topic.status == status)
+    if type_id is not None:
+        query = query.filter(Topic.type_id == type_id)
+    if q.strip():
+        query = query.filter(Topic.claim.like(f"%{q.strip()}%"))
+    total = query.count()
+    rows = query.order_by(Topic.id.desc()).offset((page - 1) * page_size).limit(page_size).all()
+    items = [_list_item(t) for t in rows]
+    return TopicListOut(items=items, total=total, page=page, page_size=page_size)
+
+
+@router.get("/{topic_id}", response_model=TopicDetailOut)
+def get_topic(
+    topic_id: int,
+    db: OrmSession = Depends(get_db),
+    user: User = Depends(require_password_changed),
+) -> TopicDetailOut:
+    topic = _own_topic(db, user, topic_id)
+    if topic.status not in _LIBRARY_STATUSES:
+        raise HTTPException(status_code=404, detail="该选题不在备选库中")
+    type_name = topic.type.name if topic.type else None
+    return TopicDetailOut(
+        id=topic.id,
+        display_no=f"T-{topic.id:03d}",
+        run_id=topic.run_id,
+        type_id=topic.type_id,
+        type_name=type_name,
+        seq=topic.seq,
+        claim=topic.claim,
+        titles=topic.titles or [],
+        angle=topic.angle or {},
+        pain_refs=topic.pain_refs or [],
+        ref_snapshots=topic.ref_snapshots or [],
+        scores=topic.scores or {},
+        risks=topic.risks or [],
+        status=topic.status,
+        generated_count=topic.generated_count or 0,
+        last_generated_at=None,
+        generated_articles=[],
+        created_at=topic.created_at.isoformat(timespec="seconds"),
+    )
+
+
+def _list_item(t: Topic) -> TopicListItem:
+    return TopicListItem(
+        id=t.id,
+        display_no=f"T-{t.id:03d}",
+        claim=t.claim,
+        type_id=t.type_id,
+        type_name=t.type.name if t.type else None,
+        scores=t.scores or {},
+        generated_count=t.generated_count or 0,
+        last_generated_at=None,  # M3 恒 null（M4 写稿联动启用）
+        status=t.status,
+    )

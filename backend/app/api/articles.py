@@ -11,7 +11,7 @@ from sqlalchemy.orm import Session as OrmSession
 
 from app.core.deps import require_password_changed
 from app.db.session import get_db
-from app.models import Article, Profile, User
+from app.models import Article, Profile, Run, Snapshot, User
 from app.schemas.article import (
     ArticleCreateIn,
     ArticleListItem,
@@ -32,7 +32,29 @@ def _profile_id(db: OrmSession, user: User) -> int:
     return profile.id
 
 
-def _to_out(art: Article) -> ArticleOut:
+def _usage_items(db: OrmSession, article_id: int) -> list[dict]:
+    """快照反查被引用列表（规格 §6：M3 起真数据；跳转目标 P20 未做 → 纯展示）。"""
+    rows = (
+        db.query(Snapshot, Run)
+        .join(Run, Snapshot.run_id == Run.id)
+        .filter(Snapshot.article_id == article_id)
+        .order_by(Snapshot.id.desc())
+        .all()
+    )
+    kind_label = {"topic": "选题", "script": "写稿"}
+    return [
+        {
+            "run_id": run.id,
+            "kind": run.kind,
+            "label": f"被 Run#R{run.id} 的{kind_label.get(run.kind, '')}引用",
+            "captured_at": snap.captured_at.isoformat(timespec="seconds"),
+        }
+        for snap, run in rows
+    ]
+
+
+def _to_out(art: Article, db: OrmSession) -> ArticleOut:
+    usage = _usage_items(db, art.id)
     return ArticleOut(
         id=art.id,
         origin=art.origin,
@@ -51,15 +73,16 @@ def _to_out(art: Article) -> ArticleOut:
         deconstruct_queued=bool(art.deconstruct_queued),
         deconstruct_error=art.deconstruct_error,
         status=art.status,
-        usage={"items": []},  # M3 起填快照引用（规格 §8-1）
+        usage={"items": usage},
         created_at=art.created_at.isoformat(timespec="seconds"),
         updated_at=art.updated_at.isoformat(timespec="seconds"),
     )
 
 
-def _to_list_item(art: Article) -> ArticleListItem:
+def _to_list_item(art: Article, db: OrmSession) -> ArticleListItem:
     deconstruct = art.deconstruct or {}
     missing: list[str] = deconstruct.get("missing", []) if art.origin == "competitor" else []
+    usage_count = db.query(Snapshot).filter(Snapshot.article_id == art.id).count()
     return ArticleListItem(
         id=art.id,
         origin=art.origin,
@@ -69,7 +92,7 @@ def _to_list_item(art: Article) -> ArticleListItem:
         published_date=art.published_date,
         word_count=art.word_count,
         est_duration_sec=art.est_duration_sec,
-        usage_count=0,  # M2 恒 0（无快照）；M3 起真实
+        usage_count=usage_count,
         status=art.status,
         account_name=art.account_name,
         source_url=art.source_url,
@@ -109,7 +132,7 @@ def list_articles(
         page_size=page_size,
     )
     return ArticleListOut(
-        items=[_to_list_item(a) for a in items],
+        items=[_to_list_item(a, db) for a in items],
         total=total,
         page=page,
         page_size=page_size,
@@ -122,7 +145,7 @@ def create_article(
     user: User = Depends(require_password_changed),
     db: OrmSession = Depends(get_db),
 ) -> ArticleOut:
-    return _to_out(article_service.create_article(db, user, body))
+    return _to_out(article_service.create_article(db, user, body), db)
 
 
 @router.get("/{article_id}", response_model=ArticleOut)
@@ -131,7 +154,7 @@ def get_article(
     user: User = Depends(require_password_changed),
     db: OrmSession = Depends(get_db),
 ) -> ArticleOut:
-    return _to_out(article_service.article_detail(db, user, article_id))
+    return _to_out(article_service.article_detail(db, user, article_id), db)
 
 
 @router.put("/{article_id}", response_model=ArticleOut)
@@ -153,7 +176,7 @@ def put_article(
         # 手动解析时把 pydantic 错误转成统一的 422 中文 detail
         first = exc.errors()[0]
         raise HTTPException(status_code=422, detail=str(first.get("msg", "参数不合法")))
-    return _to_out(article_service.update_article(db, user, article_id, body))
+    return _to_out(article_service.update_article(db, user, article_id, body), db)
 
 
 @router.delete("/{article_id}")
@@ -178,7 +201,7 @@ def patch_article_status(
     status = body.get("status")
     if not isinstance(status, str):
         raise HTTPException(status_code=422, detail="缺少 status 字段")
-    return _to_out(article_service.patch_status(db, user, article_id, status))
+    return _to_out(article_service.patch_status(db, user, article_id, status), db)
 
 
 @router.post("/{article_id}/deconstruct", response_model=DeconstructPostOut, status_code=202)
