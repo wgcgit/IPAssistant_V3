@@ -38,8 +38,8 @@
 - [x] 规格 §5 vitest 10 组（m5.test.tsx 新建；m4.test.tsx 同化断言与 P16 覆盖同步更新）
 - [x] tsc + build 零错
 
-## Task 5 · 真机走查 ⬜
-- [ ] 真机一轮：预置采纳稿（真 LLM 写稿一轮采纳 A）→ P10 → P11 参考文章卡 → P18 → 修订 v2 指标刷新 → P19 导出 Markdown → 标记已发布 → P04 并入 → P20 重跑 topic run → 重启持久 → 截图 `m4-walkthrough` 同级 `m5-walkthrough/` → 库重置出厂
+## Task 5 · 真机走查 ✅（42/42 + 重启持久 10/10，库已重置）
+- [x] 真机一轮：预置采纳稿（真 LLM 写稿一轮采纳 A）→ P10 → P11 参考文章卡 → P18 → 修订 v2 指标刷新 → P19 导出 Markdown → 标记已发布 → P04 并入 → P20 重跑 topic run → 重启持久 → 截图 `m4-walkthrough` 同级 `m5-walkthrough/` → 库重置出厂
 
-## Task 6 · 收尾 ⬜
+## Task 6 · 收尾 ✅
 - [ ] 全量 pytest + build + vitest；提交；本计划回填；RESUME-dev.md 与项目记忆更新

@@ -15,15 +15,35 @@
 - 测试基线：pytest 56 / vitest 11 / build 0 错。dev 库已重置出厂态；两 dev 服务已停。
 - 踩坑已记进项目记忆（MySQL FK 索引 / identity map / LLM 重试带上下文 / Playwright confirm / label 星号）。
 
-## 进行中：M3 选题 Run 层
+## 已完成追加：M3 选题 Run 层（2026-12-13，基座 6d365ec…9aa199b + 编排/API/测试 + 前端五页 + prompt 加固）
 
-- 规格待写（8 节点 + gate1 人在环 + snapshot 表首次落地 + 待采集清单 + P08/P09）。
+- 规格三轮评审定稿 ✅（第三轮收口：result 键 admitted/qualified_cards 语义对齐 D3）。
+- 后端：迁移 0003 五表（run/node_log/snapshot/topic/rejection）、topic_scoring、8 节点编排器（topic_run_service，注入模式同 M2）、runs/topics/misc 路由、articles usage 快照反查。
+- 前端：P12/P13/P14 + P08/P09 五页 + 壳启用（选题工作台/备选选题）+ P05/P07 usage 真数据。
+- 测试基线：pytest 89 / vitest 16 / tsc 0 / build 0 错。真机走查全 PASS（真 LLM 一轮 8 卡、采纳 2 驳回 1、重启持久 4/4）；dev 库已重置出厂态，两 dev 服务已停。
+- 走查踩坑（已修）：①gateway 60s 读超时不够 glm-4.6 生成 8 卡 JSON——.env APP_LLM_TIMEOUT_SECONDS=300；②模型把 titles 输出成字符串数组——generate prompt 已补逐字段 JSON 模板（8/8 卡一次过）；③走查脚本等异步 usage 区块要显式 waitForSelector(usage-list)。
+- ⚠️ backend/.env 是本机文件（gitignored）：重启机器后若丢，从 .env.example 复制并把 V2 的 IPA_LLM_API_KEY 映射进 APP_LLM_API_KEY，超时 300。
+
+## 已完成追加：M4 写稿 Run 层（2026-12-13，规格 d89d142 前两笔 + 基座/编排/API d89d142 + 测试 + 前端三页 + 级联修复 193b248）
+
+- 规格两轮评审定稿 ✅（拍板①–⑰）；计划 `docs/superpowers/plans/2026-12-13-m4-script-run.md`（已回填全勾）。
+- 后端：迁移 0004（article_versions UNIQUE(article_id,version_no) + prompt_cards + articles.script_no）、script_run_service 6 节点（claim 等待恢复/结构强制异构/timing 本地校准/compliance 双门/package 落库）、script_runs 路由 + adopt/reject、articles detail version 块、列表支持 origin=generated。
+- 前端：P15/P16/P17 三页 + 壳启用写稿工作台 + P08/P09「用它写稿」接 ?topic=。
+- 测试基线：pytest 110 / vitest 24 / build 0 错。真机走查：真 LLM 一轮（反常识论证型/亲历复盘型、120s 双达标）、驳回 B 采纳 A、P08 计数回写、重启持久 4/4；dev 库已重置出厂态，两 dev 服务已停。
+- **编排器大坑（已修，测试揪出）**：execute_script_run 用 `ctx[name]=节点返回值` 存输出——节点名与业务键互踩（claim 字符串被节点输出字典覆写、timing/compliance 套错层）。M5 写新编排器时**节点 ctx 键务必与节点名错开**，或下游一律从 ctx[name]["payload 键"] 取。
+- **MySQL 级联大坑（已修，真机揪出）**：ORM 关系不配 cascade 时，删父行会发 UPDATE 把子 FK 置 NULL → NOT NULL 列 1048。ArticleVersion.prompt_card 已配 cascade=all,delete-orphan+passive_deletes；conftest SQLite 已开 foreign_keys pragma 与生产同语义——**M5 新增父子表关系一律显式配 cascade**。
+
+## 已完成追加：M5 备选库与发布回流（2026-12-13，规格 ba7a006 + 计划 7d64421 + 基座/API 445f2bd + 前端 75f95f8 + 骨架卡兜底 f4df4b4）
+
+- 规格两轮评审定稿 ✅（拍板①–⑯全在规格 §3/§9）；计划 6 Task 全勾。
+- 后端：迁移 0005（articles.run_id 无 FK 纯整型）、revise/publish/refs/snapshot/rerun API、list_runs+node_statuses（按页批量查 node_log，顺带修了 M4 分母错写 8 的 bug）、topics generated_articles 真数据、列表口径两改（generated 默认滤 draft、history 并入已发布稿）。
+- 前端：P10/P11/P18/P19/P20 五页 + P09/P15/P16/P04/壳增强。
+- 测试基线：pytest 119 / vitest 34 / build 0 错。真机走查 42/42 PASS（真 LLM 选题+写稿一轮、修订 v2 指标重算、P19 导出 .md、标记发布→P04 并入、P20 复用快照重跑）+ 重启持久 10/10；dev 库已重置出厂态，两 dev 服务已停。
+- **提词卡大坑（已修，真机揪出）**：package 的提词卡 LLM 调用失败时 v1 卡 segments=[]，拍板③的修订继承「继承了个寂寞」→ v2 连卡行都没有，P19 永远空态。修法=script_templates.skeleton_card_rows 骨架兜底（段标签+段首14字+秒数按字数占比），两路（package 失败/修订空卡）都保证每版本有六行卡；breath/emphasis 是模型产物不造假留空。**M6 起新 LLM 产物字段一律想清楚「模型调用失败时长什么样」再落库。**
+- vitest mock handler 规则再踩一次：按 url.includes 首个命中，具体路径必须排在同前缀之前（refs 在 detail 前）；「列表先渲染旧态→弹层确认前再换 handler」是发布类用例的固定写法。
 
 ## 后续队列
 
-- M4 写稿 Run 层（8 节点 + gate1 人在环 + snapshot 表首次落地 + 待采集清单）
-- M4 写稿 Run 层（6 节点 + A/B 强制异构 + article_version 表）
-- M5 备选库与发布回流（提词卡/快照页/运行记录/标记已发布）
 - M6 工作台首页与设置收尾（P00 + P21 + display_name 未决项拍板）
 
 ## 本机关键操作备忘
