@@ -44,6 +44,22 @@ class Settings(BaseSettings):
     pain_count_max: int = 8
     cluster_count_min: int = 2           # cluster_demand 簇数区间
     cluster_count_max: int = 4
+    # ---- M4 写稿 Run 阈值（PRD §3.5/§4.5，集中可调）----
+    timing_ok_band: float = 0.05         # 时长达标区间 ±5%（内不调模型）
+    timing_rewrite_deviation: float = 0.25  # 首稿偏离 >25% 退回 colloquial 重写
+    timing_max_rewrites: int = 2         # 重写上限；仍不达标 → 最接近版本 + 未达标标
+    colloquial_max_rewrites: int = 2     # 口语初稿结构残缺整遍重试上限
+    sentence_overrun_max: float = 0.2    # 单句超标率 >20% 强制改写
+    formal_words_max_hits: int = 3       # 书面词命中 ≥3 退回
+    reuse_rate_max: float = 0.3          # 模板句复用率 >30% 不放行
+    reuse_compare_recent: int = 20       # 复用率比对的最近已采纳稿数
+    claim_wait_seconds: int = 900        # claim 二选一等待上限（Event 分片等待）
+    script_duration_min: int = 30        # 目标时长范围（自定义）
+    script_duration_max: int = 300
+    script_structure_types: list[str] = [
+        "痛点反转型", "亲历复盘型", "清单盘点型", "对比打脸型",
+        "反常识论证型", "教程步骤型", "故事案例型", "问答对话型",
+    ]
 
 
 @lru_cache

@@ -62,3 +62,6 @@ class Article(Base):
 
     type: Mapped["ArticleType | None"] = relationship()  # noqa: F821
     profile: Mapped["Profile"] = relationship(back_populates="articles")  # noqa: F821
+    versions: Mapped[list["ArticleVersion"]] = relationship(  # noqa: F821
+        back_populates="article", cascade="all, delete-orphan"
+    )
