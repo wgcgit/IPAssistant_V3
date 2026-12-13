@@ -133,6 +133,7 @@ class ArticleOut(BaseModel):
     usage: dict  # M2 恒 {"items": []}；M3 起填快照引用
     version: dict | None = None  # origin=generated 专属（M4）：当前版本全量块；其余恒 None（验收 §7-17 不受影响）
     script_no: int | None = None  # M5：generated 专用（P11 展示 S 编号）
+    published_at: str | None = None  # M5：generated 标记发布时间（拍板④）；其余恒 None
     created_at: str
     updated_at: str
 

@@ -97,6 +97,7 @@ def _to_out(art: Article, db: OrmSession) -> ArticleOut:
         deconstruct_queued=bool(art.deconstruct_queued),
         deconstruct_error=art.deconstruct_error,
         status=art.status,
+        published_at=art.published_at.isoformat(timespec="seconds") if art.published_at else None,
         usage={"items": usage},
         version=_version_block(db, art),
         script_no=art.script_no,
