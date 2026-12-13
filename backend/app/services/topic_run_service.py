@@ -31,6 +31,7 @@ from app.models import (
     User,
 )
 from app.schemas.profile import MixedField
+from app.services import run_common
 from app.services.topic_scoring import (
     compliance_blocked,
     compute_total,
@@ -118,14 +119,7 @@ def start_topic_run(db: OrmSession, user: User, body: dict) -> Run:
     comp_ids = list(dict.fromkeys(body["competitor_ids"]))
     history_ids = list(dict.fromkeys(body.get("history_ids") or []))
     all_ids = comp_ids + history_ids
-    owned = {
-        a.id: a
-        for a in db.query(Article)
-        .filter(Article.profile_id == profile.id, Article.id.in_(all_ids))
-        .all()
-    }
-    if len(owned) != len(set(all_ids)):
-        raise HTTPException(status_code=422, detail="存在不属于当前档案的素材")
+    owned = run_common.validate_materials(db, profile, all_ids)
 
     run = Run(
         profile_id=profile.id,
@@ -146,21 +140,8 @@ def start_topic_run(db: OrmSession, user: User, body: dict) -> Run:
     db.flush()
     for seq, name in enumerate(NODE_NAMES, start=1):
         db.add(NodeLog(run_id=run.id, seq=seq, node_name=name, status="pending"))
-    # 快照定格（§3.3：含 word_count/metrics/type_name；此后节点正文只读快照）
-    for aid in all_ids:
-        art = owned[aid]
-        t = db.get(ArticleType, art.type_id) if art.type_id else None
-        db.add(
-            Snapshot(
-                run_id=run.id,
-                article_id=art.id,
-                content_copy=art.content,
-                article_url=art.source_url or "",
-                word_count=art.word_count,
-                metrics=art.metrics or {},
-                type_name=t.name if t else "",
-            )
-        )
+    # 快照定格（§3.3，共享件）：此后节点正文只读快照
+    run_common.create_snapshots(db, run, all_ids, owned)
     db.commit()
     run_id = run.id
     _submit(lambda: execute_run(run_id))
