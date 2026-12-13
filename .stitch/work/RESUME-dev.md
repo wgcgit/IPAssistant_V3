@@ -42,9 +42,18 @@
 - **提词卡大坑（已修，真机揪出）**：package 的提词卡 LLM 调用失败时 v1 卡 segments=[]，拍板③的修订继承「继承了个寂寞」→ v2 连卡行都没有，P19 永远空态。修法=script_templates.skeleton_card_rows 骨架兜底（段标签+段首14字+秒数按字数占比），两路（package 失败/修订空卡）都保证每版本有六行卡；breath/emphasis 是模型产物不造假留空。**M6 起新 LLM 产物字段一律想清楚「模型调用失败时长什么样」再落库。**
 - vitest mock handler 规则再踩一次：按 url.includes 首个命中，具体路径必须排在同前缀之前（refs 在 detail 前）；「列表先渲染旧态→弹层确认前再换 handler」是发布类用例的固定写法。
 
+## 已完成追加：M6 工作台首页与设置收尾（2026-12-13，规格定稿 068f977 + 计划 a11bdd3 + 实现 5658982）——**V3.0 本期全部六模块收官**
+
+- 规格两轮评审定稿 ✅（拍板①–⑧：display_name 收口=不加用 username 兜底、设备信息不做、登录落 /workbench 注册落 /profile、P20 低置信灰标收进 M6）。
+- 后端：GET /api/summary（require_password_changed、四类计数 profile_id 过滤、run 定位 id）+ UserMeOut.last_login_at；M1 的 admin_users/change-password 全量复用零改。
+- 前端：P00 工作台（三待办卡/语料体检/最近运行/空态专属引导）、P21 设置三 tab、拍板⑦路由（/ 与 * → /workbench）、P20 低置信灰标、壳启用工作台/设置。
+- 测试基线：**pytest 125 / vitest 39 / build 0 错**。真机走查：主 16+续 8+重启持久 4 全 PASS（空态引导、计数非 0、改密 422 透传、admin 首登强制改密验收 14 冒烟、新建/停用用户持久）；dev 库已重置出厂态，两 dev 服务已停。
+- 走查踩坑（已修/已记）：①改密层「新密码」getByLabel 双命中（新密码/确认新密码）——exact: true；②admin 用户表行数断言要在数据到达后（waitForSelector 只等壳）；③m1 登录流用例因落点变更同步为带 token 直入 /profile（规格 §7 预告过的同步点）。
+- 二轮评审抓出的规格错误值得记：`profile_completion==0` 不可达（ORM 默认值字段恒计入已填，新用户恒 0.29）——「未填档案」判据改用 `summary.track===""`。**做判据前先算一遍取值域，别信字段名语义。**
+
 ## 后续队列
 
-- M6 工作台首页与设置收尾（P00 + P21 + display_name 未决项拍板）
+（本期六模块全部交付，无排期中模块；二期=类型卡强约束/内容抓取/数据回流/协作审稿，等主理人启动。）
 
 ## 本机关键操作备忘
 
