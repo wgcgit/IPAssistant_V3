@@ -40,7 +40,7 @@ from app.services.script_metrics import (
     reuse_rate,
     sentence_overrun_rate,
 )
-from app.services.script_templates import SEGMENT_LABELS, segments_for
+from app.services.script_templates import SEGMENT_LABELS, segments_for, skeleton_card_rows
 from app.services.text_metrics import count_words
 
 logger = logging.getLogger(__name__)
@@ -969,6 +969,10 @@ def _package_one(
                     )
     except RetryableNodeError:
         title = None  # 拍板⑦：稿件照常落库
+    if not card_rows:
+        # 拍板⑦兜底：卡调用失败/返回空 → 骨架卡（seg=段标签、首句提示、秒数按字数占比），
+        # 保证每个版本都有一张可用提词卡；模型文案字段不造假，留空。
+        card_rows = skeleton_card_rows(paragraphs, est)
 
     if title is None:
         title = str(ctx["claim"]["claim"])[:30]

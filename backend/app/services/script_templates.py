@@ -86,3 +86,32 @@ def segments_for(structure_type: str | None) -> tuple[list[dict], bool]:
     if segs is None:
         return [dict(s) for s in DEFAULT_SEGMENTS], True
     return [dict(s) for s in segs], False
+
+
+def skeleton_card_rows(paragraphs: list[dict], est: int) -> list[dict]:
+    """无模型文案时的提词卡骨架（拍板⑦兜底、拍板③空卡继承兜底）。
+
+    package 的提词卡模型调用失败或旧版卡为空时，保证每个版本仍有一张可用的六行卡：
+    seg=段标签、first_prompt=段首 14 字、seconds 按各段字数占比 × est（语速恒定）、
+    cumulative 累计；breath/emphasis 留空（这两个是模型产物，不造假）。
+    """
+    from app.services.text_metrics import count_words
+
+    texts = [str(p.get("text") or "") for p in paragraphs]
+    total = sum(count_words(t) for t in texts) or 1
+    rows: list[dict] = []
+    cumulative = 0
+    for p, t in zip(paragraphs, texts):
+        seconds = max(1, round(est * (count_words(t) / total)))
+        cumulative += seconds
+        rows.append(
+            {
+                "seg": str(p.get("label") or ""),
+                "first_prompt": t.strip()[:14],
+                "seconds": seconds,
+                "cumulative": cumulative,
+                "breath": "",
+                "emphasis": "",
+            }
+        )
+    return rows

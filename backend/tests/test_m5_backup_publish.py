@@ -230,7 +230,7 @@ def test_revision_prompt_card_inheritance(client, db_session, monkeypatch):
     assert all(r["seconds"] == expected for r in v2_card.segments)
     assert v2_card.segments[-1]["cumulative"] == expected * 6
 
-    # 无旧卡路径：直插一条 adopted 无卡稿 → 修订后新卡 rows 不存在
+    # 无旧卡路径（拍板③兜底，M5 走查后新增）：直插一条 adopted 无卡稿 → 修订后生成六行骨架卡
     bare = make_generated_article(db_session, art.profile_id, "无卡稿")
     db_session.query(Article).filter_by(id=bare.id).update({"current_version_id": _vid_of_bare(db_session, bare.id)})
     db_session.commit()
@@ -240,12 +240,15 @@ def test_revision_prompt_card_inheritance(client, db_session, monkeypatch):
         json={"title": "无卡修订", "content": "\n\n".join([para(40)] * 6)},
     )
     assert resp2.status_code == 200
-    assert (
+    bare_card = (
         db_session.query(PromptCard)
         .filter_by(article_version_id=_vid(db_session, bare.id, 2))
-        .count()
-        == 0
+        .one()
     )
+    assert len(bare_card.segments) == 6
+    assert [r["seg"] for r in bare_card.segments] == ["钩子", "共鸣", "主张", "论证", "金句", "行动"]
+    assert all(r["seconds"] >= 1 for r in bare_card.segments)
+    assert bare_card.segments[-1]["cumulative"] == sum(r["seconds"] for r in bare_card.segments)
 
 
 def _vid_of_bare(db_session, article_id: int) -> int:
@@ -411,3 +414,71 @@ def test_topics_generated_articles_and_list_filters(client, db_session, monkeypa
     assert all(len(r["node_statuses"]) == 8 for r in by_kind["topic"] if r["node_statuses"])
     script_row = by_kind["script"][0]
     assert script_row["progress"]["total"] == 6  # 修复：M4 起分母错写 8
+
+
+def test_package_card_llm_failure_falls_back_to_skeleton(client, db_session, monkeypatch):
+    """拍板⑦兜底：package 的提词卡模型调用失败 → 稿件照常落库且带骨架卡（六行、秒数占比、累计≈时长）。"""
+    from app.services.script_run_service import RetryableNodeError
+    from tests.conftest import FakeGateway
+    from tests.script_helpers import gw_holder
+
+    class _NoCardGateway(FakeGateway):
+        def chat(self, messages, *, temperature: float = 0.3):
+            if messages and "包装员" in str(messages[0].get("content")):
+                raise RetryableNodeError("模型超时")
+            return super().chat(messages, temperature=temperature)
+
+    headers, gw, topic, ref_ids, comp_ids = prepare_env(client, db_session, monkeypatch)
+    sgw = _NoCardGateway()
+    script_pipeline(sgw)
+    gw_holder["gw"] = sgw  # 覆盖 prepare_env 注入的默认 gateway（inject_sync 惰性读取）
+    start_script_run(client, headers, topic.id, ref_ids, comp_ids)
+    run = _last_run(db_session)
+    assert run.status == "success"
+    art = db_session.get(Article, run.result["articles"]["a"])
+    resp = client.post(f"/api/articles/{art.id}/adopt", headers=headers)
+    assert resp.status_code == 200
+
+    db_session.expire_all()
+    version = db_session.get(ArticleVersion, db_session.get(Article, art.id).current_version_id)
+    card = db_session.query(PromptCard).filter_by(article_version_id=version.id).one()
+    rows = card.segments
+    assert len(rows) == 6  # 骨架卡恰好六行（此前空卡 → P19 永远空态）
+    assert [r["seg"] for r in rows] == ["钩子", "共鸣", "主张", "论证", "金句", "行动"]
+    assert all(r["seconds"] >= 1 for r in rows)
+    assert rows[-1]["cumulative"] == sum(r["seconds"] for r in rows)
+    assert abs(rows[-1]["cumulative"] - version.est_duration_sec) <= 6  # 字数占比取整漂移 ≤ 每段 1 秒
+    assert all(len(r["first_prompt"]) <= 14 and r["first_prompt"] for r in rows)
+    assert all(r["breath"] == "" and r["emphasis"] == "" for r in rows)  # 模型文案字段不造假
+    # 标题回退主张（拍板⑦）
+    assert db_session.get(Article, art.id).title.startswith("大多数人")
+
+
+def test_revision_with_empty_old_card_gets_skeleton_card(client, db_session, monkeypatch):
+    """拍板③兜底：旧版卡缺失/为空（历史遗留稿）→ 修订后 v2 仍生成六行骨架卡，P19 不再空态。"""
+    headers, topic, art = _make_adopted_article(client, db_session, monkeypatch)
+    # 抹掉 v1 卡模拟「package 卡调用曾失败」的历史稿
+    db_session.query(PromptCard).filter_by(article_version_id=art.current_version_id).delete()
+    db_session.commit()
+
+    blocks = [f"{para(30)}第{i}段。" for i in range(6)]
+    resp = client.post(
+        f"/api/articles/{art.id}/revisions",
+        headers=headers,
+        json={"title": "修订后仍带卡", "content": "\n\n".join(blocks)},
+    )
+    assert resp.status_code == 200, resp.text
+    v2_no = resp.json()["version_no"]
+
+    db_session.expire_all()
+    version = db_session.get(ArticleVersion, db_session.get(Article, art.id).current_version_id)
+    assert version.version_no == v2_no
+    card = db_session.query(PromptCard).filter_by(article_version_id=version.id).one()
+    rows = card.segments
+    assert len(rows) == 6
+    assert [r["seg"] for r in rows] == ["钩子", "共鸣", "主张", "论证", "金句", "行动"]
+    assert rows[0]["first_prompt"] == blocks[0][:14]
+    assert rows[-1]["cumulative"] == sum(r["seconds"] for r in rows)
+    assert abs(rows[-1]["cumulative"] - version.est_duration_sec) <= 6
+    # 版本段落秒数与卡片秒数一致（此前空卡时段落秒数走均分兜底，现在同源）
+    assert [p["seconds"] for p in version.paragraphs] == [r["seconds"] for r in rows]

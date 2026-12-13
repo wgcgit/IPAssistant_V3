@@ -196,6 +196,7 @@ def revise_article(db: OrmSession, user: User, article_id: int, title: str, cont
     from app.models import ArticleVersion, PromptCard
     from app.core.config import settings as _settings
     from app.services.script_metrics import formal_word_hits, reuse_rate, sentence_overrun_rate
+    from app.services.script_templates import skeleton_card_rows
 
     art = _own_article(db, user, article_id)
     if art.origin != "generated":
@@ -273,7 +274,10 @@ def revise_article(db: OrmSession, user: User, article_id: int, title: str, cont
     # 提词卡继承重算（拍板③）：文案字段原样、秒数按旧版各段占比 × 新时长重算
     old_card = db.query(PromptCard).filter(PromptCard.article_version_id == old_version.id).first()
     new_rows: list[dict] = []
-    if old_card is not None and old_card.segments:
+    if old_card is None or not old_card.segments:
+        # 拍板③兜底：旧卡缺失/为空（package 卡调用曾失败的历史稿）→ 骨架卡，保证修订后仍有提词卡
+        new_rows = skeleton_card_rows([{"label": labels[i], "text": blocks[i]} for i in range(6)], est)
+    else:
         total_old = sum(r.get("seconds", 0) for r in old_card.segments if isinstance(r, dict)) or 1
         cumulative = 0
         for row in old_card.segments:
