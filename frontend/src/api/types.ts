@@ -84,6 +84,10 @@ export interface ArticleListItem {
   metrics: ArticleMetrics
   deconstruct_missing: string[]
   low_confidence: boolean
+  // M5：origin=generated 行填充（P10 备选文章库）
+  display_no?: string | null
+  version_no?: number | null
+  topic_id?: number | null
 }
 
 export interface ArticleListResponse {
@@ -91,6 +95,17 @@ export interface ArticleListResponse {
   total: number
   page: number
   page_size: number
+}
+
+export interface ArticleVersionBlock {
+  version_no: number
+  content: string
+  paragraphs: { label: string; text: string; seconds?: number }[]
+  indicator: ScriptIndicator
+  structure_type: string
+  structure_reason: string | null
+  timing_ok: boolean
+  prompt_card: PromptCardRowT[]
 }
 
 export interface ArticleDetail {
@@ -112,6 +127,8 @@ export interface ArticleDetail {
   deconstruct_error: string | null
   status: string
   usage: { items: RunUsageItem[] }
+  version: ArticleVersionBlock | null // origin=generated 专属（M4）
+  script_no: number | null // M5：generated 专用，P11 展示 S 编号
   created_at: string
   updated_at: string
 }
@@ -199,6 +216,7 @@ export interface RunListItem {
   finished_at: string | null
   token_usage: number
   progress: { done: number; total: number }
+  node_statuses: string[] // M5（拍板⑩）：P20 列表行节点方块
 }
 
 export interface RunListResponse {
@@ -274,7 +292,7 @@ export interface TopicDetail extends TopicListItem {
   pain_refs: { no: number; text: string }[]
   ref_snapshots: { snapshot_id: number; borrowed_layer?: string }[]
   risks: CardRisk[]
-  generated_articles: unknown[]
+  generated_articles: TopicGeneratedArticle[] // M5 拍板⑬：真数据列表
   created_at: string
 }
 
@@ -373,4 +391,44 @@ export interface ScriptArticleItem {
 export interface RunArticlesResponse {
   claim: string | null
   items: ScriptArticleItem[]
+}
+
+// ---- M5 备选库与发布回流 ----
+
+export interface RevisionOut {
+  version_no: number
+  word_count: number
+  est_duration_sec: number
+  indicator: ScriptIndicator
+}
+
+export interface ArticleRefItem {
+  snapshot_id: number
+  title: string
+  captured_at: string
+  run_id: number
+  ref_state: 'same' | 'changed'
+  source_url: string
+  word_count: number
+}
+
+export interface SnapshotDetail {
+  id: number
+  article_id: number
+  title: string
+  content_copy: string
+  word_count: number
+  source_url: string
+  run_id: number
+  created_at: string
+}
+
+export interface TopicGeneratedArticle {
+  id: number
+  display_no: string
+  version_no: number
+  word_count: number
+  est_duration_sec: number
+  status: 'adopted' | 'published'
+  updated_at: string
 }

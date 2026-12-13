@@ -24,6 +24,8 @@ const ICONS = {
   workbench: <Icon path="M4 13h6V4H4v9Zm0 7h6v-5H4v5Zm10 0h6V11h-6v9Zm0-16v5h6V4h-6Z" />,
   topic: <Icon path="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.6 1 1.4 1 2.5h6c0-1.1.3-1.9 1-2.5A6 6 0 0 0 12 3Z" />,
   script: <Icon path="M4 20h16M6 16l10-10 3 3-10 10H6v-3Z" />,
+  article: <Icon path="M6 2h9l5 5v15H6V2Zm9 0v5h5M9 12h6M9 16h6" />,
+  runs: <Icon path="M12 8v4l3 3M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />,
   types: <Icon path="M4 6h16M4 12h16M4 18h10" />,
   history: <Icon path="M5 4h5v16H5V4Zm9 0h5v16h-5V4Z" />,
   competitor: <Icon path="M3 12h4l3-7 4 14 3-7h4" />,
@@ -44,6 +46,8 @@ const ITEMS: Item[] = [
   { kind: 'link', to: '/competitor', label: '竞品文章', icon: ICONS.competitor },
   { kind: 'subgroup', label: '选题库' },
   { kind: 'link', to: '/topics', label: '备选选题', icon: ICONS.topic },
+  { kind: 'link', to: '/backup', label: '备选文章', icon: ICONS.article },
+  { kind: 'link', to: '/runs', label: '运行记录', icon: ICONS.runs },
   { kind: 'link', to: '/profile', label: '账号档案', icon: ICONS.profile },
   { kind: 'disabled', label: '设置', icon: ICONS.settings },
 ]

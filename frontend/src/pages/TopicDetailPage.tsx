@@ -1,5 +1,5 @@
 /** P09 备选选题详情：主张大字 + 基本信息 8+2 键值 + 三列（标题方向/差异化对照/痛点对标引用）
- * + 已生成稿件空态。「用它写稿」M4 起可点（带 ?topic=）；「查看来源运行」置灰提示 M5（规格 §6）。 */
+ * + 已生成稿件列表（M5 真数据）+ 来源运行接 P20 抽屉 + 快照 Chip 接 P18；「用它写稿」带 ?topic=（规格 §6）。 */
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 
@@ -164,36 +164,60 @@ export default function TopicDetailPage() {
               <span className="rounded bg-bg px-1.5 py-0.5 text-xs text-sub/60">未引用竞品骨架</span>
             ) : (
               topic.ref_snapshots.map((r) => (
-                <span
+                <Link
                   key={r.snapshot_id}
-                  title="快照页 M5 开放"
-                  className="cursor-not-allowed rounded bg-bg px-1.5 py-0.5 text-xs text-sub/60"
+                  to={`/snapshots/${r.snapshot_id}`}
+                  className="rounded bg-bg px-1.5 py-0.5 text-xs text-primary hover:underline"
+                  data-testid={`snapshot-chip-${r.snapshot_id}`}
                 >
                   快照 #{r.snapshot_id}
-                </span>
+                </Link>
               ))
             )}
           </div>
         </div>
       </div>
 
-      {/* 已生成稿件 */}
+      {/* 已生成稿件（M5 拍板⑬：真数据，行点击新 tab 开 P11） */}
       <div className="mt-4 rounded border border-line bg-surface p-4 shadow-card">
         <p className="text-xs font-medium text-sub">已生成稿件</p>
         {topic.generated_articles.length === 0 ? (
           <p className="mt-2 text-sm text-sub/70" data-testid="generated-empty">
-            还没有从这条选题生成过稿件（写稿模块 M4 开放后在这里出现）
+            还没有从这条选题生成过稿件（写稿运行采纳后在这里出现）
           </p>
         ) : (
-          <ul className="mt-2 space-y-1 text-sm" />
+          <ul className="mt-2 space-y-1 text-sm" data-testid="generated-list">
+            {topic.generated_articles.map((g) => (
+              <li key={g.id}>
+                <a
+                  href={`/backup/${g.id}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center gap-2 rounded px-1 py-1 text-xs hover:bg-bg"
+                >
+                  <span className="font-mono text-sub">{g.display_no}</span>
+                  <span className="text-sub">v{g.version_no}</span>
+                  <span className="tabular-nums text-sub">{g.word_count} 字 · {g.est_duration_sec}s</span>
+                  <span
+                    className={`rounded px-1.5 py-0.5 ${
+                      g.status === 'published' ? 'bg-success/10 text-success' : 'bg-unpub/10 text-unpub'
+                    }`}
+                  >
+                    {g.status === 'published' ? '已发布' : '已采纳'}
+                  </span>
+                  <span className="ml-auto text-sub/70">{g.updated_at.replace('T', ' ').slice(0, 16)}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         )}
       </div>
 
-      {/* 操作条（来源运行置灰提示 M5；用它写稿 M4 起可点） */}
+      {/* 操作条（M5：来源运行接 P20 抽屉；用它写稿 M4 起可点） */}
       <div className="mt-5 flex items-center justify-between border-t border-line pt-4">
-        <span className="cursor-not-allowed text-sm text-sub/50" title="查看来源运行 M5 开放（运行记录页 P20 未做）">
+        <Link to={`/runs?run=${topic.run_id}`} className="text-sm text-primary hover:underline" data-testid="view-source-run">
           查看来源运行
-        </span>
+        </Link>
         <Link
           to={`/workbench/script?topic=${topic.id}`}
           className="rounded bg-primary px-6 py-2.5 text-sm font-medium text-white hover:opacity-90"

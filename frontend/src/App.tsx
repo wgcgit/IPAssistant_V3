@@ -8,11 +8,16 @@ import HistoryDetailPage from './pages/HistoryDetailPage'
 import HistoryListPage from './pages/HistoryListPage'
 import Login from './pages/Login'
 import ProfilePage from './pages/Profile'
+import PromptCardPage from './pages/PromptCardPage'
 import ReviewPage from './pages/ReviewPage'
+import RunHistoryPage from './pages/RunHistoryPage'
 import RunPage from './pages/RunPage'
+import BackupDetailPage from './pages/BackupDetailPage'
+import BackupListPage from './pages/BackupListPage'
 import ScriptInputPage from './pages/ScriptInputPage'
 import ScriptReviewPage from './pages/ScriptReviewPage'
 import ScriptRunPage from './pages/ScriptRunPage'
+import SnapshotPage from './pages/SnapshotPage'
 import TopicDetailPage from './pages/TopicDetailPage'
 import TopicInputPage from './pages/TopicInputPage'
 import TopicLibraryPage from './pages/TopicLibraryPage'
@@ -133,6 +138,47 @@ export function AppRoutes() {
         element={
           <RequireAuth>
             <ScriptReviewPage />
+          </RequireAuth>
+        }
+      />
+      {/* M5 备选库与发布回流 */}
+      <Route
+        path="/backup"
+        element={
+          <RequireAuth>
+            <BackupListPage />
+          </RequireAuth>
+        }
+      />
+      <Route
+        path="/backup/:id"
+        element={
+          <RequireAuth>
+            <BackupDetailPage />
+          </RequireAuth>
+        }
+      />
+      <Route
+        path="/snapshots/:id"
+        element={
+          <RequireAuth>
+            <SnapshotPage />
+          </RequireAuth>
+        }
+      />
+      <Route
+        path="/articles/:id/card"
+        element={
+          <RequireAuth>
+            <PromptCardPage />
+          </RequireAuth>
+        }
+      />
+      <Route
+        path="/runs"
+        element={
+          <RequireAuth>
+            <RunHistoryPage />
           </RequireAuth>
         }
       />

@@ -15,6 +15,9 @@ import type {
   RunTopicsResponse,
   ScriptRunStartBody,
   RunArticlesResponse,
+  RevisionOut,
+  ArticleRefItem,
+  SnapshotDetail,
   TokenOut,
   TopicDetail,
   TopicListResponse,
@@ -215,4 +218,14 @@ export const api = {
     request<{ id: number; status: string }>('POST', `/api/articles/${id}/adopt`),
   rejectArticle: (id: number, reason: string) =>
     request<{ rejected: boolean }>('POST', `/api/articles/${id}/reject`, { reason }),
+
+  // ---- M5 备选库与发布回流 ----
+  reviseArticle: (id: number, title: string, content: string) =>
+    request<RevisionOut>('POST', `/api/articles/${id}/revisions`, { title, content }),
+  publishArticle: (id: number) =>
+    request<{ id: number; status: string }>('POST', `/api/articles/${id}/publish`),
+  articleRefs: (id: number) =>
+    request<{ items: ArticleRefItem[] }>('GET', `/api/articles/${id}/refs`),
+  getSnapshot: (id: number) => request<SnapshotDetail>('GET', `/api/snapshots/${id}`),
+  rerunRun: (id: number) => request<RunStartOut>('POST', `/api/runs/${id}/rerun`),
 }

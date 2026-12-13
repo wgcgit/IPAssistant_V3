@@ -81,6 +81,8 @@ const HISTORY_DETAIL: ArticleDetail = {
   deconstruct_error: null,
   status: 'published',
   usage: { items: [] },
+  version: null,
+  script_no: null,
   created_at: '2026-12-13T10:00:00',
   updated_at: '2026-12-13T10:00:00',
 }

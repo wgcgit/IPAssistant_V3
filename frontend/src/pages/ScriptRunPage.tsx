@@ -208,15 +208,19 @@ export default function ScriptRunPage() {
         {/* 右 · 横幅 + 双栏稿位 */}
         <div className="min-w-0 flex-1 space-y-4">
           {running && (
-            <div className="flex items-center justify-between rounded bg-primary/10 px-4 py-3" data-testid="banner-running">
-              <p className="text-sm text-primary">正在写稿，两篇约需 1–3 分钟…</p>
-              <button
-                type="button"
-                className="rounded border border-primary/40 px-3 py-1 text-xs text-primary hover:bg-primary/10"
-                onClick={() => void cancel()}
-              >
-                {cancelRequested ? '取消已受理，等待节点边界…' : '取消运行'}
-              </button>
+            <div className="rounded bg-primary/10 px-4 py-3" data-testid="banner-running">
+              <div className="flex items-center justify-between">
+                <p className="text-sm text-primary">正在写稿，两篇约需 1–3 分钟…</p>
+                <button
+                  type="button"
+                  className="rounded border border-primary/40 px-3 py-1 text-xs text-primary hover:bg-primary/10"
+                  onClick={() => void cancel()}
+                >
+                  {cancelRequested ? '取消已受理，等待节点边界…' : '取消运行'}
+                </button>
+              </div>
+              {/* 拍板⑮：排队提示（claim 等待占用执行席时的静态说明） */}
+              <p className="mt-1 text-xs text-primary/70">另一轮运行在等待主张二选一时，本轮会短暂排队</p>
             </div>
           )}
           {failed && (
@@ -233,6 +237,21 @@ export default function ScriptRunPage() {
                     {cta.linkText}
                   </Link>
                 </p>
+              )}
+              {/* 拍板⑯：claim 超时带候选重开 */}
+              {run.error_code === 'claim_ambiguous_timeout' && (result.claim_candidates ?? []).length >= 2 && (
+                <div className="mt-2 flex flex-wrap gap-2" data-testid="claim-retry">
+                  <span className="text-xs text-sub">以候选主张重开：</span>
+                  {(result.claim_candidates ?? []).map((c) => (
+                    <Link
+                      key={c}
+                      to={`/workbench/script?claim=${encodeURIComponent(c)}`}
+                      className="rounded border border-primary/40 px-2.5 py-1 text-xs text-primary hover:bg-primary/5"
+                    >
+                      {c.slice(0, 24)}
+                    </Link>
+                  ))}
+                </div>
               )}
             </div>
           )}

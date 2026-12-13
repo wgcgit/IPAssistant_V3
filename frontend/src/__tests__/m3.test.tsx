@@ -468,12 +468,11 @@ describe('M3 前端', () => {
     // 已生成稿件空态 + 计数
     expect(screen.getByTestId('generated-empty')).toBeInTheDocument()
     expect(screen.getByText('0 篇')).toBeInTheDocument()
-    // 最近生成时间 —（M3 恒 null）
+    // 最近生成时间 —（未生成时 null）
     expect(screen.getByText('—')).toBeInTheDocument()
-    // M4 起「用它写稿」可点；「查看来源运行」仍置灰提示 M5
+    // M4 起「用它写稿」可点；M5 起「查看来源运行」接 P20 抽屉、快照 Chip 接 P18
     expect(screen.getByTestId('write-with-topic')).toHaveAttribute('href', '/workbench/script?topic=501')
-    expect(screen.getByTitle('查看来源运行 M5 开放（运行记录页 P20 未做）')).toBeInTheDocument()
-    // 快照 Chip 置灰
-    expect(screen.getByTitle('快照页 M5 开放')).toBeInTheDocument()
+    expect(screen.getByTestId('view-source-run')).toHaveAttribute('href', '/runs?run=9')
+    expect(screen.getByTestId('snapshot-chip-3')).toHaveAttribute('href', '/snapshots/3')
   })
 })

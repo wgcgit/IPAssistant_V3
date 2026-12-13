@@ -59,17 +59,20 @@ export default function ScriptInputPage() {
     ])
       .then(([t, hist, comp, gen, prof]) => {
         setTopics(t.items)
-        setHistories(hist.items)
         setCompetitors(comp.items)
-        setBackupArticles(gen.items.filter((a) => a.status === 'adopted'))
+        // 拍板⑤：同化弹层=历史(已并入已发布稿) + 备选 adopted+published；published 在两列表都会出现 → 按 id 去重
+        const backupAll = gen.items.filter((a) => a.status === 'adopted' || a.status === 'published')
+        const seen = new Set(backupAll.map((a) => a.id))
+        setBackupArticles(backupAll)
+        setHistories(hist.items.filter((a) => !seen.has(a.id)))
         setProfile(prof)
-        // 同化区默认全选历史与备选 adopted（规格 §6）
-        setAssimIds([
-          ...hist.items.map((a) => a.id),
-          ...gen.items.filter((a) => a.status === 'adopted').map((a) => a.id),
-        ])
+        // 同化区默认全选历史与备选（adopted+published，规格 §6）
+        setAssimIds([...hist.items.filter((a) => !seen.has(a.id)).map((a) => a.id), ...backupAll.map((a) => a.id)])
         const fromUrl = Number(searchParams.get('topic'))
         if (fromUrl) applyTopic(fromUrl, t.items)
+        // 拍板⑯：claim 查询参数回填（与 ?topic= 同时出现 → claim 优先，后写覆盖）
+        const claimParam = searchParams.get('claim')
+        if (claimParam) setClaim(claimParam)
       })
       .catch((err) => setError(err instanceof ApiError ? err.message : '加载失败'))
       .finally(() => setLoading(false))
@@ -409,7 +412,7 @@ export default function ScriptInputPage() {
         <div className="fixed inset-0 z-40 flex items-center justify-center bg-ink/50">
           <div className="w-[560px] rounded-lg border border-line bg-surface p-5 shadow-card" data-testid="assim-modal">
             <div className="flex items-center justify-between">
-              <h2 className="text-base font-semibold text-ink">同化参考（历史 + 已采纳备选）</h2>
+              <h2 className="text-base font-semibold text-ink">同化参考（历史 + 已采纳/已发布备选）</h2>
               <button type="button" className="text-sm text-sub hover:text-ink" onClick={() => setAssimOpen(false)}>
                 关闭
               </button>
@@ -445,7 +448,11 @@ export default function ScriptInputPage() {
                     <span className="min-w-0">
                       <span className="block truncate text-ink">
                         {a.title}
-                        <span className="ml-2 rounded bg-unpub/10 px-1.5 py-0.5 text-xs text-unpub">未发布</span>
+                        {a.status === 'published' ? (
+                          <span className="ml-2 rounded bg-sub/10 px-1.5 py-0.5 text-xs text-sub" data-testid="backup-status-tag">已发布</span>
+                        ) : (
+                          <span className="ml-2 rounded bg-unpub/10 px-1.5 py-0.5 text-xs text-unpub" data-testid="backup-status-tag">未发布</span>
+                        )}
                       </span>
                       <span className="block text-xs text-sub">备选稿 · {a.word_count} 字</span>
                     </span>

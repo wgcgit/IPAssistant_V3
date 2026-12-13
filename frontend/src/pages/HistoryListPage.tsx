@@ -204,15 +204,23 @@ export default function HistoryListPage() {
               </tr>
             </thead>
             <tbody>
-              {items.map((a) => (
-                <tr key={a.id} className="border-b border-line/60 last:border-0">
+              {items.map((a) => {
+                const isGenerated = a.origin === 'generated'
+                const detailPath = isGenerated ? `/backup/${a.id}` : `/history/${a.id}`
+                return (
+                <tr key={a.id} className="border-b border-line/60 last:border-0" data-testid={isGenerated ? `history-generated-${a.id}` : undefined}>
                   <td className="px-4 py-2.5">
                     <button
                       type="button"
                       className="text-left text-ink hover:text-primary"
-                      onClick={() => navigate(`/history/${a.id}`)}
+                      onClick={() => navigate(detailPath)}
                     >
                       {a.title}
+                      {isGenerated && (
+                        <span className="ml-2 rounded bg-sub/10 px-1.5 py-0.5 text-xs text-sub" data-testid={`generated-badge-${a.id}`}>
+                          备选稿
+                        </span>
+                      )}
                     </button>
                   </td>
                   <td className="px-4 py-2.5">
@@ -227,22 +235,27 @@ export default function HistoryListPage() {
                   <td className="px-4 py-2.5 text-right font-mono tabular-nums">{fmtDuration(a.est_duration_sec)}</td>
                   <td className="px-4 py-2.5 text-right font-mono tabular-nums">{a.usage_count}</td>
                   <td className="px-4 py-2.5">
-                    <button type="button" className="text-primary hover:underline" onClick={() => navigate(`/history/${a.id}`)}>
+                    <button type="button" className="text-primary hover:underline" onClick={() => navigate(detailPath)}>
                       查看
                     </button>
-                    <button
-                      type="button"
-                      className="ml-3 text-primary hover:underline"
-                      onClick={() => navigate(`/history/${a.id}?edit=1`)}
-                    >
-                      编辑
-                    </button>
-                    <button type="button" className="ml-3 text-sub hover:text-danger" onClick={() => void remove(a)}>
-                      删除
-                    </button>
+                    {!isGenerated && (
+                      <>
+                        <button
+                          type="button"
+                          className="ml-3 text-primary hover:underline"
+                          onClick={() => navigate(`/history/${a.id}?edit=1`)}
+                        >
+                          编辑
+                        </button>
+                        <button type="button" className="ml-3 text-sub hover:text-danger" onClick={() => void remove(a)}>
+                          删除
+                        </button>
+                      </>
+                    )}
                   </td>
                 </tr>
-              ))}
+                )
+              })}
             </tbody>
           </table>
         )}

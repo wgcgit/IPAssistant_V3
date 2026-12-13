@@ -99,6 +99,7 @@ def _to_out(art: Article, db: OrmSession) -> ArticleOut:
         status=art.status,
         usage={"items": usage},
         version=_version_block(db, art),
+        script_no=art.script_no,
         created_at=art.created_at.isoformat(timespec="seconds"),
         updated_at=art.updated_at.isoformat(timespec="seconds"),
     )
