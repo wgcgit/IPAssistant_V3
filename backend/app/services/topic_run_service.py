@@ -14,7 +14,7 @@ from datetime import datetime
 from typing import Callable
 
 from fastapi import HTTPException
-from sqlalchemy.orm import Session as OrmSession
+from sqlalchemy.orm import Session as OrmSession, load_only
 
 from app.core.config import settings
 from app.db.session import SessionLocal
@@ -125,8 +125,7 @@ def start_topic_run(db: OrmSession, user: User, body: dict) -> Run:
         raise HTTPException(status_code=422, detail="类型标签不存在或已停用")
 
     comp_ids = list(dict.fromkeys(body["competitor_ids"]))
-    history_ids = list(dict.fromkeys(body.get("history_ids") or []))
-    all_ids = comp_ids + history_ids
+    all_ids = comp_ids
     owned = run_common.validate_materials(db, profile, all_ids)
 
     run = Run(
@@ -135,7 +134,7 @@ def start_topic_run(db: OrmSession, user: User, body: dict) -> Run:
         input_snapshot={
             "profile_version": profile.profile_version,
             "competitor_ids": comp_ids,
-            "history_ids": history_ids,
+            "avoid_published": bool(body.get("avoid_published", True)),
             "type_id": body["type_id"],
             "account": body.get("account"),
             "direction": body.get("direction"),
@@ -529,16 +528,34 @@ def _node_generate(db: OrmSession, run_id: int, ctx: dict) -> dict:
     card_count = run.input_snapshot["card_count"]
     negatives = _negative_samples(db, run)
 
-    # 历史上下文（评审收口）：历史快照 + M2 六格 claim（若已拆解）供 diff 维避让
-    history_items = []
-    for hid in run.input_snapshot.get("history_ids") or []:
-        snap = db.query(Snapshot).filter(Snapshot.run_id == run_id, Snapshot.article_id == hid).first()
-        art = db.get(Article, hid) if snap is not None else None
-        if art is None:
-            continue
-        dec = art.deconstruct or {}
-        prior_claim = dec.get("layers", {}).get("claim") if isinstance(dec.get("layers"), dict) else None
-        history_items.append({"snapshot_id": snap.id, "title": art.title, "prior_claim": prior_claim})
+    # 已发布避让（验收优化 2026-12-13）：开关开时自动收集「全部历史文章 + 已发布备选稿」
+    # 的主题（历史取 M2 拆解 claim 层，备选稿取其来源选题主张），供 diff 维避让；关时不带。
+    avoid_items: list[dict] = []
+    if run.input_snapshot.get("avoid_published", True):
+        published_rows = (
+            db.query(Article)
+            .options(load_only(Article.title, Article.origin, Article.topic_id, Article.deconstruct, Article.status))
+            .filter(
+                Article.profile_id == run.profile_id,
+                (Article.origin == "history")
+                | ((Article.origin == "generated") & (Article.status == "published")),
+            )
+            .order_by(Article.updated_at.desc())
+            .limit(settings.avoid_published_max)
+            .all()
+        )
+        topic_ids = [a.topic_id for a in published_rows if a.topic_id]
+        claim_by_topic = {}
+        if topic_ids:
+            for t_id, c in db.query(Topic.id, Topic.claim).filter(Topic.id.in_(topic_ids)).all():
+                claim_by_topic[t_id] = c
+        for art in published_rows:
+            if art.origin == "history":
+                dec = art.deconstruct or {}
+                prior_claim = dec.get("layers", {}).get("claim") if isinstance(dec.get("layers"), dict) else None
+            else:
+                prior_claim = claim_by_topic.get(art.topic_id)
+            avoid_items.append({"title": art.title, "prior_claim": prior_claim})
 
     system = (
         "你是小红书口播选题策划。基于需求簇与账号口径，生成指定数量的选题卡。硬性要求：\n"
@@ -566,7 +583,7 @@ def _node_generate(db: OrmSession, run_id: int, ctx: dict) -> dict:
                 f"口径摘要：{json.dumps(ctx['profile_summary'], ensure_ascii=False)}\n"
                 f"需求簇：{json.dumps(ctx['clusters'], ensure_ascii=False)}\n"
                 f"竞品骨架（可引用 borrowed_layer）：{json.dumps(ctx['skeletons'], ensure_ascii=False)}\n"
-                f"历史已讲（必须避让）：{json.dumps(history_items, ensure_ascii=False)}\n"
+                f"已发布内容主题（必须避让）：{json.dumps(avoid_items, ensure_ascii=False)}\n"
                 f"负样本（必须避开这些主张与理由）：{json.dumps(negatives, ensure_ascii=False)}\n"
                 f"本轮需输出 {card_count} 张卡"
             ),

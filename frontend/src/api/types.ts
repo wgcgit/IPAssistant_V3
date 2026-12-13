@@ -326,7 +326,8 @@ export interface CollectionWishlist {
 
 export interface RunStartBody {
   competitor_ids: number[]
-  history_ids: number[]
+  /** 验收优化（2026-12-13）：避开已发布内容（全部历史文章+已发布备选稿的主题），默认开 */
+  avoid_published: boolean
   type_id: number
   account?: string
   direction?: string

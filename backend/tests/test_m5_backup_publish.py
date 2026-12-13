@@ -1,6 +1,11 @@
 """M5 备选库与发布回流（规格 §5 后端 10 组）：修订链 §7-7 / 发布 §7-16 / refs 两态 / rerun / node_statuses。"""
 from app.models import Article, ArticleVersion, PromptCard, Run, Snapshot, Topic
+import json
+
 from tests.script_helpers import (
+    SEG_LABELS,
+    STRUCT_B,
+    card_row,
     colloquial_json,
     make_generated_article,
     make_topic,
@@ -8,6 +13,7 @@ from tests.script_helpers import (
     prepare_env,
     script_pipeline,
     start_script_run,
+    structure_choices_json,
 )
 
 
@@ -327,7 +333,7 @@ def test_rerun_topic_and_script(client, db_session, monkeypatch):
     assert new.id != old["id"] and new.kind == "topic"
     assert new.input_snapshot["type_id"] == type_id
     assert new.input_snapshot["competitor_ids"] == comp_ids
-    assert new.input_snapshot["history_ids"] == hist_ids
+    assert new.input_snapshot["avoid_published"] is True  # 验收优化：避让开关原样回放
     assert "account" in new.input_snapshot  # 拍板⑨评审补：account 原样
     db_session.expire_all()
     assert db_session.get(Run, old["id"]).status == "success"  # 老 run 不动
@@ -352,7 +358,7 @@ def test_rerun_topic_and_script(client, db_session, monkeypatch):
     bad_topic_run = Run(
         profile_id=profile_row,
         kind="topic",
-        input_snapshot={"competitor_ids": [99999], "history_ids": [], "type_id": type_id,
+        input_snapshot={"competitor_ids": [99999], "type_id": type_id,
                         "direction": "", "card_count": 8},
         status="success",
     )
@@ -482,3 +488,52 @@ def test_revision_with_empty_old_card_gets_skeleton_card(client, db_session, mon
     assert abs(rows[-1]["cumulative"] - version.est_duration_sec) <= 6
     # 版本段落秒数与卡片秒数一致（此前空卡时段落秒数走均分兜底，现在同源）
     assert [p["seconds"] for p in version.paragraphs] == [r["seconds"] for r in rows]
+
+
+def test_revision_with_short_old_card_gets_skeleton(client, db_session, monkeypatch):
+    """评审必改（2026-12-14）：旧卡是「短卡」（package 模型只回了部分有效段行）→ 修订后 v2
+    走骨架兜底出六行卡，不再 IndexError 500。"""
+    headers, topic, art = _make_adopted_article(client, db_session, monkeypatch)
+    card = db_session.query(PromptCard).filter_by(article_version_id=art.current_version_id).one()
+    card.segments = card.segments[:3]  # 人为截成短卡
+    db_session.commit()
+
+    blocks = [f"{para(30)}短卡修订第{i}段。" for i in range(6)]
+    resp = client.post(
+        f"/api/articles/{art.id}/revisions",
+        headers=headers,
+        json={"title": "短卡修订", "content": "\n\n".join(blocks)},
+    )
+    assert resp.status_code == 200, resp.text
+    db_session.expire_all()
+    version = db_session.get(ArticleVersion, db_session.get(Article, art.id).current_version_id)
+    rows = db_session.query(PromptCard).filter_by(article_version_id=version.id).one().segments
+    assert len(rows) == 6
+    assert [r["seg"] for r in rows] == ["钩子", "共鸣", "主张", "论证", "金句", "行动"]
+    assert rows[-1]["cumulative"] == sum(r["seconds"] for r in rows)
+
+
+def test_package_partial_card_rows_fall_back_to_skeleton(client, db_session, monkeypatch):
+    """评审必改（2026-12-14）：package 模型只回 3 行有效段行 → 落库前被骨架卡替换为六行。"""
+    from tests.conftest import FakeGateway
+    from tests.script_helpers import SEG_LABELS, gw_holder
+
+    headers, gw, topic, ref_ids, comp_ids = prepare_env(client, db_session, monkeypatch)
+    gw.responses = (
+        [structure_choices_json([STRUCT_B])]
+        + [colloquial_json()]
+        + [colloquial_json()]
+        + [json.dumps({"title": "标题甲", "prompt_card": [card_row(s) for s in SEG_LABELS[:3]]}, ensure_ascii=False)]
+        + [json.dumps({"title": "标题乙", "prompt_card": []}, ensure_ascii=False)]
+    )
+    sgw = gw  # prepare_env 注入的就是 gw
+    gw_holder["gw"] = sgw
+    start_script_run(client, headers, topic.id, ref_ids, comp_ids)
+    run = _last_run(db_session)
+    assert run.status == "success"
+    for key in ("a", "b"):
+        art = db_session.get(Article, run.result["articles"][key])
+        version = db_session.get(ArticleVersion, art.current_version_id)
+        rows = db_session.query(PromptCard).filter_by(article_version_id=version.id).one().segments
+        assert len(rows) == 6, f"{key} 稿卡片应为六行骨架"
+        assert rows[-1]["cumulative"] == sum(r["seconds"] for r in rows)

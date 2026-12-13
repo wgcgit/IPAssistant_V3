@@ -193,6 +193,7 @@ function UsersTab() {
   const [password, setPassword] = useState('')
   const [role, setRole] = useState<'admin' | 'user'>('user')
   const [createError, setCreateError] = useState('')
+  const [patchError, setPatchError] = useState('')
   const [busy, setBusy] = useState(false)
 
   const reload = () =>
@@ -226,7 +227,11 @@ function UsersTab() {
   const toggle = (u: AdminUser) => {
     const next = u.status === 'active' ? 'disabled' : 'active'
     if (window.confirm(`确认${next === 'disabled' ? '停用' : '启用'}用户 ${u.username}？`)) {
-      void api.patchUser(u.id, next).then(reload)
+      setPatchError('')
+      api
+        .patchUser(u.id, next)
+        .then(reload)
+        .catch((err) => setPatchError(err instanceof ApiError ? err.message : '操作失败'))
     }
   }
 
@@ -279,6 +284,11 @@ function UsersTab() {
           ))}
         </tbody>
       </table>
+      {patchError && (
+        <p role="alert" className="px-4 pb-2 text-xs text-danger" data-testid="patch-user-error">
+          {patchError}
+        </p>
+      )}
       <p className="px-4 py-3 text-xs text-sub/70">一个用户对应一个账号档案，不设档案切换。</p>
 
       {creating && (

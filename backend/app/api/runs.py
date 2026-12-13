@@ -56,7 +56,7 @@ def start_run(
         user,
         {
             "competitor_ids": body.competitor_ids,
-            "history_ids": body.history_ids,
+            "avoid_published": body.avoid_published,
             "type_id": body.type_id,
             "account": body.account,
             "direction": body.direction,
@@ -183,7 +183,7 @@ def rerun_run(
             user,
             {
                 "competitor_ids": snap.get("competitor_ids") or [],
-                "history_ids": snap.get("history_ids") or [],
+                "avoid_published": bool(snap.get("avoid_published", True)),
                 "type_id": snap.get("type_id"),
                 "account": snap.get("account") or "",
                 "direction": snap.get("direction") or "",

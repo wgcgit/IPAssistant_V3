@@ -1,5 +1,5 @@
 /** P15 写稿工作台·输入：选题弹层选择 → 主张预览（可改写=拍板⑮①/④勾选）→ 时长与结构 →
- * 参考素材双弹层（同化默认全选历史+备选 adopted，异化默认不选）→ 成本估算 → 启动（规格 §6）。 */
+ * 参考素材双弹层（历史文稿默认全选历史+备选 adopted，竞品文稿默认不选）→ 成本估算 → 启动（规格 §6）。 */
 import { useEffect, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 
@@ -60,13 +60,13 @@ export default function ScriptInputPage() {
       .then(([t, hist, comp, gen, prof]) => {
         setTopics(t.items)
         setCompetitors(comp.items)
-        // 拍板⑤：同化弹层=历史(已并入已发布稿) + 备选 adopted+published；published 在两列表都会出现 → 按 id 去重
+        // 拍板⑤：历史文稿弹层=历史(已并入已发布稿) + 备选 adopted+published；published 在两列表都会出现 → 按 id 去重
         const backupAll = gen.items.filter((a) => a.status === 'adopted' || a.status === 'published')
         const seen = new Set(backupAll.map((a) => a.id))
         setBackupArticles(backupAll)
         setHistories(hist.items.filter((a) => !seen.has(a.id)))
         setProfile(prof)
-        // 同化区默认全选历史与备选（adopted+published，规格 §6）
+        // 历史文稿区默认全选历史与备选（adopted+published，规格 §6）
         setAssimIds([...hist.items.filter((a) => !seen.has(a.id)).map((a) => a.id), ...backupAll.map((a) => a.id)])
         const fromUrl = Number(searchParams.get('topic'))
         if (fromUrl) applyTopic(fromUrl, t.items)
@@ -302,7 +302,7 @@ export default function ScriptInputPage() {
             <div className="mt-3 grid grid-cols-2 gap-3">
               <div className="rounded border border-line p-3">
                 <div className="flex items-center justify-between">
-                  <p className="text-sm text-ink">同化参考（保持你的风格）</p>
+                  <p className="text-sm text-ink">历史文稿参考（保持你的风格）</p>
                   <button
                     type="button"
                     className="text-xs text-primary hover:underline"
@@ -316,7 +316,7 @@ export default function ScriptInputPage() {
               </div>
               <div className="rounded border border-line p-3">
                 <div className="flex items-center justify-between">
-                  <p className="text-sm text-ink">异化参考（借爆款骨架）</p>
+                  <p className="text-sm text-ink">竞品文稿参考（借爆款骨架）</p>
                   <button
                     type="button"
                     className="text-xs text-primary hover:underline"
@@ -407,12 +407,12 @@ export default function ScriptInputPage() {
         </div>
       )}
 
-      {/* 同化弹层：全部历史 + 备选 adopted */}
+      {/* 历史文稿弹层：全部历史 + 备选 adopted */}
       {assimOpen && (
         <div className="fixed inset-0 z-40 flex items-center justify-center bg-ink/50">
           <div className="w-[560px] rounded-lg border border-line bg-surface p-5 shadow-card" data-testid="assim-modal">
             <div className="flex items-center justify-between">
-              <h2 className="text-base font-semibold text-ink">同化参考（历史 + 已采纳/已发布备选）</h2>
+              <h2 className="text-base font-semibold text-ink">历史文稿参考（历史 + 已采纳/已发布备选）</h2>
               <button type="button" className="text-sm text-sub hover:text-ink" onClick={() => setAssimOpen(false)}>
                 关闭
               </button>
@@ -467,12 +467,12 @@ export default function ScriptInputPage() {
         </div>
       )}
 
-      {/* 异化弹层：active 竞品，默认不选 */}
+      {/* 竞品文稿弹层：active 竞品，默认不选 */}
       {contrastOpen && (
         <div className="fixed inset-0 z-40 flex items-center justify-center bg-ink/50">
           <div className="w-[560px] rounded-lg border border-line bg-surface p-5 shadow-card" data-testid="contrast-modal">
             <div className="flex items-center justify-between">
-              <h2 className="text-base font-semibold text-ink">异化参考（active 竞品）</h2>
+              <h2 className="text-base font-semibold text-ink">竞品文稿参考（active 竞品）</h2>
               <button type="button" className="text-sm text-sub hover:text-ink" onClick={() => setContrastOpen(false)}>
                 关闭
               </button>

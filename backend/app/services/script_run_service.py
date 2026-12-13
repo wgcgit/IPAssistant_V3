@@ -969,9 +969,9 @@ def _package_one(
                     )
     except RetryableNodeError:
         title = None  # 拍板⑦：稿件照常落库
-    if not card_rows:
-        # 拍板⑦兜底：卡调用失败/返回空 → 骨架卡（seg=段标签、首句提示、秒数按字数占比），
-        # 保证每个版本都有一张可用提词卡；模型文案字段不造假，留空。
+    if len(card_rows) != 6:
+        # 拍板⑦兜底：卡调用失败/返回空/只回了部分有效段行（短卡）→ 骨架卡（seg=段标签、
+        # 首句提示、秒数按字数占比），保证每个版本都有一张六行可用提词卡；模型文案字段不造假，留空。
         card_rows = skeleton_card_rows(paragraphs, est)
 
     if title is None:

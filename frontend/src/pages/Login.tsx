@@ -85,7 +85,7 @@ export default function Login() {
             disabled={busy}
             className="w-full rounded bg-primary py-2 text-sm font-medium text-white hover:opacity-90 disabled:opacity-50"
           >
-            {busy ? '提交中…' : mode === 'login' ? '登录' : '注册'}
+            {busy ? '提交中…' : mode === 'login' ? '登录' : '注册并进入档案'}
           </button>
         </form>
         <div className="mt-4 text-center text-sm">

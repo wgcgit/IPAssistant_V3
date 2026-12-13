@@ -297,8 +297,13 @@ def revise_article(db: OrmSession, user: User, article_id: int, title: str, cont
                 }
             )
 
+    if len(new_rows) != 6:
+        # 短卡兜底（评审必改 2026-12-14）：package 模型只回了部分有效段行时，继承出来的卡不足
+        # 六行——new_rows[i] 会越界 500。与空卡同走骨架兜底。
+        new_rows = skeleton_card_rows([{"label": labels[i], "text": blocks[i]} for i in range(6)], est)
+
     paragraphs = [
-        {"label": labels[i], "text": blocks[i], "seconds": (new_rows[i]["seconds"] if new_rows else max(1, round(est / 6)))}
+        {"label": labels[i], "text": blocks[i], "seconds": new_rows[i]["seconds"]}
         for i in range(6)
     ]
 

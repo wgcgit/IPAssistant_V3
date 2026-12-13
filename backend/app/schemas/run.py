@@ -4,13 +4,15 @@ from pydantic import BaseModel, Field, field_validator
 
 class RunStartIn(BaseModel):
     competitor_ids: list[int]  # 空数组在 API 层放行，由 collect 节点失败承接（规格 §5）
-    history_ids: list[int] = []
+    # 验收优化（2026-12-13）：用户不再手选历史文章——一个开关决定是否避开已发布内容
+    # （全部历史文章 + 标记已发布的备选稿的主题）
+    avoid_published: bool = True
     type_id: int
     account: str = Field(default="", max_length=100)
     direction: str = Field(default="", max_length=200)
     card_count: int = 10
 
-    @field_validator("competitor_ids", "history_ids")
+    @field_validator("competitor_ids")
     @classmethod
     def _ids_positive(cls, v: list[int]) -> list[int]:
         if any(not isinstance(i, int) or isinstance(i, bool) or i <= 0 for i in v):

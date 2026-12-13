@@ -38,6 +38,7 @@ class Settings(BaseSettings):
     generate_max_rounds: int = 3         # 结构不合格重试 ≤3 遍（每遍真实调用）
     node_max_retries: int = 3            # 节点语义层重试上限（gateway 内部网络重试不计入）
     negative_samples_max: int = 20       # 驳回负样本注入上限
+    avoid_published_max: int = 50        # 已发布避让清单注入上限（验收优化评审建议：随语料增长防 token 膨胀）
     title_max_len: int = 30              # 标题方向单条上限
     competitor_low_confidence_below: int = 3  # 竞品 <3 篇标 low_confidence 照跑
     pain_count_min: int = 5              # deconstruct_audience 痛点条数区间

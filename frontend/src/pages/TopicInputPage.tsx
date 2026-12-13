@@ -1,5 +1,6 @@
-/** P12 选题工作台·输入：竞品/历史多选 → 类型/账号/方向/卡数 → 成本估算 → 启动。
- * 竞品 <3 琥珀提示（照跑但置信度降级）；必填缺失前端拦截不发 POST（规格 §6）。 */
+/** P12 选题工作台·输入：竞品多选 → 已发布避让开关 → 类型/账号/方向/卡数 → 成本估算 → 启动。
+ * 竞品 <3 琥珀提示（照跑但置信度降级）；必填缺失前端拦截不发 POST（规格 §6）。
+ * 验收优化（2026-12-13）：历史文章不再手选——开关决定是否自动避开全部已发布内容主题。 */
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
@@ -7,19 +8,18 @@ import { api, ApiError } from '../api/client'
 import type { ArticleListItem, ArticleType } from '../api/types'
 import AppShell from '../components/AppShell'
 
-const STEPS = ['选竞品', '选历史', '定口径', '确认启动']
+const STEPS = ['选竞品', '避让设置', '定口径', '确认启动']
 
 export default function TopicInputPage() {
   const navigate = useNavigate()
   const [types, setTypes] = useState<ArticleType[]>([])
   const [competitors, setCompetitors] = useState<ArticleListItem[]>([])
-  const [histories, setHistories] = useState<ArticleListItem[]>([])
   const [accounts, setAccounts] = useState<string[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
 
   const [compIds, setCompIds] = useState<number[]>([])
-  const [histIds, setHistIds] = useState<number[]>([])
+  const [avoidPublished, setAvoidPublished] = useState(true)
   const [typeId, setTypeId] = useState<number | null>(null)
   const [account, setAccount] = useState('')
   const [direction, setDirection] = useState('')
@@ -28,16 +28,10 @@ export default function TopicInputPage() {
   const [formError, setFormError] = useState('')
 
   useEffect(() => {
-    Promise.all([
-      api.listTypes('active'),
-      api.listArticles({ origin: 'competitor', page_size: 100 }),
-      api.listArticles({ origin: 'history', page_size: 100 }),
-      api.listAccounts(),
-    ])
-      .then(([t, comp, hist, acc]) => {
+    Promise.all([api.listTypes('active'), api.listArticles({ origin: 'competitor', page_size: 100 }), api.listAccounts()])
+      .then(([t, comp, acc]) => {
         setTypes(t)
         setCompetitors(comp.items)
-        setHistories(hist.items)
         setAccounts(acc.items)
         if (t.length > 0) setTypeId(t[0].id)
       })
@@ -71,7 +65,7 @@ export default function TopicInputPage() {
     try {
       const out = await api.startRun({
         competitor_ids: compIds,
-        history_ids: histIds,
+        avoid_published: avoidPublished,
         type_id: typeId,
         account: account.trim(),
         direction: direction.trim(),
@@ -153,32 +147,26 @@ export default function TopicInputPage() {
             )}
           </section>
 
-          {/* 第 2 步 · 历史多选（选填） */}
+          {/* 第 2 步 · 已发布避让开关（验收优化 2026-12-13） */}
           <section className="rounded border border-line bg-surface p-4 shadow-card">
-            <h2 className="text-sm font-semibold text-ink">带上历史（选填，用于差异度避让）</h2>
-            {histories.length === 0 ? (
-              <p className="mt-3 text-sm text-sub">还没有历史文章，可跳过</p>
-            ) : (
-              <ul className="mt-3 grid grid-cols-2 gap-2" data-testid="hist-list">
-                {histories.map((a) => (
-                  <li key={a.id}>
-                    <label className="flex cursor-pointer items-start gap-2 rounded border border-line px-3 py-2 text-sm hover:bg-bg">
-                      <input
-                        type="checkbox"
-                        className="mt-0.5"
-                        checked={histIds.includes(a.id)}
-                        onChange={() => toggle(histIds, setHistIds, a.id)}
-                        aria-label={`历史 ${a.title}`}
-                      />
-                      <span className="min-w-0">
-                        <span className="block truncate text-ink">{a.title}</span>
-                        <span className="block text-xs text-sub">{a.word_count} 字</span>
-                      </span>
-                    </label>
-                  </li>
-                ))}
-              </ul>
-            )}
+            <h2 className="text-sm font-semibold text-ink">避开已发布内容</h2>
+            <label className="mt-3 flex cursor-pointer items-start gap-2 text-sm" data-testid="avoid-toggle">
+              <input
+                type="checkbox"
+                className="mt-0.5"
+                checked={avoidPublished}
+                onChange={(e) => setAvoidPublished(e.target.checked)}
+                aria-label="避开已发布内容"
+              />
+              <span className="min-w-0">
+                <span className="block text-ink">生成选题时避开全部历史文章与已发布备选稿的主题（推荐开启）</span>
+                <span className="block text-xs text-sub">
+                  {avoidPublished
+                    ? '开启中：新选题不会与你已发布的内容重复'
+                    : '已关闭：可能生成与已发内容相近的主题'}
+                </span>
+              </span>
+            </label>
           </section>
 
           {/* 第 3 步 · 定口径 */}

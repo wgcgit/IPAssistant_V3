@@ -184,15 +184,8 @@ export function AppRoutes() {
           </RequireAuth>
         }
       />
-      {/* M6 工作台首页 + 设置 */}
-      <Route
-        path="/"
-        element={
-          <RequireAuth>
-            <WorkbenchPage />
-          </RequireAuth>
-        }
-      />
+      {/* M6 工作台首页 + 设置（/ 重定向，保证侧栏高亮落在「工作台」） */}
+      <Route path="/" element={<Navigate to="/workbench" replace />} />
       <Route
         path="/workbench"
         element={

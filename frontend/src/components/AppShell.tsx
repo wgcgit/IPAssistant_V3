@@ -85,6 +85,7 @@ function NavChildren() {
       <NavLink
         key={`l-${item.to}`}
         to={item.to}
+        end={item.to === '/workbench'}
         className={({ isActive }) =>
           `flex items-center gap-2 rounded px-3 py-2 pl-4 text-sm ${
             isActive ? 'bg-primary/10 font-medium text-primary' : 'text-ink hover:bg-bg'
@@ -103,7 +104,7 @@ export default function AppShell({ children, title }: { children: ReactNode; tit
 
   return (
     <div className="flex min-h-screen bg-bg">
-      <aside className="flex w-[240px] shrink-0 flex-col border-r border-line bg-surface">
+      <aside className="sticky top-0 flex h-screen w-[240px] shrink-0 flex-col overflow-y-auto border-r border-line bg-surface">
         <div className="flex items-center gap-2 border-b border-line px-4 py-4">
           <div className="flex h-8 w-8 items-center justify-center rounded bg-primary text-sm font-bold text-white">
             IP

@@ -227,14 +227,14 @@ def test_isolation_and_validation(client, db_session, monkeypatch):
     assert client.get(f"/api/topics/{topic_a.id}", headers=headers_a).status_code == 404
     # B 引用 A 的素材 → 422
     t_b = client.post("/api/types", headers=headers_b, json={"name": "B 类型"}).json()
-    resp = client.post("/api/runs", headers=headers_b, json={"competitor_ids": comp_ids, "history_ids": [], "type_id": t_b["id"], "card_count": 8})
+    resp = client.post("/api/runs", headers=headers_b, json={"competitor_ids": comp_ids, "type_id": t_b["id"], "card_count": 8})
     assert resp.status_code == 422
     # B 引用 A 的类型 → 422
-    resp = client.post("/api/runs", headers=headers_b, json={"competitor_ids": [], "history_ids": [], "type_id": type_id, "card_count": 8})
+    resp = client.post("/api/runs", headers=headers_b, json={"competitor_ids": [], "type_id": type_id, "card_count": 8})
     assert resp.status_code == 422
     # 停用类型 → 422（类型状态枚举 active/inactive）
     client.patch(f"/api/types/{t_b['id']}", headers=headers_b, json={"status": "inactive"})
-    resp = client.post("/api/runs", headers=headers_b, json={"competitor_ids": [], "history_ids": [], "type_id": t_b["id"], "card_count": 8})
+    resp = client.post("/api/runs", headers=headers_b, json={"competitor_ids": [], "type_id": t_b["id"], "card_count": 8})
     assert resp.status_code == 422
     # 重复 id → 自动去重后只建对应快照（同一用户 A 再开一轮）
     gw_a.responses = [pains_json(), hook_json(), clusters_json(), cards_json(8)]
@@ -332,7 +332,7 @@ def test_card_count_bounds(client, db_session, monkeypatch):
     headers, _gw, type_id, comp_ids, _ = prepare_env(client, db_session, monkeypatch, comp=1)
     for bad in (7, 13):
         resp = client.post(
-            "/api/runs", headers=headers, json={"competitor_ids": comp_ids, "history_ids": [], "type_id": type_id, "card_count": bad}
+            "/api/runs", headers=headers, json={"competitor_ids": comp_ids, "type_id": type_id, "card_count": bad}
         )
         assert resp.status_code == 422
 
@@ -370,3 +370,40 @@ def test_negative_samples_in_prompt(client, db_session, monkeypatch):
     start_run(client, headers, type_id, comp_ids)
     generate_msgs = [c for c in gw2.calls if "选题策划" in c[0]["content"]]
     assert any("已驳回主张：" in m["content"] and "｜理由：" in m["content"] for c in generate_msgs for m in c)
+
+
+def test_avoid_published_toggle(client, db_session, monkeypatch):
+    """验收优化（2026-12-13）：avoid_published=True（默认）→ generate 提示词带全部已发布内容主题
+    （历史文章 + 已发布备选稿）；False → 不带。"""
+    from app.models import Article, Topic
+    from tests.script_helpers import make_generated_article, make_topic
+
+    headers, gw, type_id, comp_ids, hist_ids = prepare_env(client, db_session, monkeypatch, comp=2, hist=1)
+    hist_title = db_session.get(Article, hist_ids[0]).title
+    # 一篇「已发布」备选稿（带来源选题主张）
+    topic = make_topic(db_session, 1, claim="已发布备选稿的来源主张甲乙丙")
+    pub_art = make_generated_article(db_session, 1, "已发布备选稿戊己庚")
+    db_session.query(Article).filter_by(id=pub_art.id).update({"status": "published", "topic_id": topic.id})
+    # 一篇「已采纳（未发布）」备选稿——不应进避让清单
+    adopted_art = make_generated_article(db_session, 1, "未发布备选稿子丑寅")
+    db_session.query(Article).filter_by(id=adopted_art.id).update({"status": "adopted"})
+    db_session.commit()
+
+    script_pipeline(gw)
+    start_run(client, headers, type_id, comp_ids)  # 默认 avoid_published=True
+    run = _last_run(db_session)
+    assert run.status == "success"
+    gen_call = [c for c in gw.calls if "选题策划" in c[0]["content"]][-1]
+    user_msg = gen_call[1]["content"]
+    assert hist_title in user_msg and "已发布备选稿戊己庚" in user_msg
+    assert "已发布备选稿的来源主张甲乙丙" in user_msg
+    assert "未发布备选稿子丑寅" not in user_msg  # adopted 不避让
+
+    # 关掉开关 → 不带任何避让清单内容
+    script_pipeline(gw)
+    start_run(client, headers, type_id, comp_ids, avoid_published=False)
+    run2 = _last_run(db_session)
+    assert run2.status == "success"
+    gen_call2 = [c for c in gw.calls if "选题策划" in c[0]["content"]][-1]
+    user_msg2 = gen_call2[1]["content"]
+    assert hist_title not in user_msg2 and "已发布备选稿戊己庚" not in user_msg2

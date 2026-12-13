@@ -310,7 +310,7 @@ describe('M6 前端', () => {
     renderApp('/login')
     await user.type(screen.getByLabelText('用户名'), 'alice')
     await user.type(screen.getByLabelText('密码'), 'Passw0rd123')
-    await user.click(screen.getByRole('button', { name: '登录', exact: true }))
+    await user.click(screen.getByRole('button', { name: '登录' }))
     expect(await screen.findByTestId('summary-strip')).toBeInTheDocument()
     cleanup()
 
@@ -322,10 +322,10 @@ describe('M6 前端', () => {
       { method: 'GET', path: '/api/profile', status: 200, body: { track: '', audience: '', positioning: '', boundary: { text: '', tags: [] }, language_habits: { text: '', tags: [] }, banned_words: [], values_bottomline: '', sensitive_topics: [], speed_wpm: 260, max_sentence_len: 30, series_hooks: '' } },
     ])
     renderApp('/login')
-    await user.click(screen.getByRole('button', { name: '注册', exact: true }))
+    await user.click(screen.getByRole('button', { name: '注册' }))
     await user.type(screen.getByLabelText('用户名'), 'newbie')
     await user.type(screen.getByLabelText('密码'), 'Passw0rd123')
-    await user.click(screen.getByRole('button', { name: '注册', exact: true }))
+    await user.click(screen.getByRole('button', { name: '注册并进入档案' }))
     await waitFor(() => expect(screen.getByTestId('profile-form')).toBeInTheDocument())
   })
 })

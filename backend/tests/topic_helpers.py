@@ -111,13 +111,13 @@ def script_pipeline(gw, *, comp: int = 2, cards_kwargs: dict | None = None, n_ca
     gw.responses = [pains_json()] + [hook_json() for _ in range(comp)] + [clusters_json(), cards_json(n_cards, **(cards_kwargs or {}))]
 
 
-def start_run(client, headers, type_id, comp_ids, hist_ids=None, card_count: int = 8, expect: int = 202) -> dict:
+def start_run(client, headers, type_id, comp_ids, hist_ids=None, card_count: int = 8, expect: int = 202, avoid_published: bool = True) -> dict:
     resp = client.post(
         "/api/runs",
         headers=headers,
         json={
             "competitor_ids": comp_ids,
-            "history_ids": hist_ids or [],
+            "avoid_published": avoid_published,
             "type_id": type_id,
             "direction": "AI 工具",
             "card_count": card_count,
