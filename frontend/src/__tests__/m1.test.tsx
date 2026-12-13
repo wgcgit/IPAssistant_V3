@@ -44,6 +44,7 @@ function me(overrides: Partial<MeInfo> = {}): MeInfo {
     status: 'active',
     must_change_pwd: false,
     profile_completion: 1.0,
+    last_login_at: null,
     ...overrides,
   }
 }
@@ -150,13 +151,13 @@ describe('M1 前端', () => {
 
   it('§5-3 P02 必填空提交被拦截并定位', async () => {
     const user = userEvent.setup()
-    renderApp('/login')
-    await loginAs(user, me())
+    // M6 拍板⑦：登录成功落 /workbench，不再回档案页——本用例带 token 直入 /profile
     installFetch([
       { method: 'GET', path: '/api/auth/me', status: 200, body: me() },
       { method: 'GET', path: '/api/profile', status: 200, body: EMPTY_PROFILE },
     ])
-    // 重新进入档案页拉取空档案（直接等表单出现）
+    localStorage.setItem('ipa_token', 'tok-1')
+    renderApp('/profile')
     await screen.findByTestId('profile-form')
     await user.clear(screen.getByLabelText('赛道/领域'))
     await user.clear(screen.getByLabelText('目标人群'))
@@ -170,9 +171,12 @@ describe('M1 前端', () => {
   })
 
   it('§5-4 元素断言：侧栏无档案切换/新建入口；P02 无档案名输入、无版本历史', async () => {
-    const user = userEvent.setup()
-    renderApp('/login')
-    await loginAs(user, me())
+    installFetch([
+      { method: 'GET', path: '/api/auth/me', status: 200, body: me() },
+      { method: 'GET', path: '/api/profile', status: 200, body: EMPTY_PROFILE },
+    ])
+    localStorage.setItem('ipa_token', 'tok-1')
+    renderApp('/profile')
     await screen.findByTestId('profile-form')
     // 1:1 口径：不存在档案切换与新建档案入口
     expect(screen.queryByText('新建档案')).not.toBeInTheDocument()
@@ -185,12 +189,12 @@ describe('M1 前端', () => {
 
   it('§5-5 PUT 全量语义：只填部分必填被前端拦截，不发必然 422 的请求', async () => {
     const user = userEvent.setup()
-    renderApp('/login')
-    await loginAs(user, me())
     installFetch([
       { method: 'GET', path: '/api/auth/me', status: 200, body: me() },
       { method: 'GET', path: '/api/profile', status: 200, body: EMPTY_PROFILE },
     ])
+    localStorage.setItem('ipa_token', 'tok-1')
+    renderApp('/profile')
     await screen.findByTestId('profile-form')
     // 只填赛道，其余必填留空
     await user.type(screen.getByLabelText('赛道/领域'), 'AI 工具实测')
@@ -201,13 +205,13 @@ describe('M1 前端', () => {
 
   it('§5-补充 填写完整后保存成功 → PUT 发出且 toast 展示', async () => {
     const user = userEvent.setup()
-    renderApp('/login')
-    await loginAs(user, me())
     installFetch([
       { method: 'GET', path: '/api/auth/me', status: 200, body: me() },
       { method: 'GET', path: '/api/profile', status: 200, body: EMPTY_PROFILE },
       { method: 'PUT', path: '/api/profile', status: 200, body: FILLED_PROFILE },
     ])
+    localStorage.setItem('ipa_token', 'tok-1')
+    renderApp('/profile')
     await screen.findByTestId('profile-form')
     await user.type(screen.getByLabelText('赛道/领域'), 'AI 工具实测')
     await user.type(screen.getByLabelText('目标人群'), '职场人')

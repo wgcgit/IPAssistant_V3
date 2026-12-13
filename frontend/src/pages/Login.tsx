@@ -1,5 +1,6 @@
-/** P01 登录/注册（.stitch/designs/P01-0.png）：居中卡片、登录/注册切换。 */
-import { useState } from 'react'
+/** P01 登录/注册（.stitch/designs/P01-0.png）：居中卡片、登录/注册切换。
+ * M6 拍板⑦：登录成功落 /workbench；注册成功落 /profile（按钮文案「注册并进入档案」）。 */
+import { useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { Navigate } from 'react-router-dom'
 
@@ -13,16 +14,19 @@ export default function Login() {
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
+  // 本次会话里最后一次成功动作的模式：决定已登录后的落点（拍板⑦）
+  const lastAction = useRef<'login' | 'register'>('login')
 
   if (!loading && me) {
-    // 已登录（含未改密）交给全局守卫分流
-    return <Navigate to="/profile" replace />
+    // 已登录（含未改密）交给全局守卫分流；落点按最后成功动作拆分
+    return <Navigate to={lastAction.current === 'register' ? '/profile' : '/workbench'} replace />
   }
 
   const submit = async (e: FormEvent) => {
     e.preventDefault()
     setError('')
     setBusy(true)
+    lastAction.current = mode
     try {
       if (mode === 'login') await login(username, password)
       else await register(username, password)

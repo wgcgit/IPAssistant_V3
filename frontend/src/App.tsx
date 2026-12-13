@@ -17,11 +17,13 @@ import BackupListPage from './pages/BackupListPage'
 import ScriptInputPage from './pages/ScriptInputPage'
 import ScriptReviewPage from './pages/ScriptReviewPage'
 import ScriptRunPage from './pages/ScriptRunPage'
+import SettingsPage from './pages/SettingsPage'
 import SnapshotPage from './pages/SnapshotPage'
 import TopicDetailPage from './pages/TopicDetailPage'
 import TopicInputPage from './pages/TopicInputPage'
 import TopicLibraryPage from './pages/TopicLibraryPage'
 import TypesPage from './pages/TypesPage'
+import WorkbenchPage from './pages/WorkbenchPage'
 
 export function AppRoutes() {
   return (
@@ -182,8 +184,33 @@ export function AppRoutes() {
           </RequireAuth>
         }
       />
-      {/* 未开放路径回到档案页 */}
-      <Route path="*" element={<Navigate to="/profile" replace />} />
+      {/* M6 工作台首页 + 设置 */}
+      <Route
+        path="/"
+        element={
+          <RequireAuth>
+            <WorkbenchPage />
+          </RequireAuth>
+        }
+      />
+      <Route
+        path="/workbench"
+        element={
+          <RequireAuth>
+            <WorkbenchPage />
+          </RequireAuth>
+        }
+      />
+      <Route
+        path="/settings"
+        element={
+          <RequireAuth>
+            <SettingsPage />
+          </RequireAuth>
+        }
+      />
+      {/* 未开放路径回工作台首页 */}
+      <Route path="*" element={<Navigate to="/workbench" replace />} />
     </Routes>
   )
 }

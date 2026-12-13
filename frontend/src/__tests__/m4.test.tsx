@@ -41,6 +41,7 @@ function me(overrides: Partial<MeInfo> = {}): MeInfo {
     status: 'active',
     must_change_pwd: false,
     profile_completion: 1.0,
+    last_login_at: null,
     ...overrides,
   }
 }

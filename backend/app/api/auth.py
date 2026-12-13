@@ -22,6 +22,7 @@ class UserMeOut(BaseModel):
     status: str
     must_change_pwd: bool
     profile_completion: float
+    last_login_at: str | None = None  # M6（P21 账号与安全）：最近登录时间
 
 
 class _ProfileView:
@@ -87,6 +88,7 @@ def me(user: User = Depends(get_current_user), db: OrmSession = Depends(get_db))
         status=user.status,
         must_change_pwd=user.must_change_pwd,
         profile_completion=_completion_of(db, user.id),
+        last_login_at=user.last_login_at.isoformat(timespec="seconds") if user.last_login_at else None,
     )
 
 

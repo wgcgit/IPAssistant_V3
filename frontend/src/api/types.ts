@@ -13,6 +13,27 @@ export interface MeInfo {
   status: 'active' | 'disabled'
   must_change_pwd: boolean
   profile_completion: number
+  last_login_at: string | null
+}
+
+// ---- M6 工作台首页 ----
+
+export interface SummaryOut {
+  account: string
+  track: string
+  speed_wpm: number
+  profile_updated_at: string | null
+  pending_topic_cards: number
+  pending_topic_run_id: number | null
+  pending_drafts: number
+  pending_draft_run_id: number | null
+  low_confidence_runs: number
+  corpus: {
+    competitor: number
+    history: number
+    types: number
+    unpublished_backup: number
+  }
 }
 
 export interface MixedField {

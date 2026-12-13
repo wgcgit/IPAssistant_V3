@@ -144,6 +144,11 @@ export default function RunHistoryPage() {
                     <span className={`rounded px-2 py-0.5 text-xs ${STATUS_STYLE[r.status] ?? 'bg-bg text-sub'}`} data-testid={`run-status-${r.id}`}>
                       {r.status}
                     </span>
+                    {r.low_confidence && (
+                      <span className="ml-1 rounded bg-lowconf/10 px-2 py-0.5 text-xs text-lowconf" data-testid={`run-lowconf-${r.id}`}>
+                        低置信
+                      </span>
+                    )}
                   </td>
                   <td className="px-4 py-2.5 text-sub">{fmtTime(r.started_at)}</td>
                   <td className="px-4 py-2.5 text-sub">{fmtElapsed(r)}</td>

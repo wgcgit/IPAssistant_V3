@@ -36,7 +36,7 @@ const ICONS = {
 }
 
 const ITEMS: Item[] = [
-  { kind: 'disabled', label: '工作台', icon: ICONS.workbench },
+  { kind: 'link', to: '/workbench', label: '工作台', icon: ICONS.workbench },
   { kind: 'link', to: '/workbench/topic', label: '选题工作台', icon: ICONS.topic },
   { kind: 'link', to: '/workbench/script', label: '写稿工作台', icon: ICONS.script },
   { kind: 'group', label: '资产' },
@@ -49,7 +49,7 @@ const ITEMS: Item[] = [
   { kind: 'link', to: '/backup', label: '备选文章', icon: ICONS.article },
   { kind: 'link', to: '/runs', label: '运行记录', icon: ICONS.runs },
   { kind: 'link', to: '/profile', label: '账号档案', icon: ICONS.profile },
-  { kind: 'disabled', label: '设置', icon: ICONS.settings },
+  { kind: 'link', to: '/settings', label: '设置', icon: ICONS.settings },
 ]
 
 function NavChildren() {

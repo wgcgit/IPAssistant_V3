@@ -1,6 +1,7 @@
 /** 统一 fetch 客户端：Bearer 注入；401 清态回登录；403 MUST_CHANGE_PWD 通知全局态。 */
 import type {
   AdminUser,
+  SummaryOut,
   ArticleDetail,
   ArticleListResponse,
   ArticleType,
@@ -137,6 +138,7 @@ export const api = {
     }),
   getProfile: () => request<ProfileData>('GET', '/api/profile'),
   putProfile: (data: ProfileData) => request<ProfileData>('PUT', '/api/profile', data),
+  getSummary: () => request<SummaryOut>('GET', '/api/summary'),
   listUsers: () => request<AdminUser[]>('GET', '/api/admin/users'),
   createUser: (username: string, password: string, role: 'admin' | 'user') =>
     request<AdminUser>('POST', '/api/admin/users', { username, password, role }),
