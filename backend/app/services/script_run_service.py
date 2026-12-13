@@ -142,6 +142,8 @@ def start_script_run(db: OrmSession, user: User, body: dict) -> Run:
     for seq, name in enumerate(NODE_NAMES, start=1):
         db.add(NodeLog(run_id=run.id, seq=seq, node_name=name, status="pending"))
     run_common.create_snapshots(db, run, all_ids, owned)
+    if not all_ids:  # 拍板⑫：素材双空 → 低置信但照跑（prompt 只挂档案）
+        run.low_confidence = 1
     topic.status = "generating"  # 拍板⑨：启动即进入生成中
     db.commit()
     run_id = run.id
@@ -338,7 +340,6 @@ def _node_claim(db: OrmSession, run_id: int, ctx: dict) -> dict:
     snap = run.input_snapshot or {}
     preset = str(snap.get("claim") or "").strip()
     if preset and not snap.get("force_model_claim"):
-        ctx["claim"] = preset
         _bump_result(db, run_id, {"claim": preset})
         return {"claim": preset, "source": "inherited"}
 
@@ -376,7 +377,6 @@ def _node_claim(db: OrmSession, run_id: int, ctx: dict) -> dict:
         # 模型硬给了并列主张（PRD §4.7）→ blocked + 等待人工二选一
         cands = [str(c).strip()[:200] for c in candidates if str(c).strip()][:2]
         return _wait_for_claim_choice(db, run_id, ctx, cands)
-    ctx["claim"] = claim
     _bump_result(db, run_id, {"claim": claim})
     return {"claim": claim, "source": "model"}
 
@@ -395,7 +395,6 @@ def _wait_for_claim_choice(db: OrmSession, run_id: int, ctx: dict, candidates: l
             raise NodeFail("用户取消了本轮运行", "cancelled_by_user")
         chosen = str((run.result or {}).get("claim_chosen") or "").strip() if run else ""
         if chosen:
-            ctx["claim"] = chosen
             _bump_result(db, run_id, {"claim": chosen})
             return {"claim": chosen, "source": "user_choice"}
         time.sleep(2.0)
@@ -453,7 +452,7 @@ def _node_structure(db: OrmSession, run_id: int, ctx: dict) -> dict:
             "segments": _with_seconds(a_segs, duration),
             "is_default": a_default,
         }
-        b = _ask_structure(db, run_id, ctx, exclude=[a_type], need=1, snap=snap)
+        b = _ask_structure(db, run_id, ctx, exclude=[a_type], need=1, snap=snap)[0]
         b_type = b["type"]
         b_segs, b_default = segments_for(b_type)
         structures["b"] = {
@@ -526,7 +525,7 @@ def _ask_structure(
             {
                 "role": "user",
                 "content": (
-                    f"主张：{ctx['claim']}\n目标时长：{snap.get('duration_sec')} 秒\n"
+                    f"主张：{ctx['claim']['claim']}\n目标时长：{snap.get('duration_sec')} 秒\n"
                     f"补充口径：{snap.get('extra_brief') or '无'}"
                 ),
             },
@@ -637,7 +636,7 @@ def _node_colloquial(db: OrmSession, run_id: int, ctx: dict) -> dict:
         for attempt in range(settings.colloquial_max_rewrites + 1):
             try:
                 paragraphs = _gen_colloquial(
-                    db, run_id, gateway, essay, ctx["claim"], ctx["structures"][essay], profile_data,
+                    db, run_id, gateway, essay, ctx["claim"]["claim"], ctx["structures"][essay], profile_data,
                     run.input_snapshot or {},
                 )
                 break
@@ -677,7 +676,7 @@ def _node_timing(db: OrmSession, run_id: int, ctx: dict) -> dict:
                 # >25%：整段退回 colloquial 重写（带偏差反馈）
                 try:
                     paragraphs = _gen_colloquial(
-                        db, run_id, gateway, essay, ctx["claim"], structure, profile_data, snap,
+                        db, run_id, gateway, essay, ctx["claim"]["claim"], structure, profile_data, snap,
                         extra_feedback=f"时长偏离 {dev:+.0%}，需大幅{'压缩' if dev > 0 else '扩充'}到目标区间",
                     )
                 except RetryableNodeError as exc:
@@ -700,9 +699,8 @@ def _node_timing(db: OrmSession, run_id: int, ctx: dict) -> dict:
             "ok": abs(dev) <= settings.timing_ok_band,
             "rewrites": rewrites,
         }
-    ctx["timing"] = timing
     _bump_result(db, run_id, {"timing": timing})
-    return {"timing": timing}
+    return timing  # 平铺返回：execute_script_run 会存 ctx["timing"]，下游按 essay 取
 
 
 def _calibrate(
@@ -776,7 +774,7 @@ def _node_compliance(db: OrmSession, run_id: int, ctx: dict) -> dict:
         paragraphs = ctx["drafts"][essay]
         hits: list[dict] = []
         full_text = "\n".join(p["text"] for p in paragraphs)
-        casefold_text = full_text.casefold() + " " + ctx["claim"].casefold()
+        casefold_text = full_text.casefold() + " " + str(ctx["claim"]["claim"]).casefold()
 
         # 门①：个人合规（拍板④，M3 同口径）→ 高危 blocked，该篇不落库
         for word in banned:
@@ -836,8 +834,7 @@ def _node_compliance(db: OrmSession, run_id: int, ctx: dict) -> dict:
         compliance[essay] = {"hits": hits, "blocked": False, "rewritten": rewritten, "metrics": metrics}
         ctx.setdefault("compliance_metrics", {})[essay] = metrics
         _bump_result(db, run_id, {"compliance": compliance})
-    ctx["compliance"] = compliance
-    return {"compliance": compliance}
+    return compliance  # 平铺返回：execute_script_run 会存 ctx["compliance"]，下游按 essay 取
 
 
 def _rewrite_for_compliance(
@@ -950,7 +947,7 @@ def _package_one(
                 },
                 {
                     "role": "user",
-                    "content": f"主张：{ctx['claim']}\n定稿：{content[:2000]}",
+                    "content": f"主张：{ctx['claim']['claim']}\n定稿：{content[:2000]}",
                 },
             ],
             expect_key="title",
@@ -974,7 +971,7 @@ def _package_one(
         title = None  # 拍板⑦：稿件照常落库
 
     if title is None:
-        title = ctx["claim"][:30]
+        title = str(ctx["claim"]["claim"])[:30]
 
     indicator = {
         "sentence_overrun_rate": metrics.get("overrun", 0.0),

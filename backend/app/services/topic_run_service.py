@@ -84,7 +84,10 @@ class RetryableNodeError(Exception):
 
 
 def reset_running_on_startup(db: OrmSession) -> int:
-    """启动自愈：queued/running run → failed(service_restart)，running 节点标 failed、pending 标 skipped。"""
+    """启动自愈：queued/running run → failed(service_restart)，running 节点标 failed、pending 标 skipped。
+
+    script run 卡在生成中的 topic 一并回启动前状态（拍板⑨ 同款规则），避免永远停在 generating。
+    """
     runs = db.query(Run).filter(Run.status.in_(("queued", "running"))).all()
     for run in runs:
         run.status = "failed"
@@ -96,6 +99,11 @@ def reset_running_on_startup(db: OrmSession) -> int:
             log.finished_at = datetime.now()
         for log in db.query(NodeLog).filter(NodeLog.run_id == run.id, NodeLog.status == "pending").all():
             log.status = "skipped"
+        if run.kind == "script":
+            topic_id = (run.input_snapshot or {}).get("topic_id")
+            topic = db.get(Topic, topic_id) if topic_id else None
+            if topic is not None and topic.status == "generating":
+                topic.status = "generated" if (topic.generated_count or 0) > 0 else "adopted"
     if runs:
         db.commit()
     return len(runs)
