@@ -321,9 +321,20 @@ export default function HistoryDetailPage() {
 
           <div className="rounded border border-line bg-surface p-4 shadow-card">
             <p className="text-xs font-medium text-sub">被引用列表</p>
-            <p className="mt-2 text-sm text-sub/70" data-testid="usage-empty">
-              还没有被引用记录（选题/写稿运行后会在这里出现）
-            </p>
+            {detail && detail.usage.items.length > 0 ? (
+              <ul className="mt-2 space-y-1" data-testid="usage-list">
+                {detail.usage.items.map((u) => (
+                  <li key={`${u.run_id}-${u.captured_at}`} className="text-xs">
+                    <span className="text-ink">{u.label}</span>
+                    <span className="ml-1 text-sub/70">{u.captured_at.replace('T', ' ')}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="mt-2 text-sm text-sub/70" data-testid="usage-empty">
+                还没有被引用记录（选题/写稿运行后会在这里出现）
+              </p>
+            )}
           </div>
         </div>
       </div>

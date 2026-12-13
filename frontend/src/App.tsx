@@ -8,6 +8,11 @@ import HistoryDetailPage from './pages/HistoryDetailPage'
 import HistoryListPage from './pages/HistoryListPage'
 import Login from './pages/Login'
 import ProfilePage from './pages/Profile'
+import ReviewPage from './pages/ReviewPage'
+import RunPage from './pages/RunPage'
+import TopicDetailPage from './pages/TopicDetailPage'
+import TopicInputPage from './pages/TopicInputPage'
+import TopicLibraryPage from './pages/TopicLibraryPage'
 import TypesPage from './pages/TypesPage'
 
 export function AppRoutes() {
@@ -59,6 +64,47 @@ export function AppRoutes() {
         element={
           <RequireAuth>
             <ProfilePage />
+          </RequireAuth>
+        }
+      />
+      {/* M3 选题工作台 */}
+      <Route
+        path="/workbench/topic"
+        element={
+          <RequireAuth>
+            <TopicInputPage />
+          </RequireAuth>
+        }
+      />
+      <Route
+        path="/workbench/topic/run/:id"
+        element={
+          <RequireAuth>
+            <RunPage />
+          </RequireAuth>
+        }
+      />
+      <Route
+        path="/workbench/topic/review/:id"
+        element={
+          <RequireAuth>
+            <ReviewPage />
+          </RequireAuth>
+        }
+      />
+      <Route
+        path="/topics"
+        element={
+          <RequireAuth>
+            <TopicLibraryPage />
+          </RequireAuth>
+        }
+      />
+      <Route
+        path="/topics/:id"
+        element={
+          <RequireAuth>
+            <TopicDetailPage />
           </RequireAuth>
         }
       />

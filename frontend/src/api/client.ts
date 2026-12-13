@@ -5,9 +5,17 @@ import type {
   ArticleListResponse,
   ArticleType,
   ArticleWriteBody,
+  CollectionWishlist,
   MeInfo,
   ProfileData,
+  RunDetail,
+  RunListResponse,
+  RunStartBody,
+  RunStartOut,
+  RunTopicsResponse,
   TokenOut,
+  TopicDetail,
+  TopicListResponse,
 } from './types'
 
 const TOKEN_KEY = 'ipa_token'
@@ -169,4 +177,28 @@ export const api = {
     request<ArticleDetail>('PATCH', `/api/articles/${id}`, { status }),
   reanalyze: (id: number) =>
     request<{ status: string; queued: boolean }>('POST', `/api/articles/${id}/deconstruct`),
+
+  // ---- M3 选题 Run ----
+  startRun: (body: RunStartBody) => request<RunStartOut>('POST', '/api/runs', body),
+  listRuns: (page = 1, page_size = 20) =>
+    request<RunListResponse>('GET', `/api/runs?page=${page}&page_size=${page_size}`),
+  getRun: (id: number) => request<RunDetail>('GET', `/api/runs/${id}`),
+  cancelRun: (id: number) => request<{ id: number; status: string }>('POST', `/api/runs/${id}/cancel`),
+  runTopics: (id: number) => request<RunTopicsResponse>('GET', `/api/runs/${id}/topics`),
+  adoptAll: (id: number) => request<{ adopted: number }>('POST', `/api/runs/${id}/adopt-all`),
+  adoptTopic: (id: number) => request<{ id: number; status: string }>('POST', `/api/topics/${id}/adopt`),
+  rejectTopic: (id: number, reason: string) =>
+    request<{ rejected: boolean }>('POST', `/api/topics/${id}/reject`, { reason }),
+  listTopics: (params: { type_id?: number; status?: 'all' | 'adopted' | 'generating' | 'generated'; q?: string; page?: number; page_size?: number }) => {
+    const usp = new URLSearchParams()
+    if (params.type_id != null) usp.set('type_id', String(params.type_id))
+    if (params.status && params.status !== 'all') usp.set('status', params.status)
+    if (params.q) usp.set('q', params.q)
+    usp.set('page', String(params.page ?? 1))
+    usp.set('page_size', String(params.page_size ?? 20))
+    return request<TopicListResponse>('GET', `/api/topics?${usp.toString()}`)
+  },
+  getTopic: (id: number) => request<TopicDetail>('GET', `/api/topics/${id}`),
+  listAccounts: () => request<{ items: string[] }>('GET', '/api/accounts'),
+  getWishlist: () => request<CollectionWishlist>('GET', '/api/collection-wishlist'),
 }
