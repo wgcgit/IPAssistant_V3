@@ -132,7 +132,8 @@ def list_articles(
         query = query.filter(Article.account_name == account)
     if q:
         query = query.filter(Article.title.like(f"%{q}%"))
-    if origin == "competitor" and not include_archived:
+    if origin in ("competitor", "generated") and not include_archived:
+        # 竞品/备选稿：归档默认不出现在列表（备选稿列表 M4 P15 起用，M5 备选库细化）
         query = query.filter(Article.status != "archived")
 
     if sort == "words":

@@ -13,6 +13,8 @@ import type {
   RunStartBody,
   RunStartOut,
   RunTopicsResponse,
+  ScriptRunStartBody,
+  RunArticlesResponse,
   TokenOut,
   TopicDetail,
   TopicListResponse,
@@ -148,7 +150,7 @@ export const api = {
   deleteType: (id: number) => request<{ ok: boolean }>('DELETE', `/api/types/${id}`),
 
   listArticles: (params: {
-    origin: 'history' | 'competitor'
+    origin: 'history' | 'competitor' | 'generated'
     type_id?: number
     account?: string
     q?: string
@@ -201,4 +203,16 @@ export const api = {
   getTopic: (id: number) => request<TopicDetail>('GET', `/api/topics/${id}`),
   listAccounts: () => request<{ items: string[] }>('GET', '/api/accounts'),
   getWishlist: () => request<CollectionWishlist>('GET', '/api/collection-wishlist'),
+
+  // ---- M4 写稿 Run ----
+  startScriptRun: (body: ScriptRunStartBody) =>
+    request<RunStartOut>('POST', '/api/script-runs', body),
+  claimChoice: (runId: number, claim: string) =>
+    request<{ id: number; claim_chosen: string }>('POST', `/api/runs/${runId}/claim-choice`, { claim }),
+  runArticles: (runId: number) =>
+    request<RunArticlesResponse>('GET', `/api/runs/${runId}/articles`),
+  adoptArticle: (id: number) =>
+    request<{ id: number; status: string }>('POST', `/api/articles/${id}/adopt`),
+  rejectArticle: (id: number, reason: string) =>
+    request<{ rejected: boolean }>('POST', `/api/articles/${id}/reject`, { reason }),
 }

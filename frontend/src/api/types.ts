@@ -159,6 +159,7 @@ export interface RunDetail {
   low_confidence: boolean
   error_code: string | null
   result: {
+    // ---- M3 选题 ----
     collected?: { snapshot_id: number; title: string; account: string; metrics: ArticleMetrics; word_count: number }[]
     skeletons?: { snapshot_id: number; title: string; layers: Record<string, string>; missing: string[] }[]
     clusters?: { name: string; rationale: string; pain_nos: number[] }[]
@@ -170,6 +171,17 @@ export interface RunDetail {
     discarded_low_score?: number
     retry_rounds?: number
     error?: string
+    // ---- M4 写稿 ----
+    claim?: string
+    claim_source?: string
+    claim_candidates?: string[]
+    claim_chosen?: string
+    structures?: Record<EssayKey, StructureInfo>
+    drafts?: Record<EssayKey, { label: string; text: string }[]>
+    timing?: Record<EssayKey, TimingInfo>
+    compliance?: Record<EssayKey, ComplianceInfo>
+    articles?: Record<EssayKey, number | null>
+    discarded_blocked?: number
   }
   token_usage: number
   started_at: string | null
@@ -280,4 +292,85 @@ export interface RunStartBody {
   account?: string
   direction?: string
   card_count: number
+}
+
+// ---- M4 写稿 Run ----
+
+export interface ScriptRunStartBody {
+  topic_id: number
+  duration_sec: number
+  structure_mode: 'user' | 'random'
+  structure_type?: string | null
+  refs_assimilation: number[]
+  refs_contrast: number[]
+  extra_brief: string
+  claim?: string | null
+  force_model_claim: boolean
+}
+
+export interface StructureInfo {
+  type: string
+  reason: string | null
+  segments: { label: string; ratio: number; seconds: number }[]
+  is_default: boolean
+}
+
+export interface TimingInfo {
+  est_duration: number
+  deviation: number
+  ok: boolean
+  rewrites: number
+}
+
+export interface ComplianceHit {
+  source: 'model' | 'system'
+  text: string
+}
+
+export interface ComplianceInfo {
+  hits: ComplianceHit[]
+  blocked: boolean
+  rewritten: boolean
+  metrics?: { overrun: number; formal: number; reuse: number }
+}
+
+export type EssayKey = 'a' | 'b'
+
+export interface ScriptIndicator {
+  sentence_overrun_rate: number
+  formal_word_hits: number
+  reuse_rate: number
+  timing_ok: number
+  deviation: number
+  hits: ComplianceHit[]
+}
+
+export interface PromptCardRowT {
+  seg: string
+  first_prompt: string
+  seconds: number
+  cumulative: number
+  breath: string
+  emphasis: string
+}
+
+export interface ScriptArticleItem {
+  id: number
+  display_no: string
+  version_no: number
+  title: string
+  structure_type: string
+  structure_reason: string | null
+  paragraphs: { label: string; text: string; seconds?: number }[]
+  indicator: ScriptIndicator
+  timing_ok: boolean
+  prompt_card: PromptCardRowT[]
+  status: 'draft' | 'adopted'
+  word_count: number
+  est_duration_sec: number
+}
+
+export interface RunArticlesResponse {
+  claim: string | null
+  items: ScriptArticleItem[]
 }

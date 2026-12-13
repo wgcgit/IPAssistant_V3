@@ -1,5 +1,5 @@
 /** P08 备选选题库：类型/状态分段/搜索工具栏 + 表格（T 编号/主张/四维微条+总分/已生成/最近生成/操作）。
- * 「用它写稿」置灰提示 M4；最近生成时间 M3 恒 —（规格 §6）。 */
+ * 「用它写稿」M4 起可点，带 ?topic= 跳写稿输入页；最近生成时间来自后端计数（规格 §6）。 */
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 
@@ -172,9 +172,13 @@ export default function TopicLibraryPage() {
                     <Link to={`/topics/${t.id}`} className="text-primary hover:underline">
                       查看
                     </Link>
-                    <span className="ml-3 cursor-not-allowed text-sub/50" title="写稿模块 M4 开放">
+                    <Link
+                      to={`/workbench/script?topic=${t.id}`}
+                      className="ml-3 text-primary hover:underline"
+                      data-testid={`write-with-${t.id}`}
+                    >
                       用它写稿
-                    </span>
+                    </Link>
                   </td>
                 </tr>
               ))}

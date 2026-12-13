@@ -1,6 +1,6 @@
 /** AppShell：240px 侧栏（导航 + 账号块）。账号块=用户名兜底显示名 + @用户名，
  * 无档案切换、无新建档案入口（1:1 口径）。
- * M3：语料库组 + 选题工作台 + 备选选题启用；工作台/写稿/设置置灰到 M4/M5/M6。 */
+ * M4：写稿工作台启用；工作台首页/设置置灰到 M6。 */
 import type { ReactNode } from 'react'
 import { NavLink } from 'react-router-dom'
 
@@ -36,7 +36,7 @@ const ICONS = {
 const ITEMS: Item[] = [
   { kind: 'disabled', label: '工作台', icon: ICONS.workbench },
   { kind: 'link', to: '/workbench/topic', label: '选题工作台', icon: ICONS.topic },
-  { kind: 'disabled', label: '写稿工作台', icon: ICONS.script },
+  { kind: 'link', to: '/workbench/script', label: '写稿工作台', icon: ICONS.script },
   { kind: 'group', label: '资产' },
   { kind: 'subgroup', label: '语料库' },
   { kind: 'link', to: '/types', label: '类型标签', icon: ICONS.types },

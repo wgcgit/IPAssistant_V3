@@ -69,6 +69,8 @@ class ScriptArticleItem(BaseModel):
     timing_ok: bool
     prompt_card: list[PromptCardRow]
     status: str
+    word_count: int = 0  # D4：系统重算口径，直接带 article 行值
+    est_duration_sec: int = 0
 
 
 class RunArticlesOut(BaseModel):

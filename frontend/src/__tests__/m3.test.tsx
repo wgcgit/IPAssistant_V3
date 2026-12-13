@@ -420,8 +420,8 @@ describe('M3 前端', () => {
     expect(screen.getByText('T-501')).toBeInTheDocument()
     // 最近生成时间 null → —
     expect(screen.getByText('—')).toBeInTheDocument()
-    // 用它写稿置灰（title 提示 M4）
-    expect(screen.getByTitle('写稿模块 M4 开放')).toBeInTheDocument()
+    // M4 起「用它写稿」可点，带 ?topic= 跳写稿输入页
+    expect(screen.getByTestId('write-with-501')).toHaveAttribute('href', '/workbench/script?topic=501')
 
     // 状态分段 → status=adopted
     await user.click(screen.getByRole('button', { name: '未生成' }))
@@ -470,8 +470,8 @@ describe('M3 前端', () => {
     expect(screen.getByText('0 篇')).toBeInTheDocument()
     // 最近生成时间 —（M3 恒 null）
     expect(screen.getByText('—')).toBeInTheDocument()
-    // 置灰按钮提示
-    expect(screen.getByTitle('写稿模块 M4 开放')).toBeInTheDocument()
+    // M4 起「用它写稿」可点；「查看来源运行」仍置灰提示 M5
+    expect(screen.getByTestId('write-with-topic')).toHaveAttribute('href', '/workbench/script?topic=501')
     expect(screen.getByTitle('查看来源运行 M5 开放（运行记录页 P20 未做）')).toBeInTheDocument()
     // 快照 Chip 置灰
     expect(screen.getByTitle('快照页 M5 开放')).toBeInTheDocument()

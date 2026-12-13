@@ -1,5 +1,5 @@
 /** P09 备选选题详情：主张大字 + 基本信息 8+2 键值 + 三列（标题方向/差异化对照/痛点对标引用）
- * + 已生成稿件空态。「用它写稿」「查看来源运行」置灰提示 M4/M5（规格 §6）。 */
+ * + 已生成稿件空态。「用它写稿」M4 起可点（带 ?topic=）；「查看来源运行」置灰提示 M5（规格 §6）。 */
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 
@@ -189,17 +189,18 @@ export default function TopicDetailPage() {
         )}
       </div>
 
-      {/* 操作条（置灰提示 M4/M5） */}
+      {/* 操作条（来源运行置灰提示 M5；用它写稿 M4 起可点） */}
       <div className="mt-5 flex items-center justify-between border-t border-line pt-4">
         <span className="cursor-not-allowed text-sm text-sub/50" title="查看来源运行 M5 开放（运行记录页 P20 未做）">
           查看来源运行
         </span>
-        <span
-          className="cursor-not-allowed rounded bg-primary/40 px-6 py-2.5 text-sm font-medium text-white"
-          title="写稿模块 M4 开放"
+        <Link
+          to={`/workbench/script?topic=${topic.id}`}
+          className="rounded bg-primary px-6 py-2.5 text-sm font-medium text-white hover:opacity-90"
+          data-testid="write-with-topic"
         >
           用它写稿
-        </span>
+        </Link>
       </div>
 
       <p className="mt-3 text-xs text-sub">

@@ -205,4 +205,6 @@ def _script_item(db: OrmSession, art: Article) -> ScriptArticleItem:
         timing_ok=timing_ok,
         prompt_card=card_rows,
         status=art.status,
+        word_count=art.word_count or 0,
+        est_duration_sec=art.est_duration_sec or 0,
     )

@@ -136,8 +136,8 @@ def list_articles(
     user: User = Depends(require_password_changed),
     db: OrmSession = Depends(get_db),
 ) -> ArticleListOut:
-    if origin not in ("history", "competitor"):
-        raise HTTPException(status_code=422, detail="origin 只能是 history 或 competitor")
+    if origin not in ("history", "competitor", "generated"):
+        raise HTTPException(status_code=422, detail="origin 只能是 history、competitor 或 generated")
     if sort not in ("date", "words"):
         raise HTTPException(status_code=422, detail="sort 只能是 date 或 words")
     items, total = article_service.list_articles(

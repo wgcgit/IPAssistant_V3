@@ -10,6 +10,9 @@ import Login from './pages/Login'
 import ProfilePage from './pages/Profile'
 import ReviewPage from './pages/ReviewPage'
 import RunPage from './pages/RunPage'
+import ScriptInputPage from './pages/ScriptInputPage'
+import ScriptReviewPage from './pages/ScriptReviewPage'
+import ScriptRunPage from './pages/ScriptRunPage'
 import TopicDetailPage from './pages/TopicDetailPage'
 import TopicInputPage from './pages/TopicInputPage'
 import TopicLibraryPage from './pages/TopicLibraryPage'
@@ -105,6 +108,31 @@ export function AppRoutes() {
         element={
           <RequireAuth>
             <TopicDetailPage />
+          </RequireAuth>
+        }
+      />
+      {/* M4 写稿工作台 */}
+      <Route
+        path="/workbench/script"
+        element={
+          <RequireAuth>
+            <ScriptInputPage />
+          </RequireAuth>
+        }
+      />
+      <Route
+        path="/workbench/script/run/:id"
+        element={
+          <RequireAuth>
+            <ScriptRunPage />
+          </RequireAuth>
+        }
+      />
+      <Route
+        path="/workbench/script/review/:id"
+        element={
+          <RequireAuth>
+            <ScriptReviewPage />
           </RequireAuth>
         }
       />
