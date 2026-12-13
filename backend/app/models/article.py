@@ -52,6 +52,8 @@ class Article(Base):
     deconstruct_queued: Mapped[int] = mapped_column(SmallInteger, nullable=False, default=0)
     deconstruct_error: Mapped[str | None] = mapped_column(String(200), nullable=True)
     topic_id: Mapped[int | None] = mapped_column(Integer, nullable=True)  # generated 专用（M4）
+    # 稿件编号 S-{script_no:03d}（PRD §4.5.3 档案内自增；generated 专用，历史/竞品恒 NULL）
+    script_no: Mapped[int | None] = mapped_column(Integer, nullable=True)
     status: Mapped[str] = mapped_column(String(20), nullable=False, default="published")
     current_version_id: Mapped[int | None] = mapped_column(Integer, nullable=True)  # generated（M4）
     published_at: Mapped[datetime | None] = mapped_column(DATETIME, nullable=True)  # generated（M5）

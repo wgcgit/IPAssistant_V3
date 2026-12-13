@@ -22,6 +22,11 @@ depends_on = None
 
 
 def upgrade() -> None:
+    # 稿件编号（规格拍板⑭）：generated 专用、档案内自增，展示 S-{script_no:03d}
+    op.add_column(
+        "articles",
+        sa.Column("script_no", sa.Integer(), nullable=True),
+    )
     op.create_table(
         "article_versions",
         sa.Column("id", sa.Integer(), primary_key=True, autoincrement=True),
@@ -68,3 +73,4 @@ def upgrade() -> None:
 def downgrade() -> None:
     op.drop_table("prompt_cards")
     op.drop_table("article_versions")
+    op.drop_column("articles", "script_no")
