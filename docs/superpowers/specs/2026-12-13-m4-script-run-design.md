@@ -10,7 +10,7 @@
 
 ## 1. 范围与边界
 
-**做**：迁移 0004（`article_version`、`prompt_card` 两表；run.kind 已含 script 无需动）；`script_run_service.py` 6 节点编排（复用 M3 注入模式与快照定格——素材校验+建快照抽到共享 `run_common.py`，topic/script 两编排器共用）；A/B 双稿强制异构；claim 四优先级 + 二选一等待恢复；timing 本地校准三分支（±5% 不调模型 / >25% 退回重写 ≤2 / 5–25% 模型校准）；compliance 双门（个人合规 casefold → blocked；语言硬规则 → 本地 `script_metrics.py` 计算 + 命中让模型改写一次、判改写后那份）；package 落库（article origin=generated + article_version v1 + prompt_card）；gate2 裁决（采纳/驳回 ≥10 字、负样本）；topic 状态联动；P15/P16/P17 三页 + 侧栏「写稿工作台」启用 + P08/P09「用它写稿」从置灰变可用（带 topic_id 进 P15）；GET /api/articles/{id} 对 generated 补版本信息。
+**做**：迁移 0004（`article_version`、`prompt_card` 两表 + `articles.script_no` 补列；run.kind 已含 script 无需动）；`script_run_service.py` 6 节点编排（复用 M3 注入模式与快照定格——素材校验+建快照抽到共享 `run_common.py`，topic/script 两编排器共用）；A/B 双稿强制异构；claim 四优先级 + 二选一等待恢复；timing 本地校准三分支（±5% 不调模型 / >25% 退回重写 ≤2 / 5–25% 模型校准）；compliance 双门（个人合规 casefold → blocked；语言硬规则 → 本地 `script_metrics.py` 计算 + 命中让模型改写一次、判改写后那份）；package 落库（article origin=generated + article_version v1 + prompt_card）；gate2 裁决（采纳/驳回 ≥10 字、负样本）；topic 状态联动；P15/P16/P17 三页 + 侧栏「写稿工作台」启用 + P08/P09「用它写稿」从置灰变可用（带 topic_id 进 P15）；GET /api/articles/{id} 对 generated 补版本信息。
 
 **不做（留后续模块）**：P18 快照页、P19 提词卡页与导出/打印、P10/P11 备选文章库列表/详情、修订（手改+局部重跑 v2+，验收 §7-7）、标记已发布（§7-16）、P20 运行记录页与复用输入重跑、全局规则库与中危扣分（拍板④）；竞品自动抓取（永不）。
 
@@ -34,7 +34,7 @@
 | content | TEXT | 六段全文，段落以 `\n\n` 分隔 |
 | paragraphs | JSON | [{label, text, seconds}] 六段（含显式段标签与段级预计秒数） |
 | word_count / est_duration_sec | INT | 系统按字数口径重算（不收模型值） |
-| indicator | JSON | {sentence_overrun_rate, formal_word_hits, reuse_rate, timing_ok, deviation} |
+| indicator | JSON | {sentence_overrun_rate, formal_word_hits, reuse_rate, timing_ok, deviation, **hits**}（hits=合规报告 [{source, text}]，拍板⑯） |
 | structure_type | VARCHAR(20) | 实际使用的结构（8 枚举之一） |
 | structure_reason | VARCHAR(300) | 「模型随机」或 B 篇自选时的理由；用户指定=空 |
 | timing_ok | TINYINT | 未达标稿=0（PRD §4.7：明确显示偏离，不静默通过） |
@@ -97,11 +97,11 @@ id、article_version_id FK **CASCADE**（版本删卡随之）、segments JSON�
 2. §7-11：A/B 同主张；用户指定结构 → A=指定、B 结构≠A 且 reason 非空；**claim 调用次数=仅④路径才 >0**——默认（继承 topic.claim）0 次、④ opt-in 1 次（拍板⑮三断言）；B 篇永不触发 claim。
 3. §7-10：初稿超标率 25% → 触发改写一次；改写后仍 25% → 节点 failed(compliance_fail)、run failed、稿件 0 落库。
 4. timing 三分支单测（script_metrics + 编排桩）：±5% 过 / 5–25% 校准 1 次达标 / >25% 重写 2 次后取最接近 timing_ok=0。
-5. claim 四优先级：指定 claim → 0 调用直接用；无指定 → 1 次调用；返回两候选 → 节点 blocked+等待 → claim-choice 唤醒 → 从 structure 续跑（node_log 1–2 无 skipped）；等待中取消 → failed(cancelled_by_user)；等待超时 → claim_ambiguous_timeout。
+5. claim 四优先级（拍板⑮）：默认（无改写无④）→ **0 次调用**直接用 topic.claim；「让模型重新立主张」opt-in → 1 次调用；模型返回两候选 → 节点 blocked+等待 → claim-choice 唤醒 → 从 structure 续跑（node_log 1–2 无 skipped）；等待中取消 → failed(cancelled_by_user)；等待超时 → claim_ambiguous_timeout。
 6. 合规门①：正文含档案禁词（casefold）→ 该篇 blocked 不落库；两篇全中 → run=blocked；恰一篇 → partial+另一篇可采纳。
 7. 复用率：预置 1 篇已采纳稿，新稿与之共享 >30% 相同句 → 触发改写；改写后 <30% → 过。
 8. 采纳/驳回：draft→adopted+topic.generated_count+1+last_generated_at；再采纳 409；驳回 8 字 422/10 字 200+行删+rejection(script)；P17 items 只含 draft/adopted。
-9. 落库：v1 行（word_count/est_duration 系统重算、indicator 四项+hits、timing_ok、structure_reason 仅随机/B 自选非空）；prompt_card 六行；article.status=draft、**script_no 档案内自增回填**、topic_id/current_version_id 回填；GET /api/articles/{id} 含 version 块。
+9. 落库：v1 行（word_count/est_duration 系统重算、indicator 六键含 hits、timing_ok、structure_reason 仅随机/B 自选非空）；prompt_card 六行；article.status=draft、**script_no 档案内自增回填**、topic_id/current_version_id 回填；GET /api/articles/{id} 含 version 块。
 10. §7-5 联动：连续 3 轮 script run 各采纳 1 篇 → topic 未生成→生成中→已生成 1/2/3 篇（status 序列断言）。
 11. §7-6：5 历史+2 备选（预置 adopted generated 稿）→ run 启动建 7 条快照。
 12. low_confidence（退化口径按 PRD §3.1 收口：历史≥1 或 竞品≥1 都不标，仅档案才标）：refs 双空 → run.low_confidence=1 照跑（prompt 只挂档案）；仅历史 → 0；**仅竞品 → 0**（三断言齐）。
