@@ -2,7 +2,7 @@
 
 | 项 | 状态 |
 |---|---|
-| 状态 | 评审中（第二轮） |
+| 状态 | 定稿（三轮评审收口，见 §9） |
 | PRD 对应 | §2.4 状态机、§3.4 评分与合规、§3.5 阈值、§4.4 选题全节、§4.6 Run、§4.7 异常矩阵；验收 §7-1/2/3/4/8(前置)/12/13 |
 | 页面对应 | P12 选题工作台·输入 / P13 运行中 / P14 卡片裁决 / P08 备选选题库 / P09 备选选题详情 |
 | 上游依赖 | M1（认证/档案）、M2（article/article_type/deconstruct、LLM gateway、字数口径、注入模式） |
@@ -21,7 +21,7 @@
 - **双层重试归属（评审收口）**：gateway 拥有传输层重试（网络类 ≤2 次，`APP_LLM_MAX_RETRIES`，在 `ZhipuGateway.chat` 内部）；orchestrator 拥有节点语义重试——可重试类失败（LLM 空返回/JSON 解析失败/gateway 最终仍失败）指数退避自动重试，`retry_count ≤ 3`（config `generate_node_max_retries` 同值复用），**retry_count 只记节点层，绝不记 gateway 内部重试**；重试耗尽 → 节点 failed → 整轮 failed。不可重试类（业务失败：0 竞品/0 簇/档案缺必填/结构 3 遍不过/数量不足）直接节点 failed，不消耗 retry。
 - **取消**：`run.cancel_requested=1`，节点边界检查（每个节点开始前）；置位则当前节点标 skipped、**后续节点一律 skipped**（评审定死，与 P13 图标语义一致）、run 终态 failed + `error_code='cancelled_by_user'`（PRD 四终态不含 cancelled，映射 failed）。
 - **自愈**：lifespan 启动时把 `status='running'` 的 run 重置 failed（error=`服务重启中断，可复用输入重跑`），running 节点标 failed——与 M2 同构。
-- **result 增量提交时机（评审收口，P13 流式输出数据源）**：每个节点完成时在同一事务内更新 `run.result` 对应键——node3 后 `collected`（素材清单摘要）；node4 逐篇完成后追加 `skeletons`；node5 后 `clusters`；generate 每遍结束更新 `drafts_progress`（{round, produced}）；score 后写 `total_cards / admitted / blocked_ids / discarded_low_score / retry_rounds` 终态键。P13 轮询因此全程有内容。
+- **result 增量提交时机（评审收口，P13 流式输出数据源）**：每个节点完成时在同一事务内更新 `run.result` 对应键——node3 后 `collected`（素材清单摘要）；node4 逐篇完成后追加 `skeletons`；node5 后 `clusters`；generate 每遍结束更新 `drafts_progress`（{round, produced}）；score 后写 `total_cards / qualified_cards / blocked_ids / discarded_low_score / retry_rounds` 终态键。P13 轮询因此全程有内容。
 
 ## 3. 数据模型（迁移 `0003_m3`，已落地）
 
@@ -103,7 +103,7 @@ id、profile_id FK CASCADE、target_kind ENUM(topic,script)、target_id、target
 - **6 ≤ N < config `topic_cards_min`(8) → partial**；
 - **N ≥ 8 → success**；
 - 计数**含 blocked 卡**（全 blocked 批 = success，P14 全遮罩）。**两个数各归各（评审二轮定死）**：终态判定用内部合格卡数 N（落 `result.qualified_cards`）；**`result.total_cards` = 实际落库数（candidate+blocked，= N − 低分丢弃）**，作为 P14「已裁决 n/N」分母——低分弃卡永不渲染，若分母用 N 则进度条永远封不了顶。**`result.admitted` 只由 adopt/adopt-all 端点维护（= 已采纳数），score 不写**；P14 完成判定 = 剩余 candidate 数为 0。
-- run.result 终态键：`{total_cards, admitted(=candidate 数), blocked_ids, discarded_low_score, retry_rounds, clusters, collected, skeletons, drafts_progress}`。
+- run.result 终态键：`{total_cards, qualified_cards, blocked_ids, discarded_low_score, retry_rounds, clusters, collected, skeletons, drafts_progress}`；**`admitted` 不由 score 写入**，由 adopt/adopt-all 端点在采纳时增量写入（= 已采纳数）。
 
 **score 三层（同 PRD §4.4.2 口径）**：
 1. 结构完整性（共用函数，见 D1）；
@@ -173,9 +173,10 @@ id、profile_id FK CASCADE、target_kind ENUM(topic,script)、target_id、target
 1. 全局规则库+类型附加禁词+中危扣分：M6 收尾前拍板（拍板③留痕）。
 2. token_usage 字符估算，P20 前不精确化。
 3. 复用输入重跑 POST /api/runs/{id}/rerun：M5 与 P20 一起。
-4. PRD §7-2 笔误留痕（评审建议）：PRD 原文「3 篇竞品 → run 标 low_confidence」与 §3.5「<3 篇」矛盾；本规格按 §3.5 阈值口径实现（<3 才标），验收走查用 2 篇。
+4. PRD §7-2 笔误留痕（评审建议）：PRD 原文「3 篇竞品 → run 标 low_confidence」与 §3.5「<3 篇」矛盾；本规格按 §3.5 阈值口径实现（<3 才标），验收走查用 1 篇（与 §7 真机走查一致）。
 
 ## 9. 评审记录
 
 - **2026-12-13 第一轮（子代理评审）：❌ 已修**——①D1 落死 generate/score 产出权（generate 一次产出完整草稿含自评分；score 只校验+重算总分；结构清单共用 validate_card_structure，重试环在 generate）；②D3 终态计数唯一口径（合格卡=过第 1 层，含 blocked；<6 failed 一张不落、6–7 partial、≥8 success；删除正文自我盘问句）；③负样本形状定死 `已驳回主张：<summary>｜理由：<reason>` DESC 20 条；④快照红线取「展示性元数据 JOIN 豁免 + 正文只读快照」并扩 word_count/metrics/type_name 三列（PRD §3.2 规则 2）；⑤topic.status 改 VARCHAR(20) 全域定死（+generating/generated）；⑥run/node_log.status 补 blocked 同改 VARCHAR；⑦补 GET /api/runs 列表行与详情缺字段；⑧全局规则库改判推迟 M6 并记拍板；⑨RESTRICT 偏离 PRD §4.7 记拍板 + articles DELETE 改造进 §1；⑩history_ids 消费落死（history_items 含 prior_claim 进 generate，diff 维不再盲评）；⑪取消一律 skipped；⑫reject 非 candidate 一律 409；⑬阈值全部 config 化清单（3.6/3/权重/8–12/6/20/30 字）；⑭result 增量提交时机逐节点定死 + P14 分母 total_cards + adopt 回写 admitted。**建议全收**：总分 round-half-up、generate JSON 信封 {"cards":[...]}、§7-2 PRD 笔误留痕（§8-4）、测试补 4 组、score 原子性、P13 CTA 映射、casefold、去重、停用类型 422、非库内 404、P08 last_generated_at、采集清单拼装规则、P05/P07 usage 接线。
 - **2026-12-13 第二轮（同一子代理复审）：❌ 4 项已处理**——①「ORM 与迁移漂移」系时序错位：模型修订在工作树完成并验证后、复审派发在提交 e1513a0 之前，评审按 HEAD=6d365ec 读取（当时修订未入库）；现 HEAD 42908ca 已含全部修订（run/node_log/topic status=String(20)+取值域注释、snapshot 三列含 metrics default=dict、topic_cards_max 已进 config），已核对无误；②node 7 改「纯规则节点」（D1 之下 score 不调模型），失败分支同步改规则异常不可重试；③结构完整性清单 1–7 逐条恢复正文（含 PRD §4.4.3「可反驳、非话题名」的可执行判定：谓语标记缺失或「聊聊/谈谈/介绍一下/说说」开头即拒收）；④result 键语义定死：total_cards=实际落库数（P14 分母）、qualified_cards=内部合格卡数（终态判定）、admitted 只由 adopt 端点维护、P14 完成判定=剩余 candidate 为 0。建议全收：成本估算改 N=4+竞品数（score 纯规则后）、competitor_ids=[] API 放行由 collect 承接成文、card_count 越界注明依据 topic_cards_min/max（已在 config）。
+- **2026-12-13 第三轮（新子代理收口复审）：❌ 1 处已修，✅ 收口**——①result 键语义残留矛盾：§2 增量时机与 §4 终态键清单仍是二轮前旧文（含 `admitted(=candidate 数)`），与 D3「admitted 只由 adopt 端点维护」冲突且漏 `qualified_cards`；已改三处：§2 score 后写键改为 `total_cards / qualified_cards / blocked_ids / discarded_low_score / retry_rounds`，§4 终态键清单补 `qualified_cards` 并注明 admitted 由 adopt 端点增量写入，§8-4 走查篇数与 §7 统一为 1 篇。其余 14+4 项两轮修改经逐条核对均已落在正文（D1→§4 L79、D3→L101–105、结构清单→L81–88、负样本→L75、双层重试→§2 L21、取消→L22、API 表、测试 16 组↔验收 §7-1/2/3/4/8/12/13 一一对应）；PRD §3.2/§3.5 与 config 口径相符。**规格定稿。**
