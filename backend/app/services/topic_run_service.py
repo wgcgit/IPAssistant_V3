@@ -57,6 +57,12 @@ _gateway_factory: Callable[[], Gateway] = ZhipuGateway
 _submit: Callable[[Callable[[], None]], None] = lambda fn: _executor.submit(fn)
 
 
+def bind_session_factory(factory: Callable[[], OrmSession]) -> None:
+    """lifespan 注入真会话工厂；测试换内存工厂（M2 模式）。"""
+    global _session_factory
+    _session_factory = factory
+
+
 class NodeFail(Exception):
     """不可重试的业务失败（0 竞品/0 簇/档案缺必填/结构 3 遍不过/数量不足）。"""
 
@@ -548,13 +554,20 @@ def _node_generate(db: OrmSession, run_id: int, ctx: dict) -> dict:
     system = (
         "你是小红书口播选题策划。基于需求簇与账号口径，生成指定数量的选题卡。硬性要求：\n"
         "1. claim 是一句可被反驳的话（含谓语陈述），禁止「聊聊/谈谈/介绍一下」式话题名；\n"
-        "2. titles 恰三条，钩子类型分别为 冲突/利益/好奇，每条 ≤30 字；\n"
+        "2. titles 恰三条且必须是对象数组（不是字符串数组），每条形如 {\"type\": \"…\", \"text\": \"…\"}，"
+        "type 字段必须精确等于「冲突」「利益」「好奇」三个字符串之一（三条各不相同，不加后缀），text 每条 ≤30 字；\n"
         "3. angle 含 others（别人怎么讲）与 mine（我怎么讲），必须体现与竞品及历史的不同；\n"
         "4. pain_refs 引用痛点编号与原文；\n"
         "5. scores 为四维自评 pain/diff/talk/hook（1–5 整数）+ reasons 逐维依据；diff 维对照历史已讲主张说明新意；\n"
         "6. risks 每条以「模型说的：」开头。\n"
-        '只输出 JSON：{"cards": [{"claim": "…", "titles": [...], "angle": {...}, "pain_refs": [...], '
-        '"ref_snapshots": [], "scores": {...}, "risks": [...]}]}。'
+        '只输出 JSON，结构严格照抄本模板：\n'
+        '{"cards": [{"claim": "一句可反驳的话", "titles": [{"type": "冲突", "text": "…"}, '
+        '{"type": "利益", "text": "…"}, {"type": "好奇", "text": "…"}], '
+        '"angle": {"others": "别人怎么讲", "mine": "我怎么讲"}, '
+        '"pain_refs": [{"no": 1, "text": "痛点原文"}], "ref_snapshots": [], '
+        '"scores": {"pain": 4, "diff": 4, "talk": 3, "hook": 4, '
+        '"reasons": {"pain": "依据", "diff": "依据", "talk": "依据", "hook": "依据"}}, '
+        '"risks": [{"source": "model", "text": "模型说的：…"}]}]}'
     )
     messages = [
         {"role": "system", "content": system},
@@ -599,7 +612,9 @@ def _node_generate(db: OrmSession, run_id: int, ctx: dict) -> dict:
             {"role": "assistant", "content": json.dumps(data, ensure_ascii=False)},
             {
                 "role": "user",
-                "content": f"上一轮输出不合格：{last_error}。请修正后重新输出全部 {card_count} 张卡，只输出 JSON。",
+                "content": f"上一轮输出不合格：{last_error}。注意 titles 必须是三个对象构成的数组，"
+                "每个对象形如 {\"type\": \"冲突\", \"text\": \"…\"}，type 精确取「冲突」「利益」「好奇」。"
+                f"请修正后重新输出全部 {card_count} 张卡，只输出 JSON。",
             },
         ]
     ctx["retry_rounds"] = rounds
