@@ -124,6 +124,33 @@ def get_topic(
     if topic.status not in _LIBRARY_STATUSES:
         raise HTTPException(status_code=404, detail="该选题不在备选库中")
     type_name = topic.type.name if topic.type else None
+    # M5 拍板⑬：已生成稿件列表真数据（adopted/published；draft 是裁决现场态不出）
+    from app.models import Article, ArticleVersion
+
+    gen_rows = (
+        db.query(Article)
+        .filter(
+            Article.topic_id == topic.id,
+            Article.origin == "generated",
+            Article.status.in_(("adopted", "published")),
+        )
+        .order_by(Article.script_no.asc(), Article.id.asc())
+        .all()
+    )
+    gen_articles = []
+    for art in gen_rows:
+        ver = db.get(ArticleVersion, art.current_version_id) if art.current_version_id else None
+        gen_articles.append(
+            {
+                "id": art.id,
+                "display_no": f"S-{(art.script_no or 0):03d}",
+                "version_no": ver.version_no if ver is not None else 1,
+                "word_count": art.word_count or 0,
+                "est_duration_sec": art.est_duration_sec or 0,
+                "status": art.status,
+                "updated_at": art.updated_at.isoformat(timespec="seconds"),
+            }
+        )
     return TopicDetailOut(
         id=topic.id,
         display_no=f"T-{topic.id:03d}",
@@ -140,8 +167,8 @@ def get_topic(
         risks=topic.risks or [],
         status=topic.status,
         generated_count=topic.generated_count or 0,
-        last_generated_at=None,
-        generated_articles=[],
+        last_generated_at=topic.last_generated_at.isoformat(timespec="seconds") if topic.last_generated_at else None,
+        generated_articles=gen_articles,
         created_at=topic.created_at.isoformat(timespec="seconds"),
     )
 
@@ -155,6 +182,6 @@ def _list_item(t: Topic) -> TopicListItem:
         type_name=t.type.name if t.type else None,
         scores=t.scores or {},
         generated_count=t.generated_count or 0,
-        last_generated_at=None,  # M3 恒 null（M4 写稿联动启用）
+        last_generated_at=t.last_generated_at.isoformat(timespec="seconds") if t.last_generated_at else None,
         status=t.status,
     )

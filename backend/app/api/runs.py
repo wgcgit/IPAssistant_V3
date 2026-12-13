@@ -79,16 +79,23 @@ def list_runs(
     q = db.query(Run).filter(Run.profile_id == profile.id).order_by(Run.id.desc())
     total = q.count()
     rows = q.offset((page - 1) * page_size).limit(page_size).all()
+    # 按页批量取 node_log（拍板⑩：列表行节点方块 + progress 分母按 kind 区分 8/6）
+    logs = (
+        db.query(NodeLog)
+        .filter(NodeLog.run_id.in_([r.id for r in rows]))
+        .order_by(NodeLog.run_id, NodeLog.seq)
+        .all()
+        if rows
+        else []
+    )
+    logs_by_run: dict[int, list[NodeLog]] = {}
+    for log in logs:
+        logs_by_run.setdefault(log.run_id, []).append(log)
     items = []
     for run in rows:
-        done = (
-            db.query(NodeLog)
-            .filter(
-                NodeLog.run_id == run.id,
-                NodeLog.status.in_(("success", "failed", "blocked", "skipped")),
-            )
-            .count()
-        )
+        run_logs = logs_by_run.get(run.id, [])
+        done = sum(1 for log in run_logs if log.status in ("success", "failed", "blocked", "skipped"))
+        total_nodes = 6 if run.kind == "script" else len(NODE_NAMES)
         items.append(
             RunListItem(
                 id=run.id,
@@ -99,7 +106,8 @@ def list_runs(
                 started_at=_fmt(run.started_at),
                 finished_at=_fmt(run.finished_at),
                 token_usage=run.token_usage or 0,
-                progress={"done": done, "total": len(NODE_NAMES)},
+                progress={"done": done, "total": total_nodes},
+                node_statuses=[log.status for log in run_logs],
             )
         )
     return RunListOut(items=items, total=total, page=page, page_size=page_size)
@@ -156,6 +164,53 @@ def cancel_run(
     run.cancel_requested = 1
     db.commit()
     return {"id": run.id, "status": run.status}
+
+
+@router.post("/{run_id}/rerun", response_model=RunStartOut, status_code=202)
+def rerun_run(
+    run_id: int,
+    db: OrmSession = Depends(get_db),
+    user: User = Depends(require_password_changed),
+) -> RunStartOut:
+    """复用输入快照重跑（M5 拍板⑨）：老 run 的 input_snapshot 原样发新 run，校验全新跑一遍。"""
+    run = _own_run(db, user, run_id)
+    snap = run.input_snapshot or {}
+    if run.kind == "topic":
+        from app.services.topic_run_service import start_topic_run
+
+        new_run = start_topic_run(
+            db,
+            user,
+            {
+                "competitor_ids": snap.get("competitor_ids") or [],
+                "history_ids": snap.get("history_ids") or [],
+                "type_id": snap.get("type_id"),
+                "account": snap.get("account") or "",
+                "direction": snap.get("direction") or "",
+                "card_count": snap.get("card_count") or 10,
+            },
+        )
+        return RunStartOut(id=new_run.id, status=new_run.status)
+    if run.kind == "script":
+        from app.services.script_run_service import start_script_run
+
+        new_run = start_script_run(
+            db,
+            user,
+            {
+                "topic_id": snap.get("topic_id"),
+                "duration_sec": snap.get("duration_sec"),
+                "structure_mode": snap.get("structure_mode"),
+                "structure_type": snap.get("structure_type"),
+                "refs_assimilation": snap.get("refs_assimilation") or [],
+                "refs_contrast": snap.get("refs_contrast") or [],
+                "extra_brief": snap.get("extra_brief") or "",
+                "claim": snap.get("claim"),
+                "force_model_claim": bool(snap.get("force_model_claim")),
+            },
+        )
+        return RunStartOut(id=new_run.id, status=new_run.status)
+    raise HTTPException(status_code=422, detail="未知运行类型，无法重跑")
 
 
 @router.get("/{run_id}/topics", response_model=RunTopicsOut)

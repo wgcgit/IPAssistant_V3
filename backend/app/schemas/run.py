@@ -44,6 +44,7 @@ class RunListItem(BaseModel):
     finished_at: str | None
     token_usage: int
     progress: dict  # {done, total}
+    node_statuses: list[str] = []  # M5（拍板⑩）：P20 列表行节点方块数据源，seq 升序
 
 
 class RunListOut(BaseModel):

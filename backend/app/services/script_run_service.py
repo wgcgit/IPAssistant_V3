@@ -1003,6 +1003,7 @@ def _package_one(
         word_count=word_count,
         est_duration_sec=est,
         topic_id=topic.id if topic else None,
+        run_id=run_id,  # M5：P11/P18 参考文章链路定位快照集
         script_no=script_no,
         status="draft",
     )

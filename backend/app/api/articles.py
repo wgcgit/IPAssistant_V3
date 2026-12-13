@@ -17,8 +17,12 @@ from app.schemas.article import (
     ArticleListItem,
     ArticleListOut,
     ArticleOut,
+    ArticleRefsOut,
     ArticleUpdateIn,
     DeconstructPostOut,
+    RevisionIn,
+    RevisionOut,
+    SnapshotOut,
 )
 from app.services import article_service, deconstruct_service
 
@@ -104,7 +108,7 @@ def _to_list_item(art: Article, db: OrmSession) -> ArticleListItem:
     deconstruct = art.deconstruct or {}
     missing: list[str] = deconstruct.get("missing", []) if art.origin == "competitor" else []
     usage_count = db.query(Snapshot).filter(Snapshot.article_id == art.id).count()
-    return ArticleListItem(
+    item = ArticleListItem(
         id=art.id,
         origin=art.origin,
         type_id=art.type_id,
@@ -121,6 +125,14 @@ def _to_list_item(art: Article, db: OrmSession) -> ArticleListItem:
         deconstruct_missing=missing,
         low_confidence=bool(missing),
     )
+    if art.origin == "generated":
+        item.display_no = f"S-{(art.script_no or 0):03d}"
+        item.topic_id = art.topic_id
+        if art.current_version_id:
+            v = db.get(ArticleVersion, art.current_version_id)
+            if v is not None:
+                item.version_no = v.version_no
+    return item
 
 
 @router.get("")
@@ -236,3 +248,41 @@ def reanalyze(
     if result == "already_queued":
         raise HTTPException(status_code=409, detail="已在队列中，请稍候")
     return DeconstructPostOut(status="running", queued=result == "queued")
+
+
+# ---------------- M5 备选库与发布回流 ----------------
+
+
+@router.post("/{article_id}/revisions", response_model=RevisionOut)
+def revise_article(
+    article_id: int,
+    body: RevisionIn,
+    user: User = Depends(require_password_changed),
+    db: OrmSession = Depends(get_db),
+) -> RevisionOut:
+    version = article_service.revise_article(db, user, article_id, body.title, body.content)
+    return RevisionOut(
+        version_no=version.version_no,
+        word_count=version.word_count,
+        est_duration_sec=version.est_duration_sec,
+        indicator=version.indicator or {},
+    )
+
+
+@router.post("/{article_id}/publish")
+def publish_article(
+    article_id: int,
+    user: User = Depends(require_password_changed),
+    db: OrmSession = Depends(get_db),
+) -> dict:
+    art = article_service.publish_article(db, user, article_id)
+    return {"id": art.id, "status": art.status}
+
+
+@router.get("/{article_id}/refs", response_model=ArticleRefsOut)
+def article_refs(
+    article_id: int,
+    user: User = Depends(require_password_changed),
+    db: OrmSession = Depends(get_db),
+) -> ArticleRefsOut:
+    return ArticleRefsOut(items=article_service.article_refs(db, user, article_id))

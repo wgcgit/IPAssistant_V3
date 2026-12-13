@@ -137,7 +137,10 @@ class ArticleOut(BaseModel):
 
 
 class ArticleListItem(BaseModel):
-    """列表行（history/competitor 共用；竞品行填 deconstruct_missing/low_confidence）。"""
+    """列表行（history/competitor/generated 共用；竞品行填 deconstruct_missing/low_confidence）。
+
+    M5 追加 display_no/version_no/topic_id——origin=generated 行填充（P10 备选文章库：
+    S 编号/当前版本/来源选题 T 链接）；其余行恒默认值。"""
 
     id: int
     origin: str
@@ -154,6 +157,9 @@ class ArticleListItem(BaseModel):
     metrics: dict = Field(default_factory=dict)
     deconstruct_missing: list[str] = Field(default_factory=list)
     low_confidence: bool = False
+    display_no: str | None = None  # S-{script_no:03d}（generated 专用）
+    version_no: int | None = None  # current_version 的版本号（generated 专用）
+    topic_id: int | None = None  # 来源选题（generated 专用，P10 链接渲染）
 
 
 class ArticleListOut(BaseModel):
@@ -161,6 +167,54 @@ class ArticleListOut(BaseModel):
     total: int
     page: int
     page_size: int
+
+
+class RevisionIn(BaseModel):
+    """M5 修订（拍板①）：整篇手改，正文按空行分六段（服务层校验）。"""
+
+    title: str = Field(max_length=200)
+    content: str
+
+    @field_validator("title")
+    @classmethod
+    def _title_required(cls, v: str) -> str:
+        v = v.strip()
+        if not v:
+            raise ValueError("标题不能为空")
+        return v
+
+    @field_validator("content")
+    @classmethod
+    def _content_required(cls, v: str) -> str:
+        if not (v or "").strip():
+            raise ValueError("正文不能为空")
+        return v
+
+
+class RevisionOut(BaseModel):
+    version_no: int
+    word_count: int
+    est_duration_sec: int
+    indicator: dict
+
+
+class ArticleRefsOut(BaseModel):
+    """P11 参考文章卡（拍板⑥⑦）：ref_state=changed(黄)/same(绿)。"""
+
+    items: list[dict]
+
+
+class SnapshotOut(BaseModel):
+    """P18 快照详情（拍板⑧）：title 为 join 素材行当前 title（快照未冻结标题）。"""
+
+    id: int
+    article_id: int
+    title: str
+    content_copy: str
+    word_count: int
+    source_url: str
+    run_id: int
+    created_at: str
 
 
 class DeconstructPostOut(BaseModel):
