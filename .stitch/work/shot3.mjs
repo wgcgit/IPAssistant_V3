@@ -1,0 +1,27 @@
+import { chromium } from 'playwright'
+import fs from 'node:fs'
+const b = await chromium.launch({ channel: 'msedge', headless: true })
+const p = await b.newPage({ viewport: { width: 1200, height: 800 } })
+const token = fs.readFileSync('.stitch/work/tok.txt', 'utf-8').trim()
+await p.addInitScript((t) => window.localStorage.setItem('ipa_token', t), token)
+await p.goto('http://localhost:5173/competitor', { waitUntil: 'networkidle' })
+await p.waitForSelector('[data-testid="archive-filter"]')
+const opts = await p.$$eval('[data-testid="archive-filter"] option', (els) => els.map((e) => `${e.value}=${e.textContent}`))
+const value = await p.$eval('[data-testid="archive-filter"]', (e) => e.value)
+const aria = await p.$eval('[data-testid="archive-filter"]', (e) => e.getAttribute('aria-label'))
+// 归档一篇再看徽标与按钮
+const H = { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }
+const list = await (await fetch('http://127.0.0.1:8000/api/articles?origin=competitor&status_filter=all', { headers: H })).json()
+await fetch(`http://127.0.0.1:8000/api/articles/${list.items[0].id}`, { method: 'PATCH', headers: H, body: JSON.stringify({ status: 'archived' }) })
+await p.reload({ waitUntil: 'networkidle' })
+await p.waitForSelector('[data-testid="archived-badge"]')
+const badge = await p.$eval('[data-testid="archived-badge"]', (e) => e.textContent.trim())
+const rowText = await p.$eval('tbody tr', (e) => e.innerText.replace(/\s+/g, ' ').trim())
+const btns = await p.$$eval('tbody tr:first-child button', (els) => els.map((e) => e.textContent.trim()))
+await fetch(`http://127.0.0.1:8000/api/articles/${list.items[0].id}`, { method: 'PATCH', headers: H, body: JSON.stringify({ status: 'active' }) })
+console.log('下拉选项:', opts.join(' | '))
+console.log('默认选中:', value, '| aria-label:', aria)
+console.log('徽标文案:', badge)
+console.log('行内按钮:', btns.join(' / '))
+console.log('首行文本:', rowText)
+await b.close()
