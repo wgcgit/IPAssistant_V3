@@ -67,7 +67,10 @@ export class ApiError extends Error {
     } else if (Array.isArray(detail)) {
       // FastAPI 422 校验错误数组
       const first = detail[0] as { msg?: string } | undefined
-      text = first?.msg ? `参数不合法：${first.msg}` : '参数不合法'
+      const raw = first?.msg ?? ''
+      // Pydantic 自定义校验器的英文前缀去掉，只留中文提示
+      const msg = raw.replace(/^Value error,\s*/, '')
+      text = msg ? `参数不合法：${msg}` : '参数不合法'
     } else {
       text = JSON.stringify(detail)
     }

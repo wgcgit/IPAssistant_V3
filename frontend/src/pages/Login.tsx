@@ -25,6 +25,14 @@ export default function Login() {
   const submit = async (e: FormEvent) => {
     e.preventDefault()
     setError('')
+    if (mode === 'register') {
+      // 前端预校验用户名（与后端同一字符集）——不发必然 422 的请求
+      const name = username.trim()
+      if (!/^[A-Za-z0-9_.+@-]{3,50}$/.test(name)) {
+        setError('用户名只能包含字母、数字、下划线、点、减号、加号和 @（可直接用邮箱），长度 3–50 位')
+        return
+      }
+    }
     setBusy(true)
     lastAction.current = mode
     try {
@@ -72,7 +80,7 @@ export default function Login() {
               required
             />
             {mode === 'register' && (
-              <p className="mt-1 text-xs text-sub">至少 10 位，且同时包含字母与数字</p>
+              <p className="mt-1 text-xs text-sub">用户名 3–50 位，可用字母、数字 _ . - + @（可直接用邮箱）；密码至少 10 位且含字母与数字</p>
             )}
           </div>
           {error && (

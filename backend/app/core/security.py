@@ -37,3 +37,16 @@ def validate_password_strength(password: str) -> str | None:
     if not any(c.isdigit() for c in password):
         return "密码必须包含数字"
     return None
+
+USERNAME_PATTERN = r"^[A-Za-z0-9_.+@-]+$"
+USERNAME_RULE_HINT = "用户名只能包含字母、数字、下划线、点、减号、加号和 @（可直接用邮箱），长度 3–50 位"
+
+
+def validate_username_chars(v: str) -> str:
+    """用户名字符集校验：允许邮箱式账号名（2026-12-14 主理人验收反馈）。
+    返回空串=通过；否则返回中文提示。"""
+    import re
+
+    if not re.match(USERNAME_PATTERN, v or ""):
+        return USERNAME_RULE_HINT
+    return ""

@@ -4,12 +4,20 @@
 """
 from pydantic import BaseModel, Field, field_validator
 
-from app.core.security import validate_password_strength
+from app.core.security import validate_password_strength, validate_username_chars
 
 
 class RegisterIn(BaseModel):
-    username: str = Field(min_length=3, max_length=50, pattern=r"^[A-Za-z0-9_.-]+$")
+    username: str = Field(min_length=3, max_length=50)
     password: str = Field(min_length=1)
+
+    @field_validator("username")
+    @classmethod
+    def _username_chars(cls, v: str) -> str:
+        msg = validate_username_chars(v)
+        if msg:
+            raise ValueError(msg)
+        return v
 
     @field_validator("password")
     @classmethod

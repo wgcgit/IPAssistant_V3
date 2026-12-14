@@ -7,7 +7,7 @@ from pydantic import BaseModel, Field, field_validator
 from sqlalchemy.orm import Session as OrmSession
 
 from app.core.deps import require_admin
-from app.core.security import hash_password, validate_password_strength
+from app.core.security import hash_password, validate_password_strength, validate_username_chars
 from app.db.session import get_db
 from app.models import Profile, User
 from app.services import auth_service
@@ -16,9 +16,17 @@ router = APIRouter(prefix="/api/admin/users", tags=["admin-users"])
 
 
 class AdminUserCreateIn(BaseModel):
-    username: str = Field(min_length=3, max_length=50, pattern=r"^[A-Za-z0-9_.-]+$")
+    username: str = Field(min_length=3, max_length=50)
     password: str
     role: str = "user"
+
+    @field_validator("username")
+    @classmethod
+    def _username_chars(cls, v: str) -> str:
+        msg = validate_username_chars(v)
+        if msg:
+            raise ValueError(msg)
+        return v
 
     @field_validator("password")
     @classmethod
