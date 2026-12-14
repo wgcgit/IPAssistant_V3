@@ -230,4 +230,65 @@ describe('M2 前端', () => {
     expect(screen.getByTestId('layer-evidence')).toHaveTextContent('未识别到该层')
     expect(screen.getByTestId('layer-evidence')).toHaveTextContent('低置信')
   })
+
+  it('§7-6 P06 归档状态下拉（全部/活跃中/已归档）+ 已归档行可恢复', async () => {
+    const user = userEvent.setup()
+    const mk = (id: number, title: string, status: string) => ({
+      id,
+      origin: 'competitor',
+      type_id: 1,
+      type_name: '竞品对标',
+      title,
+      published_date: null,
+      word_count: 100,
+      est_duration_sec: 30,
+      usage_count: 0,
+      status,
+      account_name: '对手号',
+      source_url: 'https://xhslink.com/a',
+      metrics: {},
+      deconstruct_missing: [],
+      low_confidence: false,
+    })
+    const ACTIVE = mk(1, '活跃篇', 'active')
+    const ARCHIVED = mk(2, '已归档篇', 'archived')
+    const listBody = (items: unknown[]) => ({ items, total: items.length, page: 1, page_size: 20 })
+
+    installFetch([
+      { method: 'GET', path: '/api/auth/me', status: 200, body: me() },
+      { method: 'GET', path: '/api/types', status: 200, body: [{ id: 1, name: '竞品对标', remark: '', status: 'active', usage_count: 0 }] },
+      { method: 'GET', path: '/api/accounts', status: 200, body: { items: ['对手号'] } },
+      // 顺序即优先级：find 取首个命中
+      { method: 'GET', path: 'status_filter=archived', status: 200, body: listBody([ARCHIVED]) },
+      { method: 'GET', path: 'status_filter=active', status: 200, body: listBody([ACTIVE]) },
+      { method: 'GET', path: 'origin=competitor', status: 200, body: listBody([ACTIVE, ARCHIVED]) },
+      { method: 'PATCH', path: '/api/articles/2', status: 200, body: { ...ARCHIVED, status: 'active' } },
+    ])
+    renderApp('/competitor')
+
+    // 默认「全部」：两篇都在，归档行带标
+    expect(await screen.findByText('活跃篇')).toBeInTheDocument()
+    expect(screen.getByText('已归档篇')).toBeInTheDocument()
+    expect(screen.getByTestId('archived-badge')).toHaveTextContent('已归档')
+    // 归档行给「恢复」，活跃行给「归档」
+    expect(screen.getByTestId('restore-btn')).toBeInTheDocument()
+
+    // 切到「已归档」：只剩归档篇
+    await user.selectOptions(screen.getByTestId('archive-filter'), 'archived')
+    await waitFor(() => expect(screen.queryByText('活跃篇')).not.toBeInTheDocument())
+    expect(screen.getByText('已归档篇')).toBeInTheDocument()
+
+    // 切到「活跃中」：只剩活跃篇
+    await user.selectOptions(screen.getByTestId('archive-filter'), 'active')
+    await waitFor(() => expect(screen.getByText('活跃篇')).toBeInTheDocument())
+    expect(screen.queryByText('已归档篇')).not.toBeInTheDocument()
+
+    // 恢复：PATCH 发 status=active
+    await user.selectOptions(screen.getByTestId('archive-filter'), 'archived')
+    await waitFor(() => expect(screen.getByTestId('restore-btn')).toBeInTheDocument())
+    await user.click(screen.getByTestId('restore-btn'))
+    await waitFor(() => expect(callsOf('PATCH', '/api/articles/2')).toHaveLength(1))
+    const body = JSON.parse(String(fetchMock.mock.calls.find(([u, i]) => String(u).includes('/api/articles/2') && (i?.method ?? 'GET') === 'PATCH')?.[1]?.body))
+    expect(body).toEqual({ status: 'active' })
+  })
 })

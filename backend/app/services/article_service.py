@@ -117,6 +117,7 @@ def list_articles(
     q: str | None = None,
     sort: str = "date",
     include_archived: bool = False,
+    status_filter: str = "",
     page: int = 1,
     page_size: int = 20,
 ):
@@ -137,8 +138,13 @@ def list_articles(
         query = query.filter(Article.account_name == account)
     if q:
         query = query.filter(Article.title.like(f"%{q}%"))
-    if origin == "competitor" and not include_archived:
-        query = query.filter(Article.status != "archived")
+    if origin == "competitor":
+        # 归档状态筛选：active(默认)/archived/all；include_archived=1 兼容旧口径 ≡ all
+        state = status_filter or ("all" if include_archived else "active")
+        if state == "archived":
+            query = query.filter(Article.status == "archived")
+        elif state == "active":
+            query = query.filter(Article.status != "archived")
     if origin == "generated":
         # 拍板⑤：备选文章库只出 adopted/published（draft 是裁决现场态；generated 无归档路径）
         query = query.filter(Article.status.in_(("adopted", "published")))

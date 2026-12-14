@@ -1,5 +1,5 @@
-/** P06 竞品文章列表：三控件工具栏（账号下拉/类型下拉/搜索——无排序）+ 表格。
- * 拆解完整度四格小方块（缺层空心）+ 低置信灰标；归档行默认不出现；
+/** P06 竞品文章列表：三控件工具栏（账号下拉/类型下拉/搜索——无排序）+ 归档状态下拉 + 表格。
+ * 拆解完整度四格小方块（缺层空心）+ 低置信灰标；归档行带「已归档」标并可恢复；
  * 「待采集清单」按钮置灰（数据面在 M3）。 */
 import { useCallback, useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
@@ -11,6 +11,12 @@ import { ArticleToolbar } from './HistoryListPage'
 
 const LAYER_KEYS = ['hook', 'structure', 'evidence', 'conversion'] as const
 const PAGE_SIZE = 20
+type StatusFilter = 'all' | 'active' | 'archived'
+const STATUS_OPTIONS: { value: StatusFilter; label: string }[] = [
+  { value: 'all', label: '全部' },
+  { value: 'active', label: '活跃中' },
+  { value: 'archived', label: '已归档' },
+]
 
 function CompletenessSquares({ missing }: { missing: string[] }) {
   return (
@@ -35,6 +41,7 @@ export default function CompetitorListPage() {
   const [account, setAccount] = useState('')
   const [typeId, setTypeId] = useState<number | null>(null)
   const [q, setQ] = useState('')
+  const [statusFilter, setStatusFilter] = useState<StatusFilter>('all')
   const [page, setPage] = useState(1)
   const [items, setItems] = useState<ArticleListItem[]>([])
   const [total, setTotal] = useState(0)
@@ -50,7 +57,15 @@ export default function CompetitorListPage() {
     (silent = false) => {
       if (!silent) setLoading(true)
       api
-        .listArticles({ origin: 'competitor', type_id: typeId ?? undefined, account: account || undefined, q: q || undefined, page, page_size: PAGE_SIZE })
+        .listArticles({
+          origin: 'competitor',
+          type_id: typeId ?? undefined,
+          account: account || undefined,
+          q: q || undefined,
+          status_filter: statusFilter,
+          page,
+          page_size: PAGE_SIZE,
+        })
         .then((resp) => {
           setItems(resp.items)
           setTotal(resp.total)
@@ -61,7 +76,7 @@ export default function CompetitorListPage() {
         .catch((err) => setError(err instanceof ApiError ? err.message : '加载失败'))
         .finally(() => setLoading(false))
     },
-    [typeId, account, q, page],
+    [typeId, account, q, statusFilter, page],
   )
 
   useEffect(() => {
@@ -69,9 +84,18 @@ export default function CompetitorListPage() {
   }, [load])
 
   const archive = async (a: ArticleListItem) => {
-    if (!window.confirm(`确定归档「${a.title}」？归档后不再出现在默认列表`)) return
+    if (!window.confirm(`确定归档「${a.title}」？归档后不再出现在「活跃中」筛选里，可在「已归档」中恢复`)) return
     try {
       await api.patchArticleStatus(a.id, 'archived')
+      load(true)
+    } catch (err) {
+      setError(err instanceof ApiError ? err.message : '操作失败')
+    }
+  }
+
+  const restore = async (a: ArticleListItem) => {
+    try {
+      await api.patchArticleStatus(a.id, 'active')
       load(true)
     } catch (err) {
       setError(err instanceof ApiError ? err.message : '操作失败')
@@ -123,6 +147,24 @@ export default function CompetitorListPage() {
           setAccount(v)
           setPage(1)
         }}
+        extra={
+          <select
+            aria-label="归档状态"
+            data-testid="archive-filter"
+            className="rounded border border-line bg-surface px-2 py-1.5 text-sm"
+            value={statusFilter}
+            onChange={(e) => {
+              setStatusFilter(e.target.value as StatusFilter)
+              setPage(1)
+            }}
+          >
+            {STATUS_OPTIONS.map((o) => (
+              <option key={o.value} value={o.value}>
+                {o.label}
+              </option>
+            ))}
+          </select>
+        }
       />
 
       {error && (
@@ -136,7 +178,13 @@ export default function CompetitorListPage() {
           <p className="p-8 text-center text-sm text-sub">加载中…</p>
         ) : items.length === 0 ? (
           <div className="py-16 text-center" data-testid="competitor-empty">
-            <p className="text-sm text-sub">还没有竞品文章，点「录入竞品」贴上第一篇对标笔记</p>
+            <p className="text-sm text-sub">
+              {statusFilter === 'archived'
+                ? '没有已归档的竞品文章'
+                : statusFilter === 'active'
+                  ? '没有活跃中的竞品文章，点「录入竞品」贴上第一篇对标笔记'
+                  : '还没有竞品文章，点「录入竞品」贴上第一篇对标笔记'}
+            </p>
           </div>
         ) : (
           <table className="w-full text-sm" data-testid="competitor-table">
@@ -163,6 +211,11 @@ export default function CompetitorListPage() {
                       {a.title}
                       {a.low_confidence && (
                         <span className="ml-2 rounded bg-line px-1 py-0.5 text-xs text-sub">低置信</span>
+                      )}
+                      {a.status === 'archived' && (
+                        <span className="ml-2 rounded bg-line px-1 py-0.5 text-xs text-sub" data-testid="archived-badge">
+                          已归档
+                        </span>
                       )}
                     </button>
                   </td>
@@ -203,9 +256,20 @@ export default function CompetitorListPage() {
                     >
                       查看
                     </button>
-                    <button type="button" className="ml-3 text-sub hover:text-danger" onClick={() => void archive(a)}>
-                      归档
-                    </button>
+                    {a.status === 'archived' ? (
+                      <button
+                        type="button"
+                        data-testid="restore-btn"
+                        className="ml-3 text-primary hover:underline"
+                        onClick={() => void restore(a)}
+                      >
+                        恢复
+                      </button>
+                    ) : (
+                      <button type="button" className="ml-3 text-sub hover:text-danger" onClick={() => void archive(a)}>
+                        归档
+                      </button>
+                    )}
                   </td>
                 </tr>
               ))}

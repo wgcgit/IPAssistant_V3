@@ -145,6 +145,7 @@ def list_articles(
     q: str | None = Query(default=None),
     sort: str = Query(default="date"),
     include_archived: int = Query(default=0),
+    status_filter: str = Query(default=""),
     page: int = Query(default=1, ge=1),
     page_size: int = Query(default=20, ge=1, le=100),
     user: User = Depends(require_password_changed),
@@ -154,6 +155,8 @@ def list_articles(
         raise HTTPException(status_code=422, detail="origin 只能是 history、competitor 或 generated")
     if sort not in ("date", "words"):
         raise HTTPException(status_code=422, detail="sort 只能是 date 或 words")
+    if status_filter and status_filter not in ("all", "active", "archived"):
+        raise HTTPException(status_code=422, detail="status_filter 只能是 all、active 或 archived")
     items, total = article_service.list_articles(
         db,
         user,
@@ -163,6 +166,7 @@ def list_articles(
         q=q,
         sort=sort,
         include_archived=bool(include_archived),
+        status_filter=status_filter,
         page=page,
         page_size=page_size,
     )

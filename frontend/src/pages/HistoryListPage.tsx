@@ -1,6 +1,7 @@
 /** P04 历史文章列表：类型下拉/搜索/排序下拉（仅发布日期与字数，M2）+ 表格 + 分页。
  * 无状态与日期筛选（历史文章一律已发布）；无「生成」灰标（M5 回流才有）；无版本数列。 */
 import { useCallback, useEffect, useState } from 'react'
+import type { ReactNode } from 'react'
 import { useNavigate } from 'react-router-dom'
 
 import { api, ApiError } from '../api/client'
@@ -27,6 +28,7 @@ export function ArticleToolbar({
   accounts,
   account,
   onAccount,
+  extra,
 }: {
   types: ArticleType[]
   typeId: number | null
@@ -39,6 +41,7 @@ export function ArticleToolbar({
   accounts?: string[]
   account?: string
   onAccount?: (v: string) => void
+  extra?: ReactNode
 }) {
   return (
     <div className="mb-4 flex flex-wrap items-center gap-3">
@@ -88,6 +91,7 @@ export function ArticleToolbar({
           <option value="words">字数</option>
         </select>
       )}
+      {extra}
     </div>
   )
 }

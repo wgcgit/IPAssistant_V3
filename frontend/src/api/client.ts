@@ -164,6 +164,7 @@ export const api = {
     q?: string
     sort?: 'date' | 'words'
     include_archived?: boolean
+    status_filter?: 'all' | 'active' | 'archived'
     page?: number
     page_size?: number
   }) => {
@@ -173,6 +174,7 @@ export const api = {
     if (params.q) usp.set('q', params.q)
     if (params.sort) usp.set('sort', params.sort)
     if (params.include_archived) usp.set('include_archived', '1')
+    if (params.status_filter) usp.set('status_filter', params.status_filter)
     if (params.page) usp.set('page', String(params.page))
     if (params.page_size) usp.set('page_size', String(params.page_size))
     return request<ArticleListResponse>('GET', `/api/articles?${usp.toString()}`)

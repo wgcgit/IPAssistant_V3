@@ -136,6 +136,53 @@ def test_competitor_required_fields_and_archive(client, fake_gateway):
     )
 
 
+def test_competitor_status_filter_all_active_archived(client, fake_gateway):
+    """归档状态下拉：status_filter=all/active/archived 三档；旧口径 include_archived 兼容。"""
+    tok = register_user(client, "alice")["token"]
+    headers = auth_headers(tok)
+    t = client.post("/api/types", headers=headers, json={"name": "竞品对标"}).json()
+
+    def _mk(title: str) -> int:
+        return client.post(
+            "/api/articles",
+            headers=headers,
+            json={
+                "origin": "competitor",
+                "title": title,
+                "content": "字" * 60,
+                "account_name": "对手号",
+                "source_url": "https://xhslink.com/a",
+                "type_id": t["id"],
+            },
+        ).json()["id"]
+
+    a1 = _mk("活跃篇")
+    a2 = _mk("待归档篇")
+    client.patch(f"/api/articles/{a2}", headers=headers, json={"status": "archived"})
+
+    def _titles(qs: str) -> set[str]:
+        resp = client.get(f"/api/articles?origin=competitor&{qs}", headers=headers)
+        assert resp.status_code == 200, resp.text
+        return {i["title"] for i in resp.json()["items"]}
+
+    # 默认（不带参数）= 旧口径：只出活跃
+    assert _titles("") == {"活跃篇"}
+    # all = 活跃 + 已归档
+    assert _titles("status_filter=all") == {"活跃篇", "待归档篇"}
+    # active = 只活跃
+    assert _titles("status_filter=active") == {"活跃篇"}
+    # archived = 只归档
+    assert _titles("status_filter=archived") == {"待归档篇"}
+    # 旧参数 include_archived=1 ≡ all
+    assert _titles("include_archived=1") == {"活跃篇", "待归档篇"}
+    # 非法值 → 422
+    assert client.get("/api/articles?origin=competitor&status_filter=xx", headers=headers).status_code == 422
+    # 恢复后回到活跃
+    client.patch(f"/api/articles/{a2}", headers=headers, json={"status": "active"})
+    assert _titles("status_filter=active") == {"活跃篇", "待归档篇"}
+    assert _titles("status_filter=archived") == set()
+
+
 def test_origin_immutable_on_put(client, fake_gateway):
     tok = register_user(client, "alice")["token"]
     headers = auth_headers(tok)

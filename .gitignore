@@ -26,3 +26,6 @@ frontend/dist/
 .vscode/
 Thumbs.db
 .DS_Store
+
+# --- 本机会话令牌（勿入库）---
+.stitch/work/tok.txt
