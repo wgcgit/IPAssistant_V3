@@ -34,4 +34,4 @@
 
 ## Task 5 · 收尾 ✅
 
-- [ ] 全量 pytest + vitest + build；提交；计划回填；RESUME-dev.md + 记忆更新（全项目收官 → 发收尾语）
+- [x] 全量 pytest 125 + vitest 39 + build 0 错；提交（实现 5658982）；计划回填；RESUME-dev.md + 记忆更新（全项目收官 → 发收尾语，见「已完成追加：M6」）

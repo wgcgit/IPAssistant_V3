@@ -42,4 +42,4 @@
 - [x] 真机一轮：预置采纳稿（真 LLM 写稿一轮采纳 A）→ P10 → P11 参考文章卡 → P18 → 修订 v2 指标刷新 → P19 导出 Markdown → 标记已发布 → P04 并入 → P20 重跑 topic run → 重启持久 → 截图 `m4-walkthrough` 同级 `m5-walkthrough/` → 库重置出厂
 
 ## Task 6 · 收尾 ✅
-- [ ] 全量 pytest + build + vitest；提交；本计划回填；RESUME-dev.md 与项目记忆更新
+- [x] 全量 pytest 119 + build 0 错 + vitest 34；提交（骨架卡兜底 f4df4b4）；本计划回填；RESUME-dev.md 与项目记忆更新（见「已完成追加：M5」）
