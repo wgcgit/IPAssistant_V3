@@ -65,6 +65,15 @@
 - 测试基线：**后端 131 passed / 前端 40 passed（+1）/ tsc 0 错**；真机（Edge+Playwright）8 项全过（下拉三档行数、徽标、恢复后回到活跃）。
 - 口径澄清（主理人提问后查码确认）：竞品详情页的**互动数据/发布时间目前只做记录**（进快照溯源，不进提示词）；**四层拆解真进生成链路**——M3 写稿取 M2 存档拆解（竞品只借节奏 + claim 黑名单只来自历史篇），M4 选题的 deconstruct_viral 节点会**重拆**四层 → generate 的「竞品骨架（可引用 borrowed_layer）」。若要让互动数据/发布时间参与生成，属规格级改动，待主理人拍板。
 
+## 已完成追加：LLM 供应商切 MiniMax-M4（2026-12-14 深夜，主理人给新 key）
+
+- **配置**（key 只进本机 `backend/.env`，gitignore；`.env.example` 留空）：`APP_LLM_BASE_URL=https://api.minimaxi.com/v1`、`APP_LLM_MODEL=MiniMax-M4`、`APP_LLM_TIMEOUT_SECONDS=600`、新增 `APP_LLM_MAX_TOKENS=16384`。⚠️ **国际站 api.minimax.io 与国内站 key 不通用**（401/2049）。
+- **代码**：网关类 `ZhipuGateway` → **`OpenAICompatGateway`**（仍是 OpenAI 兼容，换供应商只改 base_url/model/key）；`extract_json_object` 增剥 `<think>…</think>`（**M3/M2.x 把推理写进正文，M4 不会**——换模型别退回 M2/M3 不剥）；长 JSON 显式带 `max_tokens` 防服务端默认截断。
+- **模型可选项**（该 key 实测）：MiniMax-M4（旗舰，默认）、M3.1-Flash（快，12s/8 卡）、M3、M2.7、M2.5、DeepSeek-Flash；⚠️ `GET /v1/models` 里有 ≠ 能调——直接写 MiniMax-M2/M2.1 会回 **404「该模型已下线 (2069)」**。
+- **真机（MiniMax-M4 真调用）**：竞品重拆解 12s 四层齐全；**选题 Run 八节点全 success（350s：generate 279s / deconstruct_viral 28s / cluster_demand 28s / deconstruct_audience 10s）**，8 张卡**一轮生成即全达标**（4.0–5.0 分，无重试）；UI 裁决页 8 张卡字段完整（主张/冲突/利益/好奇/别人·我来/四维分/风险提示）。
+- **性能提醒**：M4 是推理模型，**generate 节点约 4.5 分钟**（智谱 glm-4.6 更快）——超时已提到 600s（300s 会顶死）。想提速可换 M3.1-Flash。
+- **基线**：后端 133 passed（+2 网关用例）/ 前端 40 passed / tsc 0 错。
+
 ## 后续队列
 
 （本期六模块全部交付，无排期中模块；二期=类型卡强约束/内容抓取/数据回流/协作审稿，等主理人启动。）
