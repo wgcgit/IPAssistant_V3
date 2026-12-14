@@ -16,7 +16,7 @@ from typing import Callable
 from sqlalchemy.orm import Session as OrmSession
 
 from app.db.session import SessionLocal
-from app.llm.gateway import Gateway, ZhipuGateway, extract_json_object
+from app.llm.gateway import Gateway, OpenAICompatGateway, extract_json_object
 from app.models import Article
 from app.services.text_metrics import count_words
 
@@ -42,7 +42,7 @@ COMPETITOR_LAYERS: dict[str, str] = {
 # —— 可注入点（测试 conftest 覆盖；生产不动）——
 _executor = ThreadPoolExecutor(max_workers=2, thread_name_prefix="deconstruct")
 _session_factory: Callable[[], OrmSession] = SessionLocal
-_gateway_factory: Callable[[], Gateway] = ZhipuGateway
+_gateway_factory: Callable[[], Gateway] = OpenAICompatGateway
 _submit: Callable[[Callable[[], None]], None] = lambda fn: _executor.submit(fn)
 
 

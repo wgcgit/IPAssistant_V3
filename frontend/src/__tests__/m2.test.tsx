@@ -75,7 +75,7 @@ const HISTORY_DETAIL: ArticleDetail = {
     layers: { hook: '开头抛问题', resonance: '职场共鸣', claim: '结论先行', argument: '案例支撑', quote: '金句一句', cta: '关注引导' },
     missing: [],
     analyzed_at: '2026-12-13T10:00:00',
-    model: 'glm-4.6',
+    model: 'MiniMax-M4',
   },
   deconstruct_status: 'done',
   deconstruct_queued: false,
@@ -221,7 +221,7 @@ describe('M2 前端', () => {
           layers: { hook: '钩子句', structure: '总-分-总' },
           missing: ['evidence', 'conversion'],
           analyzed_at: '2026-12-13T10:00:00',
-          model: 'glm-4.6',
+          model: 'MiniMax-M4',
         }}
         {...base}
       />,

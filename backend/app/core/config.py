@@ -19,12 +19,13 @@ class Settings(BaseSettings):
     # 登录锁（PRD §3.5：连错 5 次锁 10 分钟）
     login_max_failures: int = 5
     login_lock_minutes: int = 10
-    # LLM gateway（M2 拍板：智谱 glm-4.6；key 只进本机 .env，不进仓库）
-    llm_base_url: str = "https://open.bigmodel.cn/api/paas/v4"
-    llm_model: str = "glm-4.6"
+    # LLM gateway（2026-12-14 起：MiniMax MiniMax-M4，OpenAI 兼容；key 只进本机 .env，不进仓库）
+    llm_base_url: str = "https://api.minimaxi.com/v1"
+    llm_model: str = "MiniMax-M4"
     llm_api_key: str = ""
-    llm_timeout_seconds: float = 60.0
+    llm_timeout_seconds: float = 600.0
     llm_max_retries: int = 2  # 网络类错误重试次数（指数退避）；解析错误的重试在服务层
+    llm_max_tokens: int = 16384  # 长结构化输出上限（8 张选题卡的 JSON 约 2k tokens，显式给上限防服务端默认截断）
     # ---- M3 选题 Run 阈值（PRD §3.4/§3.5，全部集中可调，不写死在业务代码）----
     score_weights_pain: float = 0.3
     score_weights_diff: float = 0.3

@@ -18,7 +18,7 @@ from sqlalchemy.orm import Session as OrmSession, load_only
 
 from app.core.config import settings
 from app.db.session import SessionLocal
-from app.llm.gateway import Gateway, LlmError, ZhipuGateway, extract_json_object
+from app.llm.gateway import Gateway, LlmError, OpenAICompatGateway, extract_json_object
 from app.models import (
     Article,
     ArticleType,
@@ -54,7 +54,7 @@ NODE_NAMES = [
 
 _executor = ThreadPoolExecutor(max_workers=2, thread_name_prefix="topic-run")
 _session_factory: Callable[[], OrmSession] = SessionLocal
-_gateway_factory: Callable[[], Gateway] = ZhipuGateway
+_gateway_factory: Callable[[], Gateway] = OpenAICompatGateway
 _submit: Callable[[Callable[[], None]], None] = lambda fn: _executor.submit(fn)
 
 

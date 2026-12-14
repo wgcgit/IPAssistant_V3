@@ -1,4 +1,4 @@
-"""真机冒烟：ZhipuGateway 连通性（单次调用；key 从 V2 .env 读，不打印）。"""
+"""真机冒烟：OpenAICompatGateway 连通性（单次调用；key 从 V2 .env 读，不打印）。"""
 import io
 import sys
 import time
@@ -20,9 +20,9 @@ import os
 
 os.environ["APP_LLM_API_KEY"] = key
 
-from app.llm.gateway import LlmError, ZhipuGateway, extract_json_object
+from app.llm.gateway import LlmError, OpenAICompatGateway, extract_json_object
 
-gw = ZhipuGateway()
+gw = OpenAICompatGateway()
 t0 = time.time()
 try:
     out = gw.chat(

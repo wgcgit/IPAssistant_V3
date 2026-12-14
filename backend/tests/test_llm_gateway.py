@@ -1,16 +1,18 @@
 """LLM gateway 单元测试（不联网，httpx MockTransport 在网关层不可注入——
 
-ZhipuGateway 直接用 httpx.Client，这里以 monkeypatch httpx.Client 的方式注入假响应；
+OpenAICompatGateway 直接用 httpx.Client，这里以 monkeypatch httpx.Client 的方式注入假响应；
 协议层行为（重试/退避/错误分类）与 JSON 提取是测试重点。
 """
+import json
+
 import httpx
 import pytest
 
-from app.llm.gateway import LlmError, ZhipuGateway, extract_json_object
+from app.llm.gateway import LlmError, OpenAICompatGateway, extract_json_object
 
 
 def _patch_http(monkeypatch, handler):
-    """把 ZhipuGateway 里的 httpx.Client 换成走 MockTransport 的客户端。"""
+    """把 OpenAICompatGateway 里的 httpx.Client 换成走 MockTransport 的客户端。"""
 
     class FakeClient(httpx.Client):
         def __init__(self, **kwargs):
@@ -19,11 +21,11 @@ def _patch_http(monkeypatch, handler):
     monkeypatch.setattr("app.llm.gateway.httpx.Client", FakeClient)
 
 
-def _gateway(monkeypatch, retries: int = 0) -> ZhipuGateway:
+def _gateway(monkeypatch, retries: int = 0) -> OpenAICompatGateway:
     from app.core.config import settings
 
     monkeypatch.setattr(settings, "llm_max_retries", retries, raising=False)
-    return ZhipuGateway(base_url="https://fake.example", api_key="test-key", model="glm-test")
+    return OpenAICompatGateway(base_url="https://fake.example", api_key="test-key", model="glm-test")
 
 
 def test_chat_success(monkeypatch):
@@ -86,3 +88,26 @@ def test_extract_json_object_with_fence_and_prose():
 def test_extract_json_object_invalid_raises():
     with pytest.raises(ValueError):
         extract_json_object("完全没有结构化内容")
+
+
+def test_extract_json_object_strips_think_block():
+    """推理型模型（M3/M2.x）会把 <think>…</think> 写进正文：必须剥掉再取 JSON。"""
+    text = '<think>We need output JSON only. Hook: {"layers": {"hook": "草稿"}}\n</think>\n\n{"layers": {"hook": "正式"}, "missing": []}'
+    assert extract_json_object(text) == {"layers": {"hook": "正式"}, "missing": []}
+
+
+def test_chat_payload_has_max_tokens(monkeypatch):
+    """长结构化输出（8 张选题卡）必须显式带 max_tokens，防服务端默认上限截断。"""
+    from app.core.config import settings
+
+    seen = {}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen["payload"] = json.loads(request.content.decode("utf-8"))
+        return httpx.Response(200, json={"choices": [{"message": {"content": "{}"}}]})
+
+    monkeypatch.setattr(settings, "llm_max_tokens", 16384, raising=False)
+    _patch_http(monkeypatch, handler)
+    _gateway(monkeypatch).chat([{"role": "user", "content": "hi"}])
+    assert seen["payload"]["max_tokens"] == 16384
+    assert seen["payload"]["model"] == "glm-test"

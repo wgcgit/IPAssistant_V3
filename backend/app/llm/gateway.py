@@ -1,7 +1,7 @@
 """LLM gateway（约定文档 §2：供应商必须可换，LLM 调用收敛在此模块，禁散落调用）。
 
-M2 拍板供应商 = 智谱（open.bigmodel.cn，OpenAI 兼容 chat/completions）。
-服务层只依赖 `Gateway` 协议与 `LlmError`；换供应商=新增一个实现+改配置。
+当前供应商 = MiniMax（api.minimaxi.com，OpenAI 兼容 chat/completions）。
+服务层只依赖 `Gateway` 协议与 `LlmError`；换供应商=改配置（base_url/model/key），必要时新增实现。
 """
 import json
 import time
@@ -27,11 +27,16 @@ class Gateway(Protocol):
 
 
 def extract_json_object(text: str) -> dict[str, Any]:
-    """从模型输出中提取第一个 JSON 对象（容忍 ```json 围栏与前后闲话）。
+    """从模型输出中提取第一个 JSON 对象（容忍 ```json 围栏、<think> 推理块与前后闲话）。
 
     解析失败抛 ValueError（调用方负责喂回模型重试）。
     """
     cleaned = text.strip()
+    # 推理型模型（M3/M2.x）会把思考过程写进正文：先整段剥掉 <think>…</think>
+    if "</think>" in cleaned:
+        cleaned = cleaned.split("</think>")[-1].strip()
+    if "<think>" in cleaned:
+        cleaned = cleaned.replace("<think>", "").strip()
     if cleaned.startswith("```"):
         # 去掉 ```json / ``` 围栏
         first_newline = cleaned.find("\n")
@@ -46,8 +51,8 @@ def extract_json_object(text: str) -> dict[str, Any]:
     return json.loads(cleaned[start : end + 1])
 
 
-class ZhipuGateway:
-    """智谱 open API 实现（OpenAI 兼容协议）。"""
+class OpenAICompatGateway:
+    """OpenAI 兼容协议实现（当前 = MiniMax；旧智谱/其它兼容服务同样适用）。"""
 
     def __init__(self, base_url: str | None = None, api_key: str | None = None, model: str | None = None) -> None:
         self.base_url = (base_url or settings.llm_base_url).rstrip("/")
@@ -61,6 +66,8 @@ class ZhipuGateway:
             "model": self.model,
             "messages": messages,
             "temperature": temperature,
+            # 长结构化输出（8 张选题卡）必须显式给上限，否则可能撞上服务端默认被截断
+            "max_tokens": settings.llm_max_tokens,
         }
         last_error: Exception | None = None
         for attempt in range(settings.llm_max_retries + 1):
