@@ -72,6 +72,7 @@
 - **模型可选项**（该 key 实测）：MiniMax-M4（旗舰，默认）、M3.1-Flash（快，12s/8 卡）、M3、M2.7、M2.5、DeepSeek-Flash；⚠️ `GET /v1/models` 里有 ≠ 能调——直接写 MiniMax-M2/M2.1 会回 **404「该模型已下线 (2069)」**。
 - **真机（MiniMax-M4 真调用）**：竞品重拆解 12s 四层齐全；**选题 Run 八节点全 success（350s：generate 279s / deconstruct_viral 28s / cluster_demand 28s / deconstruct_audience 10s）**，8 张卡**一轮生成即全达标**（4.0–5.0 分，无重试）；UI 裁决页 8 张卡字段完整（主张/冲突/利益/好奇/别人·我来/四维分/风险提示）。
 - **性能提醒**：M4 是推理模型，**generate 节点约 4.5 分钟**（智谱 glm-4.6 更快）——超时已提到 600s（300s 会顶死）。想提速可换 M3.1-Flash。
+- **写稿 Run 也已真机跑通**（MiniMax-M4）：6 节点全 success，产出 2 篇稿（839/828 字，A=亲历复盘型 / B=反常识论证型，**结构异构 ✓**，六段齐全，est 183s/181s 对 180s **时长达标 ✓**，提词卡各 6 行）。节点耗时：structure 4s / **colloquial 651s（A、B 各一次长改写）** / timing 51s / package 53s —— **口语化改写是全链路最慢的一环**。
 - **基线**：后端 133 passed（+2 网关用例）/ 前端 40 passed / tsc 0 错。
 
 ## 后续队列
