@@ -222,3 +222,56 @@ def test_cross_profile_404(client, db_session: OrmSession):
         assert resp.status_code == 404, f"{method} {path}"
     # B 的列表也看不到 A 的
     assert client.get("/api/articles?origin=history", headers=auth_headers(tok_b)).json()["total"] == 0
+
+
+def test_competitor_list_paging_account_filter_and_fuzzy_q(client, fake_gateway):
+    """P12 竞品选择器：分页（page/page_size）+ 对标账号精确筛选 + q 模糊匹配（标题或账号）。"""
+    tok = register_user(client, "alice")["token"]
+    headers = auth_headers(tok)
+    t = client.post("/api/types", headers=headers, json={"name": "竞品对标"}).json()
+
+    def _mk(title: str, account: str) -> int:
+        return client.post(
+            "/api/articles",
+            headers=headers,
+            json={
+                "origin": "competitor",
+                "title": title,
+                "content": "字" * 60,
+                "account_name": account,
+                "source_url": "https://xhslink.com/a",
+                "type_id": t["id"],
+            },
+        ).json()["id"]
+
+    for i in range(12):
+        _mk(f"焦虑主题竞品{i}", "对手号甲" if i % 2 == 0 else "对手号乙")
+
+    def _page(qs: str) -> dict:
+        resp = client.get(f"/api/articles?origin=competitor&{qs}", headers=headers)
+        assert resp.status_code == 200, resp.text
+        return resp.json()
+
+    # 分页：page_size=10 → 首页 10 条、total=12
+    p1 = _page("page=1&page_size=10")
+    assert p1["total"] == 12 and len(p1["items"]) == 10 and p1["page"] == 1
+    p2 = _page("page=2&page_size=10")
+    assert len(p2["items"]) == 2
+    assert {i["id"] for i in p1["items"]}.isdisjoint({i["id"] for i in p2["items"]})
+    # page_size 上限 100
+    assert client.get("/api/articles?origin=competitor&page_size=500", headers=headers).status_code == 422
+
+    # 对标账号精确筛选
+    by_acc = _page("account=对手号甲")
+    assert by_acc["total"] == 6
+    assert all(i["account_name"] == "对手号甲" for i in by_acc["items"])
+
+    # q 模糊：命中标题
+    by_q = _page("q=焦虑主题")
+    assert by_q["total"] == 12
+    # q 模糊：命中账号名（标题不含该词）
+    by_q2 = _page("q=对手号乙")
+    assert by_q2["total"] == 6
+    assert all(i["account_name"] == "对手号乙" for i in by_q2["items"])
+    # q 无命中 → 空列表
+    assert _page("q=不存在的词")["total"] == 0

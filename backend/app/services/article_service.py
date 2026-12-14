@@ -137,7 +137,10 @@ def list_articles(
     if account:
         query = query.filter(Article.account_name == account)
     if q:
-        query = query.filter(Article.title.like(f"%{q}%"))
+        # 模糊查找：标题或账号名命中即可（P12 竞品选择器的搜索框口径）
+        from sqlalchemy import or_ as _or
+
+        query = query.filter(_or(Article.title.like(f"%{q}%"), Article.account_name.like(f"%{q}%")))
     if origin == "competitor":
         # 归档状态筛选：active(默认)/archived/all；include_archived=1 兼容旧口径 ≡ all
         state = status_filter or ("all" if include_archived else "active")

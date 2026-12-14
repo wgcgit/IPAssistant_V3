@@ -1,6 +1,8 @@
 /** P12 选题工作台·输入：竞品多选 → 已发布避让开关 → 类型/账号/方向/卡数 → 成本估算 → 启动。
  * 竞品 <3 琥珀提示（照跑但置信度降级）；必填缺失前端拦截不发 POST（规格 §6）。
- * 验收优化（2026-12-13）：历史文章不再手选——开关决定是否自动避开全部已发布内容主题。 */
+ * 验收优化（2026-12-13）：历史文章不再手选——开关决定是否自动避开全部已发布内容主题。
+ * 竞品选择器优化（2026-12-14）：服务端分页（每页 10 篇）+ 对标账号下拉筛选 + 标题/账号模糊搜索
+ *   + 已选竞品在卡片顶部以标签呈现（× 可取消，列表复选框同步变未选）。 */
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
@@ -9,16 +11,26 @@ import type { ArticleListItem, ArticleType } from '../api/types'
 import AppShell from '../components/AppShell'
 
 const STEPS = ['选竞品', '避让设置', '定口径', '确认启动']
+const PAGE_SIZE = 10
 
 export default function TopicInputPage() {
   const navigate = useNavigate()
   const [types, setTypes] = useState<ArticleType[]>([])
-  const [competitors, setCompetitors] = useState<ArticleListItem[]>([])
   const [accounts, setAccounts] = useState<string[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
 
-  const [compIds, setCompIds] = useState<number[]>([])
+  // 竞品列表（服务端分页 + 筛选）
+  const [compItems, setCompItems] = useState<ArticleListItem[]>([])
+  const [compTotal, setCompTotal] = useState(0)
+  const [page, setPage] = useState(1)
+  const [listLoading, setListLoading] = useState(true)
+  const [keywordInput, setKeywordInput] = useState('')
+  const [keyword, setKeyword] = useState('')
+
+  // 已选竞品（唯一真源：选中项整条留存，标签与复选框都从这里派生）
+  const [selected, setSelected] = useState<ArticleListItem[]>([])
+
   const [avoidPublished, setAvoidPublished] = useState(true)
   const [typeId, setTypeId] = useState<number | null>(null)
   const [account, setAccount] = useState('')
@@ -27,11 +39,13 @@ export default function TopicInputPage() {
   const [starting, setStarting] = useState(false)
   const [formError, setFormError] = useState('')
 
+  const compIds = useMemo(() => selected.map((a) => a.id), [selected])
+  const totalPages = Math.max(1, Math.ceil(compTotal / PAGE_SIZE))
+
   useEffect(() => {
-    Promise.all([api.listTypes('active'), api.listArticles({ origin: 'competitor', page_size: 100 }), api.listAccounts()])
-      .then(([t, comp, acc]) => {
+    Promise.all([api.listTypes('active'), api.listAccounts()])
+      .then(([t, acc]) => {
         setTypes(t)
-        setCompetitors(comp.items)
         setAccounts(acc.items)
         if (t.length > 0) setTypeId(t[0].id)
       })
@@ -39,13 +53,56 @@ export default function TopicInputPage() {
       .finally(() => setLoading(false))
   }, [])
 
-  const filteredAccounts = useMemo(
-    () => accounts.filter((a) => a.includes(account.trim())),
-    [accounts, account],
-  )
+  // 搜索防抖：输入停止 300ms 后才查库；只有关键词真的变了才把页码拨回第 1 页
+  useEffect(() => {
+    const next = keywordInput.trim()
+    if (next === keyword) return
+    const timer = setTimeout(() => {
+      setKeyword(next)
+      setPage(1)
+    }, 300)
+    return () => clearTimeout(timer)
+  }, [keywordInput, keyword])
 
-  const toggle = (list: number[], setList: (v: number[]) => void, id: number) => {
-    setList(list.includes(id) ? list.filter((x) => x !== id) : [...list, id])
+  // 竞品列表：服务端分页（每页 10）+ 对标账号精确筛选 + 标题/账号模糊搜索
+  useEffect(() => {
+    let cancelled = false
+    setListLoading(true)
+    api
+      .listArticles({
+        origin: 'competitor',
+        page,
+        page_size: PAGE_SIZE,
+        account: account || undefined,
+        q: keyword || undefined,
+      })
+      .then((res) => {
+        if (cancelled) return
+        setCompItems(res.items)
+        setCompTotal(res.total)
+        // 筛选后总页数变少时把页码夹回有效范围
+        const pages = Math.max(1, Math.ceil(res.total / PAGE_SIZE))
+        if (page > pages) setPage(pages)
+      })
+      .catch((err) => {
+        if (!cancelled) setError(err instanceof ApiError ? err.message : '竞品列表加载失败')
+      })
+      .finally(() => {
+        if (!cancelled) setListLoading(false)
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [page, account, keyword])
+
+  const toggle = (a: ArticleListItem) => {
+    setSelected((list) =>
+      list.some((x) => x.id === a.id) ? list.filter((x) => x.id !== a.id) : [...list, a],
+    )
+  }
+
+  const removeSelected = (id: number) => {
+    setSelected((list) => list.filter((x) => x.id !== id))
   }
 
   const cost = 4 + compIds.length
@@ -104,7 +161,7 @@ export default function TopicInputPage() {
       ) : (
         <div className="space-y-5">
           {/* 第 1 步 · 竞品多选 */}
-          <section className="rounded border border-line bg-surface p-4 shadow-card">
+          <section className="rounded border border-line bg-surface p-4 shadow-card" data-testid="comp-picker">
             <div className="flex items-center justify-between">
               <h2 className="text-sm font-semibold text-ink">投喂竞品（必选）</h2>
               {compIds.length > 0 && !compHintOk && (
@@ -118,21 +175,93 @@ export default function TopicInputPage() {
                 </p>
               )}
             </div>
-            {competitors.length === 0 ? (
-              <p className="mt-3 text-sm text-sub">
-                还没有竞品文章。先去<a className="text-primary hover:underline" href="/competitor">竞品文章</a>录入对标内容
+
+            {/* 工具条：模糊搜索 + 对标账号筛选 */}
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+              <input
+                type="search"
+                data-testid="comp-search"
+                aria-label="搜索竞品"
+                className="min-w-[12rem] flex-1 rounded border border-line px-3 py-2 text-sm"
+                value={keywordInput}
+                onChange={(e) => setKeywordInput(e.target.value)}
+                placeholder="搜索竞品标题或账号…"
+              />
+              <select
+                data-testid="comp-account-filter"
+                aria-label="对标账号"
+                className="rounded border border-line px-3 py-2 text-sm"
+                value={account}
+                onChange={(e) => {
+                  setAccount(e.target.value)
+                  setPage(1)
+                }}
+              >
+                <option value="">全部账号</option>
+                {accounts.map((a) => (
+                  <option key={a} value={a}>
+                    {a}
+                  </option>
+                ))}
+              </select>
+              <span className="text-xs text-sub" data-testid="comp-total">
+                共 {compTotal} 篇
+              </span>
+            </div>
+
+            {/* 已选竞品：顶部标签，× 取消选择（列表复选框同步变未选） */}
+            {selected.length > 0 && (
+              <div className="mt-3 flex flex-wrap items-center gap-1.5" data-testid="selected-tags">
+                <span className="text-xs text-sub">已选：</span>
+                {selected.map((a) => (
+                  <span
+                    key={a.id}
+                    className="inline-flex max-w-[14rem] items-center gap-1 rounded-full bg-primary/10 px-2 py-1 text-xs text-primary"
+                    data-testid={`selected-tag-${a.id}`}
+                  >
+                    <span className="truncate" title={a.title}>
+                      {a.title}
+                    </span>
+                    <button
+                      type="button"
+                      aria-label={`移除 ${a.title}`}
+                      data-testid={`remove-tag-${a.id}`}
+                      className="rounded-full px-1 leading-none hover:bg-primary/20"
+                      onClick={() => removeSelected(a.id)}
+                    >
+                      ×
+                    </button>
+                  </span>
+                ))}
+              </div>
+            )}
+
+            {compTotal === 0 && !listLoading ? (
+              <p className="mt-3 text-sm text-sub" data-testid="comp-empty">
+                {account || keyword ? (
+                  '没有匹配的竞品，换个关键词或账号试试'
+                ) : (
+                  <>
+                    还没有竞品文章。先去
+                    <a className="text-primary hover:underline" href="/competitor">
+                      竞品文章
+                    </a>
+                    录入对标内容
+                  </>
+                )}
               </p>
             ) : (
               <ul className="mt-3 grid grid-cols-2 gap-2" data-testid="comp-list">
-                {competitors.map((a) => (
+                {compItems.map((a) => (
                   <li key={a.id}>
                     <label className="flex cursor-pointer items-start gap-2 rounded border border-line px-3 py-2 text-sm hover:bg-bg">
                       <input
                         type="checkbox"
                         className="mt-0.5"
                         checked={compIds.includes(a.id)}
-                        onChange={() => toggle(compIds, setCompIds, a.id)}
+                        onChange={() => toggle(a)}
                         aria-label={`竞品 ${a.title}`}
+                        data-testid={`comp-check-${a.id}`}
                       />
                       <span className="min-w-0">
                         <span className="block truncate text-ink">{a.title}</span>
@@ -144,6 +273,35 @@ export default function TopicInputPage() {
                   </li>
                 ))}
               </ul>
+            )}
+
+            {/* 分页：服务端分页，每页最多 10 篇 */}
+            {totalPages > 1 && (
+              <div className="mt-3 flex items-center justify-between border-t border-line pt-3 text-xs" data-testid="comp-pagination">
+                <button
+                  type="button"
+                  data-testid="comp-prev"
+                  aria-label="上一页"
+                  disabled={page <= 1}
+                  className="rounded border border-line px-2.5 py-1 text-ink hover:bg-bg disabled:opacity-40"
+                  onClick={() => setPage((p) => Math.max(1, p - 1))}
+                >
+                  上一页
+                </button>
+                <span className="text-sub" data-testid="comp-page-info">
+                  第 {page} / {totalPages} 页
+                </span>
+                <button
+                  type="button"
+                  data-testid="comp-next"
+                  aria-label="下一页"
+                  disabled={page >= totalPages}
+                  className="rounded border border-line px-2.5 py-1 text-ink hover:bg-bg disabled:opacity-40"
+                  onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                >
+                  下一页
+                </button>
+              </div>
             )}
           </section>
 
@@ -194,23 +352,11 @@ export default function TopicInputPage() {
                 </select>
               </div>
               <div>
-                <label className="block text-sm text-ink" htmlFor="topic-account">
-                  对标账号（联想）
-                </label>
-                <input
-                  id="topic-account"
-                  list="account-options"
-                  className="mt-1 w-full rounded border border-line px-3 py-2 text-sm"
-                  value={account}
-                  maxLength={100}
-                  onChange={(e) => setAccount(e.target.value)}
-                  placeholder="从已录竞品中选择或输入"
-                />
-                <datalist id="account-options">
-                  {filteredAccounts.map((a) => (
-                    <option key={a} value={a} />
-                  ))}
-                </datalist>
+                <span className="block text-sm text-ink">对标账号</span>
+                <p className="mt-1 rounded border border-line bg-bg px-3 py-2 text-sm text-sub" data-testid="account-echo">
+                  {account || '（未指定）'}
+                  <span className="ml-1 text-xs">· 在上方「投喂竞品」卡顶部选择</span>
+                </p>
               </div>
             </div>
             <div className="mt-4">

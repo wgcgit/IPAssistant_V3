@@ -85,3 +85,12 @@
 - 起前端：`cd frontend && npm run dev`（5173，代理 /api→8000）
 - 全量 pytest：前台 ~20s（M1 规模）；大量用例后仍建议后台+写文件
 - 重置 dev 库：alembic downgrade base && upgrade head（重置后重启 uvicorn 让 bootstrap 重建 admin）
+
+## 2026-12-14 P12 竞品选择器优化（主理人需求三条）
+
+1. **分页**：竞品库全部竞品按服务端分页展示，每页最多 10 篇（`GET /api/articles?origin=competitor&page=&page_size=10`，`page_size` 上限 100）。只出**活跃**竞品（已归档不参与选题，沿用 P12 原口径）。
+2. **对标账号下拉**：卡片顶部 `<select>`，选项 = `GET /api/accounts`（已录竞品账号去重）+ 「全部账号」；选中即按 `account_name` **精确匹配**筛选列表，同时把该账号作为本轮口径落进 run 快照（原第 3 步的「对标账号（联想）」输入框并入此处，避免两个真源；第 3 步改为只读回显）。
+3. **搜索框**：输入即（防抖 300ms）按 `q` **模糊匹配标题或账号名**（后端 `q` 由「只匹配标题」扩为「标题 OR 账号名」，`article_service.list_articles`）。
+4. **已选标签**：多选的竞品在卡片顶部以标签行呈现（`data-testid="selected-tag-<id>"`），标签右侧 × 取消 → 标签消失且列表复选框同步变未选（`selected` 数组是唯一真源，复选框与标签都从它派生）；跨页/跨筛选已选不丢。
+
+**验收**：前端新增 `src/__tests__/m3-picker.test.tsx`（5 例）；后端新增 `test_competitor_list_paging_account_filter_and_fuzzy_q`；真机脚本 `.stitch/work/verify_picker.mjs`（临时造 8 篇竞品跑分页，测完自动删）**17/17 PASS**；基线：后端 134 passed / 前端 45 passed / tsc 0 错。
