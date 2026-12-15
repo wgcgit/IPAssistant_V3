@@ -12,6 +12,7 @@ class TopicListItem(BaseModel):
     generated_count: int
     last_generated_at: str | None  # M3 恒 null（前端显示 —）
     status: str  # adopted / generating / generated
+    archived: bool = False  # 软删除标记（归档/恢复）
 
 
 class TopicListOut(BaseModel):

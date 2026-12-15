@@ -296,6 +296,7 @@ export interface TopicListItem {
   generated_count: number
   last_generated_at: string | null
   status: 'adopted' | 'generating' | 'generated'
+  archived: boolean
 }
 
 export interface TopicListResponse {

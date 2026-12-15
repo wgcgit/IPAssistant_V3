@@ -201,15 +201,19 @@ export const api = {
   adoptTopic: (id: number) => request<{ id: number; status: string }>('POST', `/api/topics/${id}/adopt`),
   rejectTopic: (id: number, reason: string) =>
     request<{ rejected: boolean }>('POST', `/api/topics/${id}/reject`, { reason }),
-  listTopics: (params: { type_id?: number; status?: 'all' | 'adopted' | 'generating' | 'generated'; q?: string; page?: number; page_size?: number }) => {
+  listTopics: (params: { type_id?: number; status?: 'all' | 'adopted' | 'generating' | 'generated'; generated?: 0 | 1; status_filter?: 'all' | 'active' | 'archived'; q?: string; page?: number; page_size?: number }) => {
     const usp = new URLSearchParams()
     if (params.type_id != null) usp.set('type_id', String(params.type_id))
     if (params.status && params.status !== 'all') usp.set('status', params.status)
+    if (params.generated != null) usp.set('generated', String(params.generated))
+    if (params.status_filter) usp.set('status_filter', params.status_filter)
     if (params.q) usp.set('q', params.q)
     usp.set('page', String(params.page ?? 1))
     usp.set('page_size', String(params.page_size ?? 20))
     return request<TopicListResponse>('GET', `/api/topics?${usp.toString()}`)
   },
+  archiveTopic: (id: number) => request<{ id: number; archived: boolean }>('POST', `/api/topics/${id}/archive`),
+  restoreTopic: (id: number) => request<{ id: number; archived: boolean }>('POST', `/api/topics/${id}/restore`),
   getTopic: (id: number) => request<TopicDetail>('GET', `/api/topics/${id}`),
   listAccounts: () => request<{ items: string[] }>('GET', '/api/accounts'),
   getWishlist: () => request<CollectionWishlist>('GET', '/api/collection-wishlist'),

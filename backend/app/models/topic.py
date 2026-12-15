@@ -36,6 +36,11 @@ class Topic(Base):
     blocked_reason: Mapped[str | None] = mapped_column(String(300), nullable=True)
     generated_count: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
     last_generated_at: Mapped[datetime | None] = mapped_column(DATETIME, nullable=True)
+    # 归档（软删除）：1=已归档（默认列表隐藏，可在「已归档」里恢复）；与 status 正交——
+    # status 是生命周期（candidate/blocked/adopted/generating/generated），
+    # archived 是「收起来不要看」，两者互不覆盖（迁移 0006）。
+    archived: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    archived_at: Mapped[datetime | None] = mapped_column(DATETIME, nullable=True)
     created_at: Mapped[datetime] = mapped_column(DATETIME, nullable=False, server_default=func.now())
     updated_at: Mapped[datetime] = mapped_column(
         DATETIME, nullable=False, server_default=func.now(), onupdate=func.now()

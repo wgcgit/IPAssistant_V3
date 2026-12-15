@@ -426,12 +426,14 @@ describe('M3 前端', () => {
     // M4 起「用它写稿」可点，带 ?topic= 跳写稿输入页
     expect(screen.getByTestId('write-with-501')).toHaveAttribute('href', '/workbench/script?topic=501')
 
-    // 状态分段 → status=adopted
+    // 状态分段「未生成」→ generated=0（按采纳稿数筛；2026-12-15 起不再用 status=adopted 顶替——
+    // 那会把「写稿跑过但一篇没采纳」（status=generated, count=0）的选题误踢出「未生成」）
     await user.click(screen.getByRole('button', { name: '未生成' }))
     await waitFor(() => {
       const calls = callsOf('GET', '/api/topics')
       expect(calls.length).toBeGreaterThan(1)
-      expect(String(calls[calls.length - 1][0])).toContain('status=adopted')
+      expect(String(calls[calls.length - 1][0])).toContain('generated=0')
+      expect(String(calls[calls.length - 1][0])).not.toContain('status=adopted')
     })
     // 类型筛选 → type_id
     await user.selectOptions(screen.getByLabelText('类型筛选'), '1')

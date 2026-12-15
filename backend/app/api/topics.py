@@ -3,6 +3,8 @@
 驳回 = 物理删 topic 行 + rejection 归档（规格 §3.4/拍板②）；非 candidate 一律 409
 （评审收口：防物理删已采纳/被拦的库内选题）。
 """
+from datetime import datetime
+
 from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session as OrmSession
@@ -88,6 +90,8 @@ def reject_topic(
 def list_topics(
     type_id: int | None = None,
     status: str = Query("all"),
+    generated: int | None = Query(None, ge=0, le=1),
+    status_filter: str = Query("active"),
     q: str = Query(""),
     page: int = Query(1, ge=1),
     page_size: int = Query(20, ge=1, le=100),
@@ -104,6 +108,20 @@ def list_topics(
         if status not in _LIBRARY_STATUSES:
             raise HTTPException(status_code=422, detail="status 取值非法")
         query = query.filter(Topic.status == status)
+    # 归档状态筛选：active(默认，藏起已归档)/archived/all —— 与竞品文章库同口径
+    if status_filter not in ("all", "active", "archived"):
+        raise HTTPException(status_code=422, detail="status_filter 只能是 all、active 或 archived")
+    if status_filter == "archived":
+        query = query.filter(Topic.archived == 1)
+    elif status_filter == "active":
+        query = query.filter(Topic.archived == 0)
+    # 「未生成/已生成」按**采纳稿数**（generated_count）筛，不能拿生命周期 status 顶替：
+    # status=generated 只说明「写稿跑过」，未必有稿被采纳（count 仍是 0）——
+    # 拿 status 筛会把「已生成 0 篇」的选题从「未生成」里筛掉（页面与列口径打架）。
+    if generated == 0:
+        query = query.filter(Topic.generated_count == 0)
+    elif generated == 1:
+        query = query.filter(Topic.generated_count > 0)
     if type_id is not None:
         query = query.filter(Topic.type_id == type_id)
     if q.strip():
@@ -112,6 +130,41 @@ def list_topics(
     rows = query.order_by(Topic.id.desc()).offset((page - 1) * page_size).limit(page_size).all()
     items = [_list_item(t) for t in rows]
     return TopicListOut(items=items, total=total, page=page, page_size=page_size)
+
+
+@router.post("/{topic_id}/archive")
+def archive_topic(
+    topic_id: int,
+    db: OrmSession = Depends(get_db),
+    user: User = Depends(require_password_changed),
+) -> dict:
+    """归档（软删除）：从默认列表收起来，可在「已归档」里恢复；不影响已产出的稿件。"""
+    topic = _own_topic(db, user, topic_id)
+    if topic.status not in _LIBRARY_STATUSES:
+        raise HTTPException(status_code=404, detail="该选题不在备选库中")
+    if topic.status == "generating":
+        raise HTTPException(status_code=409, detail="该选题正在写稿中，不能归档")
+    if not topic.archived:
+        topic.archived = 1
+        topic.archived_at = datetime.now()
+        db.commit()
+    return {"id": topic.id, "archived": True}
+
+
+@router.post("/{topic_id}/restore")
+def restore_topic(
+    topic_id: int,
+    db: OrmSession = Depends(get_db),
+    user: User = Depends(require_password_changed),
+) -> dict:
+    topic = _own_topic(db, user, topic_id)
+    if topic.status not in _LIBRARY_STATUSES:
+        raise HTTPException(status_code=404, detail="该选题不在备选库中")
+    if topic.archived:
+        topic.archived = 0
+        topic.archived_at = None
+        db.commit()
+    return {"id": topic.id, "archived": False}
 
 
 @router.get("/{topic_id}", response_model=TopicDetailOut)
@@ -184,4 +237,5 @@ def _list_item(t: Topic) -> TopicListItem:
         generated_count=t.generated_count or 0,
         last_generated_at=t.last_generated_at.isoformat(timespec="seconds") if t.last_generated_at else None,
         status=t.status,
+        archived=bool(t.archived),
     )
