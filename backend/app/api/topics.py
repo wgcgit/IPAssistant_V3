@@ -222,6 +222,7 @@ def get_topic(
         generated_count=topic.generated_count or 0,
         last_generated_at=topic.last_generated_at.isoformat(timespec="seconds") if topic.last_generated_at else None,
         generated_articles=gen_articles,
+        archived=bool(topic.archived),
         created_at=topic.created_at.isoformat(timespec="seconds"),
     )
 

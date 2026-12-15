@@ -207,6 +207,7 @@ const TOPIC_DETAIL: TopicDetail = {
   },
   risks: CARD_BASE.risks,
   status: 'adopted',
+  archived: false,
   generated_count: 0,
   last_generated_at: null,
   generated_articles: [],

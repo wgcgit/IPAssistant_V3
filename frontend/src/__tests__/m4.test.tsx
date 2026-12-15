@@ -511,6 +511,7 @@ describe('M4 前端', () => {
       ref_snapshots: [],
       scores: { pain: 4, diff: 4, talk: 3, hook: 4, reasons: {}, total: 3.8 },
       risks: [],
+      archived: false,
       status: 'adopted',
       generated_count: 0,
       last_generated_at: null,

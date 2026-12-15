@@ -196,6 +196,7 @@ const TOPIC_ROW = {
   generated_count: 1,
   last_generated_at: '2026-12-13T10:05:00',
   status: 'generated' as const,
+  archived: false,
 }
 
 const TOPICS_LIST = { items: [TOPIC_ROW], total: 1, page: 1, page_size: 100 }

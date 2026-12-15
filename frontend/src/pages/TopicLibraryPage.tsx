@@ -9,6 +9,7 @@ import { Link } from 'react-router-dom'
 import { api, ApiError } from '../api/client'
 import type { ArticleType, TopicListItem } from '../api/types'
 import AppShell from '../components/AppShell'
+import { topicStatusLabel } from '../utils/topicStatus'
 
 type StatusSegment = 'all' | 'not_generated' | 'generated'
 /** 未生成=0 篇；已生成=≥1 篇；all=不限 */
@@ -24,13 +25,6 @@ const ARCHIVE_OPTIONS: [ArchiveState, string][] = [
   ['archived', '已删除'],
   ['all', '全部'],
 ]
-
-/** 状态列口径（PRD §4.3.5：未生成 → 生成中 → 已生成 N 篇） */
-function statusLabel(t: TopicListItem): string {
-  if (t.status === 'generating') return '生成中'
-  if (t.generated_count > 0) return `已生成 ${t.generated_count} 篇`
-  return '未生成'
-}
 
 function ScoreMicro({ t }: { t: TopicListItem }) {
   const dims: [string, number][] = [
@@ -232,7 +226,7 @@ export default function TopicLibraryPage() {
                     <ScoreMicro t={t} />
                   </td>
                   <td className="px-4 py-2.5 text-sub">
-                    {statusLabel(t)}
+                    {topicStatusLabel(t)}
                     {t.archived && (
                       <span
                         className="ml-2 rounded bg-line px-1 py-0.5 text-xs text-sub"

@@ -64,7 +64,7 @@ function topic(over: Partial<TopicListItem> = {}): TopicListItem {
     claim: '向别人反复确认，换来的安心通常很短',
     type_id: 1,
     type_name: '效率',
-    scores: { pain: 4, diff: 4, talk: 3, hook: 4, total: 3.8 },
+    scores: { pain: 4, diff: 4, talk: 3, hook: 4, reasons: {}, total: 3.8 },
     generated_count: 0,
     last_generated_at: null,
     status: 'adopted',

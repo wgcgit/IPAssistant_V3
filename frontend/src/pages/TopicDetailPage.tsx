@@ -6,6 +6,7 @@ import { Link, useParams } from 'react-router-dom'
 import { api, ApiError } from '../api/client'
 import type { TopicDetail } from '../api/types'
 import AppShell from '../components/AppShell'
+import { topicStatusLabel } from '../utils/topicStatus'
 import RefSnapshotChips from '../components/RefSnapshotChips'
 
 function ScoreRow({ label, name, value, reason }: { label: string; name: string; value: number; reason?: string }) {
@@ -74,8 +75,13 @@ export default function TopicDetailPage() {
           </div>
           <div className="flex shrink-0 items-center gap-2">
             <span className="rounded bg-success/10 px-2 py-0.5 text-xs text-success">
-              {topic.status === 'adopted' ? '未生成' : topic.status === 'generating' ? '生成中' : '已生成'}
+              {topicStatusLabel(topic)}
             </span>
+            {topic.archived && (
+              <span className="rounded bg-sub/10 px-2 py-0.5 text-xs text-sub" data-testid="topic-archived-badge">
+                已删除
+              </span>
+            )}
             <button type="button" className="text-xs text-sub hover:text-primary" onClick={copyClaim}>
               复制主张
             </button>

@@ -40,4 +40,5 @@ class TopicDetailOut(BaseModel):
     generated_count: int
     last_generated_at: str | None
     generated_articles: list  # M3 恒 []（M4 启用）
+    archived: bool = False  # 软删除标记（2026-12-15：详情页要显示「已删除」）
     created_at: str
