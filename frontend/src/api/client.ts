@@ -81,13 +81,16 @@ export class ApiError extends Error {
   }
 }
 
+// 子路径部署前缀（构建时给 VITE_BASE_PATH=/v3 → '/v3/api/...'；本地不给 = 空 = 不变）
+const API_BASE = import.meta.env.VITE_BASE_PATH ?? ''
+
 async function request<T>(method: string, path: string, body?: unknown): Promise<T> {
   const headers: Record<string, string> = {}
   const token = getToken()
   if (token) headers.Authorization = `Bearer ${token}`
   if (body !== undefined) headers['Content-Type'] = 'application/json'
 
-  const resp = await fetch(path, {
+  const resp = await fetch(`${API_BASE}${path}`, {
     method,
     headers,
     body: body === undefined ? undefined : JSON.stringify(body),

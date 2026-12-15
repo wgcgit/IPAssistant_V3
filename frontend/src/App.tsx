@@ -211,7 +211,8 @@ export function AppRoutes() {
 export default function App() {
   return (
     <AuthProvider>
-      <BrowserRouter>
+      {/* 子路径部署：basename 让路由与资源都挂在 /v3 下（本地不给 = 不变） */}
+      <BrowserRouter basename={import.meta.env.VITE_BASE_PATH || undefined}>
         <AppRoutes />
       </BrowserRouter>
     </AuthProvider>
