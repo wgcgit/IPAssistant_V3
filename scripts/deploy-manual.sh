@@ -81,13 +81,16 @@ open(path, 'w', encoding='utf-8', newline='\n').write(s)
 print("    APP_DATABASE_URL 已指向新库 ✓")
 PY
 
-echo "=== 4. Python 依赖（venv + uv sync --frozen） ==="
+echo "=== 4. Python 依赖（venv + pip 走阿里云镜像） ==="
 cd "${PROJECT_DIR}/backend"
 python3 -m venv .venv
-export UV_INDEX_URL=https://mirrors.aliyun.com/pypi/simple/
-.venv/bin/pip install -q --upgrade pip -i "${UV_INDEX_URL}"
-.venv/bin/pip install -q uv -i "${UV_INDEX_URL}"
-.venv/bin/uv sync --frozen
+export PIP_INDEX_URL="https://mirrors.aliyun.com/pypi/simple/"
+.venv/bin/pip install -q --upgrade pip
+.venv/bin/pip install -q uv
+# ⚠️ **不要用 `uv sync --frozen`** —— 锁文件里的 URL 指向 files.pythonhosted.org，
+#    境内经常下不动（实测卡死 40 分钟、20 秒零字节读入 ✗）→ **用 uv 导出锁定版本 + pip 走镜像** ✓
+.venv/bin/uv export --frozen --no-dev --no-hashes -o requirements-deploy.txt
+.venv/bin/pip install -q -r requirements-deploy.txt
 
 echo "=== 5. 迁移（alembic upgrade head） ==="
 .venv/bin/alembic upgrade head
