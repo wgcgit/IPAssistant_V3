@@ -1,4 +1,6 @@
 """选题 Run 路由（P12 启动 / P13 轮询与取消 / P14 裁决数据面）。"""
+import copy
+
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session as OrmSession
 
@@ -247,7 +249,9 @@ def adopt_all(
         raise HTTPException(status_code=409, detail="没有待采纳的选题卡")
     for t in candidates:
         t.status = "adopted"
-    result = dict(run.result or {})
+    # ⚠️ **深拷贝** ✓ —— 落库的值要是快照 ✓，不能与 run.result 里的嵌套 dict 共享引用 ✓
+    # （共享了会踩 SQLAlchemy 等值比较的坑 → 增量静默丢失 ✓ ✗）
+    result = copy.deepcopy(run.result or {})
     result["admitted"] = int(result.get("admitted", 0)) + len(candidates)
     run.result = result
     db.commit()

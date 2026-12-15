@@ -347,10 +347,12 @@ def _llm_json(db: OrmSession, run_id: int, gateway: Gateway, messages: list[dict
 
 
 def _bump_result(db: OrmSession, run_id: int, patch: dict) -> None:
-    """result 增量提交（每节点完成后调用；P13 流式输出数据源）。"""
-    run = db.get(Run, run_id)
-    run.result = {**(run.result or {}), **patch}
-    db.commit()
+    """result 增量提交（每节点完成后调用；P13 流式输出数据源）。
+
+    实现放在 `run_common.bump_run_result` ✓ —— **深拷贝快照**是硬要求 ✓
+    （不拷贝会踩 SQLAlchemy 等值比较的坑 → 增量静默丢失 ✓ ✗）。
+    """
+    run_common.bump_run_result(db, run_id, patch)
 
 
 # ---------------- 节点实现 ----------------

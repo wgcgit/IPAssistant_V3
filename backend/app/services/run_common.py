@@ -3,6 +3,8 @@
 topic / script 两个编排器共用同一套快照口径——文案/字数/指标/类型名四列定格，
 节点正文只读快照（展示性元数据可 JOIN 原文）。
 """
+import copy
+
 from fastapi import HTTPException
 from sqlalchemy.orm import Session as OrmSession
 
@@ -38,3 +40,20 @@ def create_snapshots(db: OrmSession, run: Run, article_ids: list[int], owned: di
                 type_name=t.name if t else "",
             )
         )
+
+
+def bump_run_result(db: OrmSession, run_id: int, patch: dict) -> None:
+    """`run.result` 增量提交（节点每完成一步调用一次；P13 流式输出的数据源）。
+
+    ⚠️ **必须深拷贝** ✓ —— 落库的值要是「那一刻的**快照**」✓，
+    不能与调用方**后续还要改的对象**共享引用 ✓ ✗。
+
+    **为什么**（2026-12-15 真机揪出 ✓）：不拷贝的话，`patch` 里的 dict 会被
+    **就地改掉**（合规节点逐篇累积就是这样写的 ✓）→ 已落库的 `run.result`
+    与新算出的值 `==` **相等**（内外层共用同一个被改过的 dict ✓）→
+    **SQLAlchemy 的等值比较认为「没变」→ 不发 UPDATE** ✗ →
+    **增量静默丢失** ✗（真机就丢过「第二篇稿的合规指标」✓ ✗）。
+    """
+    run = db.get(Run, run_id)
+    run.result = {**copy.deepcopy(run.result or {}), **copy.deepcopy(patch)}
+    db.commit()

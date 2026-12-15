@@ -3,6 +3,7 @@
 - claim-choice 仅在等待期有效（result.claim_candidates 存在且未 chosen）→ 否则 409。
 - 采纳/驳回只对 origin=generated 且 status=draft 的稿件开放（非 draft 409）。
 """
+import copy
 from datetime import datetime
 
 from fastapi import APIRouter, Depends, HTTPException
@@ -88,7 +89,8 @@ def claim_choice(
     chosen = body.claim.strip()
     if chosen not in candidates:
         raise HTTPException(status_code=422, detail="只能选择模型给出的候选主张之一")
-    run.result = {**result, "claim_chosen": chosen}
+    # ⚠️ **深拷贝** ✓ —— 快照语义 ✓（见 run_common.bump_run_result 的说明 ✓）
+    run.result = {**copy.deepcopy(result), "claim_chosen": chosen}
     db.commit()
     return {"id": run.id, "claim_chosen": chosen}
 
