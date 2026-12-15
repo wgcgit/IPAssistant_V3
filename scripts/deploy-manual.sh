@@ -215,4 +215,9 @@ curl -s "http://127.0.0.1:${BACKEND_PORT}/healthz"; echo
 curl -s -o /dev/null -w "80 端口子路径 %{http_code}\n" "http://127.0.0.1${BASE_PATH}/"
 curl -s -o /dev/null -w "8081 端口子路径 %{http_code}\n" "http://127.0.0.1:${PUBLIC_PORT}${BASE_PATH}/"
 curl -s -o /dev/null -w "API 代理 %{http_code}\n" "http://127.0.0.1${BASE_PATH}/api/auth/me"
+# ⚠️ **深链必须单独测** —— 根路径能开不代表 SPA 回退对（rewrite 写错会 500 循环 ✗）
+curl -s -o /dev/null -w "SPA 深链 %{http_code}\n" "http://127.0.0.1${BASE_PATH}/topics"
+ASSET_PATH="$(curl -s "http://127.0.0.1${BASE_PATH}/" | grep -oE 'assets/[^"]+\.js' | head -1)"
+ASSET_PATH="${BASE_PATH}/${ASSET_PATH}"
+curl -s -o /dev/null -w "前端资源 %{http_code}\n" "http://127.0.0.1${ASSET_PATH}"
 echo "完成 ✓ —— 入口 http://47.99.75.62${BASE_PATH}/ （安全组放行 ${PUBLIC_PORT} 后 http://47.99.75.62:${PUBLIC_PORT}${BASE_PATH}/ 也通）"
