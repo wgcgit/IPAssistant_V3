@@ -142,6 +142,9 @@ ls -1 dist | head -5
 echo "=== 8. nginx ==="
 mkdir -p /etc/nginx/snippets
 # 8.1 位置块片段：80 端口（zhouyi 的 server 块 include 它）与 8081 独立块共用
+# ⚠️ 这里用**不带引号的 heredoc**（要展开 ${BASE_PATH}/${PROJECT_DIR}），
+#    所以 **所有 nginx 自己的 $ 变量都必须转义**（\$uri、\$1 …）——
+#    否则 \$1 会被 shell 展开成**脚本的第一个参数**（实测变成 tarball 路径 → 500 循环 ✗）
 cat > "${NGINX_SNIPPET}" <<EOF
 # ⚠️ 两个坑（2026-12-15 都踩过）：
 #  1) **alias + try_files** 会把 \$uri 原样拼到 alias 后面 → 找错文件 → 改用 rewrite break + root；
@@ -154,7 +157,7 @@ location = ${BASE_PATH}/ {
     try_files /index.html =404;
 }
 location ${BASE_PATH}/ {
-    rewrite ^${BASE_PATH}/(.*)\$ /$1 break;
+    rewrite ^${BASE_PATH}/(.*)\$ /\$1 break;
     root ${PROJECT_DIR}/frontend/dist;
     try_files \$uri ${BASE_PATH}/index.html;
 }
