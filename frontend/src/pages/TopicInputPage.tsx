@@ -231,11 +231,16 @@ export default function TopicInputPage() {
               </span>
             </div>
             {account && (
-              <p className="mt-2 text-xs text-sub" data-testid="account-autofeed">
-                {accountCompTotal === null
-                  ? `「${account}」的竞品文章会自动投喂到本轮素材`
-                  : `「${account}」的 ${accountCompTotal} 篇竞品文章会自动投喂到本轮素材`}
-              </p>
+              <div className="mt-2 text-xs text-sub" data-testid="account-autofeed">
+                <p>
+                  {accountCompTotal === null
+                    ? `「${account}」的竞品文章会自动投喂到本轮素材`
+                    : `「${account}」的 ${accountCompTotal} 篇竞品文章会自动投喂到本轮素材（不用手动勾）`}
+                </p>
+                <p className="mt-0.5 text-sub/80">
+                  并写进本轮口径：选题卡必须与该账号角度不同、不得照搬其主张；上方列表也只显示该账号的竞品
+                </p>
+              </div>
             )}
 
             {/* 已选竞品：顶部标签，× 取消选择（列表复选框同步变未选） */}
@@ -381,10 +386,14 @@ export default function TopicInputPage() {
                 </select>
               </div>
               <div>
-                <span className="block text-sm text-ink">对标账号</span>
+                <span className="block text-sm text-ink">对标账号（只读回显）</span>
                 <p className="mt-1 rounded border border-line bg-bg px-3 py-2 text-sm text-sub" data-testid="account-echo">
                   {account || '（未指定）'}
                   <span className="ml-1 text-xs">· 在上方「投喂竞品」卡顶部选择</span>
+                </p>
+                <p className="mt-1 text-xs text-sub/80">
+                  选了它有三件事：① 只看该账号的竞品 ② 该账号的活跃竞品自动投喂本轮 ③
+                  本轮口径要求选题卡与它角度不同、不得照搬
                 </p>
               </div>
             </div>

@@ -20,8 +20,8 @@ const SEGMENT_GENERATED: Record<StatusSegment, 0 | 1 | undefined> = {
 
 type ArchiveState = 'all' | 'active' | 'archived'
 const ARCHIVE_OPTIONS: [ArchiveState, string][] = [
-  ['active', '活跃中'],
-  ['archived', '已归档'],
+  ['active', '未删除'],
+  ['archived', '已删除'],
   ['all', '全部'],
 ]
 
@@ -98,12 +98,12 @@ export default function TopicLibraryPage() {
   }, [load])
 
   const onArchive = async (t: TopicListItem) => {
-    if (!window.confirm(`确定归档「${t.claim.slice(0, 18)}…」？归档后不在默认列表里，可在「已归档」中恢复`)) return
+    if (!window.confirm(`确定删除「${t.claim.slice(0, 18)}…」？删除后不在默认列表里，可在「已删除」中恢复（软删除，数据不丢）`)) return
     try {
       await api.archiveTopic(t.id)
       await load()
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : '归档失败')
+      setError(err instanceof ApiError ? err.message : '删除失败')
     }
   }
 
@@ -156,7 +156,7 @@ export default function TopicLibraryPage() {
           ))}
         </div>
         <select
-          aria-label="归档状态筛选"
+          aria-label="删除状态筛选"
           data-testid="archive-filter"
           className="rounded border border-line bg-surface px-2 py-1.5 text-sm"
           value={archiveState}
@@ -192,7 +192,7 @@ export default function TopicLibraryPage() {
               {segment !== 'all'
                 ? '没有符合当前筛选的选题'
                 : archiveState === 'archived'
-                  ? '没有已归档的选题'
+                  ? '没有已删除的选题'
                   : archiveState === 'active'
                     ? '备选库还是空的。通过一轮选题运行并在裁决中采纳后，选题会沉淀在这里'
                     : '没有符合当前筛选的选题'}
@@ -238,7 +238,7 @@ export default function TopicLibraryPage() {
                         className="ml-2 rounded bg-line px-1 py-0.5 text-xs text-sub"
                         data-testid="archived-badge"
                       >
-                        已归档
+                        已删除
                       </span>
                     )}
                   </td>
@@ -269,9 +269,9 @@ export default function TopicLibraryPage() {
                         type="button"
                         className="ml-3 text-sub hover:underline"
                         onClick={() => void onArchive(t)}
-                        data-testid={`archive-topic-${t.id}`}
+                        data-testid={`delete-topic-${t.id}`}
                       >
-                        归档
+                        删除
                       </button>
                     )}
                   </td>

@@ -409,7 +409,7 @@ describe('M4 前端', () => {
     await waitFor(() => expect(screen.getByTestId('review-columns')).toBeInTheDocument())
   })
 
-  it('§7-5 P17：双栏指标同行与达标色；采纳后另一栏置灰「本轮已锁定」；驳回 <10 字拦截；导出置灰提示 M5', async () => {
+  it('§7-5 P17：双栏指标同行与达标色；两篇都可独立采纳（2026-12-15 拍板，废「本轮已锁定」）；驳回 <10 字拦截；导出置灰提示 M5', async () => {
     const user = userEvent.setup()
     installFetch([
       { method: 'GET', path: '/api/auth/me', status: 200, body: me() },
@@ -453,15 +453,19 @@ describe('M4 前端', () => {
         body: { claim: CLAIM, items: [scriptItem({ id: 601, display_no: 'S-001', status: 'adopted' }), ARTICLES_DRAFT.items[1]] },
       },
       { method: 'GET', path: '/api/runs/9', status: 200, body: SUCCESS_RUN },
+      { method: 'POST', path: '/api/articles/602/adopt', status: 200, body: { id: 602, status: 'adopted' } },
     ])
     cleanup()
     renderApp('/workbench/script/review/9')
     await screen.findByTestId('review-columns')
     expect(screen.getByTestId('adopted-flag-a')).toHaveTextContent('已采纳')
     expect(screen.queryByTestId('adopt-btn-a')).not.toBeInTheDocument()
-    expect(screen.getByTestId('locked-flag-b')).toHaveTextContent('本轮已锁定')
-    expect(screen.queryByTestId('adopt-btn-b')).not.toBeInTheDocument()
-    expect(screen.queryByTestId('reject-btn-b')).not.toBeInTheDocument()
+    // 另一栏**不再锁定**：采纳/驳回按钮仍在 → 两篇都能采纳（覆盖 PRD「只采纳一篇」）
+    expect(screen.getByTestId('adopt-btn-b')).toBeInTheDocument()
+    expect(screen.getByTestId('reject-btn-b')).toBeInTheDocument()
+    expect(screen.queryByTestId('locked-flag-b')).not.toBeInTheDocument()
+    await user.click(screen.getByTestId('adopt-btn-b'))
+    await waitFor(() => expect(callsOf('POST', '/api/articles/602/adopt')).toHaveLength(1))
   })
 
   it('§7-6 P17：run=blocked 显示原因清单、无操作按钮', async () => {

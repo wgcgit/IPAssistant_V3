@@ -258,6 +258,9 @@ export default function BackupDetailPage() {
                   <li key={r.snapshot_id}>
                     <RouterLink
                       to={`/snapshots/${r.snapshot_id}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title="新标签页打开快照（对照原文不影响本页）"
                       className="flex items-center gap-2 rounded border border-line px-2.5 py-1.5 text-xs hover:bg-bg"
                     >
                       <span
@@ -266,6 +269,9 @@ export default function BackupDetailPage() {
                       />
                       <span className="min-w-0 flex-1 truncate text-ink">{r.title}</span>
                       <span className="shrink-0 text-sub/70">快照 {r.captured_at.slice(5, 16)}</span>
+                      <span className="shrink-0 text-sub/70" aria-hidden="true">
+                        ↗
+                      </span>
                     </RouterLink>
                   </li>
                 ))}

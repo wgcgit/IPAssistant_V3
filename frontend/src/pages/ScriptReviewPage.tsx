@@ -103,8 +103,6 @@ export default function ScriptReviewPage() {
     window.setTimeout(() => setToast(''), 2500)
   }
 
-  const adoptedAny = items.some((i) => i.status === 'adopted')
-
   const adopt = async (item: ScriptArticleItem) => {
     try {
       await api.adoptArticle(item.id)
@@ -285,11 +283,12 @@ export default function ScriptReviewPage() {
               </section>
             )
           }
-          const locked = adoptedAny && item.status === 'draft'
+          // 2026-12-15 主理人拍板：两篇都可采纳（覆盖 PRD「只采纳一篇」）——
+          // 每篇各自独立采纳/驳回，互不锁定；两篇都采纳 → 该选题「已生成 2 篇」。
           return (
             <section
               key={key}
-              className={`flex flex-col rounded border border-line bg-surface p-4 shadow-card ${locked ? 'opacity-50' : ''}`}
+              className="flex flex-col rounded border border-line bg-surface p-4 shadow-card"
               data-testid={`essay-col-${key}`}
             >
               {/* 栏头：S 编号 + 稿别 + 结构 Chip（无按钮） */}
@@ -336,10 +335,6 @@ export default function ScriptReviewPage() {
                   )}
                   {item.status === 'adopted' ? (
                     <span />
-                  ) : locked ? (
-                    <span className="text-xs text-sub" data-testid={`locked-flag-${key}`}>
-                      本轮已锁定
-                    </span>
                   ) : (
                     <span className="flex gap-3">
                       <button
@@ -373,7 +368,9 @@ export default function ScriptReviewPage() {
 
       {/* 吸底导出条（M5 置灰） */}
       <div className="sticky bottom-0 flex items-center justify-between border-t border-line bg-bg py-3">
-        <p className="text-xs text-sub">两篇同主张异结构，按 PRD 只采纳一篇；未采纳稿进入备选库（M5 开放）</p>
+        <p className="text-xs text-sub">
+          两篇同主张异结构，可分别采纳（也可以两篇都采纳）；没采纳的稿不进备选文章库
+        </p>
         <span
           className="cursor-not-allowed rounded border border-line px-4 py-2 text-sm text-sub/50"
           title="导出提词卡 M5 开放"

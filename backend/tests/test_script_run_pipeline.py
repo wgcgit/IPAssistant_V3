@@ -515,3 +515,38 @@ def test_reject_packaged_article_cascades_and_archives(client, db_session, monke
         f"/api/articles/{art_id}/reject", headers=headers, json={"reason": "再次驳回应该找不到稿件了"}
     )
     assert again.status_code == 404
+
+
+def test_both_essays_can_be_adopted(client, db_session, monkeypatch):
+    """2026-12-15 主理人拍板：A/B 两篇都可独立采纳（覆盖 PRD「只采纳一篇」）→ 选题「已生成 2 篇」。
+
+    原先前端采纳任一篇后另一栏「本轮已锁定」；现在两栏都能采纳，互不影响。
+    """
+    headers, gw, topic, ref_ids, comp_ids = prepare_env(client, db_session, monkeypatch)
+    script_pipeline(gw)
+    start_script_run(client, headers, topic.id, ref_ids, comp_ids)
+    run = _last_run(db_session)
+    assert run.status == "success"
+    arts = db_session.query(Article).filter_by(origin="generated").order_by(Article.id).all()
+    assert len(arts) == 2 and all(a.status == "draft" for a in arts)
+
+    # A 采纳
+    resp = client.post(f"/api/articles/{arts[0].id}/adopt", headers=headers)
+    assert resp.status_code == 200
+    db_session.expire_all()
+    t = db_session.get(Topic, topic.id)
+    assert t.generated_count == 1 and t.status == "generated"
+
+    # B 照样能采纳（不再锁定）
+    resp = client.post(f"/api/articles/{arts[1].id}/adopt", headers=headers)
+    assert resp.status_code == 200
+    db_session.expire_all()
+    t = db_session.get(Topic, topic.id)
+    assert t.generated_count == 2 and t.status == "generated"
+
+    # 两篇都在备选文章库里（origin=generated 只出 adopted/published）
+    resp = client.get("/api/articles?origin=generated", headers=headers)
+    assert resp.status_code == 200
+    body = resp.json()
+    assert body["total"] == 2
+    assert {i["id"] for i in body["items"]} == {arts[0].id, arts[1].id}

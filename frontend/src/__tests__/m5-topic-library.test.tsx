@@ -1,4 +1,4 @@
-/** P08 备选选题库：分段筛选口径（按采纳数）+ 归档/恢复（2026-12-15 修掉的两处）。
+/** P08 备选选题库：分段筛选口径（按采纳数）+ 删除（软删）/恢复（2026-12-15 修掉的两处）。
  * fetch 全 mock；只验「请求参数对不对 + 页面显示/按钮对不对」。 */
 import '@testing-library/jest-dom/vitest'
 import { cleanup, render, screen, waitFor, within } from '@testing-library/react'
@@ -135,7 +135,7 @@ describe('P08 备选选题库', () => {
     expect(table.getByText('已生成 2 篇')).toBeInTheDocument()
   })
 
-  it('归档：按钮 → archive 接口 → 列表刷新；已归档视图可恢复', async () => {
+  it('删除（软删）：按钮 → archive 接口 → 列表刷新；已删除视图可恢复', async () => {
     installFetch([
       { method: 'GET', path: '/api/auth/me', status: 200, body: me() },
       { method: 'GET', path: '/api/types', status: 200, body: [] },
@@ -151,7 +151,7 @@ describe('P08 备选选题库', () => {
     renderApp('/topics')
     await screen.findByTestId('topics-table')
 
-    await userEvent.click(screen.getByTestId('archive-topic-1'))
+    await userEvent.click(screen.getByTestId('delete-topic-1'))
     await waitFor(() => {
       expect(callsOf('POST', '/api/topics/1/archive').length).toBe(1)
     })
