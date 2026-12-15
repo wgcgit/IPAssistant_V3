@@ -275,12 +275,18 @@ EOF
 fi
 nginx -t
 systemctl reload nginx
+# ⚠️ reload 后**旧 worker 还会服务一会儿** → 立刻自检会读到**旧配置的假结果**
+#    （实测：reload 后第一次自检 API 代理报 200、8081 报 302 → 实际应是 401/200 ✗）
+sleep 2
 
 echo "=== 9. 自检 ==="
 curl -s "http://127.0.0.1:${BACKEND_PORT}/healthz"; echo
 curl -s -o /dev/null -w "80 端口 %{http_code}\n" "http://127.0.0.1${BASE_PATH}/"
 curl -s -o /dev/null -w "8081 端口 %{http_code}\n" "http://127.0.0.1:${PUBLIC_PORT}${BASE_PATH}/"
-curl -s -o /dev/null -w "API 代理 %{http_code}\n" "http://127.0.0.1${BASE_PATH}/api/auth/me"
+API_CODE="$(curl -s -o /dev/null -w "%{http_code}" "http://127.0.0.1${BASE_PATH}/api/auth/me")"
+echo "API 代理 ${API_CODE}"
+# ⚠️ 未登录时**必须**是 401；返回 200 说明请求落到 SPA 的 index.html 了（/api/ 没走代理）✗
+[ "${API_CODE}" = "401" ] || { echo "    ✗ API 代理应返回 401，实际 ${API_CODE} —— /api/ 没转发到后端 ✗"; exit 1; }
 # ⚠️ **深链必须单独测** —— 根路径能开不代表 SPA 回退对（rewrite 写错会 500 循环 ✗）
 curl -s -o /dev/null -w "SPA 深链 %{http_code}\n" "http://127.0.0.1${BASE_PATH}/topics"
 ASSET_PATH="$(curl -s "http://127.0.0.1${BASE_PATH}/" | grep -oE 'assets/[^"]+\.js' | head -1)"
