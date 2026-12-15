@@ -407,3 +407,91 @@ def test_avoid_published_toggle(client, db_session, monkeypatch):
     gen_call2 = [c for c in gw.calls if "选题策划" in c[0]["content"]][-1]
     user_msg2 = gen_call2[1]["content"]
     assert hist_title not in user_msg2 and "已发布备选稿戊己庚" not in user_msg2
+
+
+def test_ref_snapshots_citation_persisted_and_sanitized(client, db_session, monkeypatch):
+    """① 竞品骨架引用闭环：合法引用落库；幻觉的 snapshot_id / 不存在的层名被丢弃。"""
+    headers, gw, type_id, comp_ids, _ = prepare_env(client, db_session, monkeypatch, comp=2)
+    cards = make_cards(
+        8,
+        refs=[
+            {"snapshot_id": 1, "borrowed_layer": "hook"},          # 合法
+            {"snapshot_id": 999, "borrowed_layer": "hook"},         # 幻觉快照
+            {"snapshot_id": 1, "borrowed_layer": "not_a_layer"},    # 该骨架没有的层
+        ],
+    )
+    gw.responses = [pains_json(), hook_json(), hook_json(), clusters_json(), json.dumps({"cards": cards}, ensure_ascii=False)]
+    start_run(client, headers, type_id, comp_ids)
+    run = _run_rows(db_session)
+    assert run.status == "success"
+    snaps = db_session.query(Snapshot).filter_by(run_id=run.id).all()
+    snap0 = next(s for s in snaps if s.article_id == comp_ids[0])
+    topics = db_session.query(Topic).filter_by(run_id=run.id).all()
+    assert len(topics) == 8
+    for t in topics:
+        assert t.ref_snapshots == [{"snapshot_id": snap0.id, "borrowed_layer": "hook"}]
+
+
+def test_ref_snapshots_all_invalid_becomes_empty(client, db_session, monkeypatch):
+    """全是幻觉引用 → 落库为空数组（不因引用问题整轮作废）。"""
+    headers, gw, type_id, comp_ids, _ = prepare_env(client, db_session, monkeypatch, comp=1)
+    cards = make_cards(8, refs=[{"snapshot_id": 888, "borrowed_layer": "hook"}])
+    gw.responses = [pains_json(), hook_json(), clusters_json(), json.dumps({"cards": cards}, ensure_ascii=False)]
+    start_run(client, headers, type_id, comp_ids)
+    run = _run_rows(db_session)
+    assert run.status == "success"
+    topics = db_session.query(Topic).filter_by(run_id=run.id).all()
+    assert topics and all(t.ref_snapshots == [] for t in topics)
+
+
+def test_account_auto_feeds_its_competitors(client, db_session, monkeypatch):
+    """② 对标账号：该账号下的活跃竞品自动并入本轮投喂素材，且作为口径进提示词。"""
+    headers, gw, type_id, comp_ids, _ = prepare_env(client, db_session, monkeypatch, comp=2)
+    script_pipeline(gw, comp=2)
+    resp = client.post(
+        "/api/runs",
+        headers=headers,
+        json={
+            "competitor_ids": [comp_ids[0]],
+            "avoid_published": True,
+            "type_id": type_id,
+            "account": "对手号1",
+            "direction": "AI 工具",
+            "card_count": 8,
+        },
+    )
+    assert resp.status_code == 202, resp.text
+    run = _run_rows(db_session)
+    snap = run.input_snapshot
+    assert snap["account"] == "对手号1"
+    # 用户只勾了 1 篇 → 账号下的第 2 篇被自动并入（共 2 篇）
+    assert snap["competitor_ids"] == [comp_ids[0], comp_ids[1]]
+    assert snap["account_competitor_ids"] == [comp_ids[1]]
+    # 快照也定格了 2 篇（自动投喂的同样定格）
+    assert db_session.query(Snapshot).filter_by(run_id=run.id).count() == 2
+    # 提示词里带对标账号口径
+    user_msg = gw.calls[-1][1]["content"]
+    assert "本轮对标账号：对手号1" in user_msg
+
+
+def test_account_without_usable_competitors_is_422(client, db_session, monkeypatch):
+    """② 对标账号下没有可用竞品 → 422 明确报错（不静默跑）。"""
+    headers, gw, type_id, comp_ids, _ = prepare_env(client, db_session, monkeypatch, comp=1)
+    payload = {
+        "competitor_ids": [comp_ids[0]],
+        "avoid_published": True,
+        "type_id": type_id,
+        "account": "不存在的账号",
+        "direction": "AI 工具",
+        "card_count": 8,
+    }
+    resp = client.post("/api/runs", headers=headers, json=payload)
+    assert resp.status_code == 422, resp.text
+    assert "没有可用于投喂的竞品文章" in resp.json()["detail"]
+
+    # 唯一一篇被归档 → 同样 422（提示可能都已归档）
+    client.patch(f"/api/articles/{comp_ids[0]}", headers=headers, json={"status": "archived"})
+    payload["account"] = "对手号0"
+    resp = client.post("/api/runs", headers=headers, json=payload)
+    assert resp.status_code == 422, resp.text
+    assert "没有可用于投喂的竞品文章" in resp.json()["detail"]

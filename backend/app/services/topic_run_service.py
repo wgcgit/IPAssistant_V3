@@ -36,6 +36,7 @@ from app.services.topic_scoring import (
     compliance_blocked,
     compute_total,
     meets_admission,
+    sanitize_ref_snapshots,
     validate_card_structure,
 )
 
@@ -125,6 +126,28 @@ def start_topic_run(db: OrmSession, user: User, body: dict) -> Run:
         raise HTTPException(status_code=422, detail="类型标签不存在或已停用")
 
     comp_ids = list(dict.fromkeys(body["competitor_ids"]))
+    account = str(body.get("account") or "").strip()
+    account_comp_ids: list[int] = []
+    if account:
+        # 对标账号（联想）→ 该账号下的活跃竞品文章自动并入本轮投喂素材
+        rows = (
+            db.query(Article.id)
+            .filter(
+                Article.profile_id == profile.id,
+                Article.origin == "competitor",
+                Article.status != "archived",
+                Article.account_name == account,
+            )
+            .order_by(Article.id)
+            .all()
+        )
+        account_comp_ids = [int(r[0]) for r in rows]
+        if not account_comp_ids:
+            raise HTTPException(
+                status_code=422,
+                detail=f"账号「{account}」下没有可用于投喂的竞品文章（可能都已归档）",
+            )
+        comp_ids = list(dict.fromkeys([*comp_ids, *account_comp_ids]))
     all_ids = comp_ids
     owned = run_common.validate_materials(db, profile, all_ids)
 
@@ -134,6 +157,7 @@ def start_topic_run(db: OrmSession, user: User, body: dict) -> Run:
         input_snapshot={
             "profile_version": profile.profile_version,
             "competitor_ids": comp_ids,
+            "account_competitor_ids": account_comp_ids,
             "avoid_published": bool(body.get("avoid_published", True)),
             "type_id": body["type_id"],
             "account": body.get("account"),
@@ -565,15 +589,27 @@ def _node_generate(db: OrmSession, run_id: int, ctx: dict) -> dict:
         "3. angle 含 others（别人怎么讲）与 mine（我怎么讲），必须体现与竞品及历史的不同；\n"
         "4. pain_refs 引用痛点编号与原文；\n"
         "5. scores 为四维自评 pain/diff/talk/hook（1–5 整数）+ reasons 逐维依据；diff 维对照历史已讲主张说明新意；\n"
-        "6. risks 每条以「模型说的：」开头。\n"
+        "6. risks 每条以「模型说的：」开头；\n"
+        "7. ref_snapshots 列出本卡借鉴了哪些竞品骨架（0–2 条），每条形如 "
+        '{"snapshot_id": 3, "borrowed_layer": "hook"}：snapshot_id 必须取自上方「竞品骨架」里的 snapshot_id，'
+        "borrowed_layer 必须取该骨架 layers 里真实存在的层名（hook/structure/evidence/conversion 之一）；"
+        "确实没借鉴任何骨架就写 []。\n"
         '只输出 JSON，结构严格照抄本模板：\n'
         '{"cards": [{"claim": "一句可反驳的话", "titles": [{"type": "冲突", "text": "…"}, '
         '{"type": "利益", "text": "…"}, {"type": "好奇", "text": "…"}], '
         '"angle": {"others": "别人怎么讲", "mine": "我怎么讲"}, '
-        '"pain_refs": [{"no": 1, "text": "痛点原文"}], "ref_snapshots": [], '
+        '"pain_refs": [{"no": 1, "text": "痛点原文"}], '
+        '"ref_snapshots": [{"snapshot_id": 3, "borrowed_layer": "hook"}], '
         '"scores": {"pain": 4, "diff": 4, "talk": 3, "hook": 4, '
         '"reasons": {"pain": "依据", "diff": "依据", "talk": "依据", "hook": "依据"}}, '
         '"risks": [{"source": "model", "text": "模型说的：…"}]}]}'
+    )
+    account = str(run.input_snapshot.get("account") or "").strip()
+    account_line = (
+        f"本轮对标账号：{account}"
+        "（该账号的竞品文章已自动投喂；选题卡必须体现与该账号内容不同的角度，不得照搬其主张）\n"
+        if account
+        else ""
     )
     messages = [
         {"role": "system", "content": system},
@@ -581,6 +617,7 @@ def _node_generate(db: OrmSession, run_id: int, ctx: dict) -> dict:
             "role": "user",
             "content": (
                 f"口径摘要：{json.dumps(ctx['profile_summary'], ensure_ascii=False)}\n"
+                f"{account_line}"
                 f"需求簇：{json.dumps(ctx['clusters'], ensure_ascii=False)}\n"
                 f"竞品骨架（可引用 borrowed_layer）：{json.dumps(ctx['skeletons'], ensure_ascii=False)}\n"
                 f"已发布内容主题（必须避让）：{json.dumps(avoid_items, ensure_ascii=False)}\n"
@@ -629,6 +666,9 @@ def _node_generate(db: OrmSession, run_id: int, ctx: dict) -> dict:
             "structure_3rounds",
             f"{settings.generate_max_rounds} 轮生成均不合格（{last_error}），本轮一张都不落库；建议补充素材或完善档案",
         )
+    # 竞品骨架引用清洗：只保留「骨架真实存在 + 该骨架确有此层」的引用（模型可能幻觉 snapshot_id/层名）
+    for card in final_cards:
+        card["ref_snapshots"] = sanitize_ref_snapshots(card.get("ref_snapshots"), ctx.get("skeletons") or [])
 
     # 批量级第 7 条 + D3：合格卡 N < 6 → too_few_cards，一张不落（含 blocked）
     if len(final_cards) < settings.topic_cards_fail_below:

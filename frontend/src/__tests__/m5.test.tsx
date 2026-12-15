@@ -412,6 +412,7 @@ describe('M5 前端', () => {
     expect(screen.getByText('S-001')).toBeInTheDocument()
     expect(screen.getByTestId('view-source-run')).toHaveAttribute('href', '/runs?run=9')
     expect(screen.getByTestId('snapshot-chip-3')).toHaveAttribute('href', '/snapshots/3')
+    expect(screen.getByTestId('snapshot-chip-3')).toHaveTextContent('对标·钩子')
   })
 
   it('§5-7 壳：备选文章/运行记录入口可达', async () => {

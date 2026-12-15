@@ -6,6 +6,7 @@ import { useParams } from 'react-router-dom'
 import { api, ApiError } from '../api/client'
 import type { CardRisk, TopicCard } from '../api/types'
 import AppShell from '../components/AppShell'
+import RefSnapshotChips from '../components/RefSnapshotChips'
 
 function ScoreBar({ label, value }: { label: string; value: number }) {
   return (
@@ -115,22 +116,8 @@ function TopicCardView({
         ))}
       </ul>
 
-      {/* 对标 Chip（置灰，快照页 M5 开放） */}
-      <div className="mt-2 flex flex-wrap gap-1">
-        {card.ref_snapshots.length === 0 ? (
-          <span className="rounded bg-bg px-1.5 py-0.5 text-xs text-sub/60">未引用竞品骨架</span>
-        ) : (
-          card.ref_snapshots.map((r) => (
-            <span
-              key={r.snapshot_id}
-              title="快照页 M5 开放"
-              className="cursor-not-allowed rounded bg-bg px-1.5 py-0.5 text-xs text-sub/60"
-            >
-              快照 #{r.snapshot_id}
-            </span>
-          ))
-        )}
-      </div>
+      {/* 对标 Chip：借鉴了竞品的哪一层，可点进快照页 */}
+      <RefSnapshotChips refs={card.ref_snapshots} />
 
       {/* 四维条 + 总分 */}
       <div className="mt-3 space-y-1 border-t border-line pt-2">

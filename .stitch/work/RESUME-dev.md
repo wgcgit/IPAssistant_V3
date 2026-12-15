@@ -94,3 +94,23 @@
 4. **已选标签**：多选的竞品在卡片顶部以标签行呈现（`data-testid="selected-tag-<id>"`），标签右侧 × 取消 → 标签消失且列表复选框同步变未选（`selected` 数组是唯一真源，复选框与标签都从它派生）；跨页/跨筛选已选不丢。
 
 **验收**：前端新增 `src/__tests__/m3-picker.test.tsx`（5 例）；后端新增 `test_competitor_list_paging_account_filter_and_fuzzy_q`；真机脚本 `.stitch/work/verify_picker.mjs`（临时造 8 篇竞品跑分页，测完自动删）**17/17 PASS**；基线：后端 134 passed / 前端 45 passed / tsc 0 错。
+
+## 2026-12-14 主理人拍板的四件事（①②③ 本轮完成）
+
+**① 选题卡的「竞品骨架引用」闭环**（此前是死的：`generate` 的 JSON 模板把 `ref_snapshots` 写死成 `[]`，所以卡片永远显示「未引用竞品骨架」）
+- 模板给形状 + 加规则 7（snapshot_id 取自「竞品骨架」，borrowed_layer 取该骨架真实存在的层名）；
+- 新增 `topic_scoring.sanitize_ref_snapshots()`：模型幻觉的 snapshot_id / 不存在的层名**直接丢弃**（不因引用问题整轮作废），每卡最多 2 条；
+- UI：`RefSnapshotChips` 组件，chip 从「快照 #16」改为「对标·结构」并**可点进快照页**（原来置灰）；
+- 真机：8 张卡里 **5–6 张**真的引用了竞品骨架（例 `{"snapshot_id":16,"borrowed_layer":"structure"}`）。
+
+**② 对标账号接进生成链路**（此前只做筛选 + 落快照，不影响任何节点）
+- 启动 Run 时按 `account_name` **精确匹配**该账号下的**活跃**竞品，自动并入本轮投喂素材（去重）；该账号无可用竞品 → 422「…没有可用于投喂的竞品文章（可能都已归档）」；
+- `generate` 提示词加一行「本轮对标账号：X（该账号的竞品文章已自动投喂；选题卡必须体现与该账号内容不同的角度，不得照搬其主张）」；
+- 前端：卡片顶部提示「该账号的 N 篇竞品文章会自动投喂到本轮素材」。
+- 真机：手选 1 篇 → 实际投喂 2 篇（账号自动补 1 篇）✓。
+
+**③ 默认模型切 MiniMax-M3.1-Flash**（`llm_model` 默认值 + `.env` + `.env.example`；要推理质量可改回 `MiniMax-M4`）
+- 选题 Run 八节点：**350s → 120s**（generate 279s → 104s）；8 张卡全 candidate、4.0–5.0 分，质量未掉；
+- M4 是推理模型、长输出极慢（口语化改写 651s），Flash 把全链路压到可交互的量级。
+
+**验收**：后端新增 5 例（引用落库/清洗×2、账号自动投喂、422×2）+ 前端 45 例全绿 + tsc 0 错；真机脚本 `.stitch/work/verify_refs.mjs`（真 MiniMax 跑一轮 + 真浏览器点 chip）全过。

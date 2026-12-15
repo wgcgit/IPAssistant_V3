@@ -102,3 +102,31 @@ def test_admission_thresholds():
     assert meets_admission(3.6, 3)
     assert not meets_admission(3.5, 4)
     assert not meets_admission(4.0, 2)
+
+
+def test_sanitize_ref_snapshots_keeps_only_real_layers():
+    """① 引用清洗：只留「快照存在 + 该快照确有此层」，去重、每卡最多 2 条。"""
+    from app.services.topic_scoring import sanitize_ref_snapshots
+
+    skeletons = [
+        {"snapshot_id": 3, "title": "竞品A", "layers": {"hook": "钩子层", "structure": "结构层"}, "missing": ["evidence"]},
+        {"snapshot_id": 7, "title": "竞品B", "layers": {"conversion": "转化层"}, "missing": ["hook", "structure", "evidence"]},
+    ]
+    # 合法 + 重复 + 幻觉快照 + 不存在的层 + 超过 2 条上限
+    raw = [
+        {"snapshot_id": 3, "borrowed_layer": "hook"},
+        {"snapshot_id": 3, "borrowed_layer": "hook"},
+        {"snapshot_id": 999, "borrowed_layer": "hook"},
+        {"snapshot_id": 3, "borrowed_layer": "evidence"},   # 该骨架没有 evidence 层
+        {"snapshot_id": 7, "borrowed_layer": "conversion"},
+        {"snapshot_id": 3, "borrowed_layer": "structure"},
+    ]
+    out = sanitize_ref_snapshots(raw, skeletons)
+    assert out == [
+        {"snapshot_id": 3, "borrowed_layer": "hook"},
+        {"snapshot_id": 7, "borrowed_layer": "conversion"},
+    ]
+    # 非列表 / 空 → 空
+    assert sanitize_ref_snapshots(None, skeletons) == []
+    assert sanitize_ref_snapshots([{"snapshot_id": "x"}], skeletons) == []
+    assert sanitize_ref_snapshots([], skeletons) == []

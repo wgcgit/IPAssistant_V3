@@ -351,7 +351,9 @@ describe('M3 前端', () => {
     expect(screen.getAllByTestId('risk-model')[0]).toHaveTextContent('模型说的：数据未经核实')
     expect(screen.getAllByTestId('risk-system')[0]).toHaveTextContent('系统判的：命中禁用词「绝对」')
     // 对标 Chip 置灰（title 提示 M5）
-    expect(screen.getAllByTitle('快照页 M5 开放').length).toBeGreaterThanOrEqual(2)
+    // ① 竞品骨架引用 chip：显示借用层名并可点进快照页
+    expect(screen.getAllByTitle(/借鉴竞品快照 #\d+ 的.+层/).length).toBeGreaterThanOrEqual(2)
+    expect(screen.getAllByTestId('snapshot-chip-3').length).toBeGreaterThanOrEqual(1)
 
     // blocked 遮罩：无采纳按钮，可展开原因
     const blockedCard = screen.getByTestId('card-blocked-503')
@@ -475,5 +477,6 @@ describe('M3 前端', () => {
     expect(screen.getByTestId('write-with-topic')).toHaveAttribute('href', '/workbench/script?topic=501')
     expect(screen.getByTestId('view-source-run')).toHaveAttribute('href', '/runs?run=9')
     expect(screen.getByTestId('snapshot-chip-3')).toHaveAttribute('href', '/snapshots/3')
+    expect(screen.getByTestId('snapshot-chip-3')).toHaveTextContent('对标·钩子')
   })
 })

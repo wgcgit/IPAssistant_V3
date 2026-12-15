@@ -34,7 +34,7 @@ GOOD_SCORES = {
 }
 
 
-def make_cards(n: int = 8, *, scores: dict | None = None, claim_fmt: str = "第{i}批人都在用的收藏法，其实越用越焦虑", drop_angle_on=None) -> list[dict]:
+def make_cards(n: int = 8, *, scores: dict | None = None, claim_fmt: str = "第{i}批人都在用的收藏法，其实越用越焦虑", drop_angle_on=None, refs: list | None = None) -> list[dict]:
     cards = []
     for i in range(1, n + 1):
         card = {
@@ -46,7 +46,7 @@ def make_cards(n: int = 8, *, scores: dict | None = None, claim_fmt: str = "第{
             ],
             "angle": {"others": "别人都在讲工具清单", "mine": "我只讲筛选方法"},
             "pain_refs": [{"no": 1, "text": "痛点1"}],
-            "ref_snapshots": [],
+            "ref_snapshots": [dict(r) for r in refs] if refs else [],
             "scores": dict(scores) if scores else dict(GOOD_SCORES),
             "risks": [{"source": "model", "text": "模型说的：数据未经核实"}],
         }

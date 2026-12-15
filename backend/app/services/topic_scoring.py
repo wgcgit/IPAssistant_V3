@@ -124,3 +124,44 @@ def compliance_blocked(card: dict, banned_words: list[str], sensitive_topics: li
 def meets_admission(total: float, diff_score: int) -> bool:
     """落库门槛：总分 ≥ 阈值 且 差异度 ≥ 阈值（config）。"""
     return total >= settings.topic_score_threshold and diff_score >= settings.topic_diff_threshold
+
+
+def sanitize_ref_snapshots(raw, skeletons) -> list[dict]:
+    """清洗选题卡引用的竞品骨架（生成节点专用）。
+
+    模型可能给出不存在的 snapshot_id 或该骨架并没有的层名——一律丢弃，
+    只保留「骨架真实存在 + 该骨架确有此层」的引用，每卡最多 2 条。
+    """
+    if not isinstance(raw, list):
+        return []
+    by_id: dict[int, dict] = {}
+    for sk in skeletons or []:
+        if not isinstance(sk, dict):
+            continue
+        sid = sk.get("snapshot_id")
+        if sid is None:
+            continue
+        try:
+            by_id[int(sid)] = sk
+        except (TypeError, ValueError):
+            continue
+    out: list[dict] = []
+    for item in raw:
+        if not isinstance(item, dict):
+            continue
+        try:
+            sid = int(item.get("snapshot_id"))
+        except (TypeError, ValueError):
+            continue
+        sk = by_id.get(sid)
+        if sk is None:
+            continue
+        layer = str(item.get("borrowed_layer") or "").strip()
+        if layer not in (sk.get("layers") or {}):
+            continue
+        if any(o["snapshot_id"] == sid and o["borrowed_layer"] == layer for o in out):
+            continue
+        out.append({"snapshot_id": sid, "borrowed_layer": layer})
+        if len(out) >= 2:
+            break
+    return out

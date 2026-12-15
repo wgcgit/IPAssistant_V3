@@ -6,6 +6,7 @@ import { Link, useParams } from 'react-router-dom'
 import { api, ApiError } from '../api/client'
 import type { TopicDetail } from '../api/types'
 import AppShell from '../components/AppShell'
+import RefSnapshotChips from '../components/RefSnapshotChips'
 
 function ScoreRow({ label, name, value, reason }: { label: string; name: string; value: number; reason?: string }) {
   return (
@@ -159,22 +160,7 @@ export default function TopicDetailPage() {
               <li key={p.no}>「{p.text}」</li>
             ))}
           </ul>
-          <div className="mt-2 flex flex-wrap gap-1">
-            {topic.ref_snapshots.length === 0 ? (
-              <span className="rounded bg-bg px-1.5 py-0.5 text-xs text-sub/60">未引用竞品骨架</span>
-            ) : (
-              topic.ref_snapshots.map((r) => (
-                <Link
-                  key={r.snapshot_id}
-                  to={`/snapshots/${r.snapshot_id}`}
-                  className="rounded bg-bg px-1.5 py-0.5 text-xs text-primary hover:underline"
-                  data-testid={`snapshot-chip-${r.snapshot_id}`}
-                >
-                  快照 #{r.snapshot_id}
-                </Link>
-              ))
-            )}
-          </div>
+          <RefSnapshotChips refs={topic.ref_snapshots} />
         </div>
       </div>
 

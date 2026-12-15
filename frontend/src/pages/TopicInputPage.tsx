@@ -27,6 +27,8 @@ export default function TopicInputPage() {
   const [listLoading, setListLoading] = useState(true)
   const [keywordInput, setKeywordInput] = useState('')
   const [keyword, setKeyword] = useState('')
+  // 对标账号下该账号的活跃竞品篇数（会自动投喂，提示用）
+  const [accountCompTotal, setAccountCompTotal] = useState<number | null>(null)
 
   // 已选竞品（唯一真源：选中项整条留存，标签与复选框都从这里派生）
   const [selected, setSelected] = useState<ArticleListItem[]>([])
@@ -94,6 +96,26 @@ export default function TopicInputPage() {
       cancelled = true
     }
   }, [page, account, keyword])
+
+  // 对标账号：该账号下的活跃竞品篇数（会自动投喂，提示用）
+  useEffect(() => {
+    if (!account) {
+      setAccountCompTotal(null)
+      return
+    }
+    let cancelled = false
+    api
+      .listArticles({ origin: 'competitor', account, page_size: 1 })
+      .then((res) => {
+        if (!cancelled) setAccountCompTotal(res.total)
+      })
+      .catch(() => {
+        if (!cancelled) setAccountCompTotal(null)
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [account])
 
   const toggle = (a: ArticleListItem) => {
     setSelected((list) =>
@@ -208,6 +230,13 @@ export default function TopicInputPage() {
                 共 {compTotal} 篇
               </span>
             </div>
+            {account && (
+              <p className="mt-2 text-xs text-sub" data-testid="account-autofeed">
+                {accountCompTotal === null
+                  ? `「${account}」的竞品文章会自动投喂到本轮素材`
+                  : `「${account}」的 ${accountCompTotal} 篇竞品文章会自动投喂到本轮素材`}
+              </p>
+            )}
 
             {/* 已选竞品：顶部标签，× 取消选择（列表复选框同步变未选） */}
             {selected.length > 0 && (

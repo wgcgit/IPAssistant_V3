@@ -21,7 +21,7 @@ class Settings(BaseSettings):
     login_lock_minutes: int = 10
     # LLM gateway（2026-12-14 起：MiniMax MiniMax-M4，OpenAI 兼容；key 只进本机 .env，不进仓库）
     llm_base_url: str = "https://api.minimaxi.com/v1"
-    llm_model: str = "MiniMax-M4"
+    llm_model: str = "MiniMax-M3.1-Flash"
     llm_api_key: str = ""
     llm_timeout_seconds: float = 600.0
     llm_max_retries: int = 2  # 网络类错误重试次数（指数退避）；解析错误的重试在服务层
