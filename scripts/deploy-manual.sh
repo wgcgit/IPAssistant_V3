@@ -6,16 +6,18 @@
 # 例：
 #   bash scripts/deploy-manual.sh ipa_v3.tar.gz /opt/ipassistant_v3
 #
+# ⚠️ **默认是根路径部署**（入口 http://47.99.75.62/）——
+#    要子路径就 `DEPLOY_BASE_PATH=/v3 bash deploy-manual.sh ...`（前端也要用 VITE_BASE_PATH=/v3 构建）。
+#
 # 与 V2（scripts/deploy-manual.sh）的差异（2026-12-15 定）：
 #   * **V3 不用向量库** → 不装 Qdrant、不碰 V2 的 qdrant.service；
 #   * **复用现有 MySQL 9.2**（不重装、不改 /etc/my.cnf、不重启 mysqld）→ 另建库
 #     `ipassistant_v3` + 账号 `ipa_v3`，与 V2 的 `ipa` 库**并存**；
 #   * 后端端口 **8001**（8000 是 V2 的 ipassistant-api）→ systemd 服务 `ipassistant-v3-api`；
-#   * 前端挂 **子路径 /v3/**（构建时给 VITE_BASE_PATH=/v3）→
-#     · nginx **80 端口**（zhouyi_seg1_mob 占着）在它的 server 块里 include 一个
-#       snippet（`/etc/nginx/snippets/ipa-v3-locations.conf`）—— **只加 include 一行，
-#       不动它的任何 location**；
-#     · 另开 **8081** 独立 server 块（阿里云安全组放行 8081 后同样能访问）。
+#   * 前端**接管 80 端口根路径**：
+#     · 把原先占着 80 的站点配置（zhouyi_seg1_mob）**备份到 /opt/backups 后让位**——
+#       两个 `listen 80` 的 default server 会让 nginx 报 duplicate ✗，必须移走；
+#     · 另开 **8081** 独立 server 块（安全组放行 8081 后同样能访问）；
 #   * 内存只有 1.8 GiB → uvicorn **只 1 个 worker** ✓、MySQL buffer pool 已压到 128M ✓。
 #
 # 前置：dnf ✓ / python3.12 ✓ / node20 ✓ / nginx ✓ / MySQL 9.2 ✓ **都已在这台机上**（不装）。
@@ -31,9 +33,11 @@ DB_NAME="ipassistant_v3"
 DB_USER="ipa_v3"
 BACKEND_PORT=8001
 PUBLIC_PORT=8081
-BASE_PATH="/v3"
+BASE_PATH="${DEPLOY_BASE_PATH:-}"          # 空 = 根路径（默认）；/v3 = 子路径
 LOG_DIR="/opt/logs"
-NGINX_SNIPPET="/etc/nginx/snippets/ipa-v3-locations.conf"
+BACKUP_DIR="/opt/backups"
+NGINX_CONF="/etc/nginx/conf.d/ipassistant-v3.conf"
+NGINX_CONF_8081="/etc/nginx/conf.d/ipassistant-v3-8081.conf"
 
 echo "=== 1. 解包代码 → ${PROJECT_DIR} ==="
 mkdir -p "${PROJECT_DIR}"
@@ -68,7 +72,7 @@ if ! grep -q '^APP_LLM_API_KEY=..*' "${ENV_FILE}"; then
   echo "    ✗ ${ENV_FILE} 里的 APP_LLM_API_KEY 是空的 —— 生产会连不上模型 ✗" >&2
   exit 1
 fi
-python3 - "$ENV_FILE" "$DB_USER" "$DB_PASSWORD" "$DB_NAME" <<'PY'
+python3 - "${ENV_FILE}" "${DB_USER}" "${DB_PASSWORD}" "${DB_NAME}" <<'PY'
 import re, sys
 path, user, pwd, name = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]
 s = open(path, encoding='utf-8').read()
@@ -145,84 +149,137 @@ fi
 ls -1 dist | head -5
 
 echo "=== 8. nginx ==="
-mkdir -p /etc/nginx/snippets
-# 8.1 位置块片段：80 端口（zhouyi 的 server 块 include 它）与 8081 独立块共用
-# ⚠️ 这里用**不带引号的 heredoc**（要展开 ${BASE_PATH}/${PROJECT_DIR}），
-#    所以 **所有 nginx 自己的 $ 变量都必须转义**（\$uri、\$1 …）——
-#    否则 \$1 会被 shell 展开成**脚本的第一个参数**（实测变成 tarball 路径 → 500 循环 ✗）
-cat > "${NGINX_SNIPPET}" <<EOF
-# ⚠️ 两个坑（2026-12-15 都踩过）：
-#  1) **alias + try_files** 会把 \$uri 原样拼到 alias 后面 → 找错文件 → 改用 rewrite break + root；
-#  2) **rewrite 成 "/" 后 try_files \$uri/ 命中目录索引** → 内部重定向把 URI 变成 "/"
-#     → 重新匹配 location → 落到 zhouyi_seg1_mob 的 location / → 页面变成周易的 ✗✗
-#     → 根路径用 **精确匹配 location = ${BASE_PATH}/** 直接给 index.html ✓
-#       其余路径的 SPA 回退也保证落在**文件**上（不触发目录索引）✓
-location = ${BASE_PATH}/ {
+mkdir -p "${BACKUP_DIR}"
+TS="$(date +%Y%m%d-%H%M)"
+# 8.1 **让出 80 端口**：把别的 listen 80 的站点配置备份后移走
+#     （两个 default server 会让 nginx 直接报 duplicate ✗ → 启动失败）
+for f in /etc/nginx/conf.d/*.conf; do
+  [ "$f" = "${NGINX_CONF}" ] && continue
+  [ "$f" = "${NGINX_CONF_8081}" ] && continue
+  if grep -qE "^[[:space:]]*listen[[:space:]]+80;" "$f"; then
+    cp -a "$f" "${BACKUP_DIR}/$(basename "$f").${TS}.bak"
+    rm -f "$f"
+    echo "    80 端口旧站点已让位并备份：$f → ${BACKUP_DIR}/$(basename "$f").${TS}.bak"
+  fi
+done
+# 8.2 清掉上一版子路径部署留下的片段
+rm -f /etc/nginx/snippets/ipa-v3-locations.conf
+# 8.3 写站点配置
+# ⚠️ heredoc **不带引号**（要展开 ${PROJECT_DIR}/${BACKEND_PORT}）→ nginx 自己的 $ 变量必须转义（\$uri、\$host …）
+if [ -z "${BASE_PATH}" ]; then
+  # —— 根路径模式 ——
+  cat > "${NGINX_CONF}" <<EOF
+server {
+    listen 80;
+    server_name _;
+    client_max_body_size 22m;
     root ${PROJECT_DIR}/frontend/dist;
-    try_files /index.html =404;
-}
-location ${BASE_PATH}/ {
-    rewrite ^${BASE_PATH}/(.*)\$ /\$1 break;
-    root ${PROJECT_DIR}/frontend/dist;
-    try_files \$uri ${BASE_PATH}/index.html;
-}
-location ${BASE_PATH}/api/ {
-    proxy_pass http://127.0.0.1:${BACKEND_PORT}/api/;
-    proxy_http_version 1.1;
-    proxy_set_header Host \$host;
-    proxy_set_header X-Real-IP \$remote_addr;
-    proxy_set_header X-Forwarded-For \$proxy_add_x_forwarded_for;
-    proxy_set_header X-Forwarded-Proto \$scheme;
-    proxy_connect_timeout 60s;
-    proxy_send_timeout 300s;
-    proxy_read_timeout 300s;
-    send_timeout 300s;
+    index index.html;
+
+    location /api/ {
+        proxy_pass http://127.0.0.1:${BACKEND_PORT}/api/;
+        proxy_http_version 1.1;
+        proxy_set_header Host \$host;
+        proxy_set_header X-Real-IP \$remote_addr;
+        proxy_set_header X-Forwarded-For \$proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto \$scheme;
+        proxy_connect_timeout 60s;
+        proxy_send_timeout 300s;
+        proxy_read_timeout 300s;
+        send_timeout 300s;
+    }
+
+    # SPA 回退：**不要写 \$uri/**（会命中目录索引 → 内部重定向 → 可能打回别的 location ✗）
+    location / {
+        try_files \$uri /index.html;
+    }
 }
 EOF
-# 8.2 80 端口：在 zhouyi_seg1_mob 的 server 块里加一行 include（**只加这一行**）
-ZHOUYI_CONF="/etc/nginx/conf.d/zhouyi.conf"
-if [ -f "${ZHOUYI_CONF}" ] && ! grep -q "ipa-v3-locations.conf" "${ZHOUYI_CONF}"; then
-  cp "${ZHOUYI_CONF}" "${ZHOUYI_CONF}.bak.$(date +%Y%m%d-%H%M)"
-  python3 - "${ZHOUYI_CONF}" "${NGINX_SNIPPET}" <<'PY'
-import sys
-conf, snippet = sys.argv[1], sys.argv[2]
-s = open(conf, encoding='utf-8').read()
-line = f"    include {snippet};\n"
-if line in s:
-    sys.exit(0)
-# 插到 server 块的最后一个 '}' 之前
-idx = s.rfind('}')
-if idx == -1:
-    sys.exit('找不到 server 块的结尾 ✗')
-s = s[:idx] + line + s[idx:]
-open(conf, 'w', encoding='utf-8', newline='\n').write(s)
-print(f"    已在 {conf} 里加 include ✓")
-PY
-fi
-# 8.3 8081 独立 server 块
-cat > /etc/nginx/conf.d/ipa-v3.conf <<EOF
+  cat > "${NGINX_CONF_8081}" <<EOF
 server {
     listen ${PUBLIC_PORT};
     server_name _;
     client_max_body_size 22m;
-    include ${NGINX_SNIPPET};
-    # 根路径跳到 /v3/（这套构建的资源全挂在 /v3 下）
-    location = / {
-        return 302 ${BASE_PATH}/;
+    root ${PROJECT_DIR}/frontend/dist;
+    index index.html;
+
+    location /api/ {
+        proxy_pass http://127.0.0.1:${BACKEND_PORT}/api/;
+        proxy_http_version 1.1;
+        proxy_set_header Host \$host;
+        proxy_set_header X-Real-IP \$remote_addr;
+        proxy_set_header X-Forwarded-For \$proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto \$scheme;
+        proxy_connect_timeout 60s;
+        proxy_send_timeout 300s;
+        proxy_read_timeout 300s;
+        send_timeout 300s;
+    }
+
+    location / {
+        try_files \$uri /index.html;
     }
 }
 EOF
+else
+  # —— 子路径模式（保留备用）——
+  cat > "${NGINX_CONF}" <<EOF
+server {
+    listen 80;
+    server_name _;
+    client_max_body_size 22m;
+    root ${PROJECT_DIR}/frontend/dist;
+    index index.html;
+
+    location ${BASE_PATH}/api/ {
+        proxy_pass http://127.0.0.1:${BACKEND_PORT}/api/;
+        proxy_http_version 1.1;
+        proxy_set_header Host \$host;
+        proxy_set_header X-Real-IP \$remote_addr;
+        proxy_set_header X-Forwarded-For \$proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto \$scheme;
+        proxy_connect_timeout 60s;
+        proxy_send_timeout 300s;
+        proxy_read_timeout 300s;
+        send_timeout 300s;
+    }
+
+    location = ${BASE_PATH}/ {
+        try_files /index.html =404;
+    }
+
+    location ${BASE_PATH}/ {
+        rewrite ^${BASE_PATH}/(.*)\$ /\$1 break;
+        try_files \$uri ${BASE_PATH}/index.html;
+    }
+}
+EOF
+  cat > "${NGINX_CONF_8081}" <<EOF
+server {
+    listen ${PUBLIC_PORT};
+    server_name _;
+    client_max_body_size 22m;
+    root ${PROJECT_DIR}/frontend/dist;
+    index index.html;
+    location / { return 302 ${BASE_PATH}/; }
+}
+EOF
+fi
 nginx -t
 systemctl reload nginx
 
 echo "=== 9. 自检 ==="
 curl -s "http://127.0.0.1:${BACKEND_PORT}/healthz"; echo
-curl -s -o /dev/null -w "80 端口子路径 %{http_code}\n" "http://127.0.0.1${BASE_PATH}/"
-curl -s -o /dev/null -w "8081 端口子路径 %{http_code}\n" "http://127.0.0.1:${PUBLIC_PORT}${BASE_PATH}/"
+curl -s -o /dev/null -w "80 端口 %{http_code}\n" "http://127.0.0.1${BASE_PATH}/"
+curl -s -o /dev/null -w "8081 端口 %{http_code}\n" "http://127.0.0.1:${PUBLIC_PORT}${BASE_PATH}/"
 curl -s -o /dev/null -w "API 代理 %{http_code}\n" "http://127.0.0.1${BASE_PATH}/api/auth/me"
 # ⚠️ **深链必须单独测** —— 根路径能开不代表 SPA 回退对（rewrite 写错会 500 循环 ✗）
 curl -s -o /dev/null -w "SPA 深链 %{http_code}\n" "http://127.0.0.1${BASE_PATH}/topics"
 ASSET_PATH="$(curl -s "http://127.0.0.1${BASE_PATH}/" | grep -oE 'assets/[^"]+\.js' | head -1)"
 ASSET_PATH="${BASE_PATH}/${ASSET_PATH}"
 curl -s -o /dev/null -w "前端资源 %{http_code}\n" "http://127.0.0.1${ASSET_PATH}"
-echo "完成 ✓ —— 入口 http://47.99.75.62${BASE_PATH}/ （安全组放行 ${PUBLIC_PORT} 后 http://47.99.75.62:${PUBLIC_PORT}${BASE_PATH}/ 也通）"
+if [ -z "${BASE_PATH}" ]; then
+  echo "完成 ✓ —— 入口 http://47.99.75.62/ （安全组放行 8081 后 http://47.99.75.62:8081/ 也通）"
+else
+  echo "完成 ✓ —— 入口 http://47.99.75.62${BASE_PATH}/"
+fi
