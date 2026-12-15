@@ -197,6 +197,20 @@ server {
         send_timeout 300s;
     }
 
+    # 带内容哈希的静态资源 → 长缓存（文件名带 hash → 内容变了文件名就变 ✅）
+    location /assets/ {
+        add_header Cache-Control "public, max-age=31536000, immutable" always;
+        try_files \$uri =404;
+    }
+
+    # index.html **绝不缓存** —— 否则换版本后浏览器还拿旧 HTML（2026-12-15 踩过：
+    # 用户访问域名看到的还是上一个应用的页面 ✗）
+    location = /index.html {
+        add_header Cache-Control "no-cache, no-store, must-revalidate" always;
+        add_header Pragma "no-cache" always;
+        expires -1;
+    }
+
     # SPA 回退：**不要写 \$uri/**（会命中目录索引 → 内部重定向 → 可能打回别的 location ✗）
     location / {
         try_files \$uri /index.html;
@@ -222,6 +236,17 @@ server {
         proxy_send_timeout 300s;
         proxy_read_timeout 300s;
         send_timeout 300s;
+    }
+
+    location /assets/ {
+        add_header Cache-Control "public, max-age=31536000, immutable" always;
+        try_files \$uri =404;
+    }
+
+    location = /index.html {
+        add_header Cache-Control "no-cache, no-store, must-revalidate" always;
+        add_header Pragma "no-cache" always;
+        expires -1;
     }
 
     location / {
