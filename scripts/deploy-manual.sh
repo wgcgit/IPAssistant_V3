@@ -162,8 +162,16 @@ for f in /etc/nginx/conf.d/*.conf; do
     echo "    80 端口旧站点已让位并备份：$f → ${BACKUP_DIR}/$(basename "$f").${TS}.bak"
   fi
 done
-# 8.2 清掉上一版子路径部署留下的片段
+# 8.2 清掉上一版子路径部署留下的东西（**旧文件名的 ipa-v3.conf 也要清** ——
+#     它 include 了下面的片段，片段一删 nginx -t 就报 emerg ✗ → 必须一起移走）
 rm -f /etc/nginx/snippets/ipa-v3-locations.conf
+for legacy in /etc/nginx/conf.d/ipa-v3.conf /etc/nginx/conf.d/ipassistant-v3.conf; do
+  if [ -f "$legacy" ]; then
+    cp -a "$legacy" "${BACKUP_DIR}/$(basename "$legacy").${TS}.bak"
+    rm -f "$legacy"
+    echo "    旧版 V3 站点配置已移除并备份：$legacy"
+  fi
+done
 # 8.3 写站点配置
 # ⚠️ heredoc **不带引号**（要展开 ${PROJECT_DIR}/${BACKEND_PORT}）→ nginx 自己的 $ 变量必须转义（\$uri、\$host …）
 if [ -z "${BASE_PATH}" ]; then
