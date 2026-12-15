@@ -60,8 +60,13 @@ echo "    库 ${DB_NAME} / 账号 ${DB_USER} 就绪 ✓"
 
 echo "=== 3. 后端 .env：写库地址（LLM key 由本机 .env 传上来，不入库） ==="
 if [ ! -f "${ENV_FILE}" ]; then
-  cp "${PROJECT_DIR}/backend/.env.example" "${ENV_FILE}"
-  echo "    ⚠️ 没找到 backend/.env —— 用 .env.example 建的，**APP_LLM_API_KEY 是空的** ✗"
+  echo "    ✗ 没找到 ${ENV_FILE} —— 请先上传本机 backend/.env（含 MiniMax key）到该路径后重跑" >&2
+  echo "      （用 .env.example 兜底会让 APP_LLM_API_KEY 是空的 → 生产上模型全挂 ✗）" >&2
+  exit 1
+fi
+if ! grep -q '^APP_LLM_API_KEY=..*' "${ENV_FILE}"; then
+  echo "    ✗ ${ENV_FILE} 里的 APP_LLM_API_KEY 是空的 —— 生产会连不上模型 ✗" >&2
+  exit 1
 fi
 python3 - "$ENV_FILE" "$DB_USER" "$DB_PASSWORD" "$DB_NAME" <<'PY'
 import re, sys
