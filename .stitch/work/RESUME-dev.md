@@ -114,3 +114,22 @@
 - M4 是推理模型、长输出极慢（口语化改写 651s），Flash 把全链路压到可交互的量级。
 
 **验收**：后端新增 5 例（引用落库/清洗×2、账号自动投喂、422×2）+ 前端 45 例全绿 + tsc 0 错；真机脚本 `.stitch/work/verify_refs.mjs`（真 MiniMax 跑一轮 + 真浏览器点 chip）全过。
+
+## 2026-12-15 ④ V2 嵌入切回 MiniMax + 真机揪出 `run.result` 增量静默丢失
+
+**④ V2 嵌入迁移到 MiniMax（`embo-01` @1536）** ✓
+- 起因：本地 V2 的嵌入还停在老 key 废掉那阵临时顶的**阿里云百炼 `text-embedding-v4`（1024 维）**；新 MiniMax key 可用 → 切回去 ✓；
+- ⚠️ **生产本来就是 MiniMax**（集合 1536 维 / 141 点 ✓、key 就是那把新 key ✓）→ **生产无需迁移** ✓（**换 key 不需要重嵌** —— 向量是模型产物，不是 key 产物 ✓✓）；
+- 本地实跑：`.env` 四行换 MiniMax → 删集合按 1536 重建 → **180 条分片重嵌** → 回填 180 点 → 检索 top1 命中同资产 ✓；
+- 新增 `IPAssistant_V2/backend/app/cli/reembed_vectors.py`（四步迁移，复用生产代码路径 `vectorize_chunks` + `sync_outbox` ✓）+ `verify_reembed.py`（验证 ✓）；手册写进 `IPAssistant_V2/deploy/README.md` ✓；
+- V2 全量 pytest **1620 例 0 失败** ✓（⚠️ **必须先起 Qdrant** —— 二进制在 **V1 目录** `IPAssistant/.tools/qdrant-1.20.2/qdrant.exe` ✓，V2 目录里没有 ✓；不起它 → 向量用例会成片报错 ✓）；
+- **顺手修掉生产事故**：服务器 12-14 重启 → `/var/run/mysqld` 消失 → mysqld 建不了 socket 锁 → **崩溃重启 9627 次、生产库挂了约 22 小时** ✓ → 建目录 + 加 systemd `RuntimeDirectory=mysqld` 根治 ✓。
+
+**🔴 M4 真机揪出真 bug：`run.result` 增量提交被静默吞掉** ✓ ✗
+- 现象：写稿 Run 的合规节点**返回值里 A、B 两份指标都在** ✓（`node_log.output_ref` ✓），但**落库的 `run.result["compliance"]` 只有 A** ✗ → B 篇合规指标在页面查不到 ✓ ✗；
+- 根因：`_bump_result` 写 `run.result = {**run.result, **patch}` —— `patch` 里的 dict 是**活对象** ✓ → 逐篇累积时**就地改掉了已序列化的对象** ✓ → 新旧值 `==` **相等** ✓ → **SQLAlchemy 等值比较认为没变 → 不发 UPDATE** ✗ → **增量静默丢失** ✗；
+- 修法：唯一实现收到 `run_common.bump_run_result` ✓ —— 写入前**深拷贝**（base 与 patch 都拷 ✓）→ 落库值是**快照** ✓；两个编排器 + 两处 API 写入都走它 ✓；
+- 回归：`backend/tests/test_run_result_bump.py` 三条 ✓；真机复跑 run 8：六节点全 success ✓、`compliance` 键由 `['a']` 变 `['a','b']` ✓；
+- **M4 在 M3.1-Flash 下的实测**：全链路 **157s** ✓（M4 时代光口语化一环就 651s ✓）；结构异构 ✓（亲历复盘型 / 反常识论证型 ✓）、六段齐全 ✓、提词卡各 6 行 ✓、时长达标 ✓（172s / 183s 对 180s ✓）。
+
+**本轮基线**：V3 后端 pytest 142 例 0 失败 ✓ / 前端 vitest 45 例 ✓ / tsc 0 错 ✓；V2 后端 pytest 1620 例 0 失败 ✓。
