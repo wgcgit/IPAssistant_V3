@@ -81,19 +81,26 @@ open(path, 'w', encoding='utf-8', newline='\n').write(s)
 print("    APP_DATABASE_URL 已指向新库 ✓")
 PY
 
-echo "=== 4. Python 依赖（venv + pip 走阿里云镜像） ==="
+echo "=== 4. Python 依赖 ==="
 cd "${PROJECT_DIR}/backend"
 python3 -m venv .venv
-export PIP_INDEX_URL="https://mirrors.aliyun.com/pypi/simple/"
-.venv/bin/pip install -q --upgrade pip
-.venv/bin/pip install -q uv
-# ⚠️ **不要用 `uv sync --frozen`** —— 锁文件里的 URL 指向 files.pythonhosted.org，
-#    境内经常下不动（实测卡死 40 分钟、20 秒零字节读入 ✗）→ **用 uv 导出锁定版本 + pip 走镜像** ✓
-.venv/bin/uv export --frozen --no-dev --no-hashes -o requirements-deploy.txt
-.venv/bin/pip install -q -r requirements-deploy.txt
+SP="${PROJECT_DIR}/backend/.venv/lib/python3.12/site-packages"
+if [ -d /opt/wheelhouse ] && [ -f /opt/wheelhouse/fastapi/__init__.py ]; then
+  # 🚀 **首选：离线 wheelhouse**（本地打好的 Linux 轮子直接铺进 venv，不联网）
+  #    这台机到 CDN 的下载会被卡住（pip 卡在 3MiB、uv 卡死 40 分钟 ✗）→ 别指望服务器能下载
+  echo "    用本地打好的 wheelhouse（离线安装）✓"
+  cp -a /opt/wheelhouse/. "${SP}/"
+else
+  # 兜底：pip 走阿里云镜像（**慢且可能卡**，能不用就不用）
+  export PIP_INDEX_URL="https://mirrors.aliyun.com/pypi/simple/"
+  .venv/bin/pip install -q --upgrade pip
+  .venv/bin/pip install -q uv
+  .venv/bin/uv export --frozen --no-dev --no-hashes -o requirements-deploy.txt
+  .venv/bin/pip install -q -r requirements-deploy.txt
+fi
 
 echo "=== 5. 迁移（alembic upgrade head） ==="
-.venv/bin/alembic upgrade head
+.venv/bin/python -m alembic upgrade head
 
 echo "=== 6. 后端服务 systemd（ipassistant-v3-api，127.0.0.1:${BACKEND_PORT}） ==="
 cat > /etc/systemd/system/ipassistant-v3-api.service <<EOF
@@ -107,7 +114,7 @@ User=root
 WorkingDirectory=${PROJECT_DIR}/backend
 Environment="PATH=${PROJECT_DIR}/backend/.venv/bin:/usr/local/bin:/usr/bin:/bin"
 Environment="PYTHONUNBUFFERED=1"
-ExecStart=${PROJECT_DIR}/backend/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port ${BACKEND_PORT} --workers 1
+ExecStart=${PROJECT_DIR}/backend/.venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port ${BACKEND_PORT} --workers 1
 Restart=always
 RestartSec=5
 StandardOutput=append:${LOG_DIR}/ipassistant-v3-api.log
@@ -136,15 +143,20 @@ echo "=== 8. nginx ==="
 mkdir -p /etc/nginx/snippets
 # 8.1 位置块片段：80 端口（zhouyi 的 server 块 include 它）与 8081 独立块共用
 cat > "${NGINX_SNIPPET}" <<EOF
-# ⚠️ **alias + try_files 有 nginx 已知坑**（会把 \$uri 原样拼到 alias 后面 → 找错文件）
-# → 用 rewrite break + root：先把 /v3/xxx 改写成 /xxx，再用 root 找文件 ✓
-# → SPA 回退写成 ${BASE_PATH}/index.html，**留在 /v3 前缀内**（否则会被 80 端口的
-#    zhouyi_seg1_mob 的 location / 接走 ✗）
+# ⚠️ 两个坑（2026-12-15 都踩过）：
+#  1) **alias + try_files** 会把 \$uri 原样拼到 alias 后面 → 找错文件 → 改用 rewrite break + root；
+#  2) **rewrite 成 "/" 后 try_files \$uri/ 命中目录索引** → 内部重定向把 URI 变成 "/"
+#     → 重新匹配 location → 落到 zhouyi_seg1_mob 的 location / → 页面变成周易的 ✗✗
+#     → 根路径用 **精确匹配 location = ${BASE_PATH}/** 直接给 index.html ✓
+#       其余路径的 SPA 回退也保证落在**文件**上（不触发目录索引）✓
+location = ${BASE_PATH}/ {
+    root ${PROJECT_DIR}/frontend/dist;
+    try_files /index.html =404;
+}
 location ${BASE_PATH}/ {
     rewrite ^${BASE_PATH}/(.*)\$ /$1 break;
     root ${PROJECT_DIR}/frontend/dist;
-    index index.html;
-    try_files \$uri \$uri/ ${BASE_PATH}/index.html;
+    try_files \$uri ${BASE_PATH}/index.html;
 }
 location ${BASE_PATH}/api/ {
     proxy_pass http://127.0.0.1:${BACKEND_PORT}/api/;
