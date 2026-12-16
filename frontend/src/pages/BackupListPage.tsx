@@ -53,7 +53,7 @@ export default function BackupListPage() {
   }
 
   return (
-    <AppShell title="生成口播稿库">
+    <AppShell title="生成口播稿库" wide>
       {error && (
         <p role="alert" className="mb-3 text-sm text-danger">
           {error}

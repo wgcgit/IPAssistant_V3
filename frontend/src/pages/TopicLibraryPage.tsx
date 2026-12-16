@@ -112,7 +112,7 @@ export default function TopicLibraryPage() {
   }
 
   return (
-    <AppShell title="生成选题库">
+    <AppShell title="生成选题库" wide>
       <p className="mb-3 rounded bg-bg px-3 py-2 text-xs text-sub">
         通过关卡裁决的选题在这里沉淀；写稿时从这里出发，生成后回流记录
       </p>

@@ -109,7 +109,7 @@ export default function RunHistoryPage() {
   }
 
   return (
-    <AppShell title="运行记录">
+    <AppShell title="运行记录" wide>
       {error && (
         <p role="alert" className="mb-3 text-sm text-danger">
           {error}

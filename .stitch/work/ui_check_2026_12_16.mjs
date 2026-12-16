@@ -39,7 +39,38 @@ const logoSrc = await page.getAttribute('[data-testid="brand-logo"]', 'src')
 ok('① 左上角 logo 用附图1', logoSrc === '/logo.png', String(logoSrc))
 const logoBox = await page.locator('[data-testid="brand-logo"]').boundingBox()
 ok('① logo 可见且有尺寸', !!logoBox && logoBox.width > 20, JSON.stringify(logoBox))
+// ①b logo 不拉伸：图片本身是正方形，渲染框也是正方形，且 object-fit=contain（不裁不拉）
+const logoFit = await page.locator('[data-testid="brand-logo"]').evaluate((el) => {
+  const cs = getComputedStyle(el)
+  return {
+    nw: el.naturalWidth,
+    nh: el.naturalHeight,
+    w: Math.round(el.getBoundingClientRect().width),
+    h: Math.round(el.getBoundingClientRect().height),
+    fit: cs.objectFit,
+  }
+})
+ok(
+  '① logo 等比不拉伸（正方形源 + 正方形框 + contain）',
+  logoFit.nw === logoFit.nh && logoFit.w === logoFit.h && logoFit.fit === 'contain',
+  JSON.stringify(logoFit)
+)
+// ①c 整个图标可见：源图没有被裁切（渲染尺寸比例 = 源图比例）
+const logoRatioOk = Math.abs(logoFit.w / logoFit.h - logoFit.nw / logoFit.nh) < 0.02
+ok('① logo 完整可见（无裁切）', logoRatioOk, `渲染 ${logoFit.w}x${logoFit.h} / 源 ${logoFit.nw}x${logoFit.nh}`)
 await shot('01-brand')
+
+// ---------- ①d 一级导航整行可点 ----------
+// 点「标题文字」本身（不是箭头）也要能收起/展开
+await page.click('[data-testid="nav-group-knowledge"] span.font-semibold')
+await page.waitForTimeout(250)
+const kExpanded = await page.getAttribute('[data-testid="nav-toggle-knowledge"]', 'aria-expanded')
+const kChildGone = (await page.locator('[data-testid="sidebar-nav"] a[href="/types"]').count()) === 0
+ok('①d 点一级标题文字可收起', kExpanded === 'false' && kChildGone, `aria-expanded=${kExpanded}`)
+await page.click('[data-testid="nav-group-knowledge"] span.font-semibold')
+await page.waitForTimeout(250)
+const kExpanded2 = await page.getAttribute('[data-testid="nav-toggle-knowledge"]', 'aria-expanded')
+ok('①d 再点标题文字可展开', kExpanded2 === 'true', String(kExpanded2))
 
 // ---------- ② 导航结构与折叠 ----------
 const groups = await page.locator('[data-testid^="nav-group-"]').count()
@@ -84,6 +115,8 @@ await page.waitForTimeout(250)
 const expanded2 = await page.getAttribute('[data-testid="nav-toggle-workbench"]', 'aria-expanded')
 ok('② 再点可展开', expanded2 === 'true', String(expanded2))
 // 层次感量化：一级=加粗+有底色+缩进浅；二级=常规字重+缩进深
+await page.mouse.move(900, 600) // 先把鼠标挪开，避免量到 hover 态
+await page.waitForTimeout(200)
 const l1 = page.locator('[data-testid="nav-group-workbench"] span.font-semibold').first()
 const l2 = page.locator('[data-testid="sidebar-nav"] a[href="/workbench/topic"]').first()
 const b1 = await l1.boundingBox()
@@ -225,6 +258,43 @@ for (const [url, name] of listPages) {
   await shot(`05-${url.slice(1)}`)
 }
 ok('⑤ 有数据的列表页都查了', pageWithRows >= 3, String(pageWithRows))
+
+// ---------- ⑥ 竞品文章列表：全屏不出现横向滚动条 + 两侧留白小 ----------
+await page.goto(`${BASE}/competitor`, { waitUntil: 'networkidle' })
+await page.waitForTimeout(900)
+for (const vw of [1440, 1920]) {
+  await page.setViewportSize({ width: vw, height: 900 })
+  await page.waitForTimeout(500)
+  const m = await page.evaluate(() => {
+    const tbl = document.querySelector('[data-testid="competitor-table"]')
+    const wrap = tbl ? tbl.closest('.overflow-x-auto') : null
+    const content = document.querySelector('main > div')
+    const aside = document.querySelector('aside')
+    return {
+      docScroll: document.documentElement.scrollWidth,
+      docClient: document.documentElement.clientWidth,
+      tableScroll: tbl ? tbl.scrollWidth : 0,
+      wrapClient: wrap ? wrap.clientWidth : 0,
+      wrapScroll: wrap ? wrap.scrollWidth : 0,
+      contentW: content ? Math.round(content.getBoundingClientRect().width) : 0,
+      asideW: aside ? Math.round(aside.getBoundingClientRect().width) : 0,
+    }
+  })
+  ok(`⑥ ${vw}px 页面无横向滚动条`, m.docScroll <= m.docClient + 1, JSON.stringify(m))
+  ok(
+    `⑥ ${vw}px 列表框内无横向滚动`,
+    m.wrapScroll <= m.wrapClient + 1,
+    `wrap ${m.wrapScroll}/${m.wrapClient} table ${m.tableScroll}`
+  )
+  ok(
+    `⑥ ${vw}px 内容区铺满（留白 ≤ 24px）`,
+    m.contentW >= vw - m.asideW - 24,
+    `内容宽 ${m.contentW} 可用 ${vw - m.asideW}`
+  )
+}
+await page.setViewportSize({ width: 1440, height: 900 })
+await page.waitForTimeout(400)
+await shot('06-competitor-wide')
 
 // 运行记录抽屉里的节点报错也是长文本 ⇒ 同样走气泡
 await page.goto(`${BASE}/runs`, { waitUntil: 'networkidle' })

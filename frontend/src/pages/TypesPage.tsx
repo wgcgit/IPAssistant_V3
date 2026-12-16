@@ -88,7 +88,7 @@ export default function TypesPage() {
   }
 
   return (
-    <AppShell title="类型标签">
+    <AppShell title="类型标签" wide>
       <div className="mb-3 flex items-center justify-between">
         <p className="rounded bg-bg px-3 py-2 text-xs text-sub">
           V3.0 阶段类型仅用于归类与筛选，不影响生成内容与评分

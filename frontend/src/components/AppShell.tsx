@@ -128,22 +128,23 @@ function NavGroups() {
         const open = !collapsed[g.key]
         return (
           <div key={g.key} data-testid={`nav-group-${g.key}`}>
-            <div className="flex items-center gap-2 rounded-md bg-bg px-3 py-2 text-ink">
+            {/* 一级标题整行可点（点标题/图标/箭头都收起或展开） */}
+            <button
+              type="button"
+              aria-expanded={open}
+              aria-label={`${g.label} ${open ? '收起' : '展开'}`}
+              data-testid={`nav-toggle-${g.key}`}
+              onClick={() => toggle(g.key)}
+              className="flex w-full items-center gap-2 rounded-md bg-bg px-3 py-2 text-left text-ink hover:bg-line/40"
+            >
               <span className="flex items-center gap-2 text-sm font-semibold">
                 {g.icon}
                 {g.label}
               </span>
-              <button
-                type="button"
-                aria-expanded={open}
-                aria-label={`${g.label} ${open ? '收起' : '展开'}`}
-                data-testid={`nav-toggle-${g.key}`}
-                onClick={() => toggle(g.key)}
-                className="ml-auto rounded p-0.5 text-sub hover:bg-surface hover:text-ink"
-              >
+              <span className="ml-auto text-sub">
                 <Chevron open={open} />
-              </button>
-            </div>
+              </span>
+            </button>
             {open && (
               <ul className="ml-4 mt-1 space-y-0.5 border-l border-line pl-2">
                 {g.children.map((c) => (
@@ -172,7 +173,16 @@ function NavGroups() {
   )
 }
 
-export default function AppShell({ children, title }: { children: ReactNode; title: string }) {
+export default function AppShell({
+  children,
+  title,
+  wide = false,
+}: {
+  children: ReactNode
+  title: string
+  /** 列表页用宽版：不满 980px 居中，铺满内容区 ⇒ 宽表格不出现横向滚动条 */
+  wide?: boolean
+}) {
   const { me, logout } = useAuth()
 
   return (
@@ -187,7 +197,7 @@ export default function AppShell({ children, title }: { children: ReactNode; tit
           <img
             src="/logo.png"
             alt="口播助理"
-            className="h-9 w-9 shrink-0 rounded-full border border-line bg-bg object-cover"
+            className="h-9 w-9 shrink-0 rounded-full border border-line bg-bg object-contain"
             data-testid="brand-logo"
           />
           <div className="min-w-0">
@@ -226,7 +236,7 @@ export default function AppShell({ children, title }: { children: ReactNode; tit
           <h1 className="text-base font-semibold text-ink">{title}</h1>
           {me && <p className="text-xs text-sub">档案完善度 {Math.round(me.profile_completion * 100)}%</p>}
         </header>
-        <div className="mx-auto max-w-[980px] px-6 py-6">{children}</div>
+        <div className={wide ? 'w-full px-4 py-5' : 'mx-auto max-w-[980px] px-6 py-6'}>{children}</div>
       </main>
     </div>
   )

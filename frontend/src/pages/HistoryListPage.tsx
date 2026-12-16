@@ -147,7 +147,7 @@ export default function HistoryListPage() {
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE))
 
   return (
-    <AppShell title="历史文章">
+    <AppShell title="历史文章" wide>
       <div className="mb-3 flex items-center justify-between">
         <p className="text-sm text-sub">
           共 <span className="font-mono tabular-nums">{total}</span> 篇
