@@ -12,6 +12,11 @@
 4. 输出正方形 PNG：logo 160×160（侧栏 36px）、favicon 256×256（tab 16~32px）。
 
 用法：backend/.venv/Scripts/python.exe .stitch/work/make_brand_assets.py
+
+2026-12-16 主理人「把左上角 logo 和 tab 上的 icon 换一下」⇒ 下面两个源对调：
+- logo.png    ← favicon_ref.png（附图2 半身像，竖幅；侧栏 36px 里是半身剪影）
+- favicon.png ← logo_ref.png  （附图1 头像，正方形；tab 16px 里一眼能认）
+想再换回来：把这两行左右互换即可。
 """
 import os
 
@@ -23,6 +28,10 @@ SRC = os.path.join(HERE, "assets")
 OUT = os.path.join(ROOT, "frontend", "public")
 
 PAD = 0.06  # 四周留白比例（相对正方形边长）
+
+# 哪个源给 logo、哪个源给 tab（对调就改这两行）
+LOGO_SRC = "favicon_ref.png"  # 附图2：半身像
+FAVICON_SRC = "logo_ref.png"  # 附图1：头像
 
 
 def ink_bbox(im: Image.Image):
@@ -52,6 +61,6 @@ def build(src_name: str, out_name: str, size: int):
           % (out_name, src_name, bb, (size, size), nw, nh, 100 * nw / size))
 
 
-build("logo_ref.png", "logo.png", 160)
-build("favicon_ref.png", "favicon.png", 256)
+build(LOGO_SRC, "logo.png", 160)
+build(FAVICON_SRC, "favicon.png", 256)
 print("done")
