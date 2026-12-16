@@ -482,4 +482,34 @@ describe('M3 前端', () => {
     expect(screen.getByTestId('snapshot-chip-3')).toHaveAttribute('href', '/snapshots/3')
     expect(screen.getByTestId('snapshot-chip-3')).toHaveTextContent('对标·钩子')
   })
+
+  it('§7-6 P12：选题方向上限 1000 字（计数 + maxlength + 超量截断）', async () => {
+    const user = userEvent.setup()
+    installFetch([
+      { method: 'GET', path: '/api/auth/me', status: 200, body: me() },
+      { method: 'GET', path: '/api/types?status=active', status: 200, body: [{ id: 1, name: '效率', remark: '', status: 'active', usage_count: 2 }] },
+      { method: 'GET', path: '/api/articles?origin=competitor', status: 200, body: { items: [compArticle(1)], total: 1, page: 1, page_size: 100 } },
+      { method: 'GET', path: '/api/articles?origin=history', status: 200, body: { items: [], total: 0, page: 1, page_size: 100 } },
+      { method: 'GET', path: '/api/accounts', status: 200, body: { items: ['对手号1'] } },
+    ])
+    renderApp('/workbench/topic')
+    await screen.findByTestId('comp-list')
+
+    const box = screen.getByLabelText('选题方向（选填）')
+    expect(box).toHaveAttribute('maxlength', '1000')
+    expect(screen.getByTestId('direction-count')).toHaveTextContent('0/1000')
+
+    // 输 250 字（旧的 200 上限会在这里截断）
+    await user.type(box, '话'.repeat(250))
+    expect(screen.getByTestId('direction-count')).toHaveTextContent('250/1000')
+    expect((box as HTMLTextAreaElement).value).toHaveLength(250)
+
+    // 超过 1000 字时前端不再接收（maxlength 兜底）
+    await user.clear(box)
+    await user.click(box)
+    await user.paste('话'.repeat(1200))
+    const len = (box as HTMLTextAreaElement).value.length
+    expect(len).toBeLessThanOrEqual(1000)
+    expect(screen.getByTestId('direction-count')).toHaveTextContent(`${len}/1000`)
+  })
 })

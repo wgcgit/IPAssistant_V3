@@ -404,12 +404,14 @@ export default function TopicInputPage() {
                 id="topic-direction"
                 className="mt-1 w-full rounded border border-line px-3 py-2 text-sm"
                 rows={2}
-                maxLength={200}
+                maxLength={1000}
                 value={direction}
                 onChange={(e) => setDirection(e.target.value)}
                 placeholder="例：AI 工具在周报场景的提效"
               />
-              <p className="mt-1 text-right text-xs text-sub">{direction.length}/200</p>
+              <p className="mt-1 text-right text-xs text-sub" data-testid="direction-count">
+                {direction.length}/1000
+              </p>
             </div>
           </section>
 

@@ -9,7 +9,7 @@ class RunStartIn(BaseModel):
     avoid_published: bool = True
     type_id: int
     account: str = Field(default="", max_length=100)
-    direction: str = Field(default="", max_length=200)
+    direction: str = Field(default="", max_length=1000)
     card_count: int = 10
 
     @field_validator("competitor_ids")

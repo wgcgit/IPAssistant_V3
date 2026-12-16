@@ -337,6 +337,16 @@ def test_card_count_bounds(client, db_session, monkeypatch):
         assert resp.status_code == 422
 
 
+def test_direction_length_limit(client, db_session, monkeypatch):
+    """选题方向：上限 1000 字（2026-12-16 主理人口径）⇒ 1000 通过、1001 → 422。"""
+    headers, _gw, type_id, comp_ids, _ = prepare_env(client, db_session, monkeypatch, comp=1)
+    base = {"competitor_ids": comp_ids, "type_id": type_id, "card_count": 8}
+    ok_resp = client.post("/api/runs", headers=headers, json={**base, "direction": "话" * 1000})
+    assert ok_resp.status_code == 202, ok_resp.text
+    too_long = client.post("/api/runs", headers=headers, json={**base, "direction": "话" * 1001})
+    assert too_long.status_code == 422, too_long.text
+
+
 def test_usage_wiring(client, db_session, monkeypatch):
     """§7-16：run 引用后 GET /api/articles/{id} usage 含 run 引用行；列表 usage_count 真实。"""
     headers, gw, type_id, comp_ids, _ = prepare_env(client, db_session, monkeypatch, comp=2)
