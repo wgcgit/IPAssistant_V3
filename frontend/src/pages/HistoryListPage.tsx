@@ -7,6 +7,7 @@ import { useNavigate } from 'react-router-dom'
 import { api, ApiError } from '../api/client'
 import type { ArticleListItem, ArticleType } from '../api/types'
 import AppShell from '../components/AppShell'
+import Ellipsis from '../components/Ellipsis'
 
 const PAGE_SIZE = 20
 
@@ -183,7 +184,7 @@ export default function HistoryListPage() {
         </p>
       )}
 
-      <div className="rounded border border-line bg-surface shadow-card">
+      <div className="overflow-x-auto rounded border border-line bg-surface shadow-card">
         {loading && !loaded ? (
           <p className="p-8 text-center text-sm text-sub">加载中…</p>
         ) : items.length === 0 ? (
@@ -199,12 +200,12 @@ export default function HistoryListPage() {
             <thead>
               <tr className="border-b border-line text-left text-xs text-sub">
                 <th className="px-4 py-2 font-medium">标题</th>
-                <th className="px-4 py-2 font-medium">类型</th>
-                <th className="px-4 py-2 font-medium">发布日期</th>
+                <th className="px-4 py-2 whitespace-nowrap font-medium">类型</th>
+                <th className="px-4 py-2 whitespace-nowrap font-medium">发布日期</th>
                 <th className="px-4 py-2 text-right font-medium">字数</th>
                 <th className="px-4 py-2 text-right font-medium">时长</th>
                 <th className="px-4 py-2 text-right font-medium">被引用</th>
-                <th className="px-4 py-2 font-medium">操作</th>
+                <th className="px-4 py-2 whitespace-nowrap font-medium">操作</th>
               </tr>
             </thead>
             <tbody>
@@ -213,32 +214,34 @@ export default function HistoryListPage() {
                 const detailPath = isGenerated ? `/backup/${a.id}` : `/history/${a.id}`
                 return (
                 <tr key={a.id} className="border-b border-line/60 last:border-0" data-testid={isGenerated ? `history-generated-${a.id}` : undefined}>
-                  <td className="px-4 py-2.5">
+                  <td className="max-w-[24rem] px-4 py-2.5">
                     <button
                       type="button"
-                      className="text-left text-ink hover:text-primary"
+                      className="flex max-w-full items-center gap-2 text-left text-ink hover:text-primary"
                       onClick={() => navigate(detailPath)}
                     >
-                      {a.title}
+                      <span className="min-w-0 flex-1">
+                        <Ellipsis text={a.title} />
+                      </span>
                       {isGenerated && (
-                        <span className="ml-2 rounded bg-sub/10 px-1.5 py-0.5 text-xs text-sub" data-testid={`generated-badge-${a.id}`}>
+                        <span className="shrink-0 rounded bg-sub/10 px-1.5 py-0.5 text-xs text-sub" data-testid={`generated-badge-${a.id}`}>
                           备选稿
                         </span>
                       )}
                     </button>
                   </td>
-                  <td className="px-4 py-2.5">
+                  <td className="whitespace-nowrap px-4 py-2.5">
                     {a.type_name ? (
                       <span className="rounded bg-primary/10 px-2 py-0.5 text-xs text-primary">{a.type_name}</span>
                     ) : (
                       <span className="text-xs text-sub">未分类</span>
                     )}
                   </td>
-                  <td className="px-4 py-2.5 text-sub">{a.published_date ?? '—'}</td>
-                  <td className="px-4 py-2.5 text-right font-mono tabular-nums">{a.word_count}</td>
-                  <td className="px-4 py-2.5 text-right font-mono tabular-nums">{fmtDuration(a.est_duration_sec)}</td>
-                  <td className="px-4 py-2.5 text-right font-mono tabular-nums">{a.usage_count}</td>
-                  <td className="px-4 py-2.5">
+                  <td className="whitespace-nowrap px-4 py-2.5 text-sub">{a.published_date ?? '—'}</td>
+                  <td className="whitespace-nowrap px-4 py-2.5 text-right font-mono tabular-nums">{a.word_count}</td>
+                  <td className="whitespace-nowrap px-4 py-2.5 text-right font-mono tabular-nums">{fmtDuration(a.est_duration_sec)}</td>
+                  <td className="whitespace-nowrap px-4 py-2.5 text-right font-mono tabular-nums">{a.usage_count}</td>
+                  <td className="w-[1%] whitespace-nowrap px-4 py-2.5">
                     <button type="button" className="text-primary hover:underline" onClick={() => navigate(detailPath)}>
                       查看
                     </button>

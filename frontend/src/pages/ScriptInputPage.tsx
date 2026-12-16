@@ -46,6 +46,9 @@ export default function ScriptInputPage() {
   const [pickerOpen, setPickerOpen] = useState(false)
   const [assimOpen, setAssimOpen] = useState(false)
   const [contrastOpen, setContrastOpen] = useState(false)
+  // 弹层内的草稿选择：点「确认」才写回生效（取消/关闭则丢弃，2026-12-16 主理人口径）
+  const [assimDraft, setAssimDraft] = useState<number[]>([])
+  const [contrastDraft, setContrastDraft] = useState<number[]>([])
   const [starting, setStarting] = useState(false)
   const [formError, setFormError] = useState('')
 
@@ -95,6 +98,27 @@ export default function ScriptInputPage() {
     setList(list.includes(id) ? list.filter((x) => x !== id) : [...list, id])
   }
 
+  // 打开弹层：草稿 = 当前已生效的选择（取消则原样保留）
+  const openAssim = () => {
+    setAssimDraft(assimIds)
+    setAssimOpen(true)
+  }
+
+  const openContrast = () => {
+    setContrastDraft(contrastIds)
+    setContrastOpen(true)
+  }
+
+  const confirmAssim = () => {
+    setAssimIds(assimDraft)
+    setAssimOpen(false)
+  }
+
+  const confirmContrast = () => {
+    setContrastIds(contrastDraft)
+    setContrastOpen(false)
+  }
+
   const pickCustomDuration = (raw: string) => {
     setCustomDuration(raw)
     const n = Number(raw)
@@ -138,7 +162,7 @@ export default function ScriptInputPage() {
   }
 
   return (
-    <AppShell title="写稿工作台">
+    <AppShell title="口播稿工作台">
       {error && (
         <p role="alert" className="mb-3 text-sm text-danger">
           {error}
@@ -307,7 +331,7 @@ export default function ScriptInputPage() {
                     type="button"
                     className="text-xs text-primary hover:underline"
                     data-testid="open-assim"
-                    onClick={() => setAssimOpen(true)}
+                    onClick={openAssim}
                   >
                     选择（已选 {assimIds.length}）
                   </button>
@@ -321,7 +345,7 @@ export default function ScriptInputPage() {
                     type="button"
                     className="text-xs text-primary hover:underline"
                     data-testid="open-contrast"
-                    onClick={() => setContrastOpen(true)}
+                    onClick={openContrast}
                   >
                     选择（已选 {contrastIds.length}）
                   </button>
@@ -424,8 +448,8 @@ export default function ScriptInputPage() {
                     <input
                       type="checkbox"
                       className="mt-0.5"
-                      checked={assimIds.includes(a.id)}
-                      onChange={() => toggle(assimIds, setAssimIds, a.id)}
+                      checked={assimDraft.includes(a.id)}
+                      onChange={() => toggle(assimDraft, setAssimDraft, a.id)}
                       aria-label={`历史 ${a.title}`}
                     />
                     <span className="min-w-0">
@@ -441,8 +465,8 @@ export default function ScriptInputPage() {
                     <input
                       type="checkbox"
                       className="mt-0.5"
-                      checked={assimIds.includes(a.id)}
-                      onChange={() => toggle(assimIds, setAssimIds, a.id)}
+                      checked={assimDraft.includes(a.id)}
+                      onChange={() => toggle(assimDraft, setAssimDraft, a.id)}
                       aria-label={`备选 ${a.title}`}
                     />
                     <span className="min-w-0">
@@ -463,6 +487,29 @@ export default function ScriptInputPage() {
                 <p className="text-sm text-sub">没有可选素材</p>
               )}
             </ul>
+            {/* 确认条：草稿选择点「确认」才写回生效 */}
+            <div className="mt-4 flex items-center justify-between border-t border-line pt-3">
+              <p className="text-xs text-sub" data-testid="assim-count">
+                已选 {assimDraft.length} 篇
+              </p>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  className="rounded border border-line px-3 py-1.5 text-sm text-sub hover:bg-bg"
+                  onClick={() => setAssimOpen(false)}
+                >
+                  取消
+                </button>
+                <button
+                  type="button"
+                  data-testid="confirm-assim"
+                  className="rounded bg-primary px-4 py-1.5 text-sm font-medium text-white hover:opacity-90"
+                  onClick={confirmAssim}
+                >
+                  确认（{assimDraft.length} 篇）
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       )}
@@ -487,8 +534,8 @@ export default function ScriptInputPage() {
                       <input
                         type="checkbox"
                         className="mt-0.5"
-                        checked={contrastIds.includes(a.id)}
-                        onChange={() => toggle(contrastIds, setContrastIds, a.id)}
+                        checked={contrastDraft.includes(a.id)}
+                        onChange={() => toggle(contrastDraft, setContrastDraft, a.id)}
                         aria-label={`竞品 ${a.title}`}
                       />
                       <span className="min-w-0">
@@ -502,6 +549,29 @@ export default function ScriptInputPage() {
                 ))}
               </ul>
             )}
+            {/* 确认条：草稿选择点「确认」才写回生效 */}
+            <div className="mt-4 flex items-center justify-between border-t border-line pt-3">
+              <p className="text-xs text-sub" data-testid="contrast-count">
+                已选 {contrastDraft.length} 篇
+              </p>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  className="rounded border border-line px-3 py-1.5 text-sm text-sub hover:bg-bg"
+                  onClick={() => setContrastOpen(false)}
+                >
+                  取消
+                </button>
+                <button
+                  type="button"
+                  data-testid="confirm-contrast"
+                  className="rounded bg-primary px-4 py-1.5 text-sm font-medium text-white hover:opacity-90"
+                  onClick={confirmContrast}
+                >
+                  确认（{contrastDraft.length} 篇）
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       )}

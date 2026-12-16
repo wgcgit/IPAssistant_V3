@@ -6,6 +6,7 @@ import { Link as RouterLink, useNavigate, useSearchParams } from 'react-router-d
 import { api, ApiError } from '../api/client'
 import type { RunDetail, RunListItem } from '../api/types'
 import AppShell from '../components/AppShell'
+import Ellipsis from '../components/Ellipsis'
 
 const NODE_COLOR: Record<string, string> = {
   success: 'bg-success',
@@ -121,26 +122,26 @@ export default function RunHistoryPage() {
           还没有运行记录
         </p>
       ) : (
-        <div className="rounded border border-line bg-surface shadow-card">
+        <div className="overflow-x-auto rounded border border-line bg-surface shadow-card">
           <table className="w-full text-sm" data-testid="runs-table">
             <thead>
               <tr className="border-b border-line text-left text-xs text-sub">
-                <th className="px-4 py-2 font-medium">Run ID</th>
-                <th className="px-4 py-2 font-medium">类型</th>
-                <th className="px-4 py-2 font-medium">状态</th>
-                <th className="px-4 py-2 font-medium">发起时间</th>
-                <th className="px-4 py-2 font-medium">耗时</th>
-                <th className="px-4 py-2 font-medium">节点进度</th>
-                <th className="px-4 py-2 text-right font-medium">token</th>
-                <th className="px-4 py-2 font-medium">操作</th>
+                <th className="px-4 py-2 whitespace-nowrap font-medium">Run ID</th>
+                <th className="px-4 py-2 whitespace-nowrap font-medium">类型</th>
+                <th className="px-4 py-2 whitespace-nowrap font-medium">状态</th>
+                <th className="px-4 py-2 whitespace-nowrap font-medium">发起时间</th>
+                <th className="px-4 py-2 whitespace-nowrap font-medium">耗时</th>
+                <th className="px-4 py-2 whitespace-nowrap font-medium">节点进度</th>
+                <th className="px-4 py-2 whitespace-nowrap text-right font-medium">token</th>
+                <th className="px-4 py-2 whitespace-nowrap font-medium">操作</th>
               </tr>
             </thead>
             <tbody>
               {items.map((r) => (
                 <tr key={r.id} className="cursor-pointer border-b border-line/60 last:border-0 hover:bg-bg" onClick={() => openDrawer(r.id)}>
-                  <td className="px-4 py-2.5 font-mono text-xs text-sub">#R{r.id}</td>
-                  <td className="px-4 py-2.5 text-ink">{KIND_LABEL[r.kind] ?? r.kind}</td>
-                  <td className="px-4 py-2.5">
+                  <td className="whitespace-nowrap px-4 py-2.5 font-mono text-xs text-sub">#R{r.id}</td>
+                  <td className="whitespace-nowrap px-4 py-2.5 text-ink">{KIND_LABEL[r.kind] ?? r.kind}</td>
+                  <td className="whitespace-nowrap px-4 py-2.5">
                     <span className={`rounded px-2 py-0.5 text-xs ${STATUS_STYLE[r.status] ?? 'bg-bg text-sub'}`} data-testid={`run-status-${r.id}`}>
                       {r.status}
                     </span>
@@ -150,12 +151,12 @@ export default function RunHistoryPage() {
                       </span>
                     )}
                   </td>
-                  <td className="px-4 py-2.5 text-sub">{fmtTime(r.started_at)}</td>
-                  <td className="px-4 py-2.5 text-sub">{fmtElapsed(r)}</td>
-                  <td className="px-4 py-2.5">
+                  <td className="whitespace-nowrap px-4 py-2.5 text-sub">{fmtTime(r.started_at)}</td>
+                  <td className="whitespace-nowrap px-4 py-2.5 text-sub">{fmtElapsed(r)}</td>
+                  <td className="whitespace-nowrap px-4 py-2.5">
                     <NodeSquares statuses={r.node_statuses} />
                   </td>
-                  <td className="px-4 py-2.5 text-right tabular-nums text-sub">{r.token_usage}</td>
+                  <td className="whitespace-nowrap px-4 py-2.5 text-right tabular-nums text-sub">{r.token_usage}</td>
                   <td className="whitespace-nowrap px-4 py-2.5 text-xs">
                     <button type="button" className="text-primary hover:underline" onClick={(e) => { e.stopPropagation(); openDrawer(r.id) }}>
                       查看节点
@@ -217,7 +218,11 @@ export default function RunHistoryPage() {
                       <span className="flex items-center gap-2 text-sub">
                         {n.retry_count > 0 && <span>重试 {n.retry_count}/3</span>}
                         <span>{n.status}</span>
-                        {n.error && <span className="text-danger">{n.error.slice(0, 30)}</span>}
+                        {n.error && (
+                          <span className="max-w-[18rem] text-danger">
+                            <Ellipsis text={n.error} />
+                          </span>
+                        )}
                       </span>
                     </li>
                   ))}

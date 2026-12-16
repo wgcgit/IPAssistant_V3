@@ -7,6 +7,7 @@ import { useNavigate } from 'react-router-dom'
 import { api, ApiError } from '../api/client'
 import type { ArticleListItem, ArticleType } from '../api/types'
 import AppShell from '../components/AppShell'
+import Ellipsis from '../components/Ellipsis'
 import { ArticleToolbar } from './HistoryListPage'
 
 const LAYER_KEYS = ['hook', 'structure', 'evidence', 'conversion'] as const
@@ -173,7 +174,7 @@ export default function CompetitorListPage() {
         </p>
       )}
 
-      <div className="rounded border border-line bg-surface shadow-card">
+      <div className="overflow-x-auto rounded border border-line bg-surface shadow-card">
         {loading && !loaded ? (
           <p className="p-8 text-center text-sm text-sub">加载中…</p>
         ) : items.length === 0 ? (
@@ -191,49 +192,53 @@ export default function CompetitorListPage() {
             <thead>
               <tr className="border-b border-line text-left text-xs text-sub">
                 <th className="px-4 py-2 font-medium">标题</th>
-                <th className="px-4 py-2 font-medium">对标账号</th>
-                <th className="px-4 py-2 font-medium">互动数据</th>
-                <th className="px-4 py-2 font-medium">类型</th>
-                <th className="px-4 py-2 font-medium">拆解完整度</th>
-                <th className="px-4 py-2 font-medium">原文</th>
-                <th className="px-4 py-2 font-medium">操作</th>
+                <th className="px-4 py-2 whitespace-nowrap font-medium">对标账号</th>
+                <th className="px-4 py-2 whitespace-nowrap font-medium">互动数据</th>
+                <th className="px-4 py-2 whitespace-nowrap font-medium">类型</th>
+                <th className="px-4 py-2 whitespace-nowrap font-medium">拆解完整度</th>
+                <th className="px-4 py-2 whitespace-nowrap font-medium">原文</th>
+                <th className="px-4 py-2 whitespace-nowrap font-medium">操作</th>
               </tr>
             </thead>
             <tbody>
               {items.map((a) => (
                 <tr key={a.id} className="border-b border-line/60 last:border-0">
-                  <td className="px-4 py-2.5">
+                  <td className="max-w-[24rem] px-4 py-2.5">
                     <button
                       type="button"
-                      className="text-left text-ink hover:text-primary"
+                      className="flex max-w-full items-center gap-2 text-left text-ink hover:text-primary"
                       onClick={() => navigate(`/competitor/${a.id}`)}
                     >
-                      {a.title}
+                      <span className="min-w-0 flex-1">
+                        <Ellipsis text={a.title} />
+                      </span>
                       {a.low_confidence && (
-                        <span className="ml-2 rounded bg-line px-1 py-0.5 text-xs text-sub">低置信</span>
+                        <span className="shrink-0 rounded bg-line px-1 py-0.5 text-xs text-sub">低置信</span>
                       )}
                       {a.status === 'archived' && (
-                        <span className="ml-2 rounded bg-line px-1 py-0.5 text-xs text-sub" data-testid="archived-badge">
+                        <span className="shrink-0 rounded bg-line px-1 py-0.5 text-xs text-sub" data-testid="archived-badge">
                           已归档
                         </span>
                       )}
                     </button>
                   </td>
-                  <td className="px-4 py-2.5 text-sub">{a.account_name || '—'}</td>
-                  <td className="px-4 py-2.5 font-mono text-xs tabular-nums text-sub">
+                  <td className="max-w-[10rem] px-4 py-2.5 text-sub">
+                    <Ellipsis text={a.account_name || '—'} />
+                  </td>
+                  <td className="whitespace-nowrap px-4 py-2.5 font-mono text-xs tabular-nums text-sub">
                     {a.metrics.likes ?? '·'} · {a.metrics.collects ?? '·'} · {a.metrics.comments ?? '·'}
                   </td>
-                  <td className="px-4 py-2.5">
+                  <td className="whitespace-nowrap px-4 py-2.5">
                     {a.type_name ? (
                       <span className="rounded bg-primary/10 px-2 py-0.5 text-xs text-primary">{a.type_name}</span>
                     ) : (
                       <span className="text-xs text-sub">未分类</span>
                     )}
                   </td>
-                  <td className="px-4 py-2.5">
+                  <td className="whitespace-nowrap px-4 py-2.5">
                     <CompletenessSquares missing={a.deconstruct_missing} />
                   </td>
-                  <td className="px-4 py-2.5">
+                  <td className="whitespace-nowrap px-4 py-2.5">
                     {a.source_url ? (
                       <a
                         href={a.source_url}
@@ -248,7 +253,7 @@ export default function CompetitorListPage() {
                       <span className="text-sub/40">—</span>
                     )}
                   </td>
-                  <td className="px-4 py-2.5">
+                  <td className="w-[1%] whitespace-nowrap px-4 py-2.5">
                     <button
                       type="button"
                       className="text-primary hover:underline"

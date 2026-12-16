@@ -6,6 +6,7 @@ import type { FormEvent } from 'react'
 import { api, ApiError } from '../api/client'
 import type { ArticleType } from '../api/types'
 import AppShell from '../components/AppShell'
+import Ellipsis from '../components/Ellipsis'
 
 export default function TypesPage() {
   const [types, setTypes] = useState<ArticleType[]>([])
@@ -107,7 +108,7 @@ export default function TypesPage() {
         </p>
       )}
 
-      <div className="rounded border border-line bg-surface shadow-card">
+      <div className="overflow-x-auto rounded border border-line bg-surface shadow-card">
         {loading ? (
           <p className="p-8 text-center text-sm text-sub">加载中…</p>
         ) : types.length === 0 ? (
@@ -125,20 +126,24 @@ export default function TypesPage() {
           <table className="w-full text-sm" data-testid="types-table">
             <thead>
               <tr className="border-b border-line text-left text-xs text-sub">
-                <th className="px-4 py-2 font-medium">标签名</th>
+                <th className="px-4 py-2 whitespace-nowrap font-medium">标签名</th>
                 <th className="px-4 py-2 font-medium">备注</th>
-                <th className="px-4 py-2 text-right font-medium">被引用次数</th>
-                <th className="px-4 py-2 font-medium">状态</th>
-                <th className="px-4 py-2 font-medium">操作</th>
+                <th className="px-4 py-2 whitespace-nowrap text-right font-medium">被引用次数</th>
+                <th className="px-4 py-2 whitespace-nowrap font-medium">状态</th>
+                <th className="px-4 py-2 whitespace-nowrap font-medium">操作</th>
               </tr>
             </thead>
             <tbody>
               {types.map((t) => (
                 <tr key={t.id} className="border-b border-line/60 last:border-0">
-                  <td className="px-4 py-2.5 text-ink">{t.name}</td>
-                  <td className="px-4 py-2.5 text-sub">{t.remark || '—'}</td>
-                  <td className="px-4 py-2.5 text-right font-mono tabular-nums">{t.usage_count}</td>
-                  <td className="px-4 py-2.5">
+                  <td className="max-w-[14rem] whitespace-nowrap px-4 py-2.5 text-ink">
+                    <Ellipsis text={t.name} />
+                  </td>
+                  <td className="max-w-[28rem] px-4 py-2.5 text-sub">
+                    <Ellipsis text={t.remark || '—'} />
+                  </td>
+                  <td className="whitespace-nowrap px-4 py-2.5 text-right font-mono tabular-nums">{t.usage_count}</td>
+                  <td className="whitespace-nowrap px-4 py-2.5">
                     <span
                       className={`rounded px-2 py-0.5 text-xs ${
                         t.status === 'active'
@@ -149,7 +154,7 @@ export default function TypesPage() {
                       {t.status === 'active' ? '启用' : '停用'}
                     </span>
                   </td>
-                  <td className="px-4 py-2.5">
+                  <td className="w-[1%] whitespace-nowrap px-4 py-2.5">
                     <button type="button" className="text-primary hover:underline" onClick={() => openEdit(t)}>
                       编辑
                     </button>

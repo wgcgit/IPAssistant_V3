@@ -6,6 +6,7 @@ import { Link } from 'react-router-dom'
 import { api, ApiError } from '../api/client'
 import type { ArticleListItem } from '../api/types'
 import AppShell from '../components/AppShell'
+import Ellipsis from '../components/Ellipsis'
 
 export default function BackupListPage() {
   const [items, setItems] = useState<ArticleListItem[]>([])
@@ -52,7 +53,7 @@ export default function BackupListPage() {
   }
 
   return (
-    <AppShell title="备选文章库">
+    <AppShell title="生成口播稿库">
       {error && (
         <p role="alert" className="mb-3 text-sm text-danger">
           {error}
@@ -72,32 +73,32 @@ export default function BackupListPage() {
           </Link>
         </div>
       ) : (
-        <div className="rounded border border-line bg-surface shadow-card">
+        <div className="overflow-x-auto rounded border border-line bg-surface shadow-card">
           <table className="w-full text-sm" data-testid="backup-table">
             <thead>
               <tr className="border-b border-line text-left text-xs text-sub">
-                <th className="px-4 py-2 font-medium">S 编号</th>
+                <th className="px-4 py-2 whitespace-nowrap font-medium">S 编号</th>
                 <th className="px-4 py-2 font-medium">标题</th>
-                <th className="px-4 py-2 font-medium">类型</th>
-                <th className="px-4 py-2 font-medium">来源选题</th>
-                <th className="px-4 py-2 font-medium">当前版本</th>
-                <th className="px-4 py-2 text-right font-medium">字数</th>
-                <th className="px-4 py-2 text-right font-medium">时长</th>
-                <th className="px-4 py-2 font-medium">状态</th>
-                <th className="px-4 py-2 font-medium">操作</th>
+                <th className="px-4 py-2 whitespace-nowrap font-medium">类型</th>
+                <th className="px-4 py-2 whitespace-nowrap font-medium">来源选题</th>
+                <th className="px-4 py-2 whitespace-nowrap font-medium">当前版本</th>
+                <th className="px-4 py-2 whitespace-nowrap text-right font-medium">字数</th>
+                <th className="px-4 py-2 whitespace-nowrap text-right font-medium">时长</th>
+                <th className="px-4 py-2 whitespace-nowrap font-medium">状态</th>
+                <th className="px-4 py-2 whitespace-nowrap font-medium">操作</th>
               </tr>
             </thead>
             <tbody>
               {items.map((a) => (
                 <tr key={a.id} className="border-b border-line/60 last:border-0" data-testid={`backup-row-${a.id}`}>
-                  <td className="px-4 py-2.5 font-mono text-xs text-sub">{a.display_no}</td>
-                  <td className="max-w-[220px] truncate px-4 py-2.5 text-ink">
-                    <Link to={`/backup/${a.id}`} className="hover:text-primary hover:underline">
-                      {a.title}
+                  <td className="whitespace-nowrap px-4 py-2.5 font-mono text-xs text-sub">{a.display_no}</td>
+                  <td className="max-w-[24rem] px-4 py-2.5 text-ink">
+                    <Link to={`/backup/${a.id}`} className="block hover:text-primary hover:underline">
+                      <Ellipsis text={a.title} />
                     </Link>
                   </td>
-                  <td className="px-4 py-2.5 text-sub">{a.type_name ?? '—'}</td>
-                  <td className="px-4 py-2.5">
+                  <td className="whitespace-nowrap px-4 py-2.5 text-sub">{a.type_name ?? '—'}</td>
+                  <td className="whitespace-nowrap px-4 py-2.5">
                     {a.topic_id ? (
                       <Link to={`/topics/${a.topic_id}`} className="font-mono text-xs text-primary hover:underline">
                         T-{a.topic_id.toString().padStart(3, '0')}
@@ -106,10 +107,10 @@ export default function BackupListPage() {
                       '—'
                     )}
                   </td>
-                  <td className="px-4 py-2.5 text-sub">v{a.version_no ?? 1}</td>
-                  <td className="px-4 py-2.5 text-right tabular-nums">{a.word_count}</td>
-                  <td className="px-4 py-2.5 text-right tabular-nums">{a.est_duration_sec}s</td>
-                  <td className="px-4 py-2.5">
+                  <td className="whitespace-nowrap px-4 py-2.5 text-sub">v{a.version_no ?? 1}</td>
+                  <td className="whitespace-nowrap px-4 py-2.5 text-right tabular-nums">{a.word_count}</td>
+                  <td className="whitespace-nowrap px-4 py-2.5 text-right tabular-nums">{a.est_duration_sec}s</td>
+                  <td className="whitespace-nowrap px-4 py-2.5">
                     <span
                       className={`rounded px-2 py-0.5 text-xs ${
                         a.status === 'published' ? 'bg-success/10 text-success' : 'bg-unpub/10 text-unpub'

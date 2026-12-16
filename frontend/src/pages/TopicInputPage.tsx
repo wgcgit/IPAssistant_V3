@@ -300,6 +300,16 @@ export default function TopicInputPage() {
                       <span className="min-w-0">
                         <span className="block truncate text-ink">{a.title}</span>
                         <span className="block text-xs text-sub">
+                          {a.type_name ? (
+                            <span
+                              className="mr-1.5 rounded bg-primary/10 px-1.5 py-0.5 text-xs text-primary"
+                              data-testid={`comp-type-${a.id}`}
+                            >
+                              {a.type_name}
+                            </span>
+                          ) : (
+                            <span className="mr-1.5 rounded bg-sub/10 px-1.5 py-0.5 text-xs text-sub">未分类</span>
+                          )}
                           {a.account_name || '未知账号'} · {a.word_count} 字
                         </span>
                       </span>
@@ -364,7 +374,7 @@ export default function TopicInputPage() {
           {/* 第 3 步 · 定口径 */}
           <section className="rounded border border-line bg-surface p-4 shadow-card">
             <h2 className="text-sm font-semibold text-ink">本轮口径</h2>
-            <div className="mt-3 grid grid-cols-2 gap-4">
+            <div className="mt-3 grid grid-cols-1 gap-4 max-w-md">
               <div>
                 <label className="block text-sm text-ink" htmlFor="topic-type">
                   类型标签 <span className="text-danger">*</span>
@@ -384,17 +394,6 @@ export default function TopicInputPage() {
                     </option>
                   ))}
                 </select>
-              </div>
-              <div>
-                <span className="block text-sm text-ink">对标账号（只读回显）</span>
-                <p className="mt-1 rounded border border-line bg-bg px-3 py-2 text-sm text-sub" data-testid="account-echo">
-                  {account || '（未指定）'}
-                  <span className="ml-1 text-xs">· 在上方「投喂竞品」卡顶部选择</span>
-                </p>
-                <p className="mt-1 text-xs text-sub/80">
-                  选了它有三件事：① 只看该账号的竞品 ② 该账号的活跃竞品自动投喂本轮 ③
-                  本轮口径要求选题卡与它角度不同、不得照搬
-                </p>
               </div>
             </div>
             <div className="mt-4">

@@ -151,8 +151,8 @@ describe('P12 竞品选择器优化', () => {
     await waitFor(() => expect(screen.getByTestId('comp-total')).toHaveTextContent('共 8 篇'))
     const labels = screen.getAllByRole('checkbox', { name: /竞品 / })
     expect(labels).toHaveLength(8)
-    // 账号口径同步回显到「本轮口径」
-    expect(screen.getByTestId('account-echo')).toHaveTextContent('对手号1')
+    // 2026-12-16 主理人口径：本轮口径里的「对标账号（只读）」已去掉 ⇒ 不再有回显块
+    expect(screen.queryByTestId('account-echo')).not.toBeInTheDocument()
   })
 
   it('§C 搜索框：模糊查找筛选竞品列表', async () => {

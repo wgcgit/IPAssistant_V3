@@ -9,6 +9,7 @@ import { Link } from 'react-router-dom'
 import { api, ApiError } from '../api/client'
 import type { ArticleType, TopicListItem } from '../api/types'
 import AppShell from '../components/AppShell'
+import Ellipsis from '../components/Ellipsis'
 import { topicStatusLabel } from '../utils/topicStatus'
 
 type StatusSegment = 'all' | 'not_generated' | 'generated'
@@ -111,7 +112,7 @@ export default function TopicLibraryPage() {
   }
 
   return (
-    <AppShell title="备选选题库">
+    <AppShell title="生成选题库">
       <p className="mb-3 rounded bg-bg px-3 py-2 text-xs text-sub">
         通过关卡裁决的选题在这里沉淀；写稿时从这里出发，生成后回流记录
       </p>
@@ -177,7 +178,7 @@ export default function TopicLibraryPage() {
         </p>
       )}
 
-      <div className="rounded border border-line bg-surface shadow-card">
+      <div className="overflow-x-auto rounded border border-line bg-surface shadow-card">
         {loading ? (
           <p className="p-8 text-center text-sm text-sub">加载中…</p>
         ) : items.length === 0 ? (
@@ -202,30 +203,30 @@ export default function TopicLibraryPage() {
           <table className="w-full text-sm" data-testid="topics-table">
             <thead>
               <tr className="border-b border-line text-left text-xs text-sub">
-                <th className="px-4 py-2 font-medium">编号</th>
+                <th className="px-4 py-2 whitespace-nowrap font-medium">编号</th>
                 <th className="px-4 py-2 font-medium">主张</th>
-                <th className="px-4 py-2 font-medium">类型</th>
-                <th className="px-4 py-2 font-medium">四维分</th>
-                <th className="px-4 py-2 font-medium">状态</th>
-                <th className="px-4 py-2 text-right font-medium">已生成</th>
-                <th className="px-4 py-2 font-medium">最近生成</th>
-                <th className="px-4 py-2 font-medium">操作</th>
+                <th className="px-4 py-2 whitespace-nowrap font-medium">类型</th>
+                <th className="px-4 py-2 whitespace-nowrap font-medium">四维分</th>
+                <th className="px-4 py-2 whitespace-nowrap font-medium">状态</th>
+                <th className="px-4 py-2 whitespace-nowrap text-right font-medium">已生成</th>
+                <th className="px-4 py-2 whitespace-nowrap font-medium">最近生成</th>
+                <th className="px-4 py-2 whitespace-nowrap font-medium">操作</th>
               </tr>
             </thead>
             <tbody>
               {items.map((t) => (
                 <tr key={t.id} className="border-b border-line/60 last:border-0">
-                  <td className="px-4 py-2.5 font-mono text-xs text-sub">{t.display_no}</td>
-                  <td className="max-w-[260px] truncate px-4 py-2.5 text-ink">
-                    <Link to={`/topics/${t.id}`} className="hover:text-primary hover:underline">
-                      {t.claim}
+                  <td className="whitespace-nowrap px-4 py-2.5 font-mono text-xs text-sub">{t.display_no}</td>
+                  <td className="max-w-[26rem] px-4 py-2.5 text-ink">
+                    <Link to={`/topics/${t.id}`} className="block hover:text-primary hover:underline">
+                      <Ellipsis text={t.claim} />
                     </Link>
                   </td>
-                  <td className="px-4 py-2.5 text-sub">{t.type_name ?? '—'}</td>
-                  <td className="px-4 py-2.5">
+                  <td className="whitespace-nowrap px-4 py-2.5 text-sub">{t.type_name ?? '—'}</td>
+                  <td className="whitespace-nowrap px-4 py-2.5">
                     <ScoreMicro t={t} />
                   </td>
-                  <td className="px-4 py-2.5 text-sub">
+                  <td className="whitespace-nowrap px-4 py-2.5 text-sub">
                     {topicStatusLabel(t)}
                     {t.archived && (
                       <span
@@ -236,9 +237,9 @@ export default function TopicLibraryPage() {
                       </span>
                     )}
                   </td>
-                  <td className="px-4 py-2.5 text-right tabular-nums">{t.generated_count}</td>
-                  <td className="px-4 py-2.5 text-sub">{t.last_generated_at ?? '—'}</td>
-                  <td className="px-4 py-2.5">
+                  <td className="whitespace-nowrap px-4 py-2.5 text-right tabular-nums">{t.generated_count}</td>
+                  <td className="whitespace-nowrap px-4 py-2.5 text-sub">{t.last_generated_at ?? '—'}</td>
+                  <td className="w-[1%] whitespace-nowrap px-4 py-2.5">
                     <Link to={`/topics/${t.id}`} className="text-primary hover:underline">
                       查看
                     </Link>
